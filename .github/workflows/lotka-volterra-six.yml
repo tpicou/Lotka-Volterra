@@ -83,13 +83,27 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python check_weighted_returns.py --scope-command $scopes --z3 $z3.FullName --workers 2
   return-certificates:
-    name: Return certificates / ${{ matrix.verifier }}
+    name: Return certificates / ${{ matrix.verifier }} + ${{ matrix.package }}
     runs-on: windows-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        verifier: [check_ordered_log_receipts.py, check_size_biased.py, check_size_biased_endpoints.py, check_optimal_mixtures.py, check_optimal_size_biased.py, check_optimal_size_cuts.py, check_priced_moments.py]
+        include:
+          - verifier: check_ordered_log_receipts.py
+            package: cube
+          - verifier: check_size_biased.py
+            package: b01
+          - verifier: check_size_biased_endpoints.py
+            package: nested
+          - verifier: check_optimal_mixtures.py
+            package: eleven
+          - verifier: check_optimal_size_biased.py
+            package: twelve
+          - verifier: check_optimal_size_cuts.py
+            package: minimal
+          - verifier: check_priced_moments.py
+            package: extended
     defaults:
       run:
         working-directory: research/six-species-classification
@@ -97,7 +111,7 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Reconstruct and check the signed graph certificates
+      - name: Build the scope scanner and install the pinned solvers
         run: |
           $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
           $scopes = Join-Path $env:RUNNER_TEMP 'lv-return-scopes.exe'
@@ -106,31 +120,21 @@ jobs:
           $solverDir = Join-Path $env:RUNNER_TEMP 'lv-return-solvers'
           python -m pip install --target $solverDir cvc5==1.4.2 z3-solver==5.4.1.0 sympy==1.14.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $env:PYTHONPATH = $solverDir
           $z3 = Get-ChildItem -LiteralPath $solverDir -Recurse -File -Filter z3.exe | Select-Object -First 1
           if (-not $z3) { throw 'The pinned Z3 executable is missing.' }
-          python ${{ matrix.verifier }} --z3 $z3.FullName --workers 2 --scope-command $scopes
+          "PYTHONPATH=$solverDir" >> $env:GITHUB_ENV
+          "LV_Z3=$($z3.FullName)" >> $env:GITHUB_ENV
+          "LV_SCOPES=$scopes" >> $env:GITHUB_ENV
+      - name: Reconstruct and check the signed graph certificates
+        run: python ${{ matrix.verifier }} --z3 "$env:LV_Z3" --workers 2 --scope-command "$env:LV_SCOPES"
+      - name: Verify priced refinements and forced communities
+        if: matrix.verifier == 'check_priced_moments.py'
+        run: |
+          python check_priced_refinements.py --z3 "$env:LV_Z3" --seconds 120 --scope-command "$env:LV_SCOPES"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if ('${{ matrix.verifier }}' -eq 'check_priced_moments.py') {
-            python check_priced_refinements.py --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_forced_communities.py --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_eleven_mixtures.py --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_eleven_mixtures.py --package extended --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_eleven_mixtures.py --package twelve --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_eleven_mixtures.py --package nested --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_eleven_mixtures.py --package cube --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_eleven_mixtures.py --package minimal --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python -O check_eleven_mixtures.py --package b01 --z3 $z3.FullName --seconds 120 --scope-command $scopes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          }
+          python -O check_forced_communities.py --z3 "$env:LV_Z3" --seconds 120 --scope-command "$env:LV_SCOPES"
+      - name: Replay the ${{ matrix.package }} boundary-mixture certificates
+        run: python -O check_eleven_mixtures.py --package ${{ matrix.package }} --z3 "$env:LV_Z3" --seconds 120 --scope-command "$env:LV_SCOPES"
   census:
     runs-on: windows-latest
     timeout-minutes: 90

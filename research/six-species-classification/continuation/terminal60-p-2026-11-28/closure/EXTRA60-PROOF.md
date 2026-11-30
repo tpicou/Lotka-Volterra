@@ -201,7 +201,7 @@ To reproduce the exact audit from the repository root, use the bundled
 Python runtime (or Python with SymPy installed):
 
 ```
-python -B research/six-species-classification/continuation/coverage-2026-11-28/averaged-research/verify_extra_faces.py
+python -B research/six-species-classification/continuation/faces-2026-11-28/extra60-closure/verify_extra_faces.py
 ```
 
 ## Next research obligations

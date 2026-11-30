@@ -17,7 +17,7 @@ BOUND = {'../counterexample/verify.py': 'b5f7ff88f7ea5993ca812bba499b9470a1dfe09
  'clone_quotient.py': 'd641a834beb054f7bd9e05ac8e6b10dd7b46c1c50cd8c3395fd0d93837fe69e9',
  'conditional_rate_minors.py': '539f87240b2a2e6e4fe988b0a239400c71c07fc229dbd8f83a592e69837e1cb7',
  'continuation/faces-2026-11-28/extra60-closure/AVERAGED-EXTENSION.md': 'd0a67717fe91f1d16a76ce40dea00f11c7b5822b180e821317bf0b2b18532d7d',
- 'continuation/faces-2026-11-28/extra60-closure/EXTRA60-PROOF.md': '0b42ecd4c6bda292c6f4b93262c4c4f039e2f51ef119f21a993386c6ff723278',
+ 'continuation/faces-2026-11-28/extra60-closure/EXTRA60-PROOF.md': '9fdb17bc6e8a708992e1771950dc8b48114b228a6773a754b006a2fb4469ea7c',
  'continuation/faces-2026-11-28/extra60-closure/extra60_extension.py': 'c68f3a43ee641eb0844f0d487f0517ffbd6be161730d351f374255dac5077eaf',
  'continuation/faces-2026-11-28/extra60-closure/verify_extra_faces.py': '5dc73daa5465e569874bf72506660e8564609032846d716a05e5bfd859a04a2e',
  'exact_polynomials.py': '9b3cfc4a5fde1b054a2c6e7971df0d2d2ce4eab9378592ae6600cefd1d7a2246',
