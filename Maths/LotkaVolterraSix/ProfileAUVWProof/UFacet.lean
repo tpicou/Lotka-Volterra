@@ -5,8 +5,8 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 uvw_refutation u_facet (.u) (.facet)
-  (include_str "../../../research/lotka-volterra-six/continuation/profile-a-uvw-localization-2026-11-29/certificates/u-facet.cnf")
-  (include_str "../../../research/lotka-volterra-six/continuation/profile-a-uvw-localization-2026-11-29/certificates/u-facet.lrat")
-  (include_str "../../../research/lotka-volterra-six/continuation/profile-a-uvw-localization-2026-11-29/certificates/u-facet.rules")
+  (include_str "../../../research/six-species-classification/continuation/profile-a-uvw-localization-2026-11-29/certificates/u-facet.cnf")
+  (include_str "../../../research/six-species-classification/continuation/profile-a-uvw-localization-2026-11-29/certificates/u-facet.lrat")
+  (include_str "../../../research/six-species-classification/continuation/profile-a-uvw-localization-2026-11-29/certificates/u-facet.rules")
 
 end Maths.LotkaVolterraSix.ProfileAUVWFinite

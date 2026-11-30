@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 
 The resident pair outside the added coordinates is assumed unchanged. The
 matrix-specific zero entries and graph-edge conditions are given explicitly
-in `research/lotka-volterra-six/FORCED-COMMUNITIES.md`.
+in `research/six-species-classification/FORCED-COMMUNITIES.md`.
 -/
 namespace Maths.LotkaVolterraSix.ForcedCommunities
 

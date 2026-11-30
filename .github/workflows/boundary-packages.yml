@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 120
     defaults:
       run:
-        working-directory: research/lotka-volterra-six
+        working-directory: research/six-species-classification
     env:
       PYTHONUTF8: '1'
     steps:

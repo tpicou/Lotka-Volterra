@@ -2,18 +2,18 @@
 
 ## Main theorem and corollary
 
-**Classification theorem.** For six species with strictly negative self-interactions, the signs guarantee permanence for every realization admitting a strictly positive equilibrium if and only if every simple directed cycle of length at least two has exactly one negative edge and the graph contains none of the 49 minimal signed obstructions. This decides all 286,181,094,816 sign classes up to relabelling. [Classification paper, p. 1](research/lotka-volterra-six/paper.pdf#page=1)
+**Classification theorem.** For six species with strictly negative self-interactions, the signs guarantee permanence for every realization admitting a strictly positive equilibrium if and only if every simple directed cycle of length at least two has exactly one negative edge and the graph contains none of the 49 minimal signed obstructions. This decides all 286,181,094,816 sign classes up to relabelling. [Classification paper, p. 1](research/six-species-classification/paper.pdf#page=1)
 
 **Edge-deletion corollary.** Starting from any such qualitatively permanent sign pattern, delete any set of off-diagonal interactions and keep the signs of the remaining entries. The resulting pattern still guarantees permanence for every realization that admits a strictly positive equilibrium. Every surviving cycle was already present, and deleting arrows cannot introduce a forbidden signed subgraph.
 
-Start with the [reader’s guide](research/lotka-volterra-six/readers-guide.md). It follows one counterexample and one difficult permanent class, explaining how a finite calculation accounts for every relevant boundary measure.
+Start with the [reader’s guide](research/six-species-classification/readers-guide.md). It follows one counterexample and one difficult permanent class, explaining how a finite calculation accounts for every relevant boundary measure.
 
 | Result | Read | Reproduce |
 | --- | --- | --- |
-| **Standalone counterexample.** A positive equilibrium coexists with an attracting boundary cycle in a system avoiding all four proposed five-species motifs. | [Paper](research/lotka-volterra/paper.pdf) · [Matrix and proof](research/lotka-volterra/PROOF.md) | [Exact checker and instructions](research/lotka-volterra/) · [Lean theorem](Maths/LotkaVolterra/Counterexample.lean) |
-| **Full classification.** The signed-graph criterion decides every six-species class. | [Paper](research/lotka-volterra-six/paper.pdf) · [Technical supplement](research/lotka-volterra-six/supplement/supplement.pdf) · [49 obstructions](research/lotka-volterra-six/minimal-obstructions.tsv) | [Classify a matrix](research/lotka-volterra-six/#classify-a-matrix) · [Census tables and replay](research/lotka-volterra-six/census.md) |
+| **Standalone counterexample.** A positive equilibrium coexists with an attracting boundary cycle in a system avoiding all four proposed five-species motifs. | [Paper](research/counterexample/paper.pdf) · [Matrix and proof](research/counterexample/PROOF.md) | [Exact checker and instructions](research/counterexample/) · [Lean theorem](Maths/LotkaVolterra/Counterexample.lean) |
+| **Full classification.** The signed-graph criterion decides every six-species class. | [Paper](research/six-species-classification/paper.pdf) · [Technical supplement](research/six-species-classification/supplement/supplement.pdf) · [49 obstructions](research/six-species-classification/minimal-obstructions.tsv) | [Classify a matrix](research/six-species-classification/#classify-a-matrix) · [Census tables and replay](research/six-species-classification/census.md) |
 
-The classification combines written proofs with executable certificates. For the counterexample, Lean proves attraction for the explicit flow. For the 680-class certificate cohort, 36 classes have an end-to-end Lean permanence theorem. The [class index](research/lotka-volterra-six/lean-coverage.tsv) identifies the theorem and certificate tables for each class.
+The classification combines written proofs with executable certificates. For the counterexample, Lean proves attraction for the explicit flow. The Lean sources are in [Maths/LotkaVolterra](Maths/LotkaVolterra/) for the standalone counterexample and [Maths/LotkaVolterraSix](Maths/LotkaVolterraSix/) for the classification. For the 680-class certificate cohort, 36 classes have an end-to-end Lean permanence theorem. The [class index](research/six-species-classification/lean-coverage.tsv) identifies the theorem and certificate tables for each class.
 
 ## How this work was produced
 

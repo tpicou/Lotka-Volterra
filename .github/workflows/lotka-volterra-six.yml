@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 120
     defaults:
       run:
-        working-directory: research/lotka-volterra-six
+        working-directory: research/six-species-classification
     env:
       PYTHONUTF8: '1'
     steps:
@@ -92,7 +92,7 @@ jobs:
         verifier: [check_ordered_log_receipts.py, check_size_biased.py, check_size_biased_endpoints.py, check_optimal_mixtures.py, check_optimal_size_biased.py, check_optimal_size_cuts.py, check_priced_moments.py]
     defaults:
       run:
-        working-directory: research/lotka-volterra-six
+        working-directory: research/six-species-classification
     env:
       PYTHONUTF8: '1'
     steps:
@@ -136,7 +136,7 @@ jobs:
     timeout-minutes: 90
     defaults:
       run:
-        working-directory: research/lotka-volterra-six
+        working-directory: research/six-species-classification
     env:
       PYTHONUTF8: '1'
     steps:

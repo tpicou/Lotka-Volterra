@@ -7,7 +7,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 averaged_family_refutation subfaces (.subfaces)
-  (include_str "../../research/lotka-volterra-six/averaged-family/certificates/subfaces.cnf")
-  (include_str "../../research/lotka-volterra-six/averaged-family/certificates/subfaces.lrat")
-  (include_str "../../research/lotka-volterra-six/averaged-family/certificates/subfaces.rules")
+  (include_str "../../research/six-species-classification/averaged-family/certificates/subfaces.cnf")
+  (include_str "../../research/six-species-classification/averaged-family/certificates/subfaces.lrat")
+  (include_str "../../research/six-species-classification/averaged-family/certificates/subfaces.rules")
 end Maths.LotkaVolterraSix.AveragedFamilyFinite

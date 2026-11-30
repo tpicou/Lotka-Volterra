@@ -7,8 +7,8 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
 family_order_refutation facet OrderedLossAtlas.config (.facet)
-  (include_str "../../research/lotka-volterra-six/ordered-family/certificates/facet.cnf")
-  (include_str "../../research/lotka-volterra-six/ordered-family/certificates/facet.lrat")
-  (include_str "../../research/lotka-volterra-six/ordered-family/certificates/facet.rules")
+  (include_str "../../research/six-species-classification/ordered-family/certificates/facet.cnf")
+  (include_str "../../research/six-species-classification/ordered-family/certificates/facet.lrat")
+  (include_str "../../research/six-species-classification/ordered-family/certificates/facet.rules")
 
 end Maths.LotkaVolterraSix.OrderedLossFinite

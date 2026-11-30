@@ -1,0 +1,525 @@
+{
+  "status": "PASS",
+  "scope": "Local distinct-five exclusion allowing B21=m, B04=n, B03=t >= 0.\n\nExact algebra and guarded application only; no root coverage or class verdict.\n",
+  "identity_count": 48,
+  "identities": [
+    "determinant 26",
+    "actual growth 26:0",
+    "actual growth 26:1",
+    "actual growth 26:2",
+    "actual growth 26:3",
+    "actual growth 26:4",
+    "actual growth 26:5",
+    "determinant 28",
+    "actual growth 28:0",
+    "actual growth 28:1",
+    "actual growth 28:2",
+    "actual growth 28:3",
+    "actual growth 28:4",
+    "actual growth 28:5",
+    "determinant 37",
+    "actual growth 37:0",
+    "actual growth 37:1",
+    "actual growth 37:2",
+    "actual growth 37:3",
+    "actual growth 37:4",
+    "actual growth 37:5",
+    "determinant 44",
+    "actual growth 44:0",
+    "actual growth 44:1",
+    "actual growth 44:2",
+    "actual growth 44:3",
+    "actual growth 44:4",
+    "actual growth 44:5",
+    "determinant 51",
+    "actual growth 51:0",
+    "actual growth 51:1",
+    "actual growth 51:2",
+    "actual growth 51:3",
+    "actual growth 51:4",
+    "actual growth 51:5",
+    "actual B5 cone decomposition",
+    "undivided formal B5 transfer",
+    "rational B5 transfer",
+    "positive v0",
+    "negative zeta from w",
+    "A0 source lower bound",
+    "A2 loss upper bound",
+    "actual source ratio",
+    "E3 forces q positive",
+    "C positive population budget",
+    "D actual-to-formal loss",
+    "formal strong gap decomposition",
+    "actual strong gap improvement"
+  ],
+  "optional_parameters": "m=B21>=0, n=B04>=0, t=B03>=0; B51 remains zero",
+  "profiles": {
+    "346c18460:240018400": {
+      "optional": {
+        "m": 0,
+        "n": 0,
+        "t": 0
+      },
+      "display": "-+000-/0-00+0/00-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "active": [
+        26,
+        28,
+        37,
+        44,
+        51
+      ],
+      "high": [
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          51,
+          2
+        ]
+      ]
+    },
+    "569198260:440018200": {
+      "optional": {
+        "m": 0,
+        "n": 0,
+        "t": 1
+      },
+      "display": "-+0+0-/0-00+0/00-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "active": [
+        26,
+        28,
+        37,
+        43,
+        52
+      ],
+      "high": [
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          37,
+          4
+        ],
+        [
+          52,
+          3
+        ],
+        [
+          43,
+          2
+        ]
+      ]
+    },
+    "1cdc28850:9028800": {
+      "optional": {
+        "m": 0,
+        "n": 1,
+        "t": 0
+      },
+      "display": "-+00+-/0-00+0/00-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4
+      ],
+      "active": [
+        21,
+        28,
+        42,
+        44,
+        51
+      ],
+      "high": [
+        [
+          42,
+          0
+        ],
+        [
+          42,
+          4
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          44,
+          1
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          51,
+          2
+        ]
+      ]
+    },
+    "1cdc68850:9028800": {
+      "optional": {
+        "m": 0,
+        "n": 1,
+        "t": 1
+      },
+      "display": "-+0++-/0-00+0/00-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4
+      ],
+      "active": [
+        21,
+        28,
+        42,
+        44,
+        51
+      ],
+      "high": [
+        [
+          42,
+          0
+        ],
+        [
+          42,
+          4
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          44,
+          1
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          51,
+          2
+        ]
+      ]
+    },
+    "1cd50aa20:c800a000": {
+      "optional": {
+        "m": 1,
+        "n": 0,
+        "t": 0
+      },
+      "display": "-+000-/0-00+0/0+-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        4,
+        2,
+        1,
+        3,
+        5
+      ],
+      "active": [
+        14,
+        26,
+        37,
+        38,
+        57
+      ],
+      "high": [
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          57,
+          2
+        ]
+      ]
+    },
+    "4e51ca520:440100500": {
+      "optional": {
+        "m": 1,
+        "n": 0,
+        "t": 1
+      },
+      "display": "-+0+0-/0-00+0/0+-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "active": [
+        22,
+        28,
+        35,
+        45,
+        50
+      ],
+      "high": [
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          35,
+          4
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          45,
+          1
+        ]
+      ]
+    },
+    "347962c10:3822000": {
+      "optional": {
+        "m": 1,
+        "n": 1,
+        "t": 0
+      },
+      "display": "-+00+-/0-00+0/0+-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        3,
+        2,
+        1,
+        5,
+        4
+      ],
+      "active": [
+        21,
+        22,
+        38,
+        42,
+        57
+      ],
+      "high": [
+        [
+          42,
+          0
+        ],
+        [
+          42,
+          4
+        ],
+        [
+          38,
+          0
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          57,
+          2
+        ]
+      ]
+    },
+    "1cbc63a10:9020a00": {
+      "optional": {
+        "m": 1,
+        "n": 1,
+        "t": 1
+      },
+      "display": "-+0++-/0-00+0/0+-0++/00--0-/0--+-0/+00+0-",
+      "permutation": [
+        0,
+        2,
+        1,
+        3,
+        5,
+        4
+      ],
+      "active": [
+        19,
+        26,
+        42,
+        44,
+        53
+      ],
+      "high": [
+        [
+          44,
+          0
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          42,
+          0
+        ],
+        [
+          42,
+          2
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          53,
+          1
+        ]
+      ]
+    }
+  },
+  "inherited_positive_coefficient_count": 10753,
+  "inherited_certificates": {
+    "high": {
+      "recipe": {
+        "k_degree": 2,
+        "d_degree": 2
+      },
+      "terms": 2356,
+      "sha256": "53107bd89cdfc38c8254caab4e5220f9fa58f1ad2c30f7ecc3919a507c7079cc",
+      "weak_boundary": "t",
+      "boundary_terms": 1171
+    },
+    "low_k_ge_one": {
+      "recipe": {
+        "k_degree": 2,
+        "budget_degree": 3
+      },
+      "terms": 4507,
+      "sha256": "7e5c69d71d749ee66431878b8003423a60e3738afd1417fe982873948c221f94",
+      "weak_boundary": "v",
+      "boundary_terms": 1524
+    },
+    "low_k_lt_one": {
+      "recipe": {
+        "ell_degree": 2,
+        "kell_degree": 2,
+        "g_degree": 2,
+        "budget_degree": 4
+      },
+      "terms": 3890,
+      "sha256": "1db2871aa04194519c709367e1fcdf098855e5095b3dc6cdcfb883946eff6fc3",
+      "weak_boundary": null,
+      "boundary_terms": null
+    }
+  },
+  "dependency_sha256": {
+    "research/six-species-classification/distinct_certificate.py": "639ab9db75f71d1b087ce3a70f76a1b0d5f205c235408ae44bc441e0260e0e88",
+    "research/six-species-classification/exact_polynomials.py": "9b3cfc4a5fde1b054a2c6e7971df0d2d2ce4eab9378592ae6600cefd1d7a2246",
+    "research/six-species-classification/continuation/twelve-next-2026-11-27/distinct/PROOF.md": "923e4a30325d9283df0a9248b95e50daf51646195e0a886f4c245390903111d2",
+    "research/six-species-classification/continuation/distinct-m-2026-11-28/PROOF.md": "2abf1b3456106f98b83dc4a34eb8ec8048fb5034e5fac1598fc8ea91ed86977a"
+  },
+  "source_sha256": "f3c02106dea2c07b1c7532c6d1535a0361073764e0e8334d3bb15864d137813d",
+  "proof_sha256": "6098462b9536764c2b32bcc0ddd9faadd6c5bbfed6dc09031780bedbf3bb3180"
+}

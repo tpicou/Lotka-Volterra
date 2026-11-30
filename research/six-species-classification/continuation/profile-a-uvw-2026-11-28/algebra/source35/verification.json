@@ -1,0 +1,354 @@
+{
+  "status": "PASS",
+  "class_closure": false,
+  "exact_identities": 62,
+  "identity_labels": [
+    "generic_fixed/row2_population_difference",
+    "generic_fixed/row5_resident_residual",
+    "generic_fixed/row1_growth_difference",
+    "generic_terminal/row2_population_difference",
+    "generic_terminal/combined01",
+    "face/35/determinant",
+    "face/35/resident/0",
+    "face/35/resident/1",
+    "face/35/absent/2",
+    "face/35/absent/3",
+    "face/35/absent/4",
+    "face/35/resident/5",
+    "face/44/determinant",
+    "face/44/absent/0",
+    "face/44/absent/1",
+    "face/44/resident/2",
+    "face/44/resident/3",
+    "face/44/absent/4",
+    "face/44/resident/5",
+    "face/46/determinant",
+    "face/46/absent/0",
+    "face/46/resident/1",
+    "face/46/resident/2",
+    "face/46/resident/3",
+    "face/46/absent/4",
+    "face/46/resident/5",
+    "face/53/determinant",
+    "face/53/resident/0",
+    "face/53/absent/1",
+    "face/53/resident/2",
+    "face/53/absent/3",
+    "face/53/resident/4",
+    "face/53/resident/5",
+    "face/57/determinant",
+    "face/57/resident/0",
+    "face/57/absent/1",
+    "face/57/absent/2",
+    "face/57/resident/3",
+    "face/57/resident/4",
+    "face/57/resident/5",
+    "fixed57/strict_positive_growth2_numerator",
+    "fixed/57/population5_difference",
+    "fixed/57/population0_difference",
+    "fixed/57/positive_growth1",
+    "fixed/53/population5_difference",
+    "fixed/53/population0_difference",
+    "fixed/53/positive_growth1",
+    "terminal/44/population5_difference",
+    "terminal/44/positive_growth1",
+    "terminal/46/population5_difference",
+    "terminal/46/positive_growth1",
+    "terminal_average/affine_row/0",
+    "terminal_average/affine_row/1",
+    "terminal_average/affine_row/2",
+    "terminal_average/affine_row/3",
+    "terminal_average/affine_row/4",
+    "terminal_average/affine_row/5",
+    "terminal_average/population5_difference",
+    "terminal_average/positive_growth1",
+    "saturated_rows/row0",
+    "saturated_rows/row2",
+    "saturated_rows/row1"
+  ],
+  "positive_polynomials": [
+    {
+      "label": "face/35/determinant",
+      "optional_zero_chamber_terms": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "label": "face/44/determinant",
+      "optional_zero_chamber_terms": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "label": "face/46/determinant",
+      "optional_zero_chamber_terms": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "label": "face/53/determinant",
+      "optional_zero_chamber_terms": [
+        3,
+        4,
+        3,
+        4,
+        4,
+        6,
+        4,
+        6
+      ]
+    },
+    {
+      "label": "face/57/determinant",
+      "optional_zero_chamber_terms": [
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "fixed57/strict_positive_growth2_numerator",
+      "optional_zero_chamber_terms": [
+        12,
+        15,
+        12,
+        15,
+        15,
+        19,
+        15,
+        19
+      ]
+    },
+    {
+      "label": "P",
+      "optional_zero_chamber_terms": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "q",
+      "optional_zero_chamber_terms": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "cross_coefficient5",
+      "optional_zero_chamber_terms": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "rejected_controls": [
+    {
+      "label": "negative/omit_fixed_population2",
+      "status": "REJECTED",
+      "residual": "F2*e"
+    },
+    {
+      "label": "negative/omit_optional_w",
+      "status": "REJECTED",
+      "residual": "F4*w"
+    },
+    {
+      "label": "negative/omit_optional_u_v",
+      "status": "REJECTED",
+      "residual": "-A5*a*v + C2*u + C5*a*v"
+    },
+    {
+      "label": "negative/omit_optional_fixed57_corrections",
+      "status": "REJECTED",
+      "residual": "c*f*h*j*w + c*j*w + f*i*j*u + g*i*j*l*u + g*j*u*w + g*k*u"
+    }
+  ],
+  "displayed_families": [
+    [
+      35,
+      44,
+      57
+    ],
+    [
+      35,
+      46,
+      57
+    ],
+    [
+      35,
+      44,
+      46,
+      57
+    ],
+    [
+      35,
+      44,
+      53,
+      57
+    ],
+    [
+      35,
+      46,
+      53,
+      57
+    ],
+    [
+      35,
+      44,
+      46,
+      53,
+      57
+    ]
+  ],
+  "faces": {
+    "35": {
+      "determinant": "a*d + a*k*v + c*k + 1",
+      "population_numerators": [
+        "a*d - a*e + a*k*v + a*l*v + a*v*w + b + c*k + c*l + c*w - u + 1",
+        "a*d + a*k*v - b*d - b*k*v - c*d*l - c*d*w - c*e*k + c*k + d*u - e + k*u*v + l*v + v*w + 1",
+        "0",
+        "0",
+        "0",
+        "a*d*l + a*d*w + a*d + a*e*k + a*k*v - b*k + c*k + k*u + l + w + 1"
+      ],
+      "growth_numerators": [
+        "0",
+        "0",
+        "a*d*f + a*d*g*l + a*d*g*w + a*d + a*e*g*k + a*f*k*v + a*k*v - b*g*k + c*f*k + c*k + f + g*k*u + g*l + g*w + 1",
+        "-a*d*h - a*d*i + a*d - a*h*k*v - a*i*k*v + a*k*v - c*h*k - c*i*k + c*k - h - i + 1",
+        "a*d - a*e*j + a*j*l*v + a*j*v*w + a*k*v + b*j + c*j*l + c*j*w + c*k - j*u + 1",
+        "0"
+      ]
+    },
+    "44": {
+      "determinant": "f*h + g*h*l + 1",
+      "population_numerators": [
+        "0",
+        "0",
+        "f*h + f*i + g*h*l + g*i*l + g*k + g*w + 1",
+        "f*h + g*h*k + g*h*l + g*h*w - i + 1",
+        "0",
+        "f*h*k + f*h*w + f*h + g*h*l + i*l + k + w + 1"
+      ],
+      "growth_numerators": [
+        "-a*f*h - a*g*h*l - a + b*f*h + b*g*h*l + b + c*f*h*k + c*f*h*w + c*i*l + c*k + c*w + f*h + f*i*u + g*h*l + g*i*l*u + g*k*u + g*u*w + 1",
+        "d*f*h + d*g*h*l + d + e*f*i + e*g*i*l + e*g*k + e*g*w + f*h*k*v + f*h*v*w + f*h + g*h*l + i*l*v + k*v + v*w + 1",
+        "0",
+        "0",
+        "-f*h*j + f*h - g*h*j*l + g*h*l - j + 1",
+        "0"
+      ]
+    },
+    "46": {
+      "determinant": "f*h + g*h*l + 1",
+      "population_numerators": [
+        "0",
+        "d*f*h + d*g*h*l + d + e*f*i + e*g*i*l + e*g*k + e*g*w + f*h*k*v + f*h*v*w + f*h + g*h*l + i*l*v + k*v + v*w + 1",
+        "f*h + f*i + g*h*l + g*i*l + g*k + g*w + 1",
+        "f*h + g*h*k + g*h*l + g*h*w - i + 1",
+        "0",
+        "f*h*k + f*h*w + f*h + g*h*l + i*l + k + w + 1"
+      ],
+      "growth_numerators": [
+        "a*d*f*h + a*d*g*h*l + a*d + a*e*f*i + a*e*g*i*l + a*e*g*k + a*e*g*w + a*f*h*k*v + a*f*h*v*w + a*i*l*v + a*k*v + a*v*w + b*f*h + b*g*h*l + b + c*f*h*k + c*f*h*w + c*i*l + c*k + c*w + f*h + f*i*u + g*h*l + g*i*l*u + g*k*u + g*u*w + 1",
+        "0",
+        "0",
+        "0",
+        "-f*h*j + f*h - g*h*j*l + g*h*l - j + 1",
+        "0"
+      ]
+    },
+    "53": {
+      "determinant": "b*j + c*j*w + c*k + g*j*u*w + g*k*u + 1",
+      "population_numerators": [
+        "-a + b*j + c*j*w + c*k + c*l + f*u + g*j*u*w + g*k*u + g*l*u + 1",
+        "0",
+        "a*g*j*w + a*g*k + b*f*j + b*g*j*l + b*j + c*f*j*w + c*f*k + c*j*w + c*k + f + g*j*u*w + g*k*u + g*l + 1",
+        "0",
+        "-a*j + b*j + c*j*l + c*j*w + c*k + f*j*u + g*j*l*u + g*j*u*w + g*k*u + 1",
+        "a*j*w + a*k + b*j*l + b*j + c*j*w + c*k - f*j*u*w - f*k*u + g*j*u*w + g*k*u + l + 1"
+      ],
+      "growth_numerators": [
+        "0",
+        "a*d + a*e*g*j*w + a*e*g*k + a*j*v*w + a*k*v + b*e*f*j + b*e*g*j*l + b*j*l*v + b*j - c*d*l + c*e*f*j*w + c*e*f*k + c*j*w + c*k - d*f*u - d*g*l*u + e*f + e*g*l - f*j*u*v*w - f*k*u*v + g*j*u*w + g*k*u + l*v + 1",
+        "0",
+        "a*g*h*j*w + a*g*h*k - a*i*j + b*f*h*j + b*g*h*j*l + b*j + c*f*h*j*w + c*f*h*k + c*i*j*l + c*j*w + c*k + f*h + f*i*j*u + g*h*l + g*i*j*l*u + g*j*u*w + g*k*u + 1",
+        "0",
+        "0"
+      ]
+    },
+    "57": {
+      "determinant": "b*j + c*i*j*l + c*j*w + c*k + 1",
+      "population_numerators": [
+        "-a + b*j + c*h*l + c*i*j*l + c*j*w + c*k - u + 1",
+        "0",
+        "0",
+        "-a*i*j - b*h*j + b*j - c*h*j*w - c*h*k + c*i*j*l + c*j*w + c*k - h - i*j*u + 1",
+        "-a*j + b*j + c*h*j*l + c*i*j*l + c*j*w + c*k - j*u + 1",
+        "a*i*j*l + a*j*w + a*k + b*h*j*l + b*j + c*i*j*l + c*j*w + c*k + h*l + i*j*l*u + j*u*w + k*u + 1"
+      ],
+      "growth_numerators": [
+        "0",
+        "a*d + a*i*j*l*v + a*j*v*w + a*k*v - b*e*j + b*h*j*l*v + b*j - c*d*h*l - c*e*i*j*l - c*e*j*w - c*e*k + c*i*j*l + c*j*w + c*k + d*u - e + h*l*v + i*j*l*u*v + j*u*v*w + k*u*v + 1",
+        "a*f*i*j + a*g*i*j*l + a*g*j*w + a*g*k + b*f*h*j + b*g*h*j*l + b*j + c*f*h*j*w + c*f*h*k + c*i*j*l + c*j*w + c*k + f*h + f*i*j*u + g*h*l + g*i*j*l*u + g*j*u*w + g*k*u + 1",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "scope": "Source35, mandatory fixed57, optional53, nonempty terminal subset44/46; twelve positive base parameters and nonnegative u/v/w; actual positive selected masses. No root or class verdict.",
+  "seconds": 2.922,
+  "source_sha256": {
+    "research/six-species-classification/continuation/profile-a-uvw-2026-11-28/algebra/source35/verify.py": "5c4814d8fd29cdb0df8a2976c7484436a5ae1b51b917ad0b1d506b5f14796c32",
+    "research/six-species-classification/continuation/profile-a-uvw-2026-11-28/algebra/source35/PROOF.md": "e2be2aa848f0ba61fcfc90178cf4e959ba33f3c4f0bbd67c91ee13401a9df46c",
+    "site-packages/sympy/__init__.py": "4e9476348ba105feab28d82f5bcf6cdba2e3e84de6e059bbfe7a13728c0a4ab0"
+  },
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "sympy_version": "1.14.0",
+  "original_python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+}
