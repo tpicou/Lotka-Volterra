@@ -1,0 +1,32 @@
+# Six-species Lotka–Volterra permanence
+
+Which interaction signs guarantee that all six species persist whenever a positive equilibrium exists? With strictly negative self-interactions, every simple directed cycle of length at least two must have exactly one negative edge, and the graph must avoid 49 minimal signed obstructions. Together these conditions are necessary and sufficient. The census covers all 286,181,094,816 sign classes up to relabelling.
+
+Start with the [reader’s guide](research/lotka-volterra-six/readers-guide.md). It follows one counterexample and one difficult permanent class, explaining how a finite calculation accounts for every relevant boundary measure.
+
+| Result | Read | Reproduce |
+| --- | --- | --- |
+| **Standalone counterexample.** A positive equilibrium coexists with an attracting boundary cycle in a system avoiding all four proposed five-species motifs. | [Paper](research/lotka-volterra/paper.pdf) · [Matrix and proof](research/lotka-volterra/PROOF.md) | [Exact checker and instructions](research/lotka-volterra/) · [Lean theorem](Maths/LotkaVolterra/Counterexample.lean) |
+| **Full classification.** The signed-graph criterion decides every six-species class. | [Paper](research/lotka-volterra-six/paper.pdf) · [Technical supplement](research/lotka-volterra-six/supplement/supplement.pdf) · [49 obstructions](research/lotka-volterra-six/minimal-obstructions.tsv) | [Classify a matrix](research/lotka-volterra-six/#classify-a-matrix) · [Census tables and replay](research/lotka-volterra-six/census.md) |
+
+The classification combines written proofs with executable certificates. For the counterexample, Lean proves attraction for the explicit flow. For the 680-class certificate cohort, 36 classes have an end-to-end Lean permanence theorem. The [class index](research/lotka-volterra-six/lean-coverage.tsv) identifies the theorem and certificate tables for each class.
+
+## How this work was produced
+
+Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, drove the mathematical investigation, development of the Lean proofs and checkers, and drafting of the papers. Anthropic’s Claude Opus 5.5 made a limited contribution, including two local Lean results used in the B01 family. The papers are research drafts.
+
+## License and citation
+
+| Material | License |
+| --- | --- |
+| Original Lean proof sources, classifier, and checker code | [MIT](LICENSE-MIT.txt). Retain the copyright and permission notices when distributing copies or substantial portions of the software. |
+| Original papers and their editable sources, technical supplement, figures, and reader’s guide | [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt). When sharing these works or adaptations, credit the creators, link to the license, and indicate any changes. |
+
+Third-party material and dependencies retain their own licenses.
+
+Cite the paper corresponding to the result you use.
+
+- **Standalone counterexample.** Theodore J Picou and ChatGPT (OpenAI Codex). *A six-species counterexample to four-motif containment for qualitative permanence*. Research draft, November 2026.
+- **Classification.** Theodore J Picou and ChatGPT (OpenAI Codex). *Qualitative permanence with six species: a complete signed-graph census*. Research draft, November 2026.
+
+For results reproduced with the Lean proofs or checkers, include the commit you used. On [GitHub](https://github.com/tpicou/Lotka-Volterra), open that commit and copy its permalink so readers can retrieve the same version.

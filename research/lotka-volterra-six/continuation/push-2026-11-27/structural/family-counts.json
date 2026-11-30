@@ -1,0 +1,52 @@
+{
+  "families": [
+    {
+      "host": "7238b0210",
+      "arrows": 12,
+      "assignments": 531441,
+      "permanent": 114943,
+      "admissible_failure": 60,
+      "cycle_failure": 416438
+    },
+    {
+      "host": "7638b8b14",
+      "arrows": 17,
+      "assignments": 129140163,
+      "permanent": 6711898,
+      "admissible_failure": 30126,
+      "cycle_failure": 122398139
+    },
+    {
+      "host": "7638baa14",
+      "arrows": 17,
+      "assignments": 129140163,
+      "permanent": 8034883,
+      "admissible_failure": 27550,
+      "cycle_failure": 121077730
+    },
+    {
+      "host": "7638b8a14",
+      "arrows": 16,
+      "assignments": 43046721,
+      "permanent": 3083020,
+      "admissible_failure": 12171,
+      "cycle_failure": 39951530
+    }
+  ],
+  "distinct_canonical_components": 127323,
+  "unsigned_strong_components": {
+    "2": 1,
+    "5": 1334,
+    "6": 21358,
+    "3": 4,
+    "4": 59
+  },
+  "strong_sha256": "b3691d6895c05c07e9fa86364c8ce163b69e369249c94d348a69c6d2dcac1935",
+  "checker_sha256": "192cdbb0ea7625cde9728d76e44217bde02d710fa1d18adca55def1597e2e434",
+  "union_in_fixed_labels": {
+    "assignments": 215233605,
+    "permanent": 11663761,
+    "admissible_failure": 45505,
+    "cycle_failure": 203524339
+  }
+}

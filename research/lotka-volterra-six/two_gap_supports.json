@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "base_identity_count": 65,
+  "new_identity_count": 17,
+  "new_identities": [
+    "source rate normalization",
+    "resident N compensation",
+    "positive A decomposition",
+    "physical B relation",
+    "terminal positive denominator",
+    "source R0 upper bound",
+    "strict L R0 comparison",
+    "resident w comparison",
+    "source total identity",
+    "delta comparison",
+    "strict squared comparison",
+    "strict alpha delta comparison",
+    "strict alpha terminal comparison",
+    "coupled G identity",
+    "positive j coefficient split",
+    "terminal geometric comparison",
+    "five positive summands for row5 gap"
+  ],
+  "source_sha256": "57b5f3ab11dbb152aa70a51c6a74d9c5bdb0cd4113a3e391b9eda8b30b4d6086",
+  "scope": "Exact identities supporting written all-domain local exclusion; full scanner replay separate.",
+  "key": "76c490220:544400200",
+  "families": [
+    [
+      26,
+      27,
+      28,
+      33,
+      37,
+      52
+    ],
+    [
+      26,
+      27,
+      28,
+      33,
+      49,
+      52
+    ],
+    [
+      26,
+      27,
+      28,
+      33,
+      52
+    ],
+    [
+      26,
+      27,
+      28,
+      37,
+      49,
+      52
+    ],
+    [
+      26,
+      27,
+      28,
+      49,
+      52
+    ],
+    [
+      26,
+      28,
+      33,
+      37,
+      49,
+      52
+    ],
+    [
+      26,
+      28,
+      33,
+      37,
+      52
+    ],
+    [
+      26,
+      28,
+      33,
+      49,
+      52
+    ],
+    [
+      26,
+      28,
+      33,
+      52
+    ],
+    [
+      26,
+      28,
+      37,
+      49,
+      52
+    ],
+    [
+      26,
+      28,
+      49,
+      52
+    ],
+    [
+      27,
+      28,
+      33,
+      37,
+      49,
+      52
+    ],
+    [
+      27,
+      28,
+      33,
+      37,
+      52
+    ],
+    [
+      27,
+      28,
+      33,
+      49,
+      52
+    ],
+    [
+      27,
+      28,
+      33,
+      52
+    ],
+    [
+      27,
+      28,
+      37,
+      49,
+      52
+    ],
+    [
+      27,
+      28,
+      49,
+      52
+    ]
+  ],
+  "common_families": [
+    [
+      3,
+      7,
+      11,
+      13,
+      28,
+      56
+    ],
+    [
+      3,
+      7,
+      11,
+      13,
+      28,
+      58
+    ],
+    [
+      3,
+      7,
+      13,
+      28,
+      56
+    ],
+    [
+      3,
+      7,
+      13,
+      28,
+      56,
+      58
+    ],
+    [
+      3,
+      7,
+      13,
+      28,
+      58
+    ],
+    [
+      3,
+      11,
+      13,
+      28,
+      56
+    ],
+    [
+      3,
+      11,
+      13,
+      28,
+      56,
+      58
+    ],
+    [
+      3,
+      11,
+      13,
+      28,
+      58
+    ],
+    [
+      3,
+      13,
+      28,
+      56
+    ],
+    [
+      3,
+      13,
+      28,
+      56,
+      58
+    ],
+    [
+      3,
+      13,
+      28,
+      58
+    ],
+    [
+      7,
+      11,
+      13,
+      28,
+      56
+    ],
+    [
+      7,
+      11,
+      13,
+      28,
+      56,
+      58
+    ],
+    [
+      7,
+      11,
+      13,
+      28,
+      58
+    ],
+    [
+      11,
+      13,
+      28,
+      56
+    ],
+    [
+      11,
+      13,
+      28,
+      56,
+      58
+    ],
+    [
+      11,
+      13,
+      28,
+      58
+    ]
+  ]
+}

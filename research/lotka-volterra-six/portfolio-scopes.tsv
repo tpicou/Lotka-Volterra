@@ -1,0 +1,1650 @@
+support_hex	negative_hex	scope_mode	component_masks
+162c18528	40018400	portfolio-literals-comparisons	
+1a1c18a04	80018000	portfolio-literals-comparisons	
+1a1c18a24	80018000	portfolio-literals-comparisons	
+1c94b0810	180400010	sign	1428000000000000
+1cb4a8220	148000200	sign	1200480000000000
+1cb8f0420	140000400	sign	1248000000000000
+1cbc22420	a020020	sign	1248000000000000
+1cbca2420	a020020	sign	1248000000000000
+1cbca3420	a020020	sign	1248000000000000
+1cbcb0810	180400010	sign	1428000000000000
+1cbcb2420	a020020	sign	1248000000000000
+1cd468a08	188008008	portfolio	1400280000000000
+1cd570920	40430800	portfolio-literals-comparisons	
+1cd898320	1c4080000	portfolio-literals-comparisons	
+1cd952c20	c0012000	portfolio-literals-comparisons	
+1cdca8404	8028000	portfolio-literals-comparisons	
+1ce460810	1c8000000	sign	147c545400000000
+1ce5b0820	80430020	sign	124a000050000000
+1e1470608	100440400	sign	4006a000000aa00
+1e1c18a04	80018000	portfolio-literals-anchored	
+1e34a8220	140000200	sign	1200480000000000
+1e3549520	1c2100000	portfolio-literals-anchored	
+1e3ca3602	ca0400	portfolio-literals-anchored	
+1e54d2220	1c4080000	portfolio-literals-anchored	
+1e5598804	510800	portfolio-literals-comparisons	
+1e5998804	910800	portfolio-literals-comparisons	
+1e5c98804	c10800	portfolio-literals-comparisons	
+1e5d18904	d10800	portfolio-literals-anchored	
+1e88b0614	140000600	portfolio-literals-anchored	
+1e8918c10	c0018000	portfolio-literals-anchored	
+1e8918c30	c0018000	portfolio-literals-anchored	
+1e9158c20	69008800	portfolio-literals-anchored	
+1e9198810	a9008000	portfolio-literals-comparisons	
+1e9449a04	88009000	sign-literals	100040000000a000,10004040000080a0,1000406000000000,1040000000a00000
+1e94a8220	148000200	sign	1200480000000000
+1e9512808	410800	portfolio-literals-anchored	
+1e98d2810	180000010	portfolio-literals-comparisons	
+1e9909850	c1009000	portfolio-literals-comparisons	
+1e990a250	29008200	portfolio-literals-comparisons	
+1e9918850	29008800	portfolio-literals-anchored	
+1e9918850	c1018000	portfolio-literals-comparisons	
+1e9c21c10	141400c00	portfolio	120800c022000000
+1e9c30460	c0430000	portfolio	66000a00c000000
+1e9c30c20	c0430000	portfolio	66000a00c000000
+1e9c91520	140400500	portfolio-literals-comparisons	
+1e9ca2420	28020020	portfolio-literals-anchored	
+1e9cb0520	140400500	portfolio-literals-comparisons	
+1e9cb2420	28020020	portfolio-literals-anchored	
+1ea512808	1c8000000	portfolio-literals-anchored	
+1ea530220	140500000	portfolio-literals-comparisons	
+1ea560810	128000800	portfolio-literals-anchored	
+1ea8f0420	140000400	sign	1248008800000000
+1ea909608	82008008	portfolio-literals-anchored	
+1ea918420	2a008020	portfolio-literals-anchored	
+1eac11810	c0411000	portfolio-literals-comparisons	
+1eac12810	180400010	sign	1428008850000000
+1eac28306	8028200	portfolio-literals-anchored	
+1eac28324	8028220	portfolio-literals-minors	
+1eac28324	148000300	portfolio-literals-comparisons	
+1eac30420	c2430000	portfolio	64000a00c000000
+1eac30810	c0430000	portfolio	66000c00a000000
+1eac30810	180400010	sign	1428008850000000
+1eac43810	28000800	portfolio-literals-anchored	
+1eac52810	28000800	portfolio-literals-anchored	
+1eac52810	180400010	portfolio-literals-comparisons	
+1eac53810	28000800	portfolio-literals-anchored	
+1eac63810	28020800	portfolio-literals-anchored	
+1eac70810	28020800	portfolio-literals-anchored	
+1eac70810	180400010	sign-literals	420008850000000,428000050000000,1420008800000000,1428000000000000
+1eac72810	28020800	portfolio-literals-anchored	
+1eac72810	180400010	portfolio-literals-comparisons	
+1ead11810	c0411000	portfolio-literals-comparisons	
+1ec0e0410	1c8000000	portfolio-literals-comparisons	
+1ec4a0420	68020000	portfolio-literals-anchored	
+1ec858248	104000208	portfolio-literals-anchored	
+1ec898208	104000208	portfolio-literals-anchored	
+1ec898244	1c4080000	portfolio-literals-comparisons	
+1ec89824c	2c008208	portfolio-literals-comparisons	
+1ec89824c	1c4080000	portfolio-literals-comparisons	
+1ec952460	c0012000	portfolio-literals-comparisons	
+1ec952c20	c0012000	portfolio-literals-comparisons	
+1ec990810	c0010000	sign	66000c000000000
+1ec991810	c0011000	portfolio-literals-comparisons	
+1ecc0aa24	8008a20	portfolio-literals-anchored	
+1ecc20410	140400400	sign	124800c022000000
+1ecca0410	140400400	sign	124800c022000000
+24a930530	2900020	portfolio-literals-anchored	
+2c5470c08	80450000	sign-literals	100040000000a000,140000000a000000,1400040008000a00,1400060000000000
+2c5c18c10	280410010	sign	124c000000000000
+2c78f0420	6800020	sign	1428000000000000
+2c7952120	244000100	sign	1020408000000000
+2c7c63620	240000600	portfolio-literals-comparisons	
+2c7ca3810	280000010	sign	1248000000000000
+2cd50aa06	8800a002	portfolio-literals	
+2cd911a20	44900800	portfolio-literals-comparisons	
+2cd921a10	28d000000	portfolio-literals-comparisons	
+2cdc18a20	40c10800	sign	164c000030000000
+2cdc30a20	c800820	portfolio	660000000000000
+2ce462810	8020800	portfolio-literals-comparisons	
+2ce891810	2c4000000	portfolio-literals-anchored	
+2ce89814c	20400010c	portfolio-literals	
+2cec18820	80c10020	sign	142a000050000000
+2e350a810	a3100000	portfolio-literals-anchored	
+2e358a810	a3180000	portfolio-literals-anchored	
+2e4491808	2c4000000	portfolio-literals-anchored	
+2e5458320	240018200	portfolio-literals-comparisons	
+2e5470620	240010600	portfolio-literals-comparisons	
+2e5509620	65100000	portfolio-literals-anchored	
+2e5528602	200008600	portfolio-literals-comparisons	
+2e5528a10	25100800	portfolio-literals-anchored	
+2e5568850	25100800	portfolio-literals-anchored	
+2e5568850	c1540000	portfolio-literals-anchored	
+2e58f0906	4800904	portfolio-literals-anchored	
+2e5c18a04	280018000	portfolio-literals-anchored	
+2e5c30620	240010600	portfolio-literals-comparisons	
+2e5c70620	240010600	portfolio-literals-comparisons	
+2e5c70850	c1c50000	portfolio-literals-comparisons	
+2e5c70c20	240010c00	portfolio	1428080830000000
+2e5c72620	240010600	portfolio-literals-comparisons	
+2e5c98804	280018000	portfolio-literals-comparisons	
+2e5ca3810	280000010	portfolio-literals-comparisons	
+2e6452220	2c6000000	portfolio-literals-anchored	
+2e6458320	240018200	portfolio-literals-anchored	
+2e6491808	2c4000000	portfolio-literals-anchored	
+2e6509620	66100000	portfolio-literals-comparisons	
+2e6589420	66100000	portfolio-literals-anchored	
+2e65a8420	26100020	portfolio-literals-anchored	
+2e6991804	284000004	sign	1040208000000000
+2e6c18320	240018200	portfolio-literals-anchored	
+2e6c18328	240018200	portfolio-literals-anchored	
+2e6c63620	240000600	portfolio-literals-comparisons	
+2e6c70810	c0c50000	portfolio-literals-comparisons	
+2e6cb0420	c2c90000	portfolio-literals-comparisons	
+2e6cb0810	280010010	sign-literals	240080850000000,248000050000000,1240080800000000,1248000000000000
+2e6d10420	c2c10000	portfolio	4600a0000c00000
+2e6d10810	c0c10000	portfolio-literals-comparisons	
+2e8530844	c0500000	portfolio-literals-comparisons	
+2e9198520	40018400	portfolio-literals-comparisons	
+2e9198920	c0180000	portfolio-literals-comparisons	
+2e9512808	410800	portfolio-literals-comparisons	
+2e9530908	80500000	portfolio-literals-anchored	
+2e9922310	241000300	portfolio-literals-comparisons	
+2e9928450	2c1008000	portfolio-literals-anchored	
+2e9928610	2c1008000	portfolio-literals-anchored	
+2ea452804	2c8000000	portfolio-literals-anchored	
+2ea928410	2c2008000	portfolio	60a0a0060000000
+2ec462810	28020800	portfolio-literals-comparisons	
+2ec522328	248000300	portfolio-literals-anchored	
+2ec528a20	288008020	portfolio-literals-minors	
+2ec891810	2c4000000	portfolio-literals-anchored	
+2ecc2214c	2c800104	portfolio-literals-anchored	
+322858530	302000000	portfolio-literals-anchored	
+3240d2c28	24040800	portfolio-literals-anchored	
+346c18420	340410400	sign	1428000000000000
+346c18528	240018400	portfolio-literals-anchored	
+347970c20	6820020	portfolio	1428000000000000
+347992804	304000004	sign	1060000020200000
+3479b0804	304000004	portfolio-literals-comparisons	
+347c0a420	240008400	portfolio-literals-anchored	
+347c8a420	47800000	portfolio-literals-anchored	
+34a530620	340410400	portfolio-literals-comparisons	
+34a530630	340410400	portfolio-literals-comparisons	
+34b530a20	140500000	portfolio-literals-comparisons	
+34dc0a304	d800100	portfolio-literals-comparisons	
+34e462810	8020800	portfolio-literals-comparisons	
+34e4a8320	48028200	portfolio-literals-comparisons	
+34e890810	200010010	portfolio-literals-comparisons	
+34e898928	24e008000	portfolio-literals-comparisons	
+362458520	342000000	portfolio-literals-anchored	
+3624b0210	140480000	portfolio-literals-anchored	
+362c18444	342000000	portfolio-literals-anchored	
+362c18528	240018400	portfolio-literals-comparisons	
+3630e2408	1020c0000	sign-literals	400400000008800,40050000000a200,400520000000000,1400000022000000
+363470848	100440000	portfolio-literals-anchored	
+3635b0420	140500400	portfolio-literals-comparisons	
+363952910	23802000	portfolio-literals-anchored	
+363991520	140900500	portfolio-literals-comparisons	
+3639b0420	140900400	portfolio-literals-comparisons	
+363c0a420	240008400	portfolio-literals-comparisons	
+363c18520	240018400	portfolio-literals-comparisons	
+363c58520	240018400	portfolio-literals-comparisons	
+363c78c20	240038400	portfolio-literals-comparisons	
+363cb0420	140c00400	portfolio-literals-comparisons	
+363d11c20	140d00400	portfolio-literals-comparisons	
+363d12160	63802000	portfolio-literals-anchored	
+363d30c20	140d00400	portfolio-literals-comparisons	
+364892c28	240012000	portfolio-literals-anchored	
+364c1260c	24800000	portfolio-literals-comparisons	
+3650d8620	344000200	portfolio-literals-anchored	
+365498260	65080000	portfolio-literals-anchored	
+365498260	344000200	portfolio-literals-anchored	
+365562910	341000100	portfolio-literals-anchored	
+365992804	304000004	portfolio-literals-comparisons	
+365c0a320	40c00100	portfolio-literals-anchored	
+36644a420	240008400	portfolio-literals-anchored	
+3668d8420	2890020	portfolio-literals-anchored	
+3668da420	2892020	portfolio-literals-minors	
+366c0a420	240008400	portfolio-literals-anchored	
+366c10420	144c00400	portfolio	1048220000c00000
+366c18528	240018400	portfolio-literals-anchored	
+366c18528	306000028	portfolio-literals-anchored	
+366c20410	140c00400	portfolio	1248300000880000
+366c4a420	2c02020	portfolio-literals	
+366c4a420	240008400	portfolio-literals-anchored	
+366c5a420	2c12020	portfolio-literals-anchored	
+366c5a420	240018400	portfolio-literals-anchored	
+366c8a420	66800000	portfolio-literals-anchored	
+366c91808	26880000	portfolio-literals-comparisons	
+366d10420	144d00400	portfolio	1048220000c00000
+368452c04	348000000	portfolio-literals-comparisons	
+369191320	40011200	portfolio-literals-anchored	
+369503460	348000000	portfolio-literals-anchored	
+36a511a20	410020	portfolio-literals-anchored	
+36a530620	30a000020	portfolio-literals-anchored	
+36a530628	30a000028	portfolio-literals-anchored	
+36a530a20	430020	portfolio-literals-comparisons	
+36a5b0420	140500400	portfolio-literals-anchored	
+36c891a10	22c000200	portfolio-literals-comparisons	
+385c18820	c10800	portfolio-literals-comparisons	
+385c18a10	280018010	portfolio-literals-anchored	
+385c18c10	380410010	sign	1248000000000000
+387952120	304000100	portfolio	1060000040400000
+387c89810	280008010	portfolio-literals-anchored	
+38c468512	10c000100	portfolio-literals	
+3a1470508	180440000	portfolio-literals-anchored	
+3a1470c08	180440000	portfolio-literals-anchored	
+3a1c12614	381000000	portfolio-literals-anchored	
+3a30e2408	1820c0000	sign-literals	400400000008800,40050000000a200,400520000000000,1400000022000000
+3a3489810	280008010	portfolio-literals-comparisons	
+3a3491220	100480000	portfolio-literals-anchored	
+3a34b0220	100480000	portfolio-literals-anchored	
+3a38b0410	282030010	portfolio	248500008080000
+3a3952810	180900010	portfolio-literals-comparisons	
+3a3c12810	180c00010	portfolio	1428440000a00000
+3a3c18810	280018010	portfolio-literals-comparisons	
+3a3c30810	180c00010	portfolio	1428440000a00000
+3a3c52810	180c00010	portfolio-literals-comparisons	
+3a3c62410	182c00010	portfolio	428500000880000
+3a3c72810	180c00010	portfolio-literals-comparisons	
+3a3c89810	280008010	portfolio-literals-comparisons	
+3a3c98810	280018010	portfolio-literals-comparisons	
+3a3c99810	280018010	portfolio-literals-comparisons	
+3a3ca2410	182c80010	portfolio	428500000880000
+3a3ca9810	280028010	portfolio-literals-comparisons	
+3a3cb0810	280030010	portfolio	124840400a000000
+3a3cb8810	280038010	portfolio-literals-comparisons	
+3a3d12810	180d00010	portfolio-literals-comparisons	
+3a3d30810	180d00010	portfolio-literals-comparisons	
+3a4452628	410428	portfolio-literals-comparisons	
+3a4452628	384000008	portfolio-literals-comparisons	
+3a4852610	810410	portfolio-literals-comparisons	
+3a4852630	810430	portfolio-literals-anchored	
+3a4852630	384000000	portfolio-literals-anchored	
+3a4c11a18	280010018	portfolio-literals-comparisons	
+3a5849a10	281009000	portfolio-literals-comparisons	
+3a5858a10	281018000	portfolio-literals-comparisons	
+3a5952120	304000100	portfolio-literals-comparisons	
+3a5c09a10	280008010	portfolio-literals-anchored	
+3a5c12620	c10400	portfolio-literals-anchored	
+3a5c12620	384000000	portfolio-literals-anchored	
+3a5c18820	c10800	portfolio-literals-comparisons	
+3a5c18a04	280018000	portfolio-literals-anchored	
+3a5c18a10	280018010	portfolio-literals-anchored	
+3a5c18a20	c10800	portfolio-literals-comparisons	
+3a5c18a24	c10800	portfolio-literals-comparisons	
+3a5c52620	384000000	portfolio-literals-anchored	
+3a5c98804	c10800	portfolio-literals-anchored	
+3a5c98810	1c10800	portfolio-literals-anchored	
+3a5c98820	c10800	portfolio-literals-anchored	
+3a5ca0410	180c80010	portfolio-literals-comparisons	
+3a6449810	384000000	portfolio-literals-anchored	
+3a6458808	384000008	portfolio-literals-anchored	
+3a64c9810	384000000	portfolio-literals-anchored	
+3a65a1404	382000004	portfolio-literals-comparisons	
+3a8491520	388000000	portfolio-literals-comparisons	
+3a8491530	388000000	portfolio-literals-comparisons	
+3a8511850	80411000	portfolio	106000c050000000
+3a9449a04	288009000	portfolio-literals-anchored	
+3a94b0528	430400	portfolio-literals-anchored	
+3a9512808	410800	portfolio-literals-anchored	
+3a9512820	410800	portfolio-literals-anchored	
+3a9561910	181540000	portfolio-literals-anchored	
+3a9570910	180500010	portfolio-literals-anchored	
+3a9c09a04	288009000	portfolio-literals-comparisons	
+3aa16860c	382008008	portfolio-literals-comparisons	
+3aa503810	388000000	portfolio-literals-anchored	
+3aa852408	382000008	portfolio-literals-comparisons	
+3ac4a1420	28020020	portfolio-literals-anchored	
+3ac852408	24800008	portfolio-literals-anchored	
+3ac852408	22c000008	portfolio-literals-comparisons	
+3c5c12620	40c10400	sign-literals	
+3c5c18c10	380410010	sign	124c000000000000
+3c6c18420	340410400	sign	142a000000000000
+3c6c18820	80c10020	portfolio-literals-comparisons	
+3c7510820	c0410000	sign	660000000e00000
+3c7920410	307000000	sign	66e00000e0e0000
+3c7952120	344000100	portfolio-literals	1020000040400000,1020408000000000
+3c7992804	384000004	sign	1060000020200000
+3c94b0810	380400010	sign	1428000000000000
+3cb462810	18b000000	portfolio-literals-anchored	
+3cb4a8220	348000200	portfolio	1200480000000000
+3cb852420	240010400	portfolio-literals-comparisons	
+3cd468a08	388008008	portfolio	1400280000000000
+3ce420810	180400010	sign	1428000054000000
+3ce460810	8020800	portfolio-literals-comparisons	
+3ce460810	8a020000	portfolio-literals-comparisons	
+3ce460810	180400010	sign	1428000054000000
+3ce460810	3c8000000	portfolio-literals-comparisons	
+3ce462810	8020800	portfolio-literals-anchored	
+3ce462810	8a022000	portfolio-literals-comparisons	
+3ce462810	180400010	portfolio-literals-comparisons	
+3ce462810	3c8000000	portfolio-literals-anchored	
+3ce920410	300000410	portfolio-literals-comparisons	
+3cf410820	c000820	sign-literals	260440000000000,460220000000000,620404000000000,640202000000000,660000000000000
+3cf410820	cf000000	sign-literals	26000000c000000,46000000a000000,620000000c00000,640000000a00000,660000000000000
+3cf462810	9020800	portfolio-literals-anchored	
+3cf462810	8b022000	portfolio-literals-comparisons	
+3cf462810	18f000000	portfolio-literals-anchored	
+3cf510820	c000820	portfolio-literals-comparisons	
+3cf510820	4d000800	portfolio-literals-comparisons	
+3cf510820	c0410000	sign-literals	26000000c000000,46000000a000000,620000000c00000,640000000a00000,660000000000000
+3cf510820	cf000000	sign-literals	26000000c000000,46000000a000000,620000000c00000,640000000a00000,660000000000000
+3cf510820	3cc000000	portfolio-literals-comparisons	
+3e1470508	180440000	portfolio-literals-anchored	
+3e1470c08	180440000	portfolio-literals-anchored	
+3e24b0210	140480000	portfolio-literals-anchored	
+3e30e2408	1820c0000	sign-literals	400400000008800,40050000000a200,400520000000000,1400000022000000
+3e3452808	180440000	portfolio-literals-anchored	
+3e34a8220	340000200	portfolio-literals-anchored	
+3e34b0220	140480000	portfolio-literals-anchored	
+3e3892410	282012010	portfolio	240500008080000
+3e4c11602	3c4000000	portfolio-literals-anchored	
+3e4c11612	3c4000000	portfolio-literals-anchored	
+3e5498220	344000200	portfolio-literals-anchored	
+3e5992804	384000004	portfolio-literals-comparisons	
+3e5c18a04	280018000	portfolio-literals-anchored	
+3e5c98804	280018000	portfolio-literals-comparisons	
+3e6450810	c0450000	portfolio-literals-comparisons	
+3e6510420	144500400	portfolio	1008220000c00000
+3e6550810	c0450000	portfolio-literals-comparisons	
+3e6588420	c2580000	portfolio-literals-comparisons	
+3e65a1404	382000004	portfolio-literals-comparisons	
+3e6991804	384000004	portfolio-literals-anchored	
+3e6c52408	240050400	portfolio-literals-anchored	
+3e6c91808	a6880000	portfolio-literals-comparisons	
+3e7510820	c0410000	sign	670000000e00000
+3e7588420	c2580000	portfolio-literals-comparisons	
+3e7920410	327000000	portfolio-literals-anchored	
+3e7952120	344000100	portfolio-literals-anchored	
+3e7992804	384000004	portfolio-literals-comparisons	
+3e8452804	3c8000000	portfolio-literals-anchored	
+3e8491520	3c8000000	portfolio-literals-anchored	
+3e8511850	c0411000	portfolio	106000c050000000
+3e9449a04	288009000	portfolio-literals-anchored	
+3e94a8220	348000200	portfolio-literals-anchored	
+3e94b0508	430400	portfolio-literals-anchored	
+3e9511850	c1411000	portfolio-literals-comparisons	2000c050000000,60000050000000
+3e9512808	410800	portfolio-literals-anchored	
+3ea452804	3c8000000	portfolio-literals-anchored	
+3ea511810	c0411000	portfolio-literals-comparisons	
+3ea512420	c2412000	portfolio-literals-comparisons	
+3ea512808	3c8000000	portfolio-literals-anchored	
+3ea530220	140500000	portfolio-literals-comparisons	
+3ea852408	382000008	portfolio-literals-comparisons	
+3ea852420	240010400	portfolio-literals-comparisons	
+3ea909608	282008008	portfolio-literals-anchored	
+3ea920410	300000410	portfolio-literals	260000044000000,620000040400000,660000000000000
+3eb4a8220	348000200	portfolio-literals-anchored	
+3eb4ca808	388000008	portfolio-literals-elimination	
+3eb4e8220	348000200	portfolio-literals-anchored	
+3eb4ea808	388000008	portfolio-literals-anchored	
+3eb852420	240010400	portfolio-literals-comparisons	
+3eb920410	23820000	portfolio-literals-comparisons	
+3eb920410	300000410	portfolio-literals	260000044000000,460000022000000,620000040400000,640000020200000,660000000000000
+3eb920410	32b000000	portfolio-literals	260000044000000,460000022000000,620000040400000,640000020200000,660000000000000
+3eb920410	341000400	portfolio-literals-anchored	
+3eb920410	3c3000000	portfolio-literals-comparisons	
+3ebd08820	28900820	portfolio-literals-anchored	
+3ec0e0410	3c8000000	portfolio-literals-comparisons	
+3ec158a08	38c008008	sign-literals	100040000000a000,1000440000008a00,1000460000000000,1000480000008a00,10004a0000000000,140000000a000000
+3ec462810	28020800	portfolio-literals-anchored	320404000000000
+3ec462810	180400010	portfolio-literals-comparisons	
+3ec4a0420	68020000	portfolio-literals-anchored	
+3ec858248	304000208	portfolio-literals-anchored	
+3ec898202	304000200	portfolio-literals-anchored	
+3ec898208	304000208	portfolio-literals-anchored	
+3ed5a0220	12c180020	portfolio-literals-comparisons	
+3ed988810	a1980000	portfolio-literals-comparisons	
+3edca0204	288a0000	portfolio-literals-anchored	
+3ee150810	3cc000000	portfolio-literals-comparisons	
+3ee410820	ee000000	sign-literals	26000000c000000,360000000000000,46000000a000000,620000000c00000,630000000000000,640000000a00000,660000000000000
+3ee420810	180400010	sign	1528000054000000
+3ee460810	180400010	sign	152a000054000000
+3ee462810	180400010	portfolio-literals-comparisons	
+3ee4a1420	2a020020	portfolio-literals-anchored	540202000000000
+3ee4a1420	140400400	portfolio-literals-elimination	
+3ee4a1420	16e000000	portfolio-literals-comparisons	
+3ee4a1420	1c2480000	portfolio-literals-anchored	
+3ee510820	6c000800	portfolio-literals-anchored	
+3ee510820	ee000000	sign-literals	26000000c000000,360000000000000,46000000a000000,620000000c00000,630000000000000,640000000a00000,660000000000000
+3ee920410	300000410	portfolio-literals-comparisons	
+4644a8330	24080020	portfolio-literals-anchored	
+4c5528620	440500400	portfolio-literals-comparisons	
+4c6c18328	40018200	portfolio-literals-anchored	
+4c7d28820	4100820	portfolio-literals-anchored	
+4c7d28860	4100820	portfolio-literals-anchored	
+4ca530320	40500100	sign	124800c000c00000
+4cc862518	440040500	portfolio-literals-anchored	
+4cc870c08	4840800	portfolio-literals-anchored	
+4ccc28910	8c000000	portfolio-literals-anchored	
+4cd849a04	88009000	portfolio-literals-anchored	
+4cd868910	9028800	portfolio-literals-comparisons	
+4cdc28844	cd000000	portfolio-literals-anchored	
+4ce8a8420	a028020	portfolio-literals-comparisons	
+4ce962420	6900020	portfolio-literals-comparisons	
+4e4470a08	480010008	portfolio-closure-ratecofactors	
+4e4509620	64100000	portfolio-literals-comparisons	
+4e450a620	440500400	portfolio-literals-anchored	
+4e450a630	440500400	portfolio-literals-anchored	
+4e5470848	21070800	portfolio-literals-comparisons	
+4e5528620	440500400	portfolio-literals-comparisons	
+4e5528a20	440500800	portfolio-literals-comparisons	
+4e5549c20	65100800	portfolio-literals-comparisons	
+4e58ca120	440000100	sign	1040208000000000
+4e5d0a810	4c1500000	portfolio-literals-anchored	
+4e5d28802	24100800	portfolio-literals	30108000000000,30408000000000
+4e6528808	480500000	portfolio-literals-comparisons	
+4e6d28860	24100820	portfolio-literals-anchored	
+4e8158c20	68008800	sign	16004c0030000000
+4e9158c20	69008800	portfolio	1200480030000000
+4e91a8810	21100800	portfolio-closure-ratecofactors	
+4e9518a20	69008800	portfolio-literals-comparisons	
+4e9561c04	440401c00	portfolio-literals-comparisons	
+4e9922308	440000300	portfolio-literals-anchored	
+4e9922328	440000300	portfolio-literals-anchored	
+4e9928850	21900800	portfolio-literals-comparisons	
+4e9928c10	21900800	portfolio-literals-comparisons	
+4e9998520	440018400	portfolio-literals-anchored	
+4e9c61c04	440401c00	portfolio-literals-comparisons	
+4e9c70520	440430400	portfolio-literals-comparisons	
+4e9d21c04	440401c00	portfolio-literals-comparisons	
+4ea14a808	480008008	sign	1200480000000000
+4ea598820	aa008020	portfolio	1400280050000000
+4ea59a820	aa008020	portfolio	1400280050000000
+4eac52120	22c02020	portfolio-literals-comparisons	
+4eac52120	4c2402000	portfolio-literals-comparisons	
+4ec462808	488000008	portfolio-literals-comparisons	
+4ec462810	4c8000000	portfolio-literals-anchored	
+4ec470c20	24400820	portfolio-literals-anchored	
+4ec4a2820	a8022020	portfolio	116020205000000
+4ec870c08	24840800	portfolio-literals-anchored	
+4ecc10820	64c00800	portfolio	116004400300000
+4ecc10820	444400800	portfolio	116002203000000
+4ecc18c20	480410020	portfolio-literals-anchored	
+4ecc30c20	24c00820	portfolio-literals-anchored	
+4ecc30c20	480410020	portfolio-literals-anchored	
+4ecc30c30	24c00820	portfolio-literals-anchored	
+4ecc70c20	24c00820	portfolio-literals-anchored	
+4ecca1810	24c00800	portfolio-literals-comparisons	
+4ecd30c20	480410020	portfolio-literals-anchored	
+4ecd30c30	440410c00	portfolio-literals-anchored	
+546c09620	2008020	portfolio-literals-comparisons	
+5479a8c04	920c00	portfolio-literals-comparisons	
+5490e8850	109000000	sign-literals	440000000880000,1400000022000000,1410000020220000,1412000000000000
+5498a8850	109000000	portfolio-literals-anchored	
+54a909c10	540100400	portfolio-literals-comparisons	
+54a918460	42900000	portfolio-literals-comparisons	
+54a918460	540100400	portfolio-literals-comparisons	
+54a918c30	440018400	portfolio-literals-anchored	
+54ac30a20	500400020	portfolio-literals-anchored	
+54bc22a04	c20800	portfolio-literals-anchored	
+54d8e8850	10d000000	portfolio-literals-anchored	
+54e8a8210	10c000200	sign-literals	1200000044000000,1200400000004400,1200440000000000
+5634a8220	4404a0000	portfolio	140028000c000000
+56388a810	123000000	portfolio-literals-anchored	
+563909a10	541100000	portfolio-literals-comparisons	
+56390aa10	21900800	portfolio-literals-anchored	
+563952320	440012000	portfolio-literals-comparisons	
+56398a810	123100000	portfolio-literals-anchored	
+568870602	500000600	portfolio-literals-comparisons	
+568918c02	440018000	portfolio-literals-comparisons	
+568918c12	440018000	portfolio-literals-anchored	
+568c22402	500400002	portfolio-closure-ratecofactors	
+568c30402	500400002	portfolio-closure-comparisons	
+569198320	548008200	portfolio-literals-comparisons	
+5691a2210	121180000	portfolio-literals-comparisons	
+56988a108	44000a000	portfolio-literals-anchored	
+569892220	440010200	sign	160000000c000000
+569952520	69000100	portfolio-literals-anchored	
+569c72c20	440430c00	portfolio-literals-comparisons	
+56a0d8804	400018000	portfolio-literals-comparisons	
+56a192220	60180000	portfolio-literals-anchored	
+56a198820	2a008020	portfolio-literals-comparisons	
+56a1a8220	160180000	sign	12004c000000c000
+56a4a8220	4404a0000	sign	14002c000c000000
+56a520420	122500020	sign	116000a00440000,14000a0044000000
+56a520420	502400020	portfolio-closure-ratecofactors	
+56a8d8804	400018000	portfolio-literals-comparisons	
+56a909a10	540100000	portfolio-literals-comparisons	
+56a920420	122900020	portfolio	116000a00440000
+56a952120	68000100	portfolio-literals-comparisons	
+56ac21850	22c20000	portfolio-literals-anchored	
+56ac30420	28020420	portfolio-literals-anchored	
+56ac30420	62c20000	portfolio-closure-mixtures	
+56ac30850	22c20000	portfolio-literals-anchored	
+56ac30a20	500400020	portfolio-literals-anchored	
+56ac72810	28020800	portfolio-closure-comparisons	
+56acb0420	500400420	portfolio-literals-anchored	
+56acb2810	500400010	portfolio-closure-comparisons	
+56ad20420	122d00020	portfolio	116000a00440000
+56c952520	6c000100	portfolio-literals-anchored	
+583c28318	1028200	portfolio-literals-anchored	
+5894b0318	100400310	portfolio-literals-comparisons	
+589868610	109000200	portfolio-literals-anchored	
+589c30c28	480430000	portfolio-literals-anchored	
+58a0e8420	10a000000	sign-literals	220000000880000,1200000044000000,1210000040440000,1214000000000000
+58a849420	10a000000	portfolio-literals-anchored	
+58a868420	10a000000	portfolio-literals-anchored	
+58b868420	3860000	portfolio-literals-comparisons	
+58b991804	8a000004	portfolio-literals-comparisons	
+58d468908	18c000008	portfolio-literals-anchored	
+58d8a8604	8028200	portfolio-literals-anchored	
+58dc28908	18c000008	portfolio-literals-anchored	
+58e8e8420	10e000000	portfolio-literals-anchored	
+5a14a8210	500000210	portfolio-closure-ratecofactors	
+5a190a618	20008218	portfolio-literals-anchored	
+5a190a630	580100010	portfolio-literals-anchored	
+5a38a1210	a30a0000	portfolio-literals-comparisons	
+5a3918808	21008800	portfolio-literals-minors	
+5a58ca120	500000100	portfolio-literals-comparisons	
+5a8151c08	480010008	portfolio-literals-anchored	
+5a8158c20	28008800	portfolio-literals-comparisons	
+5a8858c04	480018000	portfolio-literals-comparisons	
+5a8858c24	480018000	portfolio-literals-comparisons	
+5a8909c10	480008010	portfolio-literals-comparisons	
+5a8911c08	480010008	portfolio-literals-comparisons	
+5a8911c18	480010018	portfolio-literals-comparisons	
+5a8918850	480018000	portfolio-literals-comparisons	
+5a8918870	480018000	portfolio-literals-comparisons	
+5a8c21810	480421000	portfolio-closure-ratecofactors	
+5a8c30450	500400440	portfolio-closure-comparisons	
+5a9158c20	29008800	portfolio-literals-comparisons	
+5a9470c20	480430000	portfolio-literals-anchored	
+5a9520804	128000804	sign	116040411000000,220080822000000
+5a990a608	28008208	portfolio-literals-comparisons	
+5a990a620	28008220	portfolio-literals-anchored	
+5a990a620	580100000	portfolio-literals-anchored	
+5a990a628	28008228	portfolio-literals-anchored	
+5a990a628	580100000	portfolio-literals-anchored	
+5a9c30c20	480430000	portfolio-literals-anchored	
+5a9c30c28	480430000	portfolio-literals-anchored	
+5a9c61c10	480420010	portfolio-literals-anchored	
+5a9c70460	480430000	portfolio-literals-anchored	
+5a9c70c20	480430000	portfolio-literals-anchored	
+5a9ca2420	28020020	portfolio-closure-comparisons	
+5a9ca3420	28020020	portfolio-closure-comparisons	
+5a9cb0420	28020020	sign	124e500000000000
+5a9d20402	21c20000	portfolio-literals-comparisons	
+5a9d20402	581400000	portfolio-literals-comparisons	
+5aa158808	588008008	portfolio-literals-comparisons	
+5aa158820	28008800	portfolio-literals-comparisons	
+5aa160420	22060000	portfolio-closure-ratecofactors	
+5aa849420	12a000000	portfolio-literals-anchored	
+5aa849a04	480009000	portfolio-literals-anchored	
+5aa868420	12a000000	portfolio-literals-anchored	
+5aa911808	28001800	portfolio-literals	
+5aac21810	480421000	portfolio-closure-ratecofactors	
+5aac43810	28000800	portfolio-literals-comparisons	
+5aac61810	28020800	portfolio-literals-comparisons	
+5aac63810	28020800	portfolio-literals-comparisons	
+5aac71810	28020800	portfolio-literals-comparisons	
+5aad20050	22c20000	portfolio-literals-comparisons	
+5aad20050	582400000	portfolio-literals-comparisons	
+5ac991804	ac000004	portfolio-literals-comparisons	
+5c798a810	187100000	portfolio-literals-anchored	
+5c94b0810	580400010	portfolio	1428000000000000
+5c9868610	109000200	portfolio-literals-anchored	
+5c988a810	189000000	portfolio-literals-anchored	
+5c98a8810	189000000	portfolio-literals-anchored	
+5ca0e8420	14a000000	portfolio-literals-anchored	
+5ca889420	14a000000	portfolio-literals-anchored	
+5ca8a8420	14a000000	portfolio-literals-anchored	
+5cb4b0810	580400010	portfolio-closure-comparisons	
+5cb4f0420	540400400	portfolio-literals-anchored	
+5cb4f2810	580400010	portfolio-literals-anchored	
+5cb562110	109000100	sign	1020000040800000
+5cb852810	580000010	portfolio-literals-comparisons	
+5cb868310	9028200	portfolio-literals-anchored	
+5cb8a1408	14b000000	portfolio-literals-anchored	
+5cb8a8810	838a0000	portfolio-literals-comparisons	
+5cb8d2810	580000010	portfolio-literals-comparisons	
+5cb8f0420	540000400	portfolio-literals-anchored	
+5cb909a10	5c1100000	portfolio-literals-anchored	
+5cb90a420	5c2100000	portfolio-literals-anchored	
+5cbc12810	580400010	portfolio-closure-comparisons	
+5cbc30420	a020020	sign-literals	240500008080000,248500000000000,1240000008080000,1248000000000000
+5cbc30420	43c20000	portfolio	66000a00c000000
+5cbc52810	580400010	portfolio-literals-elimination	
+5cbc53a10	9000a00	portfolio-literals-comparisons	
+5cbc72810	9020800	portfolio-literals-comparisons	
+5cbc72810	580400010	portfolio-literals-anchored	
+5cbc92810	580400010	portfolio-literals-elimination	
+5cbc93420	a000020	portfolio-literals-comparisons	
+5cbcb0420	a020020	sign-literals	240500008080000,248500000000000,1240000008080000,1248000000000000
+5cbcb0420	540400400	portfolio-literals-elimination	
+5cbcb0810	83ca0000	portfolio-literals-comparisons	
+5cbcb0810	580400010	portfolio-literals-anchored	
+5cbcb2810	580400010	portfolio-literals-anchored	
+5cbd20420	43c20000	portfolio-literals-comparisons	
+5ccc28810	18c000000	portfolio-literals-comparisons	
+5cd570c10	580410010	portfolio-literals-anchored	
+5cd5a2404	10c000004	portfolio-literals-comparisons	
+5cd5b0404	10c000004	portfolio-literals-comparisons	
+5cd88a810	18d000000	portfolio-literals-anchored	
+5cd8a8604	8028200	portfolio-literals-anchored	
+5cd8ca810	18d000000	portfolio-literals-anchored	
+5cd990808	cd000000	portfolio-literals-comparisons	
+5cdc0a810	9008800	portfolio-literals-anchored	
+5cdc68510	9028000	portfolio-literals-comparisons	
+5cdc8a810	5c1400000	portfolio-literals-anchored	
+5cdca8404	8028000	portfolio-literals-comparisons	
+5ce460810	5c8000000	portfolio-literals-comparisons	
+5ce562110	10c000100	portfolio-literals-comparisons	
+5ce889420	a008020	portfolio-literals-anchored	
+5ce889420	14e000000	portfolio-literals-anchored	
+5ce8e8420	14e000000	portfolio-literals-anchored	
+5cec10820	86c00020	portfolio	1428008850000000
+5cec89420	a008020	portfolio-literals-anchored	
+5ced20420	106d00020	portfolio-literals-comparisons	
+5cf920420	43820000	portfolio-literals-comparisons	
+5cf920420	106900020	portfolio-literals-comparisons	
+5cf9a0810	838a0000	portfolio-literals-comparisons	
+5e1158c08	480058000	sign	2020800000a000
+5e1470248	500440000	portfolio-literals-anchored	
+5e1470608	500440400	sign	4006a000000aa00
+5e354a404	400008400	sign	1020000040800000
+5e354a604	400008600	portfolio-literals-comparisons	
+5e3862408	63060000	portfolio-literals-comparisons	
+5e38b0210	a30a0000	portfolio-literals-comparisons	
+5e3d18402	500100400	portfolio-literals-anchored	
+5e3d18410	500100410	portfolio-literals-anchored	
+5e3d18450	500100410	portfolio-literals-anchored	
+5e5498220	544000200	portfolio-literals-comparisons	
+5e558a420	5c4100000	portfolio-literals-anchored	
+5e58a8210	541000200	portfolio-literals-comparisons	
+5e58ca120	540000100	portfolio-literals-anchored	
+5e6908420	126100020	portfolio	104000a040400000
+5e6c52408	440050400	portfolio-literals-anchored	
+5e7908420	126100020	portfolio	104000a040400000
+5e8158c20	68008800	portfolio-literals-comparisons	
+5e8858c04	480018000	portfolio-literals-anchored	
+5e88b0604	540000600	portfolio-literals-anchored	
+5e88b0614	540000600	portfolio-literals-anchored	
+5e88b0624	540000600	portfolio-literals-anchored	
+5e8918850	4c0018000	portfolio-literals-comparisons	
+5e8918c10	4c0018000	portfolio-literals-anchored	
+5e8918c30	4c0018000	portfolio-literals-anchored	
+5e8c22402	580400002	portfolio-closure-ratecofactors	
+5e8c22420	4c0422000	portfolio-closure-ratecofactors	
+5e8c30402	580400002	portfolio-closure-comparisons	
+5e8c30450	540400440	portfolio-closure-comparisons	
+5e914a620	69008200	sign-literals	
+5e9158c20	69008800	portfolio-literals-anchored	
+5e9198220	548008200	portfolio-literals-comparisons	
+5e9198820	a8008020	portfolio-literals-comparisons	
+5e9470c20	69020800	portfolio-literals-anchored	
+5e94a8220	548000200	sign	1200480000000000
+5e9520402	5c1400000	portfolio-literals-comparisons	
+5e95a0810	21420800	portfolio-literals-comparisons	
+5e95a2110	21422000	portfolio-literals-comparisons	
+5e988a108	44000a000	portfolio-literals-anchored	
+5e988a810	1a9000000	portfolio-literals-anchored	
+5e9898210	541000200	portfolio	200300048000000
+5e98d2810	580000010	portfolio-literals-anchored	
+5e990a610	580100010	portfolio-literals-anchored	
+5e990a620	28008220	portfolio-literals-anchored	
+5e9c30460	4c0430000	portfolio-literals-anchored	
+5e9c30c20	4c0430000	portfolio-literals-anchored	
+5e9ca2110	21c22000	portfolio-literals-anchored	
+5e9ca2420	28020020	portfolio-literals-anchored	
+5e9cb2420	28020020	portfolio-literals-anchored	
+5e9d20402	21c20000	portfolio-literals-comparisons	
+5e9d20402	5c1400000	portfolio-literals-comparisons	
+5ea0d8804	480018000	portfolio-literals-comparisons	
+5ea0e8408	58a000008	sign	600500000000000
+5ea14a808	580008008	sign	1200480000000000
+5ea198820	aa008020	portfolio-literals-comparisons	
+5ea491820	aa000020	portfolio-literals-anchored	
+5ea4b0820	aa020020	portfolio-literals-anchored	
+5ea560404	22420000	portfolio-literals-comparisons	
+5ea560810	128000800	portfolio-literals-anchored	
+5ea591104	58a000004	sign-literals	540000020008080,540000020200000,540000020800000,104000000080a000,1040000020008080,1040000020200000,1040000020800000
+5ea849a04	480009000	portfolio-literals-anchored	
+5ea858404	540040400	portfolio-literals	
+5ea858804	28008800	portfolio-literals-anchored	
+5ea8d8804	480018000	portfolio-literals-comparisons	
+5ea8f0420	540000400	portfolio-literals-anchored	
+5ea909410	540100400	portfolio-literals-comparisons	
+5ea909810	28008800	portfolio-literals-anchored	
+5ea920420	62820000	portfolio-literals-anchored	
+5ea958404	540140400	portfolio-literals-anchored	
+5ea960410	582000010	portfolio-literals-anchored	
+5eac11810	4c0411000	portfolio-literals-comparisons	
+5eac12810	580400010	sign-literals	24008850000000,26000050000000,2c000050000000,420008850000000,428000050000000,1024008800000000,1026000000000000,102c000000000000,1420008800000000,1428000000000000
+5eac30420	4c2430000	portfolio-literals-anchored	14000a03000000,16000003000000,114000a00000000,116000000000000
+5eac30810	4c0430000	portfolio-literals-anchored	
+5eac30810	580400010	sign-literals	24008850000000,26000050000000,2c000050000000,420008850000000,428000050000000,1024008800000000,1026000000000000,102c000000000000,1420008800000000,1428000000000000
+5eac30820	580400020	portfolio-literals-anchored	
+5eac43810	28000800	portfolio-literals-anchored	
+5eac52810	28000800	portfolio-literals-anchored	
+5eac52810	580400010	portfolio-closure-comparisons	
+5eac53810	28000800	portfolio-literals-anchored	
+5eac60404	22c20000	portfolio-literals-anchored	
+5eac63810	28020800	portfolio-literals-anchored	
+5eac70810	28020800	portfolio-literals-anchored	
+5eac70810	580400010	portfolio-closure-comparisons	
+5eac72810	28020800	portfolio-literals-anchored	
+5eac72810	580400010	portfolio-closure-comparisons	
+5eacb0804	480430000	portfolio-literals-comparisons	
+5eacb2820	580400020	portfolio-literals-anchored	
+5eb198820	aa008020	portfolio-literals-comparisons	
+5eb452820	69000800	portfolio-literals-anchored	
+5eb462820	69020800	portfolio	102820200c000000
+5eb508820	69100800	portfolio-literals-comparisons	
+5eb852810	29000800	portfolio-literals-anchored	
+5eb8d2810	580000010	portfolio-literals-anchored	
+5eb8f0420	540000400	portfolio-literals-anchored	
+5eb920420	63820000	portfolio-literals-anchored	
+5ebc30420	2a020020	portfolio-literals-comparisons	114000a00000000,116000000000000,206500000000000,1206000000000000
+5ebc72810	29020800	portfolio-literals-anchored	
+5ebcb0420	2a020020	portfolio-literals-anchored	
+5ebcb0420	540400400	portfolio-literals-anchored	
+5ec0e0410	5c8000000	portfolio-literals-anchored	
+5ec410808	488010008	portfolio	116040400500000
+5ec462808	588000008	portfolio-literals-comparisons	
+5ec490420	544400400	portfolio	240008830000000
+5ec4a0420	68020000	portfolio-literals-anchored	
+5ec990810	4c0010000	portfolio-literals-anchored	
+5ecc10820	64c00800	portfolio	116004400300000
+5ecc10820	544400800	portfolio	116002203000000
+5ecc20410	540400400	sign	124800c022000000
+5ecca0410	540400400	portfolio	124800c022000000
+5ed590820	ac000020	portfolio-literals-anchored	
+5ed88a810	1ad000000	portfolio-literals-anchored	
+5edc20402	5c1400000	portfolio	20800a000000000
+5edd20402	5c1400000	portfolio-literals-comparisons	
+5ee462808	588000008	portfolio-literals-comparisons	
+5ee510820	6c000800	portfolio-literals-anchored	
+5ee520810	12c000800	portfolio-literals-anchored	
+5ee520820	12c000820	portfolio	260202044000000
+5ee910810	4c0010000	portfolio-literals-anchored	
+5ee920420	62820000	portfolio-literals-anchored	
+5ee960410	582000010	portfolio-literals-anchored	
+5ee990810	4c0010000	portfolio-literals-anchored	
+5eec10820	a6c00020	portfolio-literals-anchored	104002200500000,106000000500000,114002200000000,116000000000000
+646930628	244000600	portfolio-literals-comparisons	
+646c09604	202009000	portfolio-literals-comparisons	
+6474a8324	6080024	portfolio-literals-anchored	
+64750aa20	6100020	portfolio-literals-comparisons	
+64a930508	2900000	portfolio-literals-anchored	
+64a930518	2900000	portfolio-literals-anchored	
+64a930520	2900020	portfolio-literals-anchored	
+64a930528	2900020	portfolio-literals-anchored	
+64a930528	248000500	portfolio-literals-comparisons	
+64a930530	2900020	portfolio-literals-anchored	
+64c0d8c20	400d0000	portfolio-literals-anchored	
+64c898c20	40890000	portfolio-literals-anchored	
+64d8b0908	830800	portfolio-literals-comparisons	
+64d922850	20d000000	portfolio-literals-anchored	
+64e898220	24c000200	portfolio-closure-ratecofactors	
+64e8a1910	20e000000	portfolio-literals-anchored	
+64e8b0908	830800	portfolio-literals-anchored	
+64e8b0928	24e000000	portfolio-literals-anchored	
+64e921460	42821000	portfolio	1060500000c00000
+64e962420	6900020	portfolio-literals-anchored	
+662198420	440100400	portfolio-closure-ratecofactors	
+662518460	440500400	portfolio-literals-comparisons	
+662518c20	440500400	portfolio-literals-comparisons	
+662918420	440900400	portfolio-closure-ratecofactors	
+662918c20	440900400	portfolio-closure-ratecofactors	
+663518a20	63008000	portfolio-literals-anchored	
+663968c10	641008400	portfolio-literals-comparisons	
+663969c10	641008400	portfolio-literals-comparisons	
+663992120	440812000	portfolio-literals-comparisons	
+663992420	440810400	portfolio-literals-anchored	
+6639a2810	223000000	portfolio-literals-anchored	
+663c61c04	22821000	portfolio-literals-anchored	
+663d12120	440c12000	portfolio-literals-comparisons	
+663d12920	440c12000	portfolio-literals-comparisons	
+6654a8320	24080020	portfolio-literals-anchored	
+66550aa20	24100020	portfolio-literals-comparisons	
+6655a2120	440500100	portfolio-literals-comparisons	
+665962904	265000100	portfolio-literals-comparisons	
+665992120	440812000	portfolio-literals-comparisons	
+665c62910	21822000	portfolio-literals-comparisons	
+665c91c20	440c10c00	portfolio-literals-comparisons	
+665c92120	440c12000	portfolio-literals-comparisons	
+665ca2120	440c00100	portfolio	1060000000c00000
+6664a8220	64000200	sign	1230480030000000
+66650aa20	26100020	portfolio-literals-anchored	
+66650aa20	600008220	portfolio-literals-anchored	
+66650aa28	600008228	portfolio-literals-anchored	
+66650aa30	26100020	portfolio-literals-anchored	
+66650aa30	600008230	portfolio-literals-anchored	
+666898220	264000200	portfolio-closure-ratecofactors	
+666992120	440812000	sign	104020c000c00000
+666c22420	600000420	portfolio-literals-anchored	
+666c30c28	22830020	portfolio-literals-anchored	
+666c61c04	22821000	portfolio-literals-anchored	
+666c70c20	22830020	portfolio-literals-anchored	
+666d12120	440c12000	sign	104020c000c00000
+6691a1a04	200a1000	portfolio-literals-anchored	
+66a162320	268000300	portfolio-literals-comparisons	
+66a518860	6a008000	portfolio-literals-anchored	
+66a518860	648008000	portfolio-literals-anchored	
+66a518a20	6a008000	portfolio-literals-anchored	
+66a928202	600008002	portfolio-closure-ratecofactors	
+66a928408	642008000	portfolio-closure-comparisons	
+66a928410	642008000	portfolio	60a0a0060000000
+66c48a120	6800a000	portfolio-literals-anchored	
+66c4a8220	6c000200	portfolio	1230480000000000
+66c888204	600000204	portfolio	111160004000400
+66c898220	26c000200	portfolio-closure-ratecofactors	
+683862404	203000000	sign-literals	220000008080000,32000000c040000,324000000000000,1020000040400000
+683c18314	200018210	sign-literals	
+683c18314	201000300	portfolio-literals-comparisons	
+685921a10	285000000	portfolio-literals-anchored	
+685c18312	200018210	portfolio-literals	
+68d161908	84140000	portfolio-literals-anchored	
+68d851a04	28d001000	sign-literals	208000000a00000,304000000a00000,324000000000000,340000000a00000,360000000000000,1040000000a00000
+68d870a04	28d000000	portfolio-literals-anchored	
+68d8f0804	5840800	portfolio-literals-anchored	
+68d908808	289008000	sign	70076000000d000
+68d921a10	28d000000	portfolio-literals-anchored	
+68d922810	81822000	portfolio	1060300000a00000
+68d930a08	28c000008	portfolio-literals-anchored	
+68d930a0c	28c00000c	portfolio-literals-anchored	
+68d9b0804	5900800	portfolio-literals-anchored	
+68e921420	20e000000	portfolio-literals-anchored	
+68e961420	20e000000	portfolio-literals-anchored	
+6a1449c04	480441000	sign-literals	20008000000a000,30004000000a000,300240000000000,100040000000a000
+6a3168420	223008000	portfolio-literals-anchored	
+6a3918810	480900010	portfolio-closure-ratecofactors	
+6a3921420	223000000	portfolio-literals-anchored	
+6a4851c08	224040800	portfolio-literals-comparisons	
+6a51a1220	400180000	portfolio-literals-anchored	
+6a5851c08	225040800	portfolio-literals-comparisons	
+6a5908808	2a1008000	sign	100160c00005000
+6a59a1904	2a4000004	sign-literals	540200000008080,540208000000000,104000800000a000,1040200000008080,1040208000000000,140400800000a000,1404208000000000
+6a5c51c20	600010c00	portfolio-literals-anchored	
+6a5c70c20	600010c00	portfolio-literals-anchored	
+6a6568810	24100800	portfolio-literals-anchored	
+6a6950810	480810010	portfolio-literals-comparisons	
+6a6950810	480850000	portfolio-closure-ratecofactors	
+6a6951810	480810010	portfolio-literals-anchored	
+6a6961420	226000000	portfolio-literals-anchored	
+6a6c63420	600000400	portfolio-literals-comparisons	
+6a6d11804	a6800004	portfolio-literals-anchored	
+6a6d11804	480c11000	portfolio-literals-anchored	
+6a9183220	600000200	portfolio	1000600040004000
+6a9189220	600008200	portfolio	1000600040004000
+6a9508820	a9008000	sign	60a600000000000
+6a9908808	2a9008000	sign	100160c00005000
+6a9922308	600000300	portfolio-literals-anchored	
+6a9922310	601000300	portfolio-literals-anchored	
+6a9922328	600000300	portfolio-literals-anchored	
+6a9928250	681008000	portfolio-closure-comparisons	
+6a9928808	2a9008000	portfolio-closure-ratecofactors	
+6ac44a808	ac000008	portfolio-literals-comparisons	
+6ac462808	ac000008	portfolio-literals-comparisons	
+6ac462808	688000008	portfolio-literals-anchored	
+6ac462810	28020800	portfolio-literals-anchored	
+6ac462810	688000000	portfolio-literals-anchored	
+6ac852420	684000000	portfolio-literals-anchored	
+6c3862404	243000000	sign-literals	220000008080000,32000000c040000,324000000000000,1020000040400000
+6c3922810	283000000	sign-literals	1040000020200000,1204000008080000,1204000022020000,1206000000000000,120c000000000000,1400000022000000
+6c5470c08	480450000	portfolio-literals	100040000000a000,140000000a000000,1400040008000a00,1400060000000000
+6c5921a10	285000000	portfolio-literals-anchored	
+6c5c18c10	680410010	portfolio	1248000000000000
+6c6922408	246000000	portfolio-literals-anchored	
+6c6c18320	240018200	portfolio-literals-anchored	
+6c74e2420	6000020	portfolio-literals-comparisons	
+6c74f0420	6000020	sign	1428000000880000
+6c7510820	45000800	portfolio-literals-comparisons	
+6c7510820	c7000000	portfolio-literals-comparisons	
+6c7510820	4c0410000	portfolio-literals-comparisons	
+6c7898210	205000200	sign	1200000048000000
+6c78d8210	205000200	sign	1200000048000000
+6c78da408	206000008	sign	1400000028000000
+6c7922408	247000000	portfolio-literals-anchored	
+6c7c03420	640000400	portfolio-literals-comparisons	
+6c7c22420	6800020	sign-literals	420500000880000,428500000000000,1420000000880000,1428000000000000
+6c7c22810	83822000	portfolio-literals-comparisons	
+6c7c62420	6800020	portfolio-literals-comparisons	
+6c7c62420	640000400	portfolio-literals-anchored	
+6c7c83810	680000010	portfolio-literals-anchored	
+6c7c92810	680010010	portfolio-literals-anchored	
+6c7ca3810	680000010	portfolio-literals-anchored	
+6c7cb0810	5800800	sign-literals	240300000880000,248300000000000,1240000000880000,1248000000000000
+6c7cb0810	680010010	portfolio-literals-anchored	
+6c7d10820	4c0c10000	portfolio-literals-comparisons	
+6c7d22810	83822000	portfolio-literals-comparisons	
+6cb1a2810	28b000000	portfolio-literals-anchored	
+6cb1a8810	28b008000	portfolio-literals-comparisons	
+6cb518820	cb008000	portfolio-literals-anchored	
+6cb922810	28b000000	portfolio-literals-comparisons	
+6cb928420	20a008020	portfolio-literals-anchored	
+6cb98a410	682180010	portfolio	400500028880000
+6cb9a2810	28b000000	portfolio-literals-anchored	
+6cc911620	44900000	portfolio-literals-comparisons	
+6cc930a10	28c000000	portfolio-literals-anchored	
+6ccc10820	c0c10000	portfolio-literals-anchored	
+6ccc18820	c0c10000	portfolio-literals-anchored	
+6ccc18860	c0c10000	portfolio-literals-anchored	
+6ccc18c20	40c10800	portfolio-literals-anchored	
+6cd161908	84140000	portfolio-literals-anchored	
+6cd588810	28d100000	portfolio-literals-comparisons	
+6cd849a04	288009000	portfolio-literals-anchored	
+6cd851a04	28d001000	sign-literals	208000000a00000,304000000a00000,324000000000000,340000000a00000,360000000000000,1040000000a00000
+6cd921610	5900000	portfolio-literals-comparisons	
+6cd921a10	5900800	portfolio-literals-anchored	
+6cd921c10	5900800	portfolio-literals-anchored	
+6cd922810	81822000	portfolio-literals-comparisons	
+6cd922810	28d000000	portfolio-literals-anchored	
+6cd930610	5900000	portfolio-literals-comparisons	
+6cd9a2810	28d000000	portfolio-literals-anchored	
+6cd9b0210	641010200	portfolio-literals-anchored	
+6cdc18c10	680410010	portfolio-closure-comparisons	
+6cdc9a408	20c000008	portfolio-closure-comparisons	
+6ce462810	8020800	portfolio-literals-comparisons	
+6ce891810	6c4000000	portfolio-literals-anchored	
+6ce903420	24e000000	portfolio-literals-anchored	
+6ce908220	2ca008000	portfolio	100160000003000
+6ce922420	6900020	portfolio-literals-anchored	
+6ce922420	24e000000	portfolio-literals-anchored	
+6ce962420	6900020	portfolio-literals-anchored	
+6ce962420	24e000000	portfolio-literals-anchored	
+6ce972408	682012008	portfolio-literals-anchored	
+6ced08410	600500410	portfolio-literals-anchored	
+6ced10220	40c10000	portfolio-literals-anchored	
+6cf508820	cb008000	portfolio-literals-anchored	
+6cf922810	83822000	portfolio-literals-comparisons	
+6e1449c04	480441000	sign-literals	20008000000a000,30004000000a000,300240000000000,100040000000a000
+6e31a8810	2a3008000	portfolio-literals-anchored	
+6e3599408	400500400	portfolio-literals-anchored	
+6e3922810	2a3000000	portfolio-literals-anchored	
+6e3c62110	a3802000	portfolio-literals-comparisons	
+6e4190420	4c0090000	sign	116000000300000
+6e4851c08	264040800	portfolio-literals-anchored	
+6e51a2210	441180000	portfolio-literals-anchored	
+6e51a2220	440180000	portfolio-literals-anchored	
+6e51e2210	4411c0000	portfolio-literals-anchored	
+6e5509620	65100000	portfolio-literals-anchored	
+6e5590208	645000200	portfolio-literals-comparisons	
+6e55a2210	680082010	portfolio-literals	
+6e5851c08	265040800	portfolio-literals-anchored	
+6e5898210	21890000	portfolio	1400000028000000
+6e5990210	684080010	sign	140044000a000000
+6e5c11620	65800000	portfolio-literals-anchored	
+6e5c11a20	65800800	portfolio-literals-anchored	
+6e5c70c20	640010c00	portfolio-literals-anchored	
+6e5c83810	680000010	portfolio-literals-comparisons	
+6e5ca3810	680000010	portfolio-literals-anchored	
+6e5d10802	e5800000	portfolio-literals-comparisons	
+6e5d10802	4c0c10000	portfolio-literals-comparisons	
+6e60e2808	4800c0000	portfolio-literals-anchored	
+6e6150810	4c0050000	portfolio-closure-ratecofactors	
+6e6162808	480140000	portfolio-literals-anchored	
+6e6510420	444500400	portfolio	1160022000c0000
+6e6510820	e6000000	portfolio-literals-anchored	
+6e6528408	640008400	portfolio-literals-anchored	
+6e6528808	480500000	portfolio-literals-comparisons	
+6e65a1404	682000004	portfolio-literals-comparisons	
+6e6908220	2e2008000	sign	100160a00003000
+6e6910404	604000404	portfolio	116110004040000
+6e6991804	684000004	sign	1040208000000000
+6e6c12808	480c10000	portfolio-literals-comparisons	
+6e6c52808	480c50000	portfolio-literals-comparisons	
+6e6c72808	480c50000	portfolio-literals-comparisons	
+6e6c92820	680010020	portfolio-literals-anchored	
+6e6cb0810	680010010	sign-literals	204080850000000,206000050000000,20c000050000000,240080850000000,248000050000000,1204080800000000,1206000000000000,120c000000000000,1240080800000000,1248000000000000
+6e6cb0820	680010020	portfolio-literals-anchored	
+6e6d10808	480c10000	portfolio-literals-anchored	
+6e6d10810	4c0c10000	portfolio-literals-anchored	
+6e6d10820	4c0c10000	portfolio-literals-anchored	
+6e7510820	65000800	portfolio-closure-principal	
+6e7510820	e7000000	portfolio-literals-anchored	
+6e7510820	4c0410000	portfolio-literals-anchored	
+6e7910820	4c0810000	portfolio-literals-comparisons	
+6e7c03420	640000400	portfolio-literals-comparisons	
+6e7c22420	26800020	portfolio-literals-anchored	
+6e7c22420	640000400	portfolio-literals-anchored	
+6e7c62420	26800020	portfolio-literals-anchored	
+6e7c62420	640000400	portfolio-literals-anchored	
+6e7c83810	680000010	portfolio-literals-anchored	
+6e7ca3810	680000010	portfolio-literals-anchored	
+6e7d10820	4c0c10000	portfolio-literals-anchored	
+6e8198530	440018400	portfolio-literals-anchored	
+6e9183220	640000200	portfolio	1000600040004000
+6e9192420	6c8000000	portfolio-literals-anchored	
+6e9518a20	69008800	portfolio-literals-comparisons	
+6e9518c20	69008800	portfolio-literals-comparisons	
+6e9592420	6c8000000	portfolio-literals-anchored	
+6e9922308	640000300	portfolio-literals-anchored	
+6e9922310	641000300	portfolio-literals-anchored	
+6e9922328	640000300	portfolio-literals-anchored	
+6e9928250	6c1008000	portfolio-closure-comparisons	
+6e9928450	229008000	portfolio-literals-anchored	
+6e9928450	6c1008000	portfolio-literals-anchored	
+6e9928610	6c1008000	portfolio-literals-anchored	
+6e9928c10	229008800	portfolio-literals-anchored	
+6ea14a808	680008008	portfolio-literals	1000400020002000,1200480000000000
+6ea158810	6c8008000	portfolio-literals-anchored	
+6ea511810	6c8000000	portfolio-literals-anchored	
+6ea518220	6a008000	portfolio-closure-comparisons	
+6ea518808	aa008000	portfolio-literals-comparisons	
+6ea518820	ea008000	portfolio-literals-anchored	
+6ea599408	400500400	portfolio-literals-elimination	
+6ea928220	2ea008000	portfolio-closure-ratecofactors	
+6ea928408	6c2008000	portfolio-closure-comparisons	
+6ea928410	6c2008000	portfolio	60a0a0060000000
+6eb1a8810	2ab008000	portfolio-literals-anchored	
+6eb518820	eb008000	portfolio-literals-anchored	
+6eb922810	2ab000000	portfolio-literals-anchored	
+6eb9a9808	20900800	portfolio-literals-anchored	
+6ec190220	64c000200	sign	160022000c000000
+6ec410808	688010008	portfolio	116040400500000
+6ec410810	688010010	portfolio	240080850000000
+6ec410820	68010800	sign	116040403000000
+6ec410820	648010800	portfolio-literals-comparisons	104020200300000,106000000300000,114020200000000,116000000000000,4000a0a00300000
+6ec452810	28010800	portfolio-literals-anchored	
+6ec462808	688000008	portfolio-literals-anchored	
+6ec462810	28020800	portfolio-literals-anchored	
+6ec462810	6c8000000	portfolio-literals-anchored	
+6ec498208	64c000200	sign-literals	100000002304400,100000006300000,100000012004400,100000016000000,1100000042000000,120000000200c000,120000000800c000,1200000042000000,1200000048000000
+6ec508820	e8008000	portfolio-literals-anchored	
+6ec550202	60c000200	portfolio-literals-comparisons	
+6ec891210	644000200	portfolio-literals-anchored	
+6ec891810	6c4000000	portfolio-literals-anchored	
+6ec908808	2e8008000	sign	60c60000000e000
+6ed188810	2a9008000	portfolio-literals-comparisons	
+6ed588220	64c100200	portfolio-literals	120000000c000000
+6ee420120	ae000020	portfolio	40080844000000
+6ee462808	688000008	portfolio-literals-anchored	
+6ee508820	ea008000	portfolio-literals-anchored	
+6ee852820	a6800020	portfolio	428008850000000
+6ee891820	64800800	portfolio-literals-comparisons	
+6ee908220	2ea008000	portfolio	100160a00003000
+707ca1420	500c00400	portfolio-literals-anchored	
+7091a2c18	100180010	portfolio-literals-anchored	
+70b0e2808	1020c0000	portfolio-literals-comparisons	
+70b862420	600020400	portfolio-literals-comparisons	
+70b868402	30b000000	sign-literals	220000000880000,310000000880000,318000000000000,340000000880000,348000000000000,440000000880000
+70b8a1208	309000200	portfolio	100163000004400
+70b8a8208	309000200	sign	13005e000000c400
+721462c08	500440000	sign-literals	10060000000a200,100600022000000,100620000000000,300600000000000,400400000008800,100040000000a000
+721470a02	500440000	portfolio-literals-comparisons	
+721892410	600012010	sign	116050002020000
+722843410	600001400	sign	116030004040000
+722870410	500840400	portfolio	1356003000c40000
+722c03410	600001400	sign	153e00000c040000
+723862420	600020400	portfolio-literals-comparisons	
+723870850	500800010	portfolio-literals-anchored	
+7238a8208	321000200	portfolio	130056300000c400
+7238b0420	500800400	portfolio-literals-anchored	
+723c30420	500c00400	portfolio-literals-minors	
+723c30850	500c00010	portfolio-literals-anchored	
+723c62110	123802000	portfolio-literals-comparisons	
+723c62420	600020400	portfolio-literals-comparisons	
+723c70850	500c00010	portfolio-literals-anchored	
+723c72420	600030400	portfolio-literals-anchored	
+723ca1420	500c00400	portfolio-literals-anchored	
+723cb0420	500c00400	portfolio-literals-anchored	
+723cb0810	600030010	portfolio-literals-anchored	
+723d12164	500d00104	portfolio-literals-anchored	
+72448950a	400400500	portfolio-literals	
+7251e2104	500140100	sign-literals	3102000400040,3106000000000,10102000400040,10106000000000,1000202000c00000,1000208000c00000,1040202000000000,1040208000000000
+7258a8a10	701000200	portfolio-literals-anchored	
+7258e0402	500800400	portfolio-literals-comparisons	
+725c62910	125800100	portfolio-literals-anchored	
+7260d0820	226000000	portfolio-literals-anchored	
+726860410	500840400	portfolio-closure-ratecofactors	
+7268d0820	226000000	portfolio-literals-anchored	
+726ca1404	126800004	portfolio-literals-anchored	
+726ca1420	126800000	portfolio-literals-anchored	
+726ca1420	500c00400	portfolio-literals-anchored	
+7290e8848	328000008	portfolio-literals-anchored	
+729883208	600001200	portfolio	150336000c000400
+72988a108	60000a000	portfolio-literals-anchored	
+7298a8208	329000200	sign-literals	100023000004400,100063000000000,100120000004400,100160000000000,1100420000000000,120002000000c000,120008000000c000,1200420000000000,1200480000000000
+72a462808	12a000008	portfolio-literals-anchored	
+72a849a04	600009000	portfolio-literals-anchored	
+72a84a208	60000a008	portfolio	105160002000200
+72c88a864	20882000	portfolio-literals-elimination	
+743470848	500440000	portfolio-literals-anchored	
+74388a810	303000000	portfolio-literals-anchored	
+743892810	203002000	portfolio-literals-anchored	
+7438a2810	303000000	portfolio-literals-anchored	
+746890820	246000000	portfolio-literals-anchored	
+746c18420	740410400	sign	142800000c000000
+747562850	3022000	portfolio-literals-comparisons	
+747562c10	3022000	portfolio-literals-comparisons	
+7475a0420	43020000	portfolio-literals-comparisons	
+74788a810	307000000	portfolio-literals-anchored	
+7479a0410	702000010	portfolio-literals-anchored	
+747d22850	3822000	portfolio-literals-anchored	
+74a530620	740410400	portfolio-literals-comparisons	
+74a530630	740410400	portfolio-literals-comparisons	
+74ac30420	40c20400	portfolio-literals-anchored	
+74b8a2810	30b000000	portfolio-literals-anchored	
+74b8a8208	349000200	portfolio	130056000000c400
+74b9a2810	30b000000	portfolio-literals-anchored	
+74bc30250	700400010	portfolio-literals-anchored	
+74bc51604	209001600	portfolio-literals-comparisons	
+74d4a1620	748000200	portfolio-literals-comparisons	
+74d8a8a10	209028200	portfolio-literals-anchored	
+74dc0a304	740400100	portfolio-literals-comparisons	
+74e462810	8020800	portfolio-literals-comparisons	
+74e4a1420	540400400	portfolio-literals-comparisons	
+74e890810	600010010	portfolio-literals-anchored	
+74e890820	24e000000	portfolio-literals-anchored	
+74ec52420	640410400	portfolio-literals-comparisons	
+74ec91210	600490010	portfolio-literals-anchored	
+74f8a2810	30f000000	portfolio-literals-anchored	
+761462c08	500440000	sign-literals	10060000000a200,100600022000000,100620000000000,300600000000000,400400000008800,100040000000a000
+7618a2210	4418a0000	portfolio-literals-comparisons	
+762470848	500440000	portfolio-literals-anchored	
+7624b0204	540480000	portfolio-literals-anchored	
+7624b0210	540480000	portfolio-literals-anchored	
+762910404	700000404	sign	116110004040000
+762910420	540900400	sign	1160022000c0000
+762c03410	640001400	sign	153e00000c040000
+763470848	500440000	portfolio-literals-anchored	
+76388a810	323000000	portfolio-literals-anchored	
+763892410	602012010	portfolio	116050002020000
+7638a2810	323000000	portfolio-literals-anchored	
+7638a8208	361000200	sign-literals	100023000004400,100063000000000,100120000004400,100160000000000,1100420000000000,120002000000c000,120008000000c000,1200420000000000,1200480000000000
+7638b0210	2230a0000	portfolio-literals-comparisons	
+7638b0420	540800400	portfolio-literals-anchored	
+763cb0420	540c00400	portfolio-literals-anchored	
+764890402	600010002	portfolio	116050010100000
+765562910	741000100	portfolio-literals-anchored	
+7659a2104	540900100	sign-literals	340200000800080,340208000000000,1000208000c00000,1040200000800080,1040208000000000
+765c62910	125800100	portfolio-literals-anchored	
+7660e2808	5000c0000	portfolio-literals-anchored	
+7664ca408	706000008	portfolio-literals-comparisons	
+7664d8408	706000008	portfolio-literals-comparisons	
+7664da408	706000008	portfolio-literals-comparisons	
+766510420	544500400	portfolio	1160022000c0000,1008220000c00000
+7665a1404	702000004	portfolio-literals-comparisons	
+766890810	226000000	portfolio-literals-anchored	
+766890820	266000000	portfolio-literals-anchored	
+766910404	704000404	portfolio	116110004040000
+766910410	704000410	portfolio	420220040400000
+766910420	544900400	portfolio-literals	1100022000c0000,1120000000c0000,114002200000000,116000000000000,12000202000c0000
+766c10420	64800400	sign-literals	6110000300000,16110000000000,106000000300000,116000000000000,620000000300000,630000000000000
+766c10420	544c00400	portfolio-literals	1100022000c0000,1120000000c0000,114002200000000,116000000000000,1008220000c00000,1048220000000000,12000202000c0000,12080000000c0000,120c000000000000
+766c20410	540c00400	portfolio-literals-anchored	
+766c52408	640050400	portfolio-literals-anchored	
+766ca0404	166800000	portfolio-literals-anchored	
+766ca0404	540c00400	portfolio-literals-anchored	
+766ca1420	540c00400	portfolio-literals-anchored	
+766d10420	544d00400	portfolio-literals	1100022000c0000,1120000000c0000,114002200000000,116000000000000,10082200000c0000,1008220000c00000,100c220000000000,1048220000000000,12000202000c0000,12080000000c0000,120c000000000000
+766d10802	66800000	portfolio-literals-comparisons	
+7675a0420	63020000	portfolio-closure-principal	
+76788a810	327000000	portfolio-literals-anchored	
+7678a0404	167800000	portfolio-literals-comparisons	
+767910802	67800000	portfolio-literals-comparisons	
+767ca0404	167800000	portfolio-literals-anchored	
+767ca0404	540c00400	portfolio-literals-anchored	
+769198320	748008200	portfolio-literals-comparisons	
+76948a120	64800a000	portfolio-literals-comparisons	
+76988a108	64000a000	portfolio-literals-anchored	
+76988a110	64100a000	portfolio-literals-anchored	
+76988a210	641008200	portfolio-literals-comparisons	
+76a0e8408	70a000008	portfolio	1600500022000000
+76a462810	12a000000	portfolio-literals-anchored	
+76a4a1220	168000200	portfolio-literals-anchored	
+76a508408	64a008000	portfolio	1000000160c5000
+76a588404	60a008000	portfolio-literals-anchored	
+76a589404	60a009000	portfolio-literals-anchored	
+76a591404	70a000004	portfolio-literals-comparisons	
+76a849a04	600009000	portfolio-literals-anchored	
+76a84a408	702000008	portfolio-literals-comparisons	
+76a852408	702000008	portfolio-literals-comparisons	
+76a852420	26a000000	portfolio-literals-anchored	
+76a852420	640010400	portfolio-literals-anchored	
+76a862420	640020400	portfolio-literals-comparisons	
+76a8a1204	160881000	portfolio-literals-comparisons	
+76a8a1208	368000200	sign-literals	230400000008800,230480000000000,120008000000c000,1200400000008800,1200480000000000
+76a8a8208	368000200	sign-literals	230400000008800,230480000000000,120008000000c000,1200400000008800,1200480000000000
+76a8a8220	368000200	sign-literals	102208000000c000,1022480000000000,120008000000c000,1200400000008800,1200480000000000
+76a908202	600008002	portfolio	105160010001000
+76a908410	642008000	sign	60a000060000000
+76b8a2810	32b000000	portfolio-literals-anchored	
+76b8a8208	369000200	sign-literals	100023000004400,100063000000000,100120000004400,100160000000000,230400000008800,230440000000000,230480000000000,1100420000000000,120002000000c000,120008000000c000,1200400000008800,1200420000000000,1200440000000000,1200480000000000
+76c1a8220	60028200	portfolio-literals-minors	
+76c1a8320	60028200	portfolio-literals-minors	
+76c4a0220	16c000200	portfolio-literals-anchored	
+76c4a1620	16c000200	portfolio-literals-anchored	
+76c4a1620	540400600	portfolio-literals-comparisons	
+76c888204	700000204	portfolio	111160004000400
+76c888220	36c000200	portfolio	100162200000c00
+76c890210	744000200	sign	122200004c000000
+76c891a10	22c000200	portfolio-literals-comparisons	
+76e420420	12c000420	portfolio	116020211000000
+76e4a1220	16c000200	portfolio-literals-anchored	
+76e820410	126800000	portfolio	116050000000000
+76e820420	126800020	portfolio	102800a044000000
+76e890810	22e000000	portfolio-literals-anchored	
+76e890810	600010010	portfolio-literals-anchored	
+76e890820	26e000000	portfolio-literals-anchored	
+783160420	303000000	portfolio-literals-comparisons	
+7834b0220	500480000	portfolio-literals	200200000008800,1200000044000000,1200100040004400,1200140000000000
+783868420	303000000	portfolio-literals-anchored	
+783891810	283000000	portfolio-literals-comparisons	
+785858a10	281018000	portfolio-literals-anchored	
+785c09a10	280008010	portfolio-literals-anchored	
+785c18a10	280018010	portfolio-literals-anchored	
+785c18c10	780410010	portfolio	1248000000000000
+787160420	307000000	portfolio-literals-comparisons	
+787562810	83022000	portfolio-literals-comparisons	
+787568404	700008400	portfolio-literals-comparisons	
+787590820	5000800	sign	1248000000c00000
+7875a1420	3021000	portfolio-literals-comparisons	
+787850420	682010000	portfolio-literals-anchored	
+787850820	86800020	portfolio	1428440000a00000
+787850820	287000000	portfolio-literals-anchored	
+787868420	307000000	portfolio-literals-anchored	
+787920410	701000400	portfolio-literals-anchored	
+787950420	704000400	portfolio-literals-anchored	
+787c10820	5800800	sign	1248220000c00000
+787c10820	86800020	portfolio	1428440000a00000
+787c50820	86800020	portfolio	1428440000a00000
+787c62810	580c00010	portfolio-literals-anchored	
+787d20420	3820000	sign	6600a0000c00000
+787d21420	3821000	portfolio-literals-comparisons	
+7894a2810	180480010	portfolio-literals-anchored	
+789868450	309000000	portfolio-literals-anchored	
+789c22810	180c00010	portfolio-literals-anchored	
+78a461420	700400400	portfolio-literals-comparisons	
+78b0e1220	1010c0000	portfolio-literals-anchored	
+78b0e2808	1820c0000	portfolio-literals-comparisons	
+78b160420	30b000000	portfolio-literals-comparisons	
+78b462808	18a000008	portfolio-literals-anchored	
+78b462810	18b000000	portfolio-literals-anchored	
+78b562408	30b040000	portfolio-literals-anchored	
+78b852420	600010400	portfolio-literals-anchored	
+78b858420	3840000	portfolio-literals-comparisons	
+78b862208	38a000008	portfolio	100165000002200
+78b868402	30b000000	portfolio-literals-anchored	
+78b868420	3860000	portfolio-literals-comparisons	
+78b870420	3860000	portfolio-literals-comparisons	
+78b889810	83880000	portfolio-literals-comparisons	
+78b891810	83880000	portfolio-literals-comparisons	
+78b891810	28b000000	portfolio-literals-comparisons	
+78b891810	680010010	portfolio-literals-comparisons	
+78b8a1208	309000200	portfolio	1300563000004400
+78b8a1810	680020010	portfolio-literals-comparisons	
+78b8a8050	30b000000	sign-literals	220000000880000,440000000880000,510000000880000,518000000000000,520000000880000,528000000000000
+78b8a8208	309000200	portfolio	130056000000c400
+78b960420	30b000000	portfolio-literals-anchored	
+78bc30408	700400400	portfolio-literals-comparisons	
+78bc52408	600450400	portfolio-literals-anchored	
+78bd20410	701400400	portfolio-literals-comparisons	
+78d461908	18d040000	portfolio-literals-anchored	
+78d468908	18c000008	portfolio-literals-anchored	
+78d4a0420	8020020	portfolio-literals-comparisons	
+78d4a1220	708000200	portfolio-literals-comparisons	
+78d849a04	288009000	portfolio-literals-anchored	
+78d908808	289008000	portfolio	100160000005000
+78e160420	30e000000	portfolio-literals-comparisons	
+78e460808	18e000008	portfolio-literals-anchored	
+78e462808	18e000008	portfolio-literals-anchored	
+78e462808	580400008	portfolio-literals-anchored	
+78e462808	788000008	portfolio-literals-comparisons	
+78e462810	18e000000	portfolio-literals-anchored	
+78e462810	580400010	portfolio-literals-anchored	
+78e849420	30e000000	portfolio-literals-anchored	
+78e861420	30e000000	portfolio-literals-comparisons	
+78e868420	20a028000	portfolio-literals-comparisons	
+78e868420	30e000000	portfolio-literals-anchored	
+78e950408	704140400	portfolio	1000220048c00000
+78e960420	30e000000	portfolio-literals-anchored	
+78e961420	30e000000	portfolio-literals-anchored	
+78f420820	8a020020	portfolio	124840400a000000
+78f462808	18e000008	portfolio-literals-anchored	
+78f850820	86800020	portfolio	1428440000a00000
+78f850820	28f000000	portfolio-literals-anchored	
+7a1151c08	480051000	portfolio-literals-anchored	
+7a1470508	580440000	portfolio-literals-anchored	
+7a1470608	500440400	portfolio-literals-anchored	
+7a1470908	580440000	portfolio-literals-anchored	
+7a1470c08	580440000	portfolio-literals-anchored	
+7a1491220	500480000	portfolio-literals-anchored	
+7a14b0220	500480000	portfolio-literals-anchored	
+7a1883410	680002010	sign	116050002020000
+7a1892410	680012010	portfolio	116050002020000
+7a18a2410	580880010	portfolio-closure-ratecofactors	
+7a18b0210	2a10a0000	sign	160030000a000000
+7a18b0410	580880010	sign-literals	104005000220000,106005000000000,114000000220000,116000000000000,1124000000000000,1404000000a00000,1408000000a00000,1424000000000000,1428000000000000
+7a2843410	600001400	portfolio	1536030004040000
+7a2851410	600011400	portfolio	116030004040000
+7a2c03410	600001400	portfolio	153600000c040000
+7a3148820	480140000	portfolio-literals-anchored	
+7a3160420	323000000	portfolio-literals-anchored	
+7a3491220	500480000	portfolio-literals-anchored	
+7a34b0220	500480000	portfolio-literals-anchored	
+7a3852408	222000008	portfolio-literals-comparisons	
+7a3862810	580800010	portfolio-literals-comparisons	
+7a3868420	323000000	portfolio-literals-anchored	
+7a3891810	2a3000000	portfolio-literals-anchored	
+7a3892410	682012010	portfolio	116050002020000,240500008080000
+7a38a1210	2a30a0000	portfolio-literals-comparisons	
+7a38b0210	2a30a0000	portfolio	160030000a000000
+7a3c12810	580c00010	portfolio-literals-anchored	
+7a3c30810	580c00010	portfolio-literals-anchored	
+7a3c52810	580c00010	portfolio-literals-anchored	
+7a3c62110	1a3802000	portfolio-literals-comparisons	
+7a3c62810	580c00010	portfolio-literals-anchored	
+7a3c72810	580c00010	portfolio-literals-anchored	
+7a3ca1404	123801000	portfolio-literals-comparisons	
+7a3ca1810	680020010	portfolio-literals-anchored	
+7a3cb0810	680030010	portfolio-literals-anchored	
+7a4150810	480050000	portfolio	116000000500000
+7a5198210	505180000	sign	120000004c00c000
+7a51a0220	500180000	portfolio-literals-anchored	
+7a51e2104	500140100	sign-literals	3102000400040,3106000000000,10102000400040,10106000000000,1000202000c00000,1000208000c00000,100c208000000000,1040202000000000,1040208000000000
+7a5498220	704000200	portfolio-literals	1200000040004400,1200000044000000,1200440000000000
+7a54a0410	580480010	portfolio-literals-comparisons	
+7a58a0410	580880010	portfolio-closure-ratecofactors	
+7a58a8210	701000200	portfolio	1600300044000000
+7a5952120	704000100	portfolio-literals-comparisons	
+7a6150810	480050000	portfolio-closure-ratecofactors	
+7a6160420	326000000	portfolio-literals-anchored	
+7a61e1104	580180004	sign-literals	5104000200020,5106000000000,10104000200020,10106000000000,520400000800080,520402000000000,520408000000000,1000404000a00000,1000408000a00000,1020400000800080,1020402000000000,1020404000000000,1020408000000000
+7a6449810	784000000	portfolio-literals-anchored	
+7a6450810	480450000	portfolio-literals-comparisons	
+7a6458808	784000008	portfolio-literals-anchored	
+7a65a1404	782000004	portfolio-literals-comparisons	
+7a6849420	326000000	portfolio-literals-comparisons	
+7a6868408	782000008	portfolio-literals-anchored	
+7a6960420	326000000	portfolio-literals-anchored	
+7a6c52408	600050400	portfolio-literals-anchored	
+7a6ca1404	126800004	portfolio-literals-anchored	
+7a6ca1420	126800000	portfolio-literals-anchored	
+7a6d10060	a6800000	portfolio-literals-comparisons	
+7a6d11804	a6800004	portfolio-literals-anchored	
+7a7160420	327000000	portfolio-literals-anchored	
+7a7520810	a3020000	portfolio-literals-anchored	
+7a7850820	a6800020	portfolio	1428440000a00000
+7a7850820	2a7000000	portfolio-literals-anchored	
+7a7868420	327000000	portfolio-literals-anchored	
+7a7920810	a3820000	portfolio	6400c0000a00000
+7a7c10820	25800800	portfolio	116004400000000,1248220000c00000
+7a7c10820	a6800020	portfolio	1428440000a00000
+7a7c20810	a3820000	portfolio	116003000000000,6400c0000a00000
+7a7c50820	a6800020	portfolio	1428440000a00000
+7a7d20420	23820000	portfolio-literals-anchored	
+7a9189220	700008200	portfolio-literals-comparisons	
+7a94a1220	708000200	portfolio-literals-comparisons	
+7a94a8210	709000200	portfolio-closure-ratecofactors	
+7a94ca110	60900a000	portfolio-literals-comparisons	
+7a958a110	60900a000	sign	1020000040c0c000
+7a984a120	60000a000	portfolio-literals-anchored	
+7a9868a08	3a8000008	sign-literals	450200000008800,450280000000000,104408000000a000,1044280000000000,140008000000a000,1400200000008800,1400280000000000
+7a9883208	600001200	sign-literals	3120004000400,3160000000000,100120004000400,100160000000000,100022000c000000,100028000c000000,100c280000000000,1400220000000000,1400280000000000
+7a9889208	600009200	portfolio	103160004000400
+7a988a108	60000a000	portfolio-literals-anchored	
+7a988a110	60100a000	portfolio-literals-anchored	
+7a988a120	60000a000	portfolio-literals-anchored	
+7a9898210	701000200	portfolio	1230300048000000
+7aa158808	788008008	portfolio-literals-comparisons	
+7aa462808	1aa000008	portfolio-literals-anchored	
+7aa462810	1aa000000	portfolio-literals-anchored	
+7aa511810	788000000	portfolio-literals-anchored	
+7aa551810	788000000	portfolio-literals-anchored	
+7aa843208	680002008	sign-literals	5140002000200,5160000000000,100140002000200,100160000000000,100044000a000000,100048000a000000,1200440000000000,1200480000000000
+7aa849a04	680009000	portfolio-literals-anchored	
+7aa84a208	68000a008	portfolio	105160002000200
+7aa84a408	782000008	portfolio-literals-comparisons	
+7aa852408	22a000008	portfolio-literals-anchored	
+7aa852408	782000008	portfolio-literals-comparisons	
+7aa852420	22a000000	portfolio-literals-anchored	
+7aa852420	600010400	portfolio-literals-anchored	
+7aa858408	782000008	portfolio	145000002a000000
+7aa861420	32a000000	portfolio-literals-comparisons	
+7aa868208	3aa000008	sign-literals	100045000002200,100065000000000,100140000002200,100160000000000,450200000008800,450220000000000,450280000000000,1100240000000000,140004000000a000,140008000000a000,1400200000008800,1400220000000000,1400240000000000,1400280000000000
+7aa868420	32a000000	portfolio-literals-anchored	
+7aa961420	32a000000	portfolio-literals-comparisons	
+7ab160420	32b000000	portfolio-literals-anchored	
+7ab462808	1aa000008	portfolio-literals-anchored	
+7ab891810	2ab000000	portfolio-literals-anchored	
+7ab891810	680010010	portfolio-literals-anchored	
+7ab8a1810	680020010	portfolio-literals-anchored	
+7ab920810	a3820000	portfolio	46000c00a000000
+7ab948420	682008000	portfolio-literals-anchored	
+7ac0e0410	788000000	portfolio-literals-anchored	
+7ac462808	1ac000008	portfolio-literals-anchored	
+7ac462808	580400008	portfolio-literals-comparisons	
+7ac462808	788000008	portfolio-literals-anchored	
+7ac462810	28020800	portfolio-literals-anchored	
+7ac462810	788000000	portfolio-literals-anchored	
+7ac4a1420	28020020	portfolio-literals-anchored	
+7ac4a1420	788000000	portfolio-literals-anchored	
+7ac4e0410	788000000	portfolio-literals-anchored	
+7ac852408	24800008	portfolio-literals-anchored	
+7ac852408	22c000008	portfolio-literals-comparisons	
+7ac852408	784000008	portfolio-literals-anchored	
+7ad420820	12c000820	portfolio	660404022000000
+7ad4a1220	708000200	portfolio-literals-comparisons	
+7ae160420	32e000000	portfolio-literals-anchored	
+7ae460808	aa060000	portfolio	100840800a000000
+7ae460808	1ae000008	portfolio-literals-anchored	
+7ae462808	1ae000008	portfolio-literals-anchored	
+7ae462808	580400008	portfolio-literals-anchored	
+7ae462810	1ae000000	portfolio-literals-anchored	
+7ae462810	580400010	portfolio-literals-anchored	
+7ae850808	22c000808	portfolio-literals-comparisons	
+7ae861420	32e000000	portfolio-literals-comparisons	
+7ae868420	32e000000	portfolio-literals-anchored	
+7ae960420	32e000000	portfolio-literals-anchored	
+7c34b0220	540480000	portfolio-literals-anchored	
+7c3852420	243000000	portfolio-literals-anchored	
+7c388a810	383000000	portfolio-literals-anchored	
+7c3892810	283002000	portfolio-literals-anchored	
+7c38a2810	383000000	portfolio-literals-anchored	
+7c38a8810	383000000	portfolio-literals-anchored	
+7c51a0810	385000000	portfolio-literals-comparisons	
+7c5858a10	281018000	portfolio-literals-anchored	
+7c5c18c10	780410010	portfolio	1248000000000000
+7c6920420	346000000	portfolio-literals-anchored	
+7c6c18420	740410400	portfolio	1428000000000000
+7c71a0810	387000000	portfolio-literals-comparisons	
+7c7510820	45000800	portfolio-literals-comparisons	
+7c7510820	c7000000	portfolio-literals-anchored	
+7c7510820	4c0410000	portfolio-literals-anchored	
+7c7520420	43020000	portfolio-literals-comparisons	
+7c7562810	83022000	portfolio-literals-comparisons	
+7c7590820	45000800	portfolio-literals-comparisons	
+7c788a810	387000000	portfolio-literals-anchored	
+7c78a8810	387000000	portfolio-literals-anchored	
+7c7920410	741000400	portfolio-literals-anchored	
+7c7920420	43820000	portfolio	6600a0000c00000
+7c7920420	347000000	portfolio-literals-anchored	
+7c7990810	784000010	portfolio-literals-anchored	
+7c7c10820	45800800	portfolio-literals-comparisons	
+7c7d20420	43820000	portfolio-literals-comparisons	
+7c7d22810	83822000	portfolio-literals-comparisons	
+7c94a2810	780400010	portfolio-literals-comparisons	
+7c94b0810	780400010	portfolio	1428000000000000
+7c9868450	309000000	portfolio-literals-anchored	
+7ca852420	640010400	portfolio-literals-comparisons	
+7cb0e2808	1820c0000	portfolio-literals-anchored	
+7cb84a420	43840000	portfolio-literals-comparisons	
+7cb852420	43840000	portfolio-literals-comparisons	
+7cb868402	30b000000	portfolio-literals-anchored	
+7cb898810	83880000	portfolio-literals-comparisons	
+7cb8a1208	349000200	sign-literals	100023000004400,100063000000000,100120000004400,100160000000000,230400000008800,230440000000000,230480000000000,120002000000c000,120008000000c000,120008c000000000,1200400000008800,1200420000000000,1200440000000000,1200480000000000
+7cb8a2810	38b000000	portfolio-literals-anchored	
+7cb8a8208	349000200	portfolio	130056000000c400
+7cb8a8810	838a0000	portfolio-literals-comparisons	
+7cb8b0810	838a0000	portfolio-literals-comparisons	
+7cb9a2810	38b000000	portfolio-literals-anchored	
+7cbd20410	741400400	portfolio-literals-comparisons	
+7cd1a0810	38d000000	portfolio-literals-comparisons	
+7cd461908	18d040000	portfolio-literals-anchored	
+7cd849a04	288009000	portfolio-literals-anchored	
+7cd88a810	38d000000	portfolio-literals-anchored	
+7cd8a2810	38d000000	portfolio-literals-comparisons	
+7cd8a8810	38d000000	portfolio-literals-anchored	
+7cd9a0810	38d000000	portfolio-literals-anchored	
+7cd9a2810	38d000000	portfolio-literals-anchored	
+7ce420810	18e000000	sign	143c000054000000
+7ce420810	580400010	sign	143c000054000000
+7ce460810	8020800	portfolio-literals-comparisons	
+7ce460810	8a020000	portfolio-literals-comparisons	
+7ce460810	18e000000	portfolio	1428000054000000
+7ce460810	580400010	portfolio	1428000054000000
+7ce460810	7c8000000	portfolio-literals-comparisons	
+7ce462808	788000008	portfolio-literals-comparisons	
+7ce462810	8020800	portfolio-literals-anchored	
+7ce462810	8a022000	portfolio-literals-comparisons	
+7ce462810	7c8000000	portfolio-literals-anchored	
+7ce4a1420	540400400	portfolio-literals-comparisons	
+7ce908220	2ca008000	portfolio	100160000003000
+7ce920410	30e000000	portfolio-literals-anchored	
+7ce920410	700000410	portfolio-literals-anchored	
+7ce920420	34e000000	portfolio-literals-anchored	
+7cec52420	640410400	portfolio-literals-comparisons	
+7cf1a0810	38f000000	portfolio-literals-comparisons	
+7cf410820	c000820	sign-literals	260440000000000,264000000000000,460220000000000,462000000000000,620404000000000,624000000000000,640202000000000,642000000000000,660000000000000
+7cf410820	cf000000	sign-literals	6200000c000000,6400000a000000,224000000c00000,22400000c000000,26000000c000000,264000000000000,442000000a00000,44200000a000000,46000000a000000,462000000000000,602000000c00000,604000000a00000,620000000c00000,624000000000000,640000000a00000,642000000000000,660000000000000
+7cf410820	4c0410000	sign-literals	6200000c000000,6400000a000000,224000000c00000,22400000c000000,26000000c000000,264000000000000,442000000a00000,44200000a000000,46000000a000000,462000000000000,602000000c00000,604000000a00000,620000000c00000,624000000000000,640000000a00000,642000000000000,660000000000000
+7cf410820	7cc000000	sign-literals	260440000000000,264000000000000,460220000000000,462000000000000,620404000000000,624000000000000,640202000000000,642000000000000,660000000000000
+7cf420820	49020800	portfolio-literals	420080830000000,428000030000000,100820200c000000,102800000c000000,1408202000000000,1420080800000000,1428000000000000
+7cf510820	c000820	portfolio-literals-anchored	
+7cf510820	7cc000000	portfolio-literals-anchored	
+7cf810408	6c2010000	portfolio	4300a0000000000
+7cf8a2810	38f000000	portfolio-literals-anchored	
+7cf908410	741100400	portfolio	244300000000000
+7cf920410	3820000	sign-literals	2600c0000000000,360000000000000,4600a0000000000,560000000000000,62000c000000000,630000000000000,64000a000000000,650000000000000,660000000000000
+7cf920410	7c3000000	sign-literals	2600c0000000000,360000000000000,4600a0000000000,560000000000000,62000c000000000,630000000000000,64000a000000000,650000000000000,660000000000000
+7cf920420	43820000	portfolio-literals-comparisons	
+7cf920420	34f000000	portfolio-literals-anchored	
+7e1151c08	480051000	portfolio-literals-anchored	
+7e1470508	580440000	portfolio-literals-anchored	
+7e1470608	500440400	portfolio-literals-anchored	
+7e1470908	580440000	portfolio-literals-anchored	
+7e1470c08	580440000	portfolio-literals-anchored	
+7e14b0220	540480000	portfolio-literals-anchored	
+7e1892410	680012010	portfolio	116050002020000
+7e18a2210	4418a0000	portfolio-literals-comparisons	
+7e18b0210	2a10a0000	sign	160030000a000000
+7e2452808	580440000	portfolio-literals-anchored	
+7e2491220	540480000	portfolio-literals-anchored	
+7e24b0204	540480000	portfolio-literals-anchored	
+7e24b0210	540480000	portfolio-literals-anchored	
+7e24b0220	540480000	portfolio-literals-anchored	
+7e2843410	640001400	portfolio	1536030004040000
+7e2908420	322100020	sign	16000a0044000000
+7e2910404	700000404	portfolio	116110004040000
+7e2c03410	640001400	portfolio	153600000c040000
+7e3452808	580440000	portfolio-literals-anchored	
+7e34b0220	540480000	portfolio-literals-anchored	
+7e3508808	6c1008000	sign-literals	200080c50000000,2000c0050000000,20c000050000000,600000020003000,600000030000000,600000050000000
+7e3862408	263060000	portfolio-literals-comparisons	
+7e3892410	682012010	portfolio	116050002020000,240500008080000
+7e38b0210	2a30a0000	portfolio-literals-comparisons	
+7e3908420	322100020	portfolio-literals-comparisons	
+7e3c62110	1a3802000	portfolio-literals-comparisons	
+7e3d08410	700100410	sign	100000066000000
+7e4190420	4c0090000	portfolio	116000000300000
+7e51a0220	540180000	portfolio-literals-anchored	
+7e51a0810	3a5000000	portfolio-literals-anchored	
+7e51e2104	540140100	sign-literals	3102000400040,3106000000000,10102000400040,10106000000000,340200000800080,340204000000000,340208000000000,1000202000c00000,1000208000c00000,100c208000000000,1040200000800080,1040202000000000,1040204000000000,1040208000000000
+7e5498220	744000200	portfolio-literals-anchored	
+7e588a810	3a5000000	portfolio-literals-comparisons	
+7e58a8210	741000200	portfolio-literals-anchored	
+7e5990210	784080010	portfolio-literals	650000000000000,100044000a000000,140000000a000000
+7e5d10802	e5800000	portfolio-literals-comparisons	
+7e60e2808	5800c0000	portfolio-literals-anchored	
+7e6150810	4c0050000	portfolio-closure-ratecofactors	
+7e6450810	4c0450000	portfolio-literals-comparisons	
+7e6510420	544500400	portfolio	1160022000c0000,1008220000c00000
+7e6510820	e6000000	portfolio-literals-anchored	
+7e65a1404	782000004	portfolio-literals-comparisons	
+7e6908420	326100020	portfolio-literals	100000a040400000,10000a0044000000,104000a000000000,1200000044000000,140000a004400000,14000a0000000000
+7e6910404	704000404	portfolio	116110004040000
+7e6920410	326000000	portfolio-literals-anchored	
+7e6920420	366000000	portfolio-literals-anchored	
+7e6991804	784000004	portfolio-literals-anchored	
+7e6c52408	640050400	portfolio-literals-anchored	
+7e6ca0404	166800000	portfolio-literals-anchored	
+7e7190810	784000010	portfolio	140000000a000000
+7e71a0810	3a7000000	portfolio-literals-anchored	
+7e7510420	4c2410000	portfolio-literals-anchored	
+7e7510820	65000800	portfolio-closure-principal	
+7e7510820	e7000000	portfolio-literals-anchored	
+7e7510820	4c0410000	portfolio-literals-anchored	
+7e7520420	63020000	portfolio-literals-anchored	
+7e7590820	65000800	portfolio-closure-principal	
+7e78a0404	167800000	portfolio-literals-comparisons	
+7e7908410	741100400	portfolio-literals-comparisons	
+7e7908420	326100020	portfolio-literals-comparisons	
+7e7910410	704000410	portfolio	10000060600000
+7e7910420	744000400	portfolio-literals-anchored	
+7e7920420	63820000	portfolio	6600a0000c00000
+7e7c10820	65800800	portfolio-literals-comparisons	112004400000000,116000000000000
+7e7c20404	167800000	portfolio-literals-comparisons	
+7e7ca0404	167800000	portfolio-literals-anchored	
+7e9198220	748008200	portfolio-literals-comparisons	
+7e948a220	648008200	portfolio-literals-comparisons	
+7e94a8220	748000200	portfolio-literals-anchored	
+7e9883208	640001200	sign-literals	3120004000400,3160000000000,100120004000400,100160000000000,100022000c000000,100028000c000000,100c280000000000,1400220000000000,1400280000000000
+7e988a108	64000a000	portfolio-literals-anchored	
+7e988a110	64100a000	portfolio-literals-anchored	
+7e988a120	64000a000	portfolio-literals-anchored	
+7e988a210	641008200	portfolio-literals-comparisons	
+7e9898210	741000200	sign-literals	200300044000000,200300048000000,230000044000000,230000048000000,600300000000000,630000000000000,1200000044000000,1200000048000000
+7e98a2810	3a9000000	portfolio-literals-comparisons	
+7e99a2810	3a9000000	portfolio-literals-comparisons	
+7ea0e8408	78a000008	portfolio	1600500022000000
+7ea14a808	780008008	portfolio-literals-comparisons	
+7ea44a808	788000008	portfolio-literals-comparisons	
+7ea462808	788000008	portfolio-literals-comparisons	
+7ea462810	1aa000000	portfolio-literals-anchored	
+7ea508808	6c8008000	sign	600000030003000
+7ea849a04	680009000	portfolio-literals-anchored	
+7ea84a208	68000a008	portfolio	105160002000200
+7ea84a408	782000008	portfolio-literals-comparisons	
+7ea852408	782000008	portfolio-literals-comparisons	
+7ea852420	26a000000	portfolio-literals-anchored	
+7ea852420	640010400	portfolio-literals-anchored	
+7ea889804	680009000	portfolio-literals-anchored	
+7ea8a1204	160881000	portfolio-literals-comparisons	
+7ea908410	6c2008000	sign	60a000070000000
+7ea920410	32a000000	portfolio-literals	260000044000000,620000040400000,660000000000000
+7ea920410	700000410	portfolio-literals	260000044000000,620000040400000,660000000000000
+7ea920420	62820000	portfolio-literals-anchored	
+7eb462410	582400010	portfolio-literals-anchored	
+7eb508808	6c9008000	sign-literals	200080c50000000,2000c0050000000,20c000050000000,600000020003000,600000030000000,600000050000000
+7eb508820	69100800	portfolio-literals-comparisons	1422000000000000
+7eb908410	6c3008000	portfolio-literals-anchored	
+7eb908410	741100400	portfolio-literals-comparisons	244300000000000,1244000000000000
+7eb920410	32b000000	portfolio-closure	260000044000000,460000022000000,620000040400000,640000020200000,660000000000000
+7eb920410	700000410	portfolio-literals	260000044000000,460000022000000,620000040400000,640000020200000,660000000000000
+7eb920420	63820000	portfolio-literals-anchored	
+7ec0e0410	7c8000000	portfolio-literals-anchored	
+7ec190220	74c000200	sign	160022000c000000
+7ec410808	688010008	portfolio	116040400500000
+7ec420810	1ac000000	portfolio	1428000054000000
+7ec462808	788000008	portfolio-literals-anchored	
+7ec462810	28020800	portfolio-literals-anchored	320404000000000
+7ec462810	1ac000000	portfolio-literals-comparisons	
+7ec462810	580400010	portfolio-literals-comparisons	
+7ec4a0420	68020000	portfolio-literals-anchored	
+7ec4a0420	16c000000	portfolio	1248000032000000
+7ec888204	700000204	portfolio	111160004000400
+7ec891210	744000200	portfolio-literals-anchored	
+7ed190220	74c000200	portfolio-literals-comparisons	
+7ed1a0810	3ad000000	portfolio-literals-anchored	
+7ed492420	7cc000000	portfolio-literals-anchored	
+7ed588220	74c100200	portfolio-closure	120000000c000000
+7ed8a2810	3ad000000	portfolio-literals-comparisons	
+7ee150810	7cc000000	portfolio-literals-anchored	
+7ee410810	584400010	portfolio	1428008850000000
+7ee410820	ee000000	portfolio-literals	26000000c000000,46000000a000000,620000000c00000,640000000a00000,660000000000000
+7ee410820	5c4400000	portfolio-literals	16000003000000,114002200000000,116000000000000
+7ee420810	aa020000	portfolio	116101000000000
+7ee420810	1ae000000	portfolio	1428000054000000
+7ee420810	580400010	portfolio	1428000054000000
+7ee420820	aa020020	portfolio	1248080850000000
+7ee450810	584400010	portfolio	1428008850000000
+7ee450810	7cc000000	portfolio-literals-anchored	
+7ee460810	1ae000000	portfolio	1428000054000000
+7ee460810	580400010	portfolio	1428000054000000
+7ee510420	4c2410000	portfolio-literals-anchored	
+7ee510820	6c000800	portfolio-literals-anchored	
+7ee810220	2ae000020	portfolio	400008840400000
+7ee852408	786000008	portfolio-literals-anchored	
+7ef1a0810	3af000000	portfolio-literals-anchored	
+7ef410820	2c000820	portfolio-closure	260440000000000,460220000000000,620404000000000,640202000000000,660000000000000
+7ef410820	6d000800	portfolio-literals-anchored	
+7ef410820	ef000000	portfolio-closure	26000000c000000,46000000a000000,620000000c00000,640000000a00000,660000000000000
+7ef420808	ab020000	portfolio-literals	650000000000000,100440400a000000,104400000a000000,120c000000000000
+7ef420820	69020800	portfolio-literals	420080830000000,428000030000000,100820200c000000,102800000c000000,1408202000000000,1420080800000000,1428000000000000
+7ef508820	6d100800	portfolio-literals-comparisons	1422000000000000
+7ef810808	26d000800	portfolio	200008820200000

@@ -1,0 +1,22 @@
+{
+  "unresolved": 27,
+  "resolved_original": 653,
+  "unresolved_labelled": 19440,
+  "minimal": 11,
+  "minimal_deletions": 196597,
+  "open_by_arcs": {
+    "13": 4,
+    "14": 14,
+    "15": 7,
+    "16": 2
+  },
+  "minimal_by_arcs": {
+    "13": 4,
+    "14": 6,
+    "16": 1
+  },
+  "maximal_hosts": 6,
+  "exclusive_hosts": 5,
+  "positive_exceptions": 6,
+  "extensions": 46
+}

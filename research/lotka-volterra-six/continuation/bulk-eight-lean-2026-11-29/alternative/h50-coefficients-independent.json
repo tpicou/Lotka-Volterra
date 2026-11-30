@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Independent reconstruction of H50 denominator-cleared coefficient recipes.",
+  "certificates": {
+    "high": {
+      "terms": 52610,
+      "sha256": "b205314ca084146d9706d637ad4480b921394a27b17226cc8860f46fcfca04bc",
+      "all_weak_parameters_zero_terms": 4634,
+      "denominator_recipe": {
+        "d_degree": 2,
+        "b_degree": 2,
+        "kp_degree": 4,
+        "K_degree": 4
+      }
+    },
+    "low_K_ge_one": {
+      "terms": 86127,
+      "sha256": "123cf8cfbb5ac4e87195eda85e6f123d7f4614eec16ee44ce7a72eb636cd8272",
+      "all_weak_parameters_zero_terms": 5504,
+      "denominator_recipe": {
+        "budget_degree": 3,
+        "b_degree": 2,
+        "kp_degree": 4,
+        "K_degree": 4
+      }
+    },
+    "low_K_lt_one": {
+      "terms": 116840,
+      "sha256": "c80be08a5b62c9021dacb07ea49c53b0969b6e4118ec98e99bbb49fa6317f678",
+      "all_weak_parameters_zero_terms": 30610,
+      "denominator_recipe": {
+        "budget_degree": 2,
+        "b_degree": 2,
+        "g_degree": 2,
+        "kp_degree": 4,
+        "ell_degree": 3,
+        "joint_K_ell_degree": 4
+      }
+    }
+  },
+  "positive_coefficients": 255577,
+  "script_sha256": "6302775a268c3066ded7e600d645f6d0983b4797a8b0fae9f9d3be423a79995f",
+  "primary_source_sha256": "aaf03d1d9321c6e94e43f385296a14c411b4b4875aa6d31e628ee023250e1732",
+  "seconds": 10.187,
+  "limitation": "Parameter-domain coverage and the implication to H50 require the accompanying mathematical review."
+}

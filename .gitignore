@@ -1,0 +1,6 @@
+.lake/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+/verification/kernel-replay.json

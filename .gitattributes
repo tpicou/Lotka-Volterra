@@ -1,0 +1,7 @@
+# The certificates authenticate exact bytes, including original line endings.
+research/** -text
+Maths/**/*.lean -text
+scripts/** -text
+lean-toolchain -text
+lake-manifest.json -text
+*.pdf binary

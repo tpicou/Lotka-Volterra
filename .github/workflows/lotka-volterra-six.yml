@@ -1,0 +1,234 @@
+name: Six-species classification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificates:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: research/lotka-volterra-six
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check every anchored arithmetic certificate
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          $scanner = Join-Path $env:RUNNER_TEMP 'lv-anchor-scan.exe'
+          & $csc /nologo /optimize+ "/out:$scanner" AnchorScan.cs AnchorArithmetic.cs AnchoredItineraries.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_anchors.py --scanner $scanner
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($table in 'anchor-arithmetic.tsv.gz','anchor-multitree.tsv.gz','anchor-bases.tsv.gz') {
+            & $scanner verify $table 4
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Reproduce the cyclic support lists and their growth certificates
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          $scopes = Join-Path $env:RUNNER_TEMP 'lv-six-scopes.exe'
+          & $csc /nologo /optimize+ /main:AnchorScopes /r:System.Numerics.dll "/out:$scopes" AnchorScopes.cs AnchorArithmetic.cs AnchoredItineraries.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_scoped_portfolios.py --scope-command $scopes --workers 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_return_radicals.py --scope-command $scopes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_grouped_discriminants.py --scope-command $scopes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_endpoint_growth.py --scope-command $scopes --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_covariance_growth.py --scope-command $scopes --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_comparison_growth.py --scope-command $scopes --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_pair_cycles.py --workers 2 $scopes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_resource_rank.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_coordinate_deficits.py
+      - name: Replay the ten-interaction cyclic cases
+        run: |
+          $solverDir = Join-Path $env:RUNNER_TEMP 'lv-six-solvers'
+          python -m pip install --target $solverDir cvc5==1.4.2 z3-solver==5.4.1.0 sympy==1.14.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:PYTHONPATH = $solverDir
+          $z3 = Get-ChildItem -LiteralPath $solverDir -Recurse -File -Filter z3.exe | Select-Object -First 1
+          if (-not $z3) { throw 'The pinned Z3 wheel did not supply its executable.' }
+          python check_invasion.py --z3 $z3.FullName --cvc5 --table invasion-wedge-families.tsv --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python portfolio_minors.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_portfolio_paths.py --z3 $z3.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $scopes = Join-Path $env:RUNNER_TEMP 'lv-six-scopes.exe'
+          python check_row_duals.py --scanner $scopes --z3 $z3.FullName --workers 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_proper_cycle_orders.py --whole --scope-command $scopes --z3 $z3.FullName --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_filtered_comparison.py --scope-command $scopes --z3 $z3.FullName --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_filtered_condensed.py --scope-command $scopes --z3 $z3.FullName --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_condensed_growth.py --scope-command $scopes --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_ordered_mixtures.py --scope-command $scopes --z3 $z3.FullName --workers 2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_weighted_returns.py --scope-command $scopes --z3 $z3.FullName --workers 2
+  return-certificates:
+    name: Return certificates / ${{ matrix.verifier }}
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        verifier: [check_ordered_log_receipts.py, check_size_biased.py, check_size_biased_endpoints.py, check_optimal_mixtures.py, check_optimal_size_biased.py, check_optimal_size_cuts.py, check_priced_moments.py]
+    defaults:
+      run:
+        working-directory: research/lotka-volterra-six
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reconstruct and check the signed graph certificates
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          $scopes = Join-Path $env:RUNNER_TEMP 'lv-return-scopes.exe'
+          & $csc /nologo /optimize+ /main:AnchorScopes /r:System.Numerics.dll "/out:$scopes" AnchorScopes.cs AnchorArithmetic.cs AnchoredItineraries.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $solverDir = Join-Path $env:RUNNER_TEMP 'lv-return-solvers'
+          python -m pip install --target $solverDir cvc5==1.4.2 z3-solver==5.4.1.0 sympy==1.14.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:PYTHONPATH = $solverDir
+          $z3 = Get-ChildItem -LiteralPath $solverDir -Recurse -File -Filter z3.exe | Select-Object -First 1
+          if (-not $z3) { throw 'The pinned Z3 executable is missing.' }
+          python ${{ matrix.verifier }} --z3 $z3.FullName --workers 2 --scope-command $scopes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ('${{ matrix.verifier }}' -eq 'check_priced_moments.py') {
+            python check_priced_refinements.py --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_forced_communities.py --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_eleven_mixtures.py --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_eleven_mixtures.py --package extended --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_eleven_mixtures.py --package twelve --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_eleven_mixtures.py --package nested --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_eleven_mixtures.py --package cube --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_eleven_mixtures.py --package minimal --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -O check_eleven_mixtures.py --package b01 --z3 $z3.FullName --seconds 120 --scope-command $scopes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+  census:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: research/lotka-volterra-six
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check individual decisions and the four-species exhaustion
+        run: |
+          python check_optimal_family.py --dimensions 3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_rule.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python four_core.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python flower.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python witness_faces.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python triangle_minors.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python fast_obstructions.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_saddle_appendix.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_clone.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_terminal.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_ratio_wedges.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_invasion.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python invasion_signs.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python census_relay_limit.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python census_check.py
+      - name: Recompute every cell of the signed census
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          $exe = Join-Path $env:RUNNER_TEMP 'lv-six-census.exe'
+          & $csc /nologo /optimize+ "/out:$exe" census.cs Sequential.cs AnchoredItineraries.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $edges = Join-Path $env:RUNNER_TEMP 'lv-six-edges.tsv'
+          $strong = Join-Path $env:RUNNER_TEMP 'lv-six-strong.tsv'
+          $actual = & $exe --edges $edges --strong $strong
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Compare-Object (Get-Content census.tsv) $actual -SyncWindow 0) {
+            throw 'Recomputed census differs from the archived table.'
+          }
+          if (Compare-Object (Get-Content census-edges.tsv) (Get-Content $edges) -SyncWindow 0) {
+            throw 'Recomputed counts by number of interactions differ.'
+          }
+          python check_star_coefficients.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_branched_cycle.py --strong $strong
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_closed_families.py --strong $strong
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python unresolved.py $strong
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python frontier_cover.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python frontier_cover.py --minimal --strong $strong
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_reciprocal_rule.py --strong $strong
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python extension_boundary.py --strong $strong
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_global_saturation.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_affine_lifts.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $frontier = Join-Path $env:RUNNER_TEMP 'lv-six-frontier.exe'
+          & $csc /nologo /optimize+ "/out:$frontier" frontier.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($n in 5, 6) {
+            $templates = & $frontier $strong $n
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            if (Compare-Object (Get-Content "maximal-$n.txt") $templates -SyncWindow 0) {
+              throw "Maximal templates differ in dimension $n."
+            }
+          }
+          $relayHosts = Join-Path $env:RUNNER_TEMP 'lv-relay-maximal.tsv'
+          & $frontier $strong 6 --relay-baseline | Set-Content -Encoding ascii $relayHosts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python check_limiting_relays.py --maximal $relayHosts
+      - name: Independently count admissible matrices and orbits
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          $exe = Join-Path $env:RUNNER_TEMP 'lv-six-cycles.exe'
+          & $csc /nologo /optimize+ "/out:$exe" census_cycle_check.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $output = & $exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $output
+          if ($output[-1] -ne ("6", "52118536787", "72871871" -join [char]9)) {
+            throw 'Independent six-species counts disagree.'
+          }

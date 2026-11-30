@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "baseline_checkpoint_sha256": "7fe6d9b5bb31b542685d9f59dbaca224697c7cbd580b6168f74673f04cb968b2",
+  "reproduced_baseline_sha256": {
+    "strong.tsv": "33310ed99e7d81d5d905ddacd10a846f78f5f8d8dc0c45b7f6ed2ea1a455848f",
+    "census.tsv": "a64e20f1a9370d89aef69dbcd5ecbe6ef083e2a8e7a20603493ea79f968b7800",
+    "census-edges.tsv": "4b29246aa6a2dfbcdc654079c524f796d2c60af98425dc06e77ff1c48f0e4440"
+  },
+  "central_replay_sha256": "629146caf94187e700e406d6f0ef2fd1092a34364f60af9319bb29a18eb44dea",
+  "changed_strong_rows": [
+    "2ecc22148:2c8002000",
+    "3c9528c10:380408010",
+    "4ec158a08:48c008008",
+    "5ec158a08:58c008008",
+    "5ed198220:54c008200",
+    "6a5509a20:25100800",
+    "6ac158a08:68c008008",
+    "723d12160:23802000",
+    "7631a8210:321008200",
+    "789528c10:780408010",
+    "7ac158a08:78c008008"
+  ],
+  "labelled_patterns": 7920,
+  "two_mode_classifier_checks": 15840,
+  "changed_by_arcs": {
+    "13": 7,
+    "14": 4
+  },
+  "checkpoint": {
+    "unresolved": 94,
+    "resolved_original": 586,
+    "unresolved_labelled": 67680,
+    "minimal": 40,
+    "minimal_deletions": 384984,
+    "open_by_arcs": {
+      "13": 39,
+      "14": 37,
+      "15": 15,
+      "16": 3
+    },
+    "minimal_by_arcs": {
+      "13": 39,
+      "16": 1
+    },
+    "maximal_hosts": 12,
+    "exclusive_hosts": 11,
+    "positive_exceptions": 10,
+    "extensions": 255
+  },
+  "checks": [
+    "Relay encodings, negative controls, matching examples, relabellings, the seven-arc example, 586 frontier certificates and all 20,303 proper edge subsets of 49 obstructions passed.",
+    "Direct ternary enumeration, n=1..4, agrees in every cell.\nLabelled SCC assembly, n=1..6, agrees in every cell.\nUnrestricted n=6: 205891132094649 labelled, 286181094816 unlabelled.\nCycle-admissible n=6: 52118536787 labelled, 72871871 unlabelled.",
+    "40 of 94 unresolved classes are minimal under signed arc deletion.\nVerified positive certificates for every component of all 384,984 proper edge subsets.",
+    "94 unresolved classes occur in 12 of 624 maximal hosts. 11 of those hosts have an exclusive witness."
+  ],
+  "strong_sha256": "c29dc9578b03a1786d0d9e440d341b6c7e018cdd99041c693e4bf9d6b2ed8ffa",
+  "output_sha256": {
+    "census.tsv": "65918ea396c14c0536c594060b8706f4df38040f08a4efb658a7e655bee300f4",
+    "census-edges.tsv": "682a6c6940f8bfdbaf2f1ff7b221b4cb5951df03a2fce2326ab7ed8229bdf8da",
+    "unresolved-6.tsv": "5aef06e245fb5441a7c33c2073424cd48ee08c8b25ab7a6ced144c607398c1da",
+    "minimal-unresolved-6.tsv": "0f1f21cb72a6765e73416d6dfdb60f479dc326b3d4a7bcda81ecad84dc80d534",
+    "frontier-cover.tsv": "1512065655d32fb869a15b0dea5eaa53626748f6e89d9deefc76492a972ff226",
+    "positive-superpattern-exceptions.tsv": "d63257d78180309b6e63a0161242105f17bbccc59b6392b5b4f7d37217876bfe"
+  }
+}

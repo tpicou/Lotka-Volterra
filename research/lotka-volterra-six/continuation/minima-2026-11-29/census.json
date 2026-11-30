@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "baseline_commit": "07800473a44d231c9740fb489b6208da2ccba4da",
+  "baseline_census_sha256": "0ad9f29478a85ff44707fb20c1f0d0dbd7983a0d76ba7df74fad0701acf35dea",
+  "reconstructed_baseline_strong_sha256": "c29dc9578b03a1786d0d9e440d341b6c7e018cdd99041c693e4bf9d6b2ed8ffa",
+  "changed_strong_rows": [
+    "1ceca8420:a028020",
+    "1ec50aa20:c800a000",
+    "2cd930a10:5900800",
+    "346c18c28:240018400",
+    "366c18c20:240018400",
+    "3a9c21a04:308001a00",
+    "3ac870908:304040900",
+    "3e68b0220:384080020",
+    "54c4b0628:548010200",
+    "569198a20:440018200",
+    "56aca2120:500402020",
+    "56ad22120:500402020",
+    "5a190a618:580100010",
+    "6a5851c08:600050c00",
+    "6a5858c08:600050c00",
+    "6a5870c08:600050c00",
+    "6e1918a10:641008a00",
+    "6e4851c08:640050c00",
+    "6e6892220:680090020",
+    "6e6898220:680090020",
+    "6e68b0220:680090020",
+    "709c22518:600422010",
+    "723c62110:500c02010",
+    "7a38a1210:6800a0010",
+    "7a38b0210:6800b0010"
+  ],
+  "labelled_patterns": 18000,
+  "two_mode_classifier_checks": 36000,
+  "changed_by_arcs": {
+    "13": 25
+  },
+  "checkpoint": {
+    "unresolved": 69,
+    "resolved_original": 611,
+    "unresolved_labelled": 49680,
+    "minimal": 34,
+    "minimal_deletions": 491486,
+    "open_by_arcs": {
+      "13": 14,
+      "14": 37,
+      "15": 15,
+      "16": 3
+    },
+    "minimal_by_arcs": {
+      "13": 14,
+      "14": 19,
+      "16": 1
+    },
+    "maximal_hosts": 12,
+    "exclusive_hosts": 11,
+    "positive_exceptions": 6,
+    "extensions": 176
+  },
+  "checks": [
+    "Relay encodings, negative controls, matching examples, relabellings, the seven-arc example, 611 frontier certificates and all 20,303 proper edge subsets of 49 obstructions passed.",
+    "Direct ternary enumeration, n=1..4, agrees in every cell.\nLabelled SCC assembly, n=1..6, agrees in every cell.\nUnrestricted n=6: 205891132094649 labelled, 286181094816 unlabelled.\nCycle-admissible n=6: 52118536787 labelled, 72871871 unlabelled.",
+    "34 of 69 unresolved classes are minimal under signed arc deletion.\nVerified positive certificates for every component of all 491,486 proper edge subsets.",
+    "69 unresolved classes occur in 12 of 624 maximal hosts. 11 of those hosts have an exclusive witness."
+  ],
+  "strong_sha256": "67762026d3b38c3d7b5a89d75454c82a73ee23767af4c9320abe65f1094cce17",
+  "output_sha256": {
+    "census.tsv": "04f833fa7f29b70d7a2b785a524ca47276e3a035d82f29618b0a484e8ddee3f5",
+    "census-edges.tsv": "937b43fa43747a12709c1aa12395e42243d1ccc4c919cfbc453d02c85adb6bd0",
+    "unresolved-6.tsv": "1cae2fd059179b1c628b5b9e073249810b2b3f7a86793e1d48b6d418d2be77bb",
+    "minimal-unresolved-6.tsv": "b062d40a71b703f86b6c6f8f596dd0539966595664042b072c5b1d9b9e7b61b5",
+    "frontier-cover.tsv": "5616fa88ad9aaee6a503a00b1cb78749be450921c8f9caed43f0d41daf36ea11",
+    "positive-superpattern-exceptions.tsv": "ca14e4bca5d8f35c077293e7078ba9bd93d80a7b4278585e2d901dbe93e2485f"
+  },
+  "central_replay_sha256": "924aa0a949b2299c10d2074953f76d1946a30a92d871410b997cdcf1c73ecf15"
+}

@@ -1,0 +1,12 @@
+import Maths.LotkaVolterraSix.ProfileAUVWCheckedCNF
+
+namespace Maths.LotkaVolterraSix.ProfileAUVWFinite
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+uvw_refutation w_facet (.w) (.facet)
+  (include_str "../../../research/lotka-volterra-six/continuation/profile-a-uvw-localization-2026-11-29/certificates/w-facet.cnf")
+  (include_str "../../../research/lotka-volterra-six/continuation/profile-a-uvw-localization-2026-11-29/certificates/w-facet.lrat")
+  (include_str "../../../research/lotka-volterra-six/continuation/profile-a-uvw-localization-2026-11-29/certificates/w-facet.rules")
+
+end Maths.LotkaVolterraSix.ProfileAUVWFinite

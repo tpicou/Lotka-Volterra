@@ -1,0 +1,521 @@
+{
+  "status": "PASS",
+  "scope": "Fresh native scanner and per-key roots, with no transferred coverage theorem.",
+  "cases": [
+    {
+      "key": "1e9530a20:140500800",
+      "status": "SCANNED",
+      "command": [
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.exe",
+        "portfolio-closure",
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/fresh/1e9530a20-140500800.keys.tsv",
+        "1",
+        "5000000"
+      ],
+      "exit_code": 0,
+      "seconds": 0.203,
+      "stdout_sha256": "fe318ebfb49b81ba0485dc294030bb8e8ff6726ad55c769b07108e6e9f771962",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_roots": 4,
+      "roots": 4,
+      "excluded": [],
+      "context_sha256": "a3ef9c018ed5d5b26e3b78616b5c15e1703534140a46c67a3902116a4f43cb65",
+      "components": [
+        [
+          7,
+          23,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          7,
+          23,
+          27,
+          45,
+          57
+        ],
+        [
+          15,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          15,
+          27,
+          45,
+          57
+        ]
+      ]
+    },
+    {
+      "key": "4e5509a20:440500800",
+      "status": "SCANNED",
+      "command": [
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.exe",
+        "portfolio-closure",
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/fresh/4e5509a20-440500800.keys.tsv",
+        "1",
+        "5000000"
+      ],
+      "exit_code": 0,
+      "seconds": 0.156,
+      "stdout_sha256": "61e913c2db01110a167c4c46f6e2303755cb2eb37cbac07e76ee65b0dbd8d9a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_roots": 4,
+      "roots": 4,
+      "excluded": [],
+      "context_sha256": "560f4a4e07cdf299a610632a032e6eec303dc905a5832af0bb6b908a9b007b65",
+      "components": [
+        [
+          7,
+          23,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          7,
+          23,
+          27,
+          45,
+          57
+        ],
+        [
+          15,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          15,
+          27,
+          45,
+          57
+        ]
+      ]
+    },
+    {
+      "key": "2e5c58920:240018800",
+      "status": "SCANNED",
+      "command": [
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.exe",
+        "portfolio-closure",
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/fresh/2e5c58920-240018800.keys.tsv",
+        "1",
+        "5000000"
+      ],
+      "exit_code": 0,
+      "seconds": 0.203,
+      "stdout_sha256": "8c0fb6d62b555d2aae02c3bed01b72da969628e07104abf2193d009e9f3486a3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_roots": 4,
+      "roots": 4,
+      "excluded": [],
+      "context_sha256": "3532d09c5a27024e253909eb97e610f6fd599589ca39aba1b291d4c071558749",
+      "components": [
+        [
+          7,
+          23,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          7,
+          23,
+          27,
+          45,
+          57
+        ],
+        [
+          15,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          15,
+          27,
+          45,
+          57
+        ]
+      ]
+    },
+    {
+      "key": "66a903320:268000300",
+      "status": "SCANNED",
+      "command": [
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.exe",
+        "portfolio-closure",
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/fresh/66a903320-268000300.keys.tsv",
+        "1",
+        "5000000"
+      ],
+      "exit_code": 0,
+      "seconds": 0.157,
+      "stdout_sha256": "51f283559f3c88ab3dec2296b77b26f734002d36062540ba1c137ff667126e56",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_roots": 8,
+      "roots": 8,
+      "excluded": [],
+      "context_sha256": "974bcb08c322924966f64e0c8e6569fb9f6a8e96e375ec165a395ebb613f96bf",
+      "components": [
+        [
+          7,
+          23,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          7,
+          23,
+          27,
+          45,
+          57
+        ],
+        [
+          15,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          15,
+          27,
+          45,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          44,
+          46,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          45,
+          57
+        ],
+        [
+          39,
+          44,
+          46,
+          53
+        ],
+        [
+          39,
+          45,
+          53
+        ]
+      ]
+    },
+    {
+      "key": "3639b0520:140900500",
+      "status": "SCANNED",
+      "command": [
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.exe",
+        "portfolio-closure",
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/fresh/3639b0520-140900500.keys.tsv",
+        "1",
+        "5000000"
+      ],
+      "exit_code": 0,
+      "seconds": 0.203,
+      "stdout_sha256": "09b05602b49bb27f0811470c069841b8cc99b97a8a3508a381bb72139efbe78f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_roots": 8,
+      "roots": 8,
+      "excluded": [],
+      "context_sha256": "e1cbc47d1e7c3b49085f5a8dc41eded3466ee37fed8de5995096ddb0bffcd4b8",
+      "components": [
+        [
+          7,
+          23,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          7,
+          23,
+          27,
+          45,
+          57
+        ],
+        [
+          15,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          15,
+          27,
+          45,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          44,
+          46,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          45,
+          57
+        ],
+        [
+          39,
+          44,
+          46,
+          53
+        ],
+        [
+          39,
+          45,
+          53
+        ]
+      ]
+    },
+    {
+      "key": "663d12160:440c12000",
+      "status": "SCANNED",
+      "command": [
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.exe",
+        "portfolio-closure",
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/fresh/663d12160-440c12000.keys.tsv",
+        "1",
+        "5000000"
+      ],
+      "exit_code": 0,
+      "seconds": 0.281,
+      "stdout_sha256": "9bc20476349f45a877da33d20ca6657ca237ecf03e3a82fae77eefb41c17aa44",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_roots": 14,
+      "roots": 14,
+      "excluded": [],
+      "context_sha256": "f0b7ed20c844b24e38993a914eff24237dfa69a761a7133a50282a1869b26687",
+      "components": [
+        [
+          7,
+          23,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          7,
+          23,
+          27,
+          45,
+          57
+        ],
+        [
+          15,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          15,
+          27,
+          45,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          44,
+          46,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          45,
+          57
+        ],
+        [
+          35,
+          44,
+          46,
+          49,
+          53,
+          57
+        ],
+        [
+          35,
+          45,
+          49,
+          53,
+          57
+        ],
+        [
+          39,
+          44,
+          46,
+          53
+        ],
+        [
+          39,
+          45,
+          53
+        ]
+      ]
+    },
+    {
+      "key": "5698f2620:440030600",
+      "status": "SCANNED",
+      "command": [
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.exe",
+        "portfolio-closure",
+        "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/fresh/5698f2620-440030600.keys.tsv",
+        "1",
+        "5000000"
+      ],
+      "exit_code": 0,
+      "seconds": 0.344,
+      "stdout_sha256": "27ffc6c9db6fb860f836a1e84ce82d898ecbf1b6895209ec17edaaf2141d655d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_roots": 15,
+      "roots": 15,
+      "excluded": [],
+      "context_sha256": "f3e7e4902a2b4a043d6cc09f2bd3186d247afae7922aa4b1c78e27ee458b9521",
+      "components": [
+        [
+          7,
+          23,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          7,
+          23,
+          27,
+          45,
+          57
+        ],
+        [
+          15,
+          27,
+          44,
+          46,
+          57
+        ],
+        [
+          15,
+          27,
+          45,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          44,
+          46,
+          57
+        ],
+        [
+          23,
+          27,
+          39,
+          45,
+          57
+        ],
+        [
+          35,
+          44,
+          46,
+          49,
+          53,
+          57
+        ],
+        [
+          35,
+          44,
+          46,
+          51,
+          57
+        ],
+        [
+          35,
+          45,
+          49,
+          53,
+          57
+        ],
+        [
+          39,
+          44,
+          46,
+          53
+        ],
+        [
+          39,
+          45,
+          53
+        ]
+      ]
+    }
+  ],
+  "scanner": {
+    "command": [
+      "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+      "/nologo",
+      "/optimize+",
+      "/target:exe",
+      "/out:research\\lotka-volterra-six\\continuation\\profile-a-family-2026-11-28\\coverage\\scanner\\AnchorScopes.exe",
+      "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.cs",
+      "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorArithmetic.cs",
+      "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchoredItineraries.cs"
+    ],
+    "exit_code": 0,
+    "compiler_sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "source_sha256": {
+      "research/lotka-volterra-six/AnchorScopes.cs": "d69257e79467d0e2563e3d75ee916f2bfd0a245f1d59dee859434ea4bbbe54b9",
+      "research/lotka-volterra-six/AnchorArithmetic.cs": "14cd2c6656339942258ca91c9a4a7deb6b7f24cb908ed37a27715d87f42d362a",
+      "research/lotka-volterra-six/AnchoredItineraries.cs": "224a18b084985786bc7e4047aa1fa4ec09ee6e93c9c5a3490511757bb0bfd68b"
+    },
+    "copied_sources_sha256": {
+      "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorScopes.cs": "d69257e79467d0e2563e3d75ee916f2bfd0a245f1d59dee859434ea4bbbe54b9",
+      "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchorArithmetic.cs": "14cd2c6656339942258ca91c9a4a7deb6b7f24cb908ed37a27715d87f42d362a",
+      "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/scanner/AnchoredItineraries.cs": "224a18b084985786bc7e4047aa1fa4ec09ee6e93c9c5a3490511757bb0bfd68b"
+    },
+    "executable_sha256": "510c5c8b88c2c00c804e7bededc28e795c97c5c3240c22532a90cb417737b261",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_sha256": {
+    "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/prepare.py": "292b942805feff273887fbdc32e061bf62e95b8a32358295c8bafd98c7ca3246",
+    "research/lotka-volterra-six/continuation/profile-a-family-2026-11-28/coverage/bindings.py": "88aee478a346bea5125e862571b54eadb51ee1cb14568f5d7f33aba1c07fc291"
+  },
+  "baseline_sha256": "c94331a3d7867eece86c085fa1a21eef1d9b198fb3d474a756af81fb4357998f"
+}

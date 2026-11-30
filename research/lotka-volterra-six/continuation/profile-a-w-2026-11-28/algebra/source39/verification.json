@@ -1,0 +1,434 @@
+{
+  "status": "PASS",
+  "scope": "Completed local saturation exclusion for both sources23/39 and nonempty terminal subset44/45/46, with fixed27/57; no class verdict.",
+  "displayed_families": [
+    [
+      23,
+      27,
+      39,
+      44,
+      57
+    ],
+    [
+      23,
+      27,
+      39,
+      45,
+      57
+    ],
+    [
+      23,
+      27,
+      39,
+      44,
+      45,
+      57
+    ],
+    [
+      23,
+      27,
+      39,
+      46,
+      57
+    ],
+    [
+      23,
+      27,
+      39,
+      44,
+      46,
+      57
+    ],
+    [
+      23,
+      27,
+      39,
+      45,
+      46,
+      57
+    ],
+    [
+      23,
+      27,
+      39,
+      44,
+      45,
+      46,
+      57
+    ]
+  ],
+  "exact_identities": 152,
+  "identity_labels": [
+    "determinant/23",
+    "inverse_vs_Cramer/23/0",
+    "inverse_vs_Cramer/23/1",
+    "inverse_vs_Cramer/23/2",
+    "inverse_vs_Cramer/23/4",
+    "resident/23/0",
+    "resident/23/1",
+    "resident/23/2",
+    "resident/23/4",
+    "determinant/39",
+    "inverse_vs_Cramer/39/0",
+    "inverse_vs_Cramer/39/1",
+    "inverse_vs_Cramer/39/2",
+    "inverse_vs_Cramer/39/5",
+    "resident/39/0",
+    "resident/39/1",
+    "resident/39/2",
+    "resident/39/5",
+    "determinant/27",
+    "inverse_vs_Cramer/27/0",
+    "inverse_vs_Cramer/27/1",
+    "inverse_vs_Cramer/27/3",
+    "inverse_vs_Cramer/27/4",
+    "resident/27/0",
+    "resident/27/1",
+    "resident/27/3",
+    "resident/27/4",
+    "determinant/44",
+    "inverse_vs_Cramer/44/2",
+    "inverse_vs_Cramer/44/3",
+    "inverse_vs_Cramer/44/5",
+    "resident/44/2",
+    "resident/44/3",
+    "resident/44/5",
+    "determinant/45",
+    "inverse_vs_Cramer/45/0",
+    "inverse_vs_Cramer/45/2",
+    "inverse_vs_Cramer/45/3",
+    "inverse_vs_Cramer/45/5",
+    "resident/45/0",
+    "resident/45/2",
+    "resident/45/3",
+    "resident/45/5",
+    "determinant/46",
+    "inverse_vs_Cramer/46/1",
+    "inverse_vs_Cramer/46/2",
+    "inverse_vs_Cramer/46/3",
+    "inverse_vs_Cramer/46/5",
+    "resident/46/1",
+    "resident/46/2",
+    "resident/46/3",
+    "resident/46/5",
+    "determinant/57",
+    "inverse_vs_Cramer/57/0",
+    "inverse_vs_Cramer/57/3",
+    "inverse_vs_Cramer/57/4",
+    "inverse_vs_Cramer/57/5",
+    "resident/57/0",
+    "resident/57/3",
+    "resident/57/4",
+    "resident/57/5",
+    "B/population0",
+    "B/population4",
+    "B/population3",
+    "B/positive_gain5",
+    "D/positive_gain2_numerator",
+    "selected_A23/physical_q2",
+    "source/23/absent3",
+    "source/23/population2_with_species5",
+    "source/23/population4_upper_bound",
+    "source/23/first_strict_gap",
+    "cross/23/44/row2",
+    "cross/23/44/positive_X",
+    "cross/23/44/positive_Z",
+    "cross/23/44/combined_rows23",
+    "cross/23/44/loss5_retains_w_and_source5",
+    "cross/23/44/intermediate_remainder",
+    "cross/23/44/terminal_population3",
+    "cross/23/44/positive_convex_remainder",
+    "cross/23/44/growth1",
+    "cross/23/44/strict_gap",
+    "cross/23/45/row2",
+    "cross/23/45/positive_X",
+    "cross/23/45/positive_Z",
+    "cross/23/45/combined_rows23",
+    "cross/23/45/loss5_retains_w_and_source5",
+    "cross/23/45/intermediate_remainder",
+    "cross/23/45/terminal_population3",
+    "cross/23/45/positive_convex_remainder",
+    "cross/23/45/growth1",
+    "cross/23/45/strict_gap",
+    "cross/23/46/row2",
+    "cross/23/46/positive_X",
+    "cross/23/46/positive_Z",
+    "cross/23/46/combined_rows23",
+    "cross/23/46/loss5_retains_w_and_source5",
+    "cross/23/46/intermediate_remainder",
+    "cross/23/46/terminal_population3",
+    "cross/23/46/positive_convex_remainder",
+    "cross/23/46/growth1",
+    "cross/23/46/strict_gap",
+    "source/39/absent3",
+    "source/39/population2_with_species5",
+    "source/39/population4_upper_bound",
+    "source/39/first_strict_gap",
+    "cross/39/44/row2",
+    "cross/39/44/positive_X",
+    "cross/39/44/positive_Z",
+    "cross/39/44/combined_rows23",
+    "cross/39/44/loss5_retains_w_and_source5",
+    "cross/39/44/intermediate_remainder",
+    "cross/39/44/terminal_population3",
+    "cross/39/44/positive_convex_remainder",
+    "cross/39/44/growth1",
+    "cross/39/44/strict_gap",
+    "cross/39/45/row2",
+    "cross/39/45/positive_X",
+    "cross/39/45/positive_Z",
+    "cross/39/45/combined_rows23",
+    "cross/39/45/loss5_retains_w_and_source5",
+    "cross/39/45/intermediate_remainder",
+    "cross/39/45/terminal_population3",
+    "cross/39/45/positive_convex_remainder",
+    "cross/39/45/growth1",
+    "cross/39/45/strict_gap",
+    "cross/39/46/row2",
+    "cross/39/46/positive_X",
+    "cross/39/46/positive_Z",
+    "cross/39/46/combined_rows23",
+    "cross/39/46/loss5_retains_w_and_source5",
+    "cross/39/46/intermediate_remainder",
+    "cross/39/46/terminal_population3",
+    "cross/39/46/positive_convex_remainder",
+    "cross/39/46/growth1",
+    "cross/39/46/strict_gap",
+    "terminal/44/row0",
+    "terminal/44/row2",
+    "terminal/44/row4",
+    "terminal/44/strict_gap",
+    "terminal/45/row0",
+    "terminal/45/row2",
+    "terminal/45/row4",
+    "terminal/45/strict_gap",
+    "terminal/46/row0",
+    "terminal/46/row2",
+    "terminal/46/row4",
+    "terminal/46/strict_gap",
+    "fixed/gain5",
+    "fixed/loss1",
+    "fixed/row01",
+    "fixed/strict_gap",
+    "product/positive_final_decomposition"
+  ],
+  "positive_polynomial_certificates": [
+    {
+      "label": "determinant/23",
+      "terms": 3
+    },
+    {
+      "label": "determinant/39",
+      "terms": 4
+    },
+    {
+      "label": "determinant/27",
+      "terms": 3
+    },
+    {
+      "label": "determinant/44",
+      "terms": 3
+    },
+    {
+      "label": "determinant/45",
+      "terms": 5
+    },
+    {
+      "label": "determinant/46",
+      "terms": 3
+    },
+    {
+      "label": "determinant/57",
+      "terms": 5
+    },
+    {
+      "label": "D/positive_gain2_numerator",
+      "terms": 15
+    },
+    {
+      "label": "terminal/Nw",
+      "terms": 11
+    },
+    {
+      "label": "source/positive_population2_coefficient",
+      "terms": 7
+    },
+    {
+      "label": "source/positive_species5_coefficient",
+      "terms": 5
+    },
+    {
+      "label": "product/final_gap",
+      "terms": 14
+    }
+  ],
+  "rejected_controls": [
+    {
+      "label": "negative_control/omit_w_terminal_correction",
+      "status": "REJECTED",
+      "difference": "(-a*c**2*f*h*j**2*k*w - a*c**2*j**2*k*w - a*c*f*h*j**2*w - a*c*j**2*w + b*c**2*f*h*j**2*k*w + b*c**2*j**2*k*w + b*c*f*h*j**2*w + b*c*j**2*w + c**3*f*h**2*j**2*k*l*w + c**3*f*h*i*j**2*k*l*w + c**3*f*h*j**2*k*w**2 + c**3*f*h*j*k**2*w + c**3*h*j**2*k*l*w + c**3*i*j**2*k*l*w + c**3*j**2*k*w**2 + c**3*j*k**2*w + c**2*f*h**2*j**2*l*w + c**2*f*h*i*j**2*l*w + c**2*f*h*j**2*w**2 + 2*c**2*f*h*j*k*w + c**2*h*j**2*l*w + c**2*i*j**2*l*w + c**2*j**2*w**2 + 2*c**2*j*k*w + c*f*h*j*w + c*j*w)/(b*j + c*i*j*l + c*j*w + c*k + 1)"
+    },
+    {
+      "label": "negative_control/omit_terminal_resident1",
+      "status": "REJECTED",
+      "difference": "a*c*d*f*h*j*k + a*c*d*g*h*j*k*l + a*c*d*j*k + a*c*e*f*i*j*k + a*c*e*g*i*j*k*l + a*c*e*g*j*k**2 + a*c*e*g*j*k*w + a*c*f*h*j*k + a*c*g*h*j*k*l + a*c*j*k + a*d*f*h*j + a*d*g*h*j*l + a*d*j + a*e*f*i*j + a*e*g*i*j*l + a*e*g*j*k + a*e*g*j*w + a*f*h*j + a*g*h*j*l + a*j"
+    },
+    {
+      "label": "negative_control/omit_w_product_remainder",
+      "status": "REJECTED",
+      "difference": "c*f*h*j*k*w + c*j*k*w + f*h*j*w + g*h*j*l*w + j*w"
+    },
+    {
+      "label": "negative_control/discard_source_row3_residual",
+      "status": "REJECTED",
+      "difference": "(-a*d*f*h - a*d*g*h*l - a*d*g*h*w + a*d*i - a*d + a*e*g*i*k - a*e*g*k + b*g*h*k - c*f*h*k + c*i*k - c*k - f*h - g*h*l - g*h*w + i - 1)/(a*d + a*e*g*k + c*k + 1)"
+    }
+  ],
+  "final_gap": "c*f*h*j*k*w + c*f*h*k**2 + c*i*j*k*l + c*j*k*w + c*k**2 + f*h*i*j*l + f*h*j*w + f*h*k + g*h*i*j*l**2 + g*h*j*l*w + g*h*k*l + i*j*l + j*w + k",
+  "faces": {
+    "23": {
+      "determinant": "a*d + b*j + 1",
+      "population_numerators": [
+        "a*d + a*e*f - a*e*g + b*j - c + 1",
+        "a*d + b*e*f*j - b*e*g*j + b*j + c*d + e*f - e*g + 1",
+        "a*d*f - a*d*g + a*d + b*f*j - b*g*j + b*j + f - g + 1",
+        "0",
+        "a*d + a*e*f*j - a*e*g*j + b*j - c*j + 1",
+        "0"
+      ],
+      "growth_numerators": [
+        "0",
+        "0",
+        "0",
+        "a*d*f*h - a*d*g*h + a*d + a*e*f*i*j - a*e*g*i*j + b*f*h*j - b*g*h*j + b*j - c*i*j + f*h - g*h + 1",
+        "0",
+        "a*d*l + a*d - a*e*f*j*w - a*e*f*k + a*e*g*j*w + a*e*g*k + b*j*l + b*j + c*j*w + c*k + l + 1"
+      ]
+    },
+    "39": {
+      "determinant": "a*d + a*e*g*k + c*k + 1",
+      "population_numerators": [
+        "a*d + a*e*f + a*e*g*k + a*e*g*l + a*e*g*w + b + c*k + c*l + c*w + 1",
+        "a*d + a*e*g*k - b*d - b*e*g*k - c*d*l - c*d*w + c*e*f*k + c*k + e*f + e*g*l + e*g*w + 1",
+        "a*d*f + a*d*g*l + a*d*g*w + a*d + a*e*g*k - b*g*k + c*f*k + c*k + f + g*l + g*w + 1",
+        "0",
+        "0",
+        "a*d*l + a*d*w + a*d - a*e*f*k + a*e*g*k - b*k + c*k + l + w + 1"
+      ],
+      "growth_numerators": [
+        "0",
+        "0",
+        "0",
+        "a*d*f*h + a*d*g*h*l + a*d*g*h*w - a*d*i + a*d - a*e*g*i*k + a*e*g*k - b*g*h*k + c*f*h*k - c*i*k + c*k + f*h + g*h*l + g*h*w - i + 1",
+        "a*d + a*e*f*j + a*e*g*j*l + a*e*g*j*w + a*e*g*k + b*j + c*j*l + c*j*w + c*k + 1",
+        "0"
+      ]
+    },
+    "27": {
+      "determinant": "a*d + b*j + 1",
+      "population_numerators": [
+        "a*d - a*e + b*j - c + 1",
+        "a*d - b*e*j + b*j + c*d - e + 1",
+        "0",
+        "-a*d*h + a*d - a*e*i*j - b*h*j + b*j - c*i*j - h + 1",
+        "a*d - a*e*j + b*j - c*j + 1",
+        "0"
+      ],
+      "growth_numerators": [
+        "0",
+        "0",
+        "a*d*f*h - a*d*g + a*d + a*e*f*i*j + b*f*h*j - b*g*j + b*j + c*f*i*j + f*h - g + 1",
+        "0",
+        "0",
+        "a*d*h*l + a*d + a*e*i*j*l + a*e*j*w + a*e*k + b*h*j*l + b*j + c*i*j*l + c*j*w + c*k + h*l + 1"
+      ]
+    },
+    "44": {
+      "determinant": "f*h + g*h*l + 1",
+      "population_numerators": [
+        "0",
+        "0",
+        "f*h + f*i + g*h*l + g*i*l + g*k + g*w + 1",
+        "f*h + g*h*k + g*h*l + g*h*w - i + 1",
+        "0",
+        "f*h*k + f*h*w + f*h + g*h*l + i*l + k + w + 1"
+      ],
+      "growth_numerators": [
+        "-a*f*h - a*g*h*l - a + b*f*h + b*g*h*l + b + c*f*h*k + c*f*h*w + c*i*l + c*k + c*w + f*h + g*h*l + 1",
+        "d*f*h + d*g*h*l + d + e*f*i + e*g*i*l + e*g*k + e*g*w + f*h + g*h*l + 1",
+        "0",
+        "0",
+        "-f*h*j + f*h - g*h*j*l + g*h*l - j + 1",
+        "0"
+      ]
+    },
+    "45": {
+      "determinant": "c*f*h*k + c*k + f*h + g*h*l + 1",
+      "population_numerators": [
+        "-a*f*h - a*g*h*l - a + b*f*h + b*g*h*l + b + c*f*h*k + c*f*h*w + c*i*l + c*k + c*w + f*h + g*h*l + 1",
+        "0",
+        "a*g*k - b*g*k + c*f*h*k + c*f*i*k + c*k + f*h + f*i + g*h*l + g*i*l + g*w + 1",
+        "a*g*h*k - b*g*h*k + c*f*h*k - c*i*k + c*k + f*h + g*h*l + g*h*w - i + 1",
+        "0",
+        "a*f*h*k + a*k - b*f*h*k - b*k + c*f*h*k + c*k + f*h*w + f*h + g*h*l + i*l + w + 1"
+      ],
+      "growth_numerators": [
+        "0",
+        "a*d*f*h + a*d*g*h*l + a*d + a*e*g*k - b*d*f*h - b*d*g*h*l - b*d - b*e*g*k - c*d*f*h*w - c*d*i*l - c*d*w + c*e*f*i*k + c*f*h*k + c*k + e*f*i + e*g*i*l + e*g*w + f*h + g*h*l + 1",
+        "0",
+        "0",
+        "-a*f*h*j - a*g*h*j*l - a*j + b*f*h*j + b*g*h*j*l + b*j + c*f*h*j*w + c*f*h*k + c*i*j*l + c*j*w + c*k + f*h + g*h*l + 1",
+        "0"
+      ]
+    },
+    "46": {
+      "determinant": "f*h + g*h*l + 1",
+      "population_numerators": [
+        "0",
+        "d*f*h + d*g*h*l + d + e*f*i + e*g*i*l + e*g*k + e*g*w + f*h + g*h*l + 1",
+        "f*h + f*i + g*h*l + g*i*l + g*k + g*w + 1",
+        "f*h + g*h*k + g*h*l + g*h*w - i + 1",
+        "0",
+        "f*h*k + f*h*w + f*h + g*h*l + i*l + k + w + 1"
+      ],
+      "growth_numerators": [
+        "a*d*f*h + a*d*g*h*l + a*d + a*e*f*i + a*e*g*i*l + a*e*g*k + a*e*g*w + b*f*h + b*g*h*l + b + c*f*h*k + c*f*h*w + c*i*l + c*k + c*w + f*h + g*h*l + 1",
+        "0",
+        "0",
+        "0",
+        "-f*h*j + f*h - g*h*j*l + g*h*l - j + 1",
+        "0"
+      ]
+    },
+    "57": {
+      "determinant": "b*j + c*i*j*l + c*j*w + c*k + 1",
+      "population_numerators": [
+        "-a + b*j + c*h*l + c*i*j*l + c*j*w + c*k + 1",
+        "0",
+        "0",
+        "-a*i*j - b*h*j + b*j - c*h*j*w - c*h*k + c*i*j*l + c*j*w + c*k - h + 1",
+        "-a*j + b*j + c*h*j*l + c*i*j*l + c*j*w + c*k + 1",
+        "a*i*j*l + a*j*w + a*k + b*h*j*l + b*j + c*i*j*l + c*j*w + c*k + h*l + 1"
+      ],
+      "growth_numerators": [
+        "0",
+        "a*d - b*e*j + b*j - c*d*h*l - c*e*i*j*l - c*e*j*w - c*e*k + c*i*j*l + c*j*w + c*k - e + 1",
+        "a*f*i*j + a*g*i*j*l + a*g*j*w + a*g*k + b*f*h*j + b*g*h*j*l + b*j + c*f*h*j*w + c*f*h*k + c*i*j*l + c*j*w + c*k + f*h + g*h*l + 1",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "class_closure": false,
+  "seconds": 18.234,
+  "source_sha256": {
+    "research/lotka-volterra-six/continuation/profile-a-w-2026-11-28/algebra/source39/verify.py": "91734400b00cc48149bf44ff86e4c8f307115b28ad76592595929fa2ef6b4f5d",
+    "research/lotka-volterra-six/continuation/profile-a-w-2026-11-28/algebra/source39/PROOF.md": "a8230df070024a4b03d6894e601fed06ec9845b35373699a149570d7e7673f45",
+    "site-packages/sympy/__init__.py": "4e9476348ba105feab28d82f5bcf6cdba2e3e84de6e059bbfe7a13728c0a4ab0",
+    "research/lotka-volterra-six/continuation/profile-a-w-2026-11-28/algebra/e5-order/diagnostic.json": "19b9b7122db09403b7274c8fd4719b9099211748fbf5ac7b1a7cea6bef52ce6a"
+  },
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "sympy_version": "1.14.0",
+  "original_python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+}
