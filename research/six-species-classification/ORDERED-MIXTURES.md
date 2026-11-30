@@ -17,7 +17,7 @@ C_{ij}=\sum_S w_S(x_i^S-\mu_i)(x_j^S-\mu_j)
 =\tfrac12\sum_{S,T}w_Sw_T(x_i^S-x_i^T)(x_j^S-x_j^T).
 \]
 
-A strictly positive or strictly negative covariance therefore requires at least one product of that sign in **each** sum. Covariance symmetry identifies the sign used by both directions of a reciprocal interaction. These identities and the strict comparisons for a positive-weight mean are formalized in [Covariance.lean](../../Maths/LotkaVolterraSix/Covariance.lean).
+A strictly positive or strictly negative covariance therefore requires at least one product of that sign in **each** sum. Covariance symmetry identifies the sign used by both directions of a reciprocal interaction. These identities and the strict comparisons for a positive-weight mean are formalized in [Covariance.lean](../../Maths/SixSpeciesClassification/Covariance.lean).
 
 ### A finite linear relaxation
 
@@ -37,7 +37,7 @@ For a positive abundance write \(e_j^S=\log_2 x_j^S\), and for every nonzero coe
 \]
 whenever the abundance difference is nonzero. A difference from a zero abundance reuses the positive coordinate's logarithm. Other zero differences impose no logarithmic constraint.
 
-The solver needs only linear arithmetic. For positive values \(u,v\) and their logarithmic witnesses \(p,q\), comparisons of \(u,v\) agree with comparisons of \(p,q\). Comparisons of \(2u,v\) agree with comparisons of \(p+1,q\). The query applies the comparisons at factors \(1/2,1,2\) to positive inputs and abundances, and at factor \(1\) to guarded distances. Each coefficient uses one logarithmic gain across all its nodes and differences. Every true ecological realization supplies all of these witnesses simultaneously. The identities that justify the construction are formalized in [OrderedScales.lean](../../Maths/LotkaVolterraSix/OrderedScales.lean). The [linear query generator](ordered_log_scales.py) implements the selected comparisons.
+The solver needs only linear arithmetic. For positive values \(u,v\) and their logarithmic witnesses \(p,q\), comparisons of \(u,v\) agree with comparisons of \(p,q\). Comparisons of \(2u,v\) agree with comparisons of \(p+1,q\). The query applies the comparisons at factors \(1/2,1,2\) to positive inputs and abundances, and at factor \(1\) to guarded distances. Each coefficient uses one logarithmic gain across all its nodes and differences. Every true ecological realization supplies all of these witnesses simultaneously. The identities that justify the construction are formalized in [OrderedScales.lean](../../Maths/SixSpeciesClassification/OrderedScales.lean). The [linear query generator](ordered_log_scales.py) implements the selected comparisons.
 
 The eleven-interaction class with support mask `66a908420` and negative mask `62808000` is universally permanent. The whole-class verifier regenerated its candidate cycles, constructed the compatible components, and certified all their nonempty active strata. It needed 90 two-solver refutations. An additional [receipt table](ordered-log-receipts.tsv) identifies 90 distinct logarithmic formulas by the original root index, the active supports and the hash of the complete SMT input. The [receipt checker](check_ordered_log_receipts.py) reconstructs each formula and its component from the original graph and submits it to Z3 and proof-checking cvc5.
 

@@ -11,7 +11,7 @@ from frontier_cover import compatible_columns, covered_cases, parse, recipient_p
 from historical_frontier import FIRST, keys, original_keys
 
 HERE = Path(__file__).resolve().parent
-LEAN = HERE.parents[1] / "Maths" / "LotkaVolterraSix"
+LEAN = HERE.parents[1] / "Maths" / "SixSpeciesClassification"
 
 
 def declaration(module, name):

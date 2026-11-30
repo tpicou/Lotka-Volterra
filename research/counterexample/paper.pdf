@@ -941,10 +941,10 @@ endobj
 <</Type/Annot/Subtype/Link/Rect[371.6304 486.22458 473.0976 502.04056]/Border[0 0 0]/A<</Type/Action/S/URI/URI(https://github.com/tpicou/Lotka-Volterra/tree/main/research/six-species-classification)>>/F 4/StructParent 5/Contents(https://github.com/tpicou/Lotka-Volterra/tree/main/research/six-species-classification)>>
 endobj
 314 0 obj
-<</Type/Annot/Subtype/Link/Rect[440.78497 419.78058 540 435.59656]/Border[0 0 0]/A<</Type/Action/S/URI/URI(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/LotkaVolterra/Counterexample.lean)>>/F 4/StructParent 6/Contents(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/LotkaVolterra/Counterexample.lean)>>
+<</Type/Annot/Subtype/Link/Rect[440.78497 419.78058 540 435.59656]/Border[0 0 0]/A<</Type/Action/S/URI/URI(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/Counterexample/Counterexample.lean)>>/F 4/StructParent 6/Contents(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/Counterexample/Counterexample.lean)>>
 endobj
 315 0 obj
-<</Type/Annot/Subtype/Link/Rect[72 403.96457 135.168 419.78058]/Border[0 0 0]/A<</Type/Action/S/URI/URI(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/LotkaVolterra/Counterexample.lean)>>/F 4/StructParent 7/Contents(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/LotkaVolterra/Counterexample.lean)>>
+<</Type/Annot/Subtype/Link/Rect[72 403.96457 135.168 419.78058]/Border[0 0 0]/A<</Type/Action/S/URI/URI(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/Counterexample/Counterexample.lean)>>/F 4/StructParent 7/Contents(https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/Counterexample/Counterexample.lean)>>
 endobj
 316 0 obj
 <</Type/Annot/Subtype/Link/Rect[306.672 211.38171 454.26 227.1977]/Border[0 0 0]/A<</Type/Action/S/URI/URI(https://doi.org/10.1007/s00285-008-0192-0)>>/F 4/StructParent 8/Contents(https://doi.org/10.1007/s00285-008-0192-0)>>
@@ -1556,12 +1556,12 @@ FßÎMkäIàπëRüB|ÍÍ&ÿ•énÇ‡§ã∏∫(∏HπrÎT≈≥¸À9`˘Å’®aî&Â ∫ª„Ó:Ÿl
 endstream
 endobj
 384 0 obj
-<</Title(A six-species counterexample to four-motif containment for qualitative permanence)/Author(Theodore J Picou, ChatGPT (OpenAI Codex))/Creator(Typst 0.15.1)/ModDate(D:20261130220311Z)/CreationDate(D:20261130220311Z)>>
+<</Title(A six-species counterexample to four-motif containment for qualitative permanence)/Author(Theodore J Picou, ChatGPT (OpenAI Codex))/Creator(Typst 0.15.1)/ModDate(D:20261130221626Z)/CreationDate(D:20261130221626Z)>>
 endobj
 385 0 obj
 <</Length 1256/Type/Metadata/Subtype/XML>>
 stream
-<?xpacket begin="Ôªø" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="xmp-writer"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"  xmlns:xmp="http://ns.adobe.com/xap/1.0/"  xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"  xmlns:xmpTPg="http://ns.adobe.com/xap/1.0/t/pg/"  xmlns:pdf="http://ns.adobe.com/pdf/1.3/" ><dc:title><rdf:Alt><rdf:li xml:lang="x-default">A six-species counterexample to four-motif containment for qualitative permanence</rdf:li></rdf:Alt></dc:title><dc:creator><rdf:Seq><rdf:li>Theodore J Picou, ChatGPT (OpenAI Codex)</rdf:li></rdf:Seq></dc:creator><xmp:CreatorTool>Typst 0.15.1</xmp:CreatorTool><dc:language><rdf:Bag><rdf:li>en</rdf:li></rdf:Bag></dc:language><xmp:ModifyDate>2026-11-30T22:03:11+00:00</xmp:ModifyDate><xmp:CreateDate>2026-11-30T22:03:11+00:00</xmp:CreateDate><xmpTPg:NPages>6</xmpTPg:NPages><dc:format>application/pdf</dc:format><xmpMM:InstanceID>lpCmISQ9HBLpsNsT5SStyw==</xmpMM:InstanceID><xmpMM:DocumentID>O7KBihN5W5EAeXwKGkmC9w==</xmpMM:DocumentID><xmpMM:RenditionClass>proof</xmpMM:RenditionClass><pdf:PDFVersion>1.7</pdf:PDFVersion></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="r"?>
+<?xpacket begin="Ôªø" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="xmp-writer"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"  xmlns:xmp="http://ns.adobe.com/xap/1.0/"  xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"  xmlns:xmpTPg="http://ns.adobe.com/xap/1.0/t/pg/"  xmlns:pdf="http://ns.adobe.com/pdf/1.3/" ><dc:title><rdf:Alt><rdf:li xml:lang="x-default">A six-species counterexample to four-motif containment for qualitative permanence</rdf:li></rdf:Alt></dc:title><dc:creator><rdf:Seq><rdf:li>Theodore J Picou, ChatGPT (OpenAI Codex)</rdf:li></rdf:Seq></dc:creator><xmp:CreatorTool>Typst 0.15.1</xmp:CreatorTool><dc:language><rdf:Bag><rdf:li>en</rdf:li></rdf:Bag></dc:language><xmp:ModifyDate>2026-11-30T22:16:26+00:00</xmp:ModifyDate><xmp:CreateDate>2026-11-30T22:16:26+00:00</xmp:CreateDate><xmpTPg:NPages>6</xmpTPg:NPages><dc:format>application/pdf</dc:format><xmpMM:InstanceID>BvUdjzRn1r9glwxJ7Ar4Yw==</xmpMM:InstanceID><xmpMM:DocumentID>O7KBihN5W5EAeXwKGkmC9w==</xmpMM:DocumentID><xmpMM:RenditionClass>proof</xmpMM:RenditionClass><pdf:PDFVersion>1.7</pdf:PDFVersion></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="r"?>
 endstream
 endobj
 386 0 obj
@@ -1884,80 +1884,80 @@ xref
 0000048050 00000 n
 0000048096 00000 n
 0000048432 00000 n
-0000048772 00000 n
-0000049109 00000 n
-0000049351 00000 n
-0000049581 00000 n
-0000049857 00000 n
-0000050098 00000 n
-0000050327 00000 n
-0000050364 00000 n
-0000050410 00000 n
-0000050453 00000 n
-0000050496 00000 n
-0000050539 00000 n
-0000050582 00000 n
-0000050625 00000 n
-0000050671 00000 n
-0000050805 00000 n
-0000050928 00000 n
-0000051051 00000 n
-0000051174 00000 n
-0000051297 00000 n
-0000051442 00000 n
-0000051603 00000 n
-0000051984 00000 n
-0000052202 00000 n
-0000052362 00000 n
-0000053334 00000 n
-0000053553 00000 n
-0000053710 00000 n
-0000054333 00000 n
-0000054547 00000 n
-0000054698 00000 n
-0000056018 00000 n
-0000056231 00000 n
-0000056371 00000 n
-0000056587 00000 n
-0000056826 00000 n
-0000056985 00000 n
-0000057410 00000 n
-0000057629 00000 n
-0000057747 00000 n
-0000057865 00000 n
-0000057983 00000 n
-0000058101 00000 n
-0000058219 00000 n
-0000058417 00000 n
-0000058497 00000 n
-0000059025 00000 n
-0000061692 00000 n
-0000061774 00000 n
-0000062574 00000 n
-0000071939 00000 n
-0000072022 00000 n
-0000072658 00000 n
-0000078061 00000 n
-0000078143 00000 n
-0000079174 00000 n
-0000095587 00000 n
-0000095668 00000 n
-0000096232 00000 n
-0000103442 00000 n
-0000103523 00000 n
-0000104068 00000 n
-0000107643 00000 n
-0000112496 00000 n
-0000119493 00000 n
-0000127181 00000 n
-0000135254 00000 n
-0000141015 00000 n
-0000146202 00000 n
-0000146545 00000 n
-0000146786 00000 n
-0000148120 00000 n
+0000048774 00000 n
+0000049113 00000 n
+0000049355 00000 n
+0000049585 00000 n
+0000049861 00000 n
+0000050102 00000 n
+0000050331 00000 n
+0000050368 00000 n
+0000050414 00000 n
+0000050457 00000 n
+0000050500 00000 n
+0000050543 00000 n
+0000050586 00000 n
+0000050629 00000 n
+0000050675 00000 n
+0000050809 00000 n
+0000050932 00000 n
+0000051055 00000 n
+0000051178 00000 n
+0000051301 00000 n
+0000051446 00000 n
+0000051607 00000 n
+0000051988 00000 n
+0000052206 00000 n
+0000052366 00000 n
+0000053338 00000 n
+0000053557 00000 n
+0000053714 00000 n
+0000054337 00000 n
+0000054551 00000 n
+0000054702 00000 n
+0000056022 00000 n
+0000056235 00000 n
+0000056375 00000 n
+0000056591 00000 n
+0000056830 00000 n
+0000056989 00000 n
+0000057414 00000 n
+0000057633 00000 n
+0000057751 00000 n
+0000057869 00000 n
+0000057987 00000 n
+0000058105 00000 n
+0000058223 00000 n
+0000058421 00000 n
+0000058501 00000 n
+0000059029 00000 n
+0000061696 00000 n
+0000061778 00000 n
+0000062578 00000 n
+0000071943 00000 n
+0000072026 00000 n
+0000072662 00000 n
+0000078065 00000 n
+0000078147 00000 n
+0000079178 00000 n
+0000095591 00000 n
+0000095672 00000 n
+0000096236 00000 n
+0000103446 00000 n
+0000103527 00000 n
+0000104072 00000 n
+0000107647 00000 n
+0000112500 00000 n
+0000119497 00000 n
+0000127185 00000 n
+0000135258 00000 n
+0000141019 00000 n
+0000146206 00000 n
+0000146549 00000 n
+0000146790 00000 n
+0000148124 00000 n
 trailer
-<</Size 387/Root 386 0 R/Info 384 0 R/ID[(O7KBihN5W5EAeXwKGkmC9w==)(lpCmISQ9HBLpsNsT5SStyw==)]>>
+<</Size 387/Root 386 0 R/Info 384 0 R/ID[(O7KBihN5W5EAeXwKGkmC9w==)(BvUdjzRn1r9glwxJ7Ar4Yw==)]>>
 startxref
-148324
+148328
 %%EOF

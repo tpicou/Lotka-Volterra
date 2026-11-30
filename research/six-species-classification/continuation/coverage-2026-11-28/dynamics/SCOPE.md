@@ -5,7 +5,7 @@ profile A permanence or changes a sign-class verdict.
 
 ## Actual compact flow
 
-`Maths.LotkaVolterraSix.CompactBoxFlow.exists_model` constructs the flow on
+`Maths.SixSpeciesClassification.CompactBoxFlow.exists_model` constructs the flow on
 the box `0 <= x <= U` for an arbitrary continuously differentiable vector
 field on six-dimensional real population space. Its inputs are:
 
@@ -79,7 +79,7 @@ ranked matrix with negative diagonal. Uniqueness is proved for all forward
 times, without asserting equality of unrestricted negative extensions.
 
 `ProfileAPermanenceCriterion.permanent_of_absorbing_boundary_block` reaches
-the literal `Maths.LotkaVolterra.Permanent B r` definition. It consumes one
+the literal `Maths.Counterexample.Permanent B r` definition. It consumes one
 actual absorbing compact model and a common positive natural-weight
 boundary block. It derives, in order, monomial persistence, one coordinate
 lower bound, transfer to every supplied original trajectory after entry,
@@ -171,7 +171,7 @@ further step. It assumes closed disjoint forward-invariant resident pieces
 and approach to their union, and uses the SAME growth observable on every
 piece. Its recurrence and invariant-probability restriction arguments are
 reusable, but they do not assemble different local weight vectors. The old
-`LotkaVolterra.BoundaryTransfer` lemmas prove attraction under contraction;
+`Counterexample.BoundaryTransfer` lemmas prove attraction under contraction;
 the old `BoundaryChain` construction is tied to its particular witness.
 Neither supplies a general Morse persistence theorem.
 

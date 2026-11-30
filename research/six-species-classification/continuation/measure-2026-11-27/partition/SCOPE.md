@@ -1,6 +1,6 @@
 # Finite invariant support partition
 
-`Maths/LotkaVolterraSix/InvariantSupportPartition.lean` proves the measure
+`Maths/SixSpeciesClassification/InvariantSupportPartition.lean` proves the measure
 decomposition step on the original ambient measurable space. No topology,
 compactness, ergodicity, countable ergodic decomposition, or time-one
 ergodicity is assumed.

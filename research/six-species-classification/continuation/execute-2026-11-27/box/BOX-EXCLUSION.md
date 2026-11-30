@@ -2,7 +2,7 @@
 
 The exact coefficient computation closes the proposed local target for all
 eight cases. It uses the existing `PAIR-CYCLES.md` theorem, already formalized
-in `Maths/LotkaVolterraSix/PairCycle.lean`; no new analytic theorem or public
+in `Maths/SixSpeciesClassification/PairCycle.lean`; no new analytic theorem or public
 checker method is needed. In particular, `FastRules.excludes(active,root)`
 already returns true for every recorded box selector.
 

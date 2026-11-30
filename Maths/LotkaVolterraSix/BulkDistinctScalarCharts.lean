@@ -1,3 +1,0 @@
-import Maths.LotkaVolterraSix.BulkDistinctScalarChartHigh
-import Maths.LotkaVolterraSix.BulkDistinctScalarChartLowGe
-import Maths.LotkaVolterraSix.BulkDistinctScalarChartLowLt

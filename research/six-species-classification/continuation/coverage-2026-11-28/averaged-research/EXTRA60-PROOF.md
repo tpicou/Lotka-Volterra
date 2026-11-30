@@ -170,7 +170,7 @@ contradict the two strict products. This proves the stated local exclusion.
 
 ## Verification boundary and reproducibility
 
-[AveragedTerminal60.lean](../../../../../Maths/LotkaVolterraSix/AveragedTerminal60.lean)
+[AveragedTerminal60.lean](../../../../../Maths/SixSpeciesClassification/AveragedTerminal60.lean)
 proves the extra-face differences, occupied-mixture first-product composition,
 positive remainder, and complete conditional second-product argument. Zero
 weights require no physical hypotheses for their unused alternatives. The

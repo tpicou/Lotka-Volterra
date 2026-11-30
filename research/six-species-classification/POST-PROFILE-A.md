@@ -50,5 +50,5 @@ written local mathematics and exact computation. They are **not new
 end-to-end Lean formalizations**. Original-equilibrium normalization retains
 the positive speed in each growth row; dividing a complete row inequality
 by that speed does not assert a dynamical equivalence under row scaling.
-The separate [Profile A theorem](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean) is fully proved in
+The separate [Profile A theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) is fully proved in
 Lean under its original sign and positive-equilibrium assumptions.

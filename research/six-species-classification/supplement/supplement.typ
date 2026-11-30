@@ -762,11 +762,11 @@ For the four sign patterns with optional losses from species 4 and 5 into specie
 After #raw("lake build"), replay the Profile A atlas and the family permanence theorems from the repository root.
 
 ```sh
-lake env leanchecker -v Maths.LotkaVolterraSix.ProfileAUVWAtlas
-lake env leanchecker -v Maths.LotkaVolterraSix.ProfileAUVWPermanence
-lake env leanchecker -v Maths.LotkaVolterraSix.AveragedFamilyPermanence
-lake env leanchecker -v Maths.LotkaVolterraSix.DistinctPermanence
-lake env leanchecker -v Maths.LotkaVolterraSix.OrderedLossPermanence
+lake env leanchecker -v Maths.SixSpeciesClassification.ProfileAUVWAtlas
+lake env leanchecker -v Maths.SixSpeciesClassification.ProfileAUVWPermanence
+lake env leanchecker -v Maths.SixSpeciesClassification.AveragedFamilyPermanence
+lake env leanchecker -v Maths.SixSpeciesClassification.DistinctPermanence
+lake env leanchecker -v Maths.SixSpeciesClassification.OrderedLossPermanence
 ```
 
 The #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/six-species-classification")[classification repository] links each family theorem to its input clauses, their mathematical interpretations and the refutations checked by Lean.

@@ -41,4 +41,4 @@ Passing the positive test is preserved under deletion of signed edges. For a fix
 python research/six-species-classification/four_core.py
 ~~~
 
-[Finite checker](four_core.py) · [Lean exhaustion](../../Maths/LotkaVolterraSix/FourDecision.lean) · [Lean invasion lemmas](../../Maths/LotkaVolterraSix/FourCore.lean)
+[Finite checker](four_core.py) · [Lean exhaustion](../../Maths/SixSpeciesClassification/FourDecision.lean) · [Lean invasion lemmas](../../Maths/SixSpeciesClassification/FourCore.lean)

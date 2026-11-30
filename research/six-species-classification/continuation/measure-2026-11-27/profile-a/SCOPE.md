@@ -1,6 +1,6 @@
 # Profile A for arbitrary coefficient realizations
 
-`Maths/LotkaVolterraSix/ProfileARealization.lean` closes the parameter-extraction
+`Maths/SixSpeciesClassification/ProfileARealization.lean` closes the parameter-extraction
 gap identified in the preceding checkpoint. It also composes the extraction,
 positive-equilibrium normalization, physical-face transport and local exclusion.
 The primary result is `ProfileARealization.exclusion`.
@@ -26,7 +26,7 @@ for the original intrinsic vector r, `original_growth_identity` identifies
 the actual original per-capita growth with canonical growth in coordinates
 `x_i/q_i`, multiplied by the retained positive species speed `-B_ii*q_i`.
 The generic growth expression is definitionally the project's six-species
-`LotkaVolterra.perCapita`.
+`Counterexample.perCapita`.
 
 `FacePhysical B r mask x` is expressed directly in original populations and
 the original growth law: absent coordinates vanish, resident coordinates
@@ -61,5 +61,5 @@ canonical key is also a separate input layer. No class verdict or census
 count changes in this formalization checkpoint.
 
 Development compilation and kernel replay use `../check_module.py` with
-module `Maths.LotkaVolterraSix.ProfileARealization`; the source/object/log
+module `Maths.SixSpeciesClassification.ProfileARealization`; the source/object/log
 receipt is `../development/ProfileARealization/verification.json`.

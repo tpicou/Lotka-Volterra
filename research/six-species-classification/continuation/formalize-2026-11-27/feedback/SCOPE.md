@@ -1,6 +1,6 @@
 # Feedback extension: new local steps in Lean
 
-`Maths/LotkaVolterraSix/FeedbackExclusion.lean` formalizes nine substantive scalar lemmas from `innovate-2026-11-27/two-gap/FEEDBACK-PROOF.md`:
+`Maths/SixSpeciesClassification/FeedbackExclusion.lean` formalizes nine substantive scalar lemmas from `innovate-2026-11-27/two-gap/FEEDBACK-PROOF.md`:
 
 - The explicit positive growth guard forces `b*c>m`.
 - The actual equations of support57 and the earlier source consequence `h>i` force both missing growth rates positive. The sign proof does not use the terminal row2 loss. A separate componentwise lemma proves that deleting a nonnegative-growth face preserves saturation.

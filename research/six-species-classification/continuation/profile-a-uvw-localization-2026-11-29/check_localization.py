@@ -21,7 +21,7 @@ FACES = range(64)
 BOUNDARY = range(63)
 PATTERNS = ("uw", "vw", "uvw", "w", "u", "v", "uv")
 COMPARISONS = ((1, 3, 5), (1, 7, 5), (5, 7, 5), (33, 35, 2), (33, 43, 2), (41, 43, 2))
-ATLAS = Path(__file__).resolve().parents[4] / "Maths/LotkaVolterraSix/ProfileAUVWAtlas.lean"
+ATLAS = Path(__file__).resolve().parents[4] / "Maths/SixSpeciesClassification/ProfileAUVWAtlas.lean"
 PERMUTATIONS = [
     (p, (-1) ** sum(p[i] > p[j] for i in SPECIES for j in range(i + 1, N)))
     for p in permutations(SPECIES)

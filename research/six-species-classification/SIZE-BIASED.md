@@ -18,7 +18,7 @@ $$
 
 by nonnegativity of the variance of $\sum_i v_i X_i$.
 
-The verifier introduces a single symmetric moment entry for each pair. It adjoins the size-biased means to the shared-order constraints on interaction inputs and enforces the identities above. For the variance test it takes every vector on two or three occupied coordinates whose nonzero entries are $+1$ or $-1$. Every true saturated mixture supplies an assignment to this rational linear-arithmetic relaxation. An unsatisfiable formula excludes the active stratum. A satisfying assignment leaves the stratum undecided. [Query generator](size_biased.py) · [Lean identities for size bias](../../Maths/LotkaVolterraSix/SizeBiased.lean)
+The verifier introduces a single symmetric moment entry for each pair. It adjoins the size-biased means to the shared-order constraints on interaction inputs and enforces the identities above. For the variance test it takes every vector on two or three occupied coordinates whose nonzero entries are $+1$ or $-1$. Every true saturated mixture supplies an assignment to this rational linear-arithmetic relaxation. An unsatisfiable formula excludes the active stratum. A satisfying assignment leaves the stratum undecided. [Query generator](size_biased.py) · [Lean identities for size bias](../../Maths/SixSpeciesClassification/SizeBiased.lean)
 
 ## Scope of the calculation
 
@@ -42,7 +42,7 @@ Now $C_{15}=\mathbb E[X_1(X_5-\mu_5)]>0$. Some community containing species 1 mu
 $$
  a_{50}(x_0^{51}-\mu_0)\ \geq\ |a_{55}|(x_5^{51}-\mu_5)+a_{52}\mu_2\ >\ 0.
 $$
-This puts both 0 and 5 above their means at 51. The growth of species 0 strictly decreases in both coordinates and depends on no others, so its growth at 51 is strictly below its nonpositive mean growth. This contradicts residency. The Lean lemmas `worked_covariance` and `worked_resident_contradiction` verify the covariance sign chain and this last row contradiction. [Worked Lean proof](../../Maths/LotkaVolterraSix/SizeBiased.lean)
+This puts both 0 and 5 above their means at 51. The growth of species 0 strictly decreases in both coordinates and depends on no others, so its growth at 51 is strictly below its nonpositive mean growth. This contradicts residency. The Lean lemmas `worked_covariance` and `worked_resident_contradiction` verify the covariance sign chain and this last row contradiction. [Worked Lean proof](../../Maths/SixSpeciesClassification/SizeBiased.lean)
 
 The positive control uses a diagonal self-limited system. The negative control preserves the known saturated return in the attracting N1 example, even after the five protected endpoint rows are required to have zero average. The real-valued moment identities are formalized in Lean. The cycle enumeration and two-solver verdicts remain separate finite computations. [Verifier](check_size_biased.py) · [Canonical classes](size-biased.tsv) · [Proof settings](size-biased-proofs.tsv)
 

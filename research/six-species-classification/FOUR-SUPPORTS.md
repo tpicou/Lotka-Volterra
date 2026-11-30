@@ -216,7 +216,7 @@ floating-point optimization nor a nonlinear solver verdict is used.
 
 The generic weight-elimination step leading to (3), including its specialization
 to (6), and the weaker bound \(DAE_1\le FCB\) used before (5) are
-formalized in `Maths/LotkaVolterraSix/FourSupportReduction.lean`. The module
+formalized in `Maths/SixSpeciesClassification/FourSupportReduction.lean`. The module
 compiled with the pinned Lean 4.34.1 toolchain and passed an independent
 `leanchecker` kernel replay.
 

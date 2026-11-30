@@ -1,0 +1,3 @@
+import Maths.SixSpeciesClassification.BulkDistinctScalarChartHigh
+import Maths.SixSpeciesClassification.BulkDistinctScalarChartLowGe
+import Maths.SixSpeciesClassification.BulkDistinctScalarChartLowLt

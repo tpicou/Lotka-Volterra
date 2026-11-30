@@ -74,4 +74,4 @@ remain outside the local analytic rule and receive only the conclusions
 justified by their separate arithmetic coverage.
 
 Profile A also has its separate completed end-to-end Lean proof.
-[New class certificates](POST-PROFILE-A.md) · [Profile A theorem](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean)
+[New class certificates](POST-PROFILE-A.md) · [Profile A theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean)

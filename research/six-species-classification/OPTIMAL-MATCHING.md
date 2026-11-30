@@ -109,7 +109,7 @@ convergence, despite lying outside both earlier sufficient regions.
 
 ## Verification scope
 
-`Maths/LotkaVolterraSix/OptimalMatching.lean` checks the endpoint identity,
+`Maths/SixSpeciesClassification/OptimalMatching.lean` checks the endpoint identity,
 the exact internal iff, the existence of strict weights below the endpoint,
 and the example's sum-of-squares identity and strict positivity. It imports
 the prior `ChordBalance.lean` identities. The tree block decomposition, finite

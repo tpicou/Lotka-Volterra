@@ -1,6 +1,6 @@
 # Almost-everywhere resident mean theorem
 
-New module: `Maths.LotkaVolterraSix.ResidentMeanAE` (seven public theorems).
+New module: `Maths.SixSpeciesClassification.ResidentMeanAE` (seven public theorems).
 The old resident and normalization modules remain unchanged.
 
 `regularized_rate_zero` defines the bounded continuous observable

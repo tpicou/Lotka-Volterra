@@ -1,6 +1,6 @@
 # Positive-equilibrium normalization
 
-Module: `Maths.LotkaVolterraSix.PositiveEquilibriumNormalization`.
+Module: `Maths.SixSpeciesClassification.PositiveEquilibriumNormalization`.
 
 The module works for an arbitrary finite species type, not only six species.
 Given coefficients B, intrinsic growth r, a strictly positive equilibrium q,
@@ -46,7 +46,7 @@ Its 26 theorems establish:
   the separately supplied compact continuous setting.
 
 `growth_fin_six` identifies the generic per-capita definition exactly with
-`Maths.LotkaVolterra.perCapita`, used by the existing permanence definition.
+`Maths.Counterexample.perCapita`, used by the existing permanence definition.
 The module also imports the resident-mean infrastructure for its integral
 identity; it does not duplicate the invariant-measure resident theorem.
 
@@ -68,7 +68,7 @@ or a classification result. Those are separate connection obligations.
 ## Verification
 
 The parent's pinned compilation helper is
-`../check_module.py Maths.LotkaVolterraSix.PositiveEquilibriumNormalization`.
+`../check_module.py Maths.SixSpeciesClassification.PositiveEquilibriumNormalization`.
 Its build and kernel receipt lives at
 `../development/PositiveEquilibriumNormalization/verification.json`.
 The local normalization receipt binds this scope document and the frozen

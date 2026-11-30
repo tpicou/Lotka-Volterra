@@ -125,7 +125,7 @@ subsets improve replay time; they introduce no additional hypotheses.
 
 The controls require both solvers to admit the known attracting N1 example
 in both query forms and to exclude a diagonal example. The generic identities
-are formalized in [PricedMoments.lean](../../Maths/LotkaVolterraSix/PricedMoments.lean)
+are formalized in [PricedMoments.lean](../../Maths/SixSpeciesClassification/PricedMoments.lean)
 and its imported modules. Root enumeration, LP duality, the dynamical reduction,
 and the 134 solver obligations are not an end-to-end Lean theorem.
 

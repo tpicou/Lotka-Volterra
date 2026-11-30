@@ -1,6 +1,6 @@
 # Profile 562 local exclusion in Lean
 
-`Maths/LotkaVolterraSix/Profile562Exclusion.lean` freshly compiled and passed `leanchecker` kernel replay. The exact module and object hashes are bound in `verification.json`. The printed axiom lists for the substantive theorems contain only `propext`, `Classical.choice`, and `Quot.sound`. The parent performs the final integrated source scan and transitive axiom audit; this private run did not edit shared dependency caches.
+`Maths/SixSpeciesClassification/Profile562Exclusion.lean` freshly compiled and passed `leanchecker` kernel replay. The exact module and object hashes are bound in `verification.json`. The printed axiom lists for the substantive theorems contain only `propext`, `Classical.choice`, and `Quot.sound`. The parent performs the final integrated source scan and transitive axiom audit; this private run did not edit shared dependency caches.
 
 The module proves the complete scalar exclusion for both middle sectors, rather than assuming the target rate comparisons:
 

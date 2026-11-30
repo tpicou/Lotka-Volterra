@@ -23,7 +23,7 @@ Fresh complete root enumeration and exhaustive selected-subset coverage give 39 
 
 ## Lean scope and census checks
 
-`ProfileAUVExclusion` proves the local comparison. `ProfileAUVMatrix` derives its premises from the normalized matrix, physical faces and the six saturated growth rows. The Lean theorem `ProfileAFamily.qualitatively_permanent` proves qualitative permanence for all eight choices of the three optional arcs. It assumes the original sign pattern and the existence of a strictly positive equilibrium. For the seven nonempty choices Lean proves placement of every relevant saturated boundary measure in the recorded roots. [Family theorem](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean) · [Boundary coverage and replay](continuation/profile-a-uvw-localization-2026-11-29/README.md)
+`ProfileAUVExclusion` proves the local comparison. `ProfileAUVMatrix` derives its premises from the normalized matrix, physical faces and the six saturated growth rows. The Lean theorem `ProfileAFamily.qualitatively_permanent` proves qualitative permanence for all eight choices of the three optional arcs. It assumes the original sign pattern and the existence of a strictly positive equilibrium. For the seven nonempty choices Lean proves placement of every relevant saturated boundary measure in the recorded roots. [Family theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) · [Boundary coverage and replay](continuation/profile-a-uvw-localization-2026-11-29/README.md)
 
 Local comparison receipt · Literal matrix receipt
 

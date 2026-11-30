@@ -14,9 +14,9 @@ Root audit · Actual private replay · Independent replay review · Relocatable 
 
 ## Lean and census scope
 
-`ProfileAWSourcePool` and `ProfileAWSource39` establish the two local exclusions. `ProfileAWTerminalComparison` verifies the terminal population comparison. The Lean theorem `ProfileAFamily.qualitatively_permanent` proves qualitative permanence for all eight choices of the three optional arcs. It assumes the original sign pattern and the existence of a strictly positive equilibrium. For the seven nonempty choices Lean proves placement of every relevant saturated boundary measure in the recorded roots. [Family theorem](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean) · [Boundary coverage and replay](continuation/profile-a-uvw-localization-2026-11-29/README.md)
+`ProfileAWSourcePool` and `ProfileAWSource39` establish the two local exclusions. `ProfileAWTerminalComparison` verifies the terminal population comparison. The Lean theorem `ProfileAFamily.qualitatively_permanent` proves qualitative permanence for all eight choices of the three optional arcs. It assumes the original sign pattern and the existence of a strictly positive equilibrium. For the seven nonempty choices Lean proves placement of every relevant saturated boundary measure in the recorded roots. [Family theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) · [Boundary coverage and replay](continuation/profile-a-uvw-localization-2026-11-29/README.md)
 
-Source-pool Lean checks · Source39 Lean checks · [Original Profile A](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean)
+Source-pool Lean checks · Source39 Lean checks · [Original Profile A](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean)
 
 Normalization at a positive equilibrium retains a positive speed in each row. Dividing the entire mean-growth row by that speed preserves its sign; independent row scaling is not asserted to be one common time change.
 

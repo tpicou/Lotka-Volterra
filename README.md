@@ -10,10 +10,10 @@ Start with the [reader’s guide](research/six-species-classification/readers-gu
 
 | Result | Read | Reproduce |
 | --- | --- | --- |
-| **Standalone counterexample.** A positive equilibrium coexists with an attracting boundary cycle in a system avoiding all four proposed five-species motifs. | [Paper](research/counterexample/paper.pdf) · [Matrix and proof](research/counterexample/PROOF.md) | [Exact checker and instructions](research/counterexample/) · [Lean theorem](Maths/LotkaVolterra/Counterexample.lean) |
+| **Standalone counterexample.** A positive equilibrium coexists with an attracting boundary cycle in a system avoiding all four proposed five-species motifs. | [Paper](research/counterexample/paper.pdf) · [Matrix and proof](research/counterexample/PROOF.md) | [Exact checker and instructions](research/counterexample/) · [Lean theorem](Maths/Counterexample/Counterexample.lean) |
 | **Full classification.** The signed-graph criterion decides every six-species class. | [Paper](research/six-species-classification/paper.pdf) · [Technical supplement](research/six-species-classification/supplement/supplement.pdf) · [49 obstructions](research/six-species-classification/minimal-obstructions.tsv) | [Classify a matrix](research/six-species-classification/#classify-a-matrix) · [Census tables and replay](research/six-species-classification/census.md) |
 
-The classification combines written proofs with executable certificates. For the counterexample, Lean proves attraction for the explicit flow. The Lean sources are in [Maths/LotkaVolterra](Maths/LotkaVolterra/) for the standalone counterexample and [Maths/LotkaVolterraSix](Maths/LotkaVolterraSix/) for the classification. For the 680-class certificate cohort, 36 classes have an end-to-end Lean permanence theorem. The [class index](research/six-species-classification/lean-coverage.tsv) identifies the theorem and certificate tables for each class.
+The classification combines written proofs with executable certificates. For the counterexample, Lean proves attraction for the explicit flow. The Lean sources are in [Maths/Counterexample](Maths/Counterexample/) for the standalone counterexample and [Maths/SixSpeciesClassification](Maths/SixSpeciesClassification/) for the classification. For the 680-class certificate cohort, 36 classes have an end-to-end Lean permanence theorem. The [class index](research/six-species-classification/lean-coverage.tsv) identifies the theorem and certificate tables for each class.
 
 ## How this work was produced
 

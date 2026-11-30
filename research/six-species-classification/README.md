@@ -48,14 +48,14 @@ This matrix passes the cycle test. The classifier finds the five-species motif `
 
 ## What Lean and the executable checks verify
 
-The classification combines written dynamics, Lean theorems, and exact finite certificates. The manuscript’s verification section identifies the evidence for each implication. End-to-end Lean results include failure of qualitative permanence for the explicit witness and qualitative permanence for **all eight Profile A patterns** in the original equations. For the seven nonempty choices of optional interactions, Lean covers 57 root records and their 2,039 nonempty selections using 11 families. [Witness theorem](../../Maths/LotkaVolterra/Counterexample.lean) · [Profile A family theorem](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean) · [Coverage and certificate replay](continuation/profile-a-uvw-localization-2026-11-29/README.md)
+The classification combines written dynamics, Lean theorems, and exact finite certificates. The manuscript’s verification section identifies the evidence for each implication. End-to-end Lean results include failure of qualitative permanence for the explicit witness and qualitative permanence for **all eight Profile A patterns** in the original equations. For the seven nonempty choices of optional interactions, Lean covers 57 root records and their 2,039 nonempty selections using 11 families. [Witness theorem](../../Maths/Counterexample/Counterexample.lean) · [Profile A family theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) · [Coverage and certificate replay](continuation/profile-a-uvw-localization-2026-11-29/README.md)
 
 From the repository root with the pinned Lean toolchain and dependencies, build and replay the Profile A results with
 
 ```sh
 lake build
-lake env leanchecker -v Maths.LotkaVolterraSix.ProfileAUVWAtlas
-lake env leanchecker -v Maths.LotkaVolterraSix.ProfileAUVWPermanence
+lake env leanchecker -v Maths.SixSpeciesClassification.ProfileAUVWAtlas
+lake env leanchecker -v Maths.SixSpeciesClassification.ProfileAUVWPermanence
 ```
 
 Lean proves qualitative permanence for all eight averaged sign patterns, including simultaneous activation of all three optional interactions. Pairwise comparisons of formal face populations and growth rates place every relevant saturated boundary measure in one of 77 ordinary selections. The selected populations and their actual weights then yield a positive mean growth rate. The theorem also gives a unique global forward solution from each positive initial state. [Averaged family theorem, census keys and replay](averaged-family/) · [Independent base-case proof](averaged-base/)

@@ -109,7 +109,7 @@ N1 example in two query forms and reject the diagonal example.
 The query generator, complete root enumeration, LP-duality reduction and
 invasion-graph permanence argument remain outside an end-to-end Lean theorem.
 The local pair equations, singleton invasion gains and generic path insertion
-are also checked in `Maths/LotkaVolterraSix/ForcedCommunities.lean`, which
+are also checked in `Maths/SixSpeciesClassification/ForcedCommunities.lean`, which
 compiled and passed a separate kernel replay. The pattern-specific zero
 entries and applicability of these lemmas are checked by the written proof
 and the generator guards.

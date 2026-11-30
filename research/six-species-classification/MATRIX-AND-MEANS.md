@@ -1,14 +1,14 @@
 # Connecting the matrix, resident means and local exclusion
 
-These five modules connect the Profile A scalar inequalities to the literal interaction matrix, physical equilibria on each face, canonical relabelling and the means of invariant resident populations. [Invariant measures](INVARIANT-MEASURES.md) · [Profile A permanence](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean)
+These five modules connect the Profile A scalar inequalities to the literal interaction matrix, physical equilibria on each face, canonical relabelling and the means of invariant resident populations. [Invariant measures](INVARIANT-MEASURES.md) · [Profile A permanence](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean)
 
 | Module | Public theorems | New formal connection |
 |---|---:|---|
-| [PositiveEquilibriumNormalization](../../Maths/LotkaVolterraSix/PositiveEquilibriumNormalization.lean) | 26 | Positive-equilibrium coordinates, exact interaction signs and support, actual ODE equivalence, and weighted/integrated growth transport with positive species speeds retained |
-| [ResidentMeanBridge](../../Maths/LotkaVolterraSix/ResidentMeanBridge.lean) | 10 | Actual compact invariant resident populations give positive mean populations, zero absent populations and the matrix's resident equilibrium equations |
-| [ProfileAMatrix](../../Maths/LotkaVolterraSix/ProfileAMatrix.lean) | 14 | Literal matrix and selected physical faces construct every required resident identity and all six saturation rows, then invoke the earlier local exclusion |
-| [ProfileACanonical](../../Maths/LotkaVolterraSix/ProfileACanonical.lean) | 34 | Exact canonical key/sign binding, all 64 support-mask transports, 49 distinct local families, physical-face and growth transport, and exclusion in canonical coordinates |
-| [ProfileAInvariantMeans](../../Maths/LotkaVolterraSix/ProfileAInvariantMeans.lean) | 5 | Compose actual invariant resident means with the literal matrix exclusion, including integrals of the actual per-capita rates |
+| [PositiveEquilibriumNormalization](../../Maths/SixSpeciesClassification/PositiveEquilibriumNormalization.lean) | 26 | Positive-equilibrium coordinates, exact interaction signs and support, actual ODE equivalence, and weighted/integrated growth transport with positive species speeds retained |
+| [ResidentMeanBridge](../../Maths/SixSpeciesClassification/ResidentMeanBridge.lean) | 10 | Actual compact invariant resident populations give positive mean populations, zero absent populations and the matrix's resident equilibrium equations |
+| [ProfileAMatrix](../../Maths/SixSpeciesClassification/ProfileAMatrix.lean) | 14 | Literal matrix and selected physical faces construct every required resident identity and all six saturation rows, then invoke the earlier local exclusion |
+| [ProfileACanonical](../../Maths/SixSpeciesClassification/ProfileACanonical.lean) | 34 | Exact canonical key/sign binding, all 64 support-mask transports, 49 distinct local families, physical-face and growth transport, and exclusion in canonical coordinates |
+| [ProfileAInvariantMeans](../../Maths/SixSpeciesClassification/ProfileAInvariantMeans.lean) | 5 | Compose actual invariant resident means with the literal matrix exclusion, including integrals of the actual per-capita rates |
 
 The normalization keeps the factor `s_i=-B_ii*q_i>0` for each species:
 `u'_i=u_i*s_i*sum_j C_ij*(u_j-1)`. The coordinate transformation is proved
@@ -42,7 +42,7 @@ classification or a proof that every possible boundary component is covered.
 
 ## From local inequalities to permanence
 
-Positive-equilibrium normalization gives a positive speed in each growth row. The original-coordinate theorem identifies the normalized matrix and transports signs and weighted mean growth across those row speeds. Compact resident sets and boundary placement then allow the local exclusions to apply to the original flow. [Profile A construction and permanence theorem](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean)
+Positive-equilibrium normalization gives a positive speed in each growth row. The original-coordinate theorem identifies the normalized matrix and transports signs and weighted mean growth across those row speeds. Compact resident sets and boundary placement then allow the local exclusions to apply to the original flow. [Profile A construction and permanence theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean)
 
 ## Verification and evidence
 

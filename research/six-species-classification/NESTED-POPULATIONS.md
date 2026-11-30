@@ -25,7 +25,7 @@ The integer-polynomial certificate checks **67 identities**: seven positive prin
 
 Every arithmetic obligation is reconstructed from fresh roots and replayed with Z3 and independently proof-checking cvc5. The combined twelve-class package passes all 359 obligations. Conditional discovery runs and numerical experiments supply no verdict.
 
-Lean's [PopulationCompensation](../../Maths/LotkaVolterraSix/PopulationCompensation.lean) proves five generic steps: coefficient compensation, population compensation, strict-gap positivity, source compression and the weighted-row contradiction. The new module passed compilation, fresh kernel replay, an integrated root build and a transitive standard-axiom audit. The face formulas and case-specific sign deductions remain written proofs supported by exact arithmetic; no end-to-end Lean formalization of the dynamical permanence bridge or full classification is claimed.
+Lean's [PopulationCompensation](../../Maths/SixSpeciesClassification/PopulationCompensation.lean) proves five generic steps: coefficient compensation, population compensation, strict-gap positivity, source compression and the weighted-row contradiction. The new module passed compilation, fresh kernel replay, an integrated root build and a transitive standard-axiom audit. The face formulas and case-specific sign deductions remain written proofs supported by exact arithmetic; no end-to-end Lean formalization of the dynamical permanence bridge or full classification is claimed.
 
 ## Evidence and replay
 

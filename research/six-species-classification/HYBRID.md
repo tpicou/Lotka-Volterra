@@ -20,7 +20,7 @@ Here \(c\) is a row vector and \(a\) is the compatible positive downstream equil
 \[
  \frac{a}{2}e^{-2M}<y(t)<2a e^{2M}.
 \]
-The two constants are independent of the trajectory. The reciprocal of \(y\) solves a scalar linear equation with continuous coefficients, so every global positive core solution lifts from any positive downstream initial value. On finite intervals positivity and finiteness follow from the integrating factor formula. Projection of full trajectories gives the converse. Hence the coupled realization is permanent if and only if its autonomous resident realization is permanent. This argument allows any uniform oscillation inside the resident box. Lean proves the displayed estimate, including existence of the row weights from nonsingularity, in arbitrary finite dimension. [Downstream Lean theorem](../../Maths/LotkaVolterraSix/Downstream.lean)
+The two constants are independent of the trajectory. The reciprocal of \(y\) solves a scalar linear equation with continuous coefficients, so every global positive core solution lifts from any positive downstream initial value. On finite intervals positivity and finiteness follow from the integrating factor formula. Projection of full trajectories gives the converse. Hence the coupled realization is permanent if and only if its autonomous resident realization is permanent. This argument allows any uniform oscillation inside the resident box. Lean proves the displayed estimate, including existence of the row weights from nonsingularity, in arbitrary finite dimension. [Downstream Lean theorem](../../Maths/SixSpeciesClassification/Downstream.lean)
 
 ## Finite query
 

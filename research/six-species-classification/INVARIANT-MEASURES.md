@@ -1,15 +1,15 @@
 # From invariant probabilities to physical community means
 
-The six modules below decompose an invariant probability by exact population support. They derive the mean densities and growth rates of the occupied communities without assuming a common positive lower bound on their residents. The original-coefficient Profile A proof uses this decomposition to exclude saturated boundary measures. [Profile A proof](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean)
+The six modules below decompose an invariant probability by exact population support. They derive the mean densities and growth rates of the occupied communities without assuming a common positive lower bound on their residents. The original-coefficient Profile A proof uses this decomposition to exclude saturated boundary measures. [Profile A proof](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean)
 
 | Module | Public theorems | New formal connection |
 |---|---:|---|
-| [ResidentMeanAE](../../Maths/LotkaVolterraSix/ResidentMeanAE.lean) | 7 | Smooth logarithmic regularization proves zero resident mean growth under almost-everywhere positivity, then supplies physical mean equations with positive species speeds retained |
-| [InvariantSupportPartition](../../Maths/LotkaVolterraSix/InvariantSupportPartition.lean) | 16 | Normalized restrictions to finite invariant measurable cells remain invariant probabilities when their mass is positive; the measure and its integrals reconstruct with the original cell masses |
-| [PopulationSupport](../../Maths/LotkaVolterraSix/PopulationSupport.lean) | 11 | The actual population ODE preserves each exact support on the stated finite time interval, giving the exact preimage equality required for conditioning |
-| [ProfileARealization](../../Maths/LotkaVolterraSix/ProfileARealization.lean) | 17 | Extract positive parameters from every compatible normalized matrix, normalize arbitrary original realizations, and prove the local physical-mixture exclusion for their actual growth rows |
-| [InvariantPhysicalMeans](../../Maths/LotkaVolterraSix/InvariantPhysicalMeans.lean) | 9 | Compose support invariance, conditioning and almost-everywhere resident means into finite physical mean equilibria that reconstruct every actual affine growth integral |
-| [ProfileAActualMeans](../../Maths/LotkaVolterraSix/ProfileAActualMeans.lean) | 5 | Exclude the specified mixtures of actual invariant mean growth rates for every original realization of the profile A key admitting a positive equilibrium |
+| [ResidentMeanAE](../../Maths/SixSpeciesClassification/ResidentMeanAE.lean) | 7 | Smooth logarithmic regularization proves zero resident mean growth under almost-everywhere positivity, then supplies physical mean equations with positive species speeds retained |
+| [InvariantSupportPartition](../../Maths/SixSpeciesClassification/InvariantSupportPartition.lean) | 16 | Normalized restrictions to finite invariant measurable cells remain invariant probabilities when their mass is positive; the measure and its integrals reconstruct with the original cell masses |
+| [PopulationSupport](../../Maths/SixSpeciesClassification/PopulationSupport.lean) | 11 | The actual population ODE preserves each exact support on the stated finite time interval, giving the exact preimage equality required for conditioning |
+| [ProfileARealization](../../Maths/SixSpeciesClassification/ProfileARealization.lean) | 17 | Extract positive parameters from every compatible normalized matrix, normalize arbitrary original realizations, and prove the local physical-mixture exclusion for their actual growth rows |
+| [InvariantPhysicalMeans](../../Maths/SixSpeciesClassification/InvariantPhysicalMeans.lean) | 9 | Compose support invariance, conditioning and almost-everywhere resident means into finite physical mean equilibria that reconstruct every actual affine growth integral |
+| [ProfileAActualMeans](../../Maths/SixSpeciesClassification/ProfileAActualMeans.lean) | 5 | Exclude the specified mixtures of actual invariant mean growth rates for every original realization of the profile A key admitting a positive equilibrium |
 
 ## The resident-mean extension
 
@@ -69,7 +69,7 @@ block masses cannot give nonpositive actual mean growth in all six rows.
 
 ## Application to Profile A
 
-The support decomposition applies to a compact invariant population system. To obtain permanence one must identify which occupied supports can recur together. The Profile A theorem constructs the compact dynamics and establishes this placement for the base class and the seven optional relatives. [Base class](../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean) · [Family theorem](PROFILE-A-UVW.md)
+The support decomposition applies to a compact invariant population system. To obtain permanence one must identify which occupied supports can recur together. The Profile A theorem constructs the compact dynamics and establishes this placement for the base class and the seven optional relatives. [Base class](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) · [Family theorem](PROFILE-A-UVW.md)
 
 ## Verification
 

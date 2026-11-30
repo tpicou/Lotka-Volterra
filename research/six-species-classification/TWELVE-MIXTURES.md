@@ -41,7 +41,7 @@ malformed archives. A separate SymPy implementation inverted the actual
 resident matrices and verified 243 identities, including the changed face
 equations and coefficient-threshold comparisons.
 
-Lean's [FiveSupportReduction](../../Maths/LotkaVolterraSix/FiveSupportReduction.lean)
+Lean's [FiveSupportReduction](../../Maths/SixSpeciesClassification/FiveSupportReduction.lean)
 checks the common weight elimination and physical-face inequality
 contradiction. The new module compiled and passed its own kernel replay;
 the integrated project import and transitive axiom audit passed. The

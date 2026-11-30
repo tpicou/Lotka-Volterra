@@ -8,7 +8,7 @@ Multiply the last three rows of **both** \(A\) and \(r\) by \(10^6,10^9,10^{11}\
 \[
  f_i(u)=2-2u_i-9u_{i+1}+3u_{i+2}
 \]
-with indices modulo three. Its positive equilibrium is \((1/4,1/4,1/4)\). At the unit \(i\)-axis equilibrium the invasion rate of \(i+1\) is \(5\) and that of \(i+2\) is \(-7\). The full positive equilibrium is obtained by setting all three errors below to zero at the reduced equilibrium. Its three fast coordinates exceed 90. Row scaling preserves these equilibrium statements. [Lean verification of both reductions, their real graph and equilibrium data](../../Maths/LotkaVolterraSix/SchurCycle.lean)
+with indices modulo three. Its positive equilibrium is \((1/4,1/4,1/4)\). At the unit \(i\)-axis equilibrium the invasion rate of \(i+1\) is \(5\) and that of \(i+2\) is \(-7\). The full positive equilibrium is obtained by setting all three errors below to zero at the reduced equilibrium. Its three fast coordinates exceed 90. Row scaling preserves these equilibrium statements. [Lean verification of both reductions, their real graph and equilibrium data](../../Maths/SixSpeciesClassification/SchurCycle.lean)
 
 ## The slow coordinates
 
@@ -21,7 +21,7 @@ Assume \(1/2\le S\le2,\ H\le1/54\), and \(u_i\ge0\). Some \(u_i\le3S/10\), since
 \[
  (\log H)'\le-1/800.
 \]
-At \(S=1/2\) the mass derivative is positive by \(P\le S^2/3\). At \(S=2\) it is negative by \(P\ge0\). These estimates are strict on the corresponding surfaces. [Lean verification of the differential identity and uniform contraction](../../Maths/LotkaVolterraSix/SchurTrap.lean)
+At \(S=1/2\) the mass derivative is positive by \(P\le S^2/3\). At \(S=2\) it is negative by \(P\ge0\). These estimates are strict on the corresponding surfaces. [Lean verification of the differential identity and uniform contraction](../../Maths/SixSpeciesClassification/SchurTrap.lean)
 
 ## The fast coordinates
 
@@ -51,4 +51,4 @@ Take \(u(0)=(1/10,1/10,4/5)\) and choose \(w(0)\) by \(E_i(0)=0\). All coordinat
 
 ## Formal verification
 
-Lean verifies the original six equations, the existence of a strictly positive compatible equilibrium, global forward existence of a positive trajectory from the stated initial data, the invariant bounds and its approach to the boundary. In its existence proof, Lean first caps the inputs to per-capita rates at 200 in log-density coordinates. This gives a bounded Lipschitz vector field with a global solution. The first-contact proof shows that along the entire forward trajectory every density is at most 120, so the cap is inactive and this trajectory solves the original system. The final conjunction applies the repository's original definition of qualitative permanence to the two specified sign matrices. It has no hypotheses. Its kernel axiom report contains just `propext`, `Classical.choice` and `Quot.sound`. [Full theorem and trajectory](../../Maths/LotkaVolterraSix/SchurNonpermanence.lean) · [Exact vector field and fast walls](../../Maths/LotkaVolterraSix/SchurTube.lean) · [Global existence and first contact](../../Maths/LotkaVolterraSix/SchurFlowTools.lean)
+Lean verifies the original six equations, the existence of a strictly positive compatible equilibrium, global forward existence of a positive trajectory from the stated initial data, the invariant bounds and its approach to the boundary. In its existence proof, Lean first caps the inputs to per-capita rates at 200 in log-density coordinates. This gives a bounded Lipschitz vector field with a global solution. The first-contact proof shows that along the entire forward trajectory every density is at most 120, so the cap is inactive and this trajectory solves the original system. The final conjunction applies the repository's original definition of qualitative permanence to the two specified sign matrices. It has no hypotheses. Its kernel axiom report contains just `propext`, `Classical.choice` and `Quot.sound`. [Full theorem and trajectory](../../Maths/SixSpeciesClassification/SchurNonpermanence.lean) · [Exact vector field and fast walls](../../Maths/SixSpeciesClassification/SchurTube.lean) · [Global existence and first contact](../../Maths/SixSpeciesClassification/SchurFlowTools.lean)

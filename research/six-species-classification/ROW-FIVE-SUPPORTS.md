@@ -20,7 +20,7 @@ The three integer-polynomial certificates verify 55, 62 and 66 identities. All *
 
 Every arithmetic refutation is replayed with Z3 and independently proof-checking cvc5 on hash-bound regenerated assertions. Fresh enumeration covers all 35 roots, including roots discharged by feasibility. Numerical searches, SAT relaxations and conditional discovery runs contribute no verdict.
 
-Lean's [FiveRowInterval](../../Maths/LotkaVolterraSix/FiveRowInterval.lean) proves four reusable compression, reconstruction and interval lemmas. The existing [FiveSupportReduction](../../Maths/LotkaVolterraSix/FiveSupportReduction.lean) and [IntervalQuadratics](../../Maths/LotkaVolterraSix/IntervalQuadratics.lean) supply the common algebraic implications. The case-specific sign arguments are written proofs supported by exact checks. These results do not constitute an end-to-end Lean formalization of the dynamical permanence bridge or the full classification.
+Lean's [FiveRowInterval](../../Maths/SixSpeciesClassification/FiveRowInterval.lean) proves four reusable compression, reconstruction and interval lemmas. The existing [FiveSupportReduction](../../Maths/SixSpeciesClassification/FiveSupportReduction.lean) and [IntervalQuadratics](../../Maths/SixSpeciesClassification/IntervalQuadratics.lean) supply the common algebraic implications. The case-specific sign arguments are written proofs supported by exact checks. These results do not constitute an end-to-end Lean formalization of the dynamical permanence bridge or the full classification.
 
 ## Derivations and replay
 

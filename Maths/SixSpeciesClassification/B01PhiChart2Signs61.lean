@@ -1,0 +1,23 @@
+import Maths.SixSpeciesClassification.B01PhiChart2Base
+
+namespace Maths.SixSpeciesClassification.B01Phi.Chart2
+
+noncomputable section
+
+set_option linter.unusedVariables false
+
+set_option maxRecDepth 100000
+
+set_option maxHeartbeats 0
+
+theorem coeff_61 (f x s r m : ℝ) (hf:0<f) (hx:0<x) (hs:0≤s) (hr:0<r) (hm:0<m) : 0<c85_61 f x s r m := by
+  have hid : c85_61 f x s r m=((1+m)*((1+r)*((1+x)*((1+x)*((1+x)*((1+f)*(f*((r*(1+m))+m)))))))) := by
+    dsimp only [b13, b14, b15, b16, b2, b3, b7, b8, b9, c0_0, c10_1, c17_1, c19_1, c1_0, c20_3, c23_4, c24_4, c27_4, c28_1, c29_3, c33_4, c34_4, c35_4, c37_6, c38_1, c39_2, c40_2, c41_2, c59_1, c60_1, c61_1, c63_2, c64_4, c65_21, c66_2, c67_2, c68_41, c69_0, c6_0, c71_1, c72_61, c85_61]
+    ring
+  rw [hid]
+  positivity
+
+
+end
+
+end Maths.SixSpeciesClassification.B01Phi.Chart2

@@ -20,7 +20,7 @@ The continuous-time bound improves to \(c_0 e^{-MT}\), where \(h\ge -M\) on the 
 \[
  L(s+nT)\ge\min\{C-MT,\; L(s)+na\}.
 \]
-Above \(C\) the next endpoint is at least \(C-MT\). Below or at \(C\), its gain is at least \(a\). Since \(L(s)\ge L(0)-MT\) for every offset, a single integer \(n\) suffices for all offsets on that orbit. Lean proves this continuous bound, its expression as an undivided product of real powers, and the support implication at every limit point. The fixed-window integral premise is supplied by the compact invariant-measure argument above. [Lean proof](../../Maths/LotkaVolterraSix/SupportRatios.lean)
+Above \(C\) the next endpoint is at least \(C-MT\). Below or at \(C\), its gain is at least \(a\). Since \(L(s)\ge L(0)-MT\) for every offset, a single integer \(n\) suffices for all offsets on that orbit. Lean proves this continuous bound, its expression as an undivided product of real powers, and the support implication at every limit point. The fixed-window integral premise is supplied by the compact invariant-measure argument above. [Lean proof](../../Maths/SixSpeciesClassification/SupportRatios.lean)
 
 **Finite iteration.** Begin on the absorbing set for any already certified resident prefix. Keep an outer list of feasible proper supports. Whenever the criterion applies and removes at least one member, discard all supports containing \(J\) but omitting \(i\), and restrict to the smaller absorbing set from the proof. The process stops after finitely many deletions. An acyclic invasion graph on the remaining supports proves permanence by the relative face argument. [Relative face argument](HYBRID.md)
 

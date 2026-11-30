@@ -1,7 +1,7 @@
 # Source-terminal and row-one Lean formalization
 
-The new modules are `Maths.LotkaVolterraSix.SourceTerminalCompensation`
-(13 theorems) and `Maths.LotkaVolterraSix.RowOneExtension` (7 theorems).
+The new modules are `Maths.SixSpeciesClassification.SourceTerminalCompensation`
+(13 theorems) and `Maths.SixSpeciesClassification.RowOneExtension` (7 theorems).
 Their local compilation, kernel replay and transitive standard-axiom audits
 are recorded in `lean-stage/verification.json` and
 `lean-stage-row-one/verification.json`. The independent verifier is

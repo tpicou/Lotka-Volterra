@@ -40,8 +40,8 @@ constructions. The matrix equations, normalization maps and guard conditions
 have separate exact audits. Independent mathematical reviews check the
 inequality directions, strictness, parameter domains and support replacements.
 
-Lean checks the reusable [concave interval lemmas](../../Maths/LotkaVolterraSix/IntervalQuadratics.lean)
-and [sign-aware five-weight elimination](../../Maths/LotkaVolterraSix/SignedFiveSupport.lean).
+Lean checks the reusable [concave interval lemmas](../../Maths/SixSpeciesClassification/IntervalQuadratics.lean)
+and [sign-aware five-weight elimination](../../Maths/SixSpeciesClassification/SignedFiveSupport.lean).
 Both modules pass kernel replay; the integrated dependency audit uses only
 the standard allowed axioms. The case-specific positivity arguments use
 written proofs and independently checked exact arithmetic. This is not an

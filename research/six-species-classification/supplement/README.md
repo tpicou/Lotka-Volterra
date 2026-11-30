@@ -10,7 +10,7 @@ The [main article](../paper.pdf) states the classification and prints all 49 min
 | How negative witnesses extend to signed supergraphs | [Fast relays](../RELAYS.md) · [Broken synchrony](../CLONE-EXTENSIONS.md) · [Terminal boundary attraction](../TERMINAL-ATTRACTION.md) |
 | How the difficult positive example is replayed | [Shared orders and single-class replay](../ORDERED-MIXTURES.md#replay-the-reader-guide-class) · [Certificate settings](../ordered-mixture-proofs.tsv) |
 | Which class has which evidence | [Census and certificate codes](../census.md) · [680-class theorem and certificate index](../lean-coverage.tsv) · [Obstruction catalogue](../minimal-obstructions.tsv) |
-| Which proofs reach the original equations in Lean | [Counterexample](../../counterexample/LEAN.md) · [Profile A](../../../Maths/LotkaVolterraSix/ProfileAUVWPermanence.lean) · [Averaged](../averaged-family/) · [Distinct](../distinct-family/) · [Two optional losses](../ordered-family/) |
+| Which proofs reach the original equations in Lean | [Counterexample](../../counterexample/LEAN.md) · [Profile A](../../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) · [Averaged](../averaged-family/) · [Distinct](../distinct-family/) · [Two optional losses](../ordered-family/) |
 
 The [supplement source](supplement.typ) includes the [proof chapters](../proofs/) and reads the census tables in the classification directory. To rebuild both PDFs with Typst from `research/six-species-classification`, run
 
