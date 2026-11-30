@@ -1,0 +1,40 @@
+name: Frontier and driver certificates
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  boundary-certificates:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: research/lotka-volterra-six
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: setup
+        name: Build the scope scanner and install the pinned solvers
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          $scopes = Join-Path $env:RUNNER_TEMP 'lv-boundary-scopes.exe'
+          & $csc /nologo /optimize+ /main:AnchorScopes /r:System.Numerics.dll "/out:$scopes" AnchorScopes.cs AnchorArithmetic.cs AnchoredItineraries.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $solverDir = Join-Path $env:RUNNER_TEMP 'lv-boundary-solvers'
+          python -m pip install --target $solverDir cvc5==1.4.2 z3-solver==5.4.1.0 sympy==1.14.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $z3 = Get-ChildItem -LiteralPath $solverDir -Recurse -File -Filter z3.exe | Select-Object -First 1
+          if (-not $z3) { throw 'The pinned Z3 executable is missing.' }
+          "PYTHONPATH=$solverDir" >> $env:GITHUB_ENV
+          "LV_Z3=$($z3.FullName)" >> $env:GITHUB_ENV
+          "LV_SCOPES=$scopes" >> $env:GITHUB_ENV
+      - name: Replay the frontier certificates for eight classes
+        run: python -O check_eleven_mixtures.py --package frontier --z3 "$env:LV_Z3" --seconds 120 --scope-command "$env:LV_SCOPES"
+      - name: Replay the driver certificates for three classes
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python -O check_eleven_mixtures.py --package driver --z3 "$env:LV_Z3" --seconds 120 --scope-command "$env:LV_SCOPES"
