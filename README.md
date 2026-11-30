@@ -1,6 +1,10 @@
 # Six-species Lotka–Volterra permanence
 
-Which interaction signs guarantee that all six species persist whenever a positive equilibrium exists? With strictly negative self-interactions, every simple directed cycle of length at least two must have exactly one negative edge, and the graph must avoid 49 minimal signed obstructions. Together these conditions are necessary and sufficient. The census covers all 286,181,094,816 sign classes up to relabelling.
+## Main theorem and corollary
+
+**Classification theorem.** For six species with strictly negative self-interactions, the signs guarantee permanence for every realization admitting a strictly positive equilibrium if and only if every simple directed cycle of length at least two has exactly one negative edge and the graph contains none of the 49 minimal signed obstructions. This decides all 286,181,094,816 sign classes up to relabelling. [Classification paper, p. 1](research/lotka-volterra-six/paper.pdf#page=1)
+
+**Edge-deletion corollary.** Starting from any such qualitatively permanent sign pattern, delete any set of off-diagonal interactions and keep the signs of the remaining entries. The resulting pattern still guarantees permanence for every realization that admits a strictly positive equilibrium. Every surviving cycle was already present, and deleting arrows cannot introduce a forbidden signed subgraph.
 
 Start with the [reader’s guide](research/lotka-volterra-six/readers-guide.md). It follows one counterexample and one difficult permanent class, explaining how a finite calculation accounts for every relevant boundary measure.
 
