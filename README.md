@@ -10,7 +10,7 @@ Start with the [reader’s guide](research/six-species-classification/readers-gu
 
 | Result | Read | Reproduce |
 | --- | --- | --- |
-| **Standalone counterexample.** A positive equilibrium coexists with an attracting boundary cycle in a system avoiding all four proposed five-species motifs. | [Paper](research/counterexample/paper.pdf) · [Matrix and proof](research/counterexample/PROOF.md) | [Exact checker and instructions](research/counterexample/) · [Lean theorem](Maths/Counterexample/Counterexample.lean) |
+| **Counterexample to four-motif containment.** Beldiman and Halanay asked whether every failure of qualitative permanence that passes the cycle test must contain one of four five-species motifs. This six-species system passes the test and avoids all four, yet a positive equilibrium coexists with an attracting boundary cycle. Its sign pattern is one of the classification theorem’s 49 minimal obstructions. | [Paper](research/counterexample/paper.pdf) · [Matrix and proof](research/counterexample/PROOF.md) | [Exact checker and instructions](research/counterexample/) · [Lean theorem](Maths/Counterexample/Counterexample.lean) |
 | **Full classification.** The signed-graph criterion decides every six-species class. | [Paper](research/six-species-classification/paper.pdf) · [Technical supplement](research/six-species-classification/supplement/supplement.pdf) · [49 obstructions](research/six-species-classification/minimal-obstructions.tsv) | [Classify a matrix](research/six-species-classification/#classify-a-matrix) · [Census tables and replay](research/six-species-classification/census.md) |
 
 The classification combines written proofs with executable certificates. For the counterexample, Lean proves attraction for the explicit flow. The Lean sources are in [Maths/Counterexample](Maths/Counterexample/) for the standalone counterexample and [Maths/SixSpeciesClassification](Maths/SixSpeciesClassification/) for the classification. For the 680-class certificate cohort, 36 classes have an end-to-end Lean permanence theorem. The [class index](research/six-species-classification/lean-coverage.tsv) identifies the theorem and certificate tables for each class.
@@ -30,7 +30,7 @@ Third-party material and dependencies retain their own licenses.
 
 Cite the paper corresponding to the result you use.
 
-- **Standalone counterexample.** Theodore J Picou and ChatGPT (OpenAI Codex). *A six-species counterexample to four-motif containment for qualitative permanence*. Research draft, November 2026.
+- **Four-motif counterexample.** Theodore J Picou and ChatGPT (OpenAI Codex). *A six-species counterexample to four-motif containment for qualitative permanence*. Research draft, November 2026.
 - **Classification.** Theodore J Picou and ChatGPT (OpenAI Codex). *Qualitative permanence with six species: a complete signed-graph census*. Research draft, November 2026.
 
 For results reproduced with the Lean proofs or checkers, include the commit you used. On [GitHub](https://github.com/tpicou/Lotka-Volterra), open that commit and copy its permalink so readers can retrieve the same version.
