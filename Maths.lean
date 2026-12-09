@@ -149,3 +149,4 @@ import Maths.SixSpeciesClassification.Averaged4ePermanence
 import Maths.SixSpeciesClassification.DistinctPermanence
 import Maths.SixSpeciesClassification.OrderedLossPermanence
 import Maths.LotkaVolterraObstructions
+import Maths.LotkaVolterraRelayReduction
