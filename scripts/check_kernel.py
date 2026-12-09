@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 modules = [p.with_suffix('').as_posix().replace('/', '.') for p in sorted(Path('Maths').rglob('*.lean'))
-           if p.name != 'Audit.lean']
+           if p != Path('Maths/Audit.lean')]
 modules += [p.relative_to('vendor').with_suffix('').as_posix().replace('/', '.')
             for p in sorted(Path('vendor').rglob('*.lean'))]
 results = []

@@ -11,6 +11,7 @@
 | The theorem, proof outline, discussion and all 49 forbidden patterns | [Main article (PDF)](paper.pdf) · [Editable source](paper.typ) · [Obstructions as data](minimal-obstructions.tsv) |
 | The detailed arguments and certificate methods | [Technical supplement (PDF)](supplement/supplement.pdf) · [Supplement index and build instructions](supplement/) |
 | A shareable counterexample | [Standalone paper, matrix, checker and Lean theorem](../counterexample/) |
+| Why no bounded list works across dimensions | [Sequel on unbounded signed obstructions](../lotka-volterra-obstructions/) |
 | A verdict for a given matrix, or the complete enumeration | [Classifier](classify.py) · [Census data and reproduction](census.md) |
 
 ## The census
