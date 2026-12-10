@@ -1,0 +1,11 @@
+Direct ternary enumeration, n=1..4, agrees in every cell.
+Labelled SCC assembly, n=1..6, agrees in every cell.
+Unrestricted n=6: 205891132094649 labelled, 286181094816 unlabelled.
+Cycle-admissible n=6: 52118536787 labelled, 72871871 unlabelled.
+n=1: 1 orbits, 1 labellings, 0 orbits contain a catalogue entry
+n=2: 1 orbits, 2 labellings, 0 orbits contain a catalogue entry
+n=3: 10 orbits, 54 labellings, 0 orbits contain a catalogue entry
+n=4: 234 orbits, 5336 labellings, 0 orbits contain a catalogue entry
+n=5: 11884 orbits, 1384340 labellings, 603 orbits contain a catalogue entry
+n=6: 1150979 orbits, 813938652 labellings, 159361 orbits contain a catalogue entry
+10708 distinct admissible six-species host classes contain W6, including W6 itself.

@@ -24,7 +24,7 @@ The classification combines written proofs with executable certificates. For the
 
 For 36 of the 680 certificate classes, Lean proves global positive existence from every positive start and an eventual box for every solution. Five named obstruction rows have exact nonpermanence proofs. The W6 proof covers every admissible six-species host containing it. See the [definition and proof review](research/six-species-classification/permanence-review.md), [obstruction status for all 49 rows](research/six-species-classification/obstruction-status.tsv) and [class index](research/six-species-classification/lean-coverage.tsv).
 
-Clean checkouts at the two review commits reproduced the Lean build. The review record includes the exact hashes, full transitive axiom output, selected theorem statements and census checks. [Verification transcripts](research/six-species-classification/verification/)
+Clean checkouts at the two review commits reproduced the Lean build. The review record includes the exact hashes, full transitive axiom output, selected theorem statements and census checks. [Verification transcripts](research/six-species-classification/verification/) · [Preparation of the two arXiv papers](research/six-species-classification/submission-plan.md)
 
 ## Unbounded obstructions in arbitrary dimension
 
