@@ -24,6 +24,8 @@ The classification combines written proofs with executable certificates. For the
 
 For 36 of the 680 certificate classes, Lean proves global positive existence from every positive start and an eventual box for every solution. Five named obstruction rows have exact nonpermanence proofs. The W6 proof covers every admissible six-species host containing it. See the [definition and proof review](research/six-species-classification/permanence-review.md), [obstruction status for all 49 rows](research/six-species-classification/obstruction-status.tsv) and [class index](research/six-species-classification/lean-coverage.tsv).
 
+Clean checkouts at the two review commits reproduced the Lean build. The review record includes the exact hashes, full transitive axiom output, selected theorem statements and census checks. [Verification transcripts](research/six-species-classification/verification/)
+
 ## Unbounded obstructions in arbitrary dimension
 
 For every size cutoff $k$, there is a strongly connected sign pattern with negative self-interactions and exactly one negative arrow on each simple directed cycle of length at least two. Every signed subgraph on at most $k$ vertices is qualitatively permanent. Yet the full graph admits an integer realization with a positive equilibrium and a four-orbit boundary cycle that attracts a nonempty open set of strictly positive trajectories. The construction inserts unit-speed relays into one feedback loop. At each cutoff the loop is too long to fit in a candidate forbidden subgraph. [Paper and verification](research/lotka-volterra-obstructions/) · [Obstruction theorem](Maths/LotkaVolterraObstructions/StrongHosts.lean) · [Attractor theorem](Maths/LotkaVolterraObstructions/CycleAttractor.lean)
