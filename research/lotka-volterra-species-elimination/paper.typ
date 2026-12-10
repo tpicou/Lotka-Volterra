@@ -86,4 +86,4 @@ The executable theorem #raw("Catalogue.seven_original_weights") quantifies over 
 
 #block([1. W. Jansen. “A permanence theorem for replicator and Lotka–Volterra systems.” _Journal of Mathematical Biology_ *25*, 411–422 (1987). #link("https://doi.org/10.1007/BF00277165")[Publisher.]])
 #block([2. S. J. Schreiber. “Criteria for $C^r$ robust permanence.” _Journal of Differential Equations_ *162*, 400–426 (2000). #link("https://schreiber.faculty.ucdavis.edu/wp-content/uploads/sites/568/2019/08/schreiber2000.pdf")[Author's copy.]])
-#block([3. T. J. Picou and ChatGPT (OpenAI Codex). _Qualitative permanence with six species: a complete signed-graph census._ Research draft (2026). #link(repo + "research/six-species-classification/")[Paper and witness manifests.]])
+#block([3. T. J. Picou. _Qualitative permanence with six species: a complete signed-graph census._ Research draft (2026). #link(repo + "research/six-species-classification/")[Paper and witness manifests.]])

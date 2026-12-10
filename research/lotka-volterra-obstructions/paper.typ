@@ -106,6 +106,6 @@ At a positive equilibrium $a$, let $V(y)=sum_i d_i (y_i-a_i-a_i log(y_i/a_i))$. 
 #set par(leading: 0.48em, spacing: 0.42em)
 #bib(1,[J. Hofbauer, R. Kon and Y. Saito. Qualitative permanence of Lotka–Volterra equations. _Journal of Mathematical Biology_ *57* (2008), 863–881. #link("https://doi.org/10.1007/s00285-008-0192-0")[doi:10.1007/s00285-008-0192-0].])
 #bib(2,[M.-M. Beldiman and A.-D. Halanay. A five-species counterexample to the Hofbauer–Kon–Saito conjecture on qualitative permanence. #link("https://arxiv.org/abs/2610.38374v3")[arXiv:2610.38374v3] (2026).])
-#bib(3,[T. J. Picou and ChatGPT (OpenAI Codex). A six-species counterexample to four-motif containment for qualitative permanence. #link(public+"counterexample/paper.pdf")[Research manuscript] (2026).])
-#bib(4,[T. J. Picou and ChatGPT (OpenAI Codex). Qualitative permanence with six species: a complete signed-graph census. #link(public+"six-species-classification/paper.pdf")[Research manuscript] (2026). See also the #link(public+"six-species-classification/RELAYS.md")[fast-species lemma].])
+#bib(3,[T. J. Picou. A six-species counterexample to four-motif containment for qualitative permanence. #link(public+"counterexample/paper.pdf")[Research manuscript] (2026).])
+#bib(4,[T. J. Picou. Qualitative permanence with six species: a complete signed-graph census. #link(public+"six-species-classification/paper.pdf")[Research manuscript] (2026). See also the #link(public+"six-species-classification/RELAYS.md")[fast-species lemma].])
 #bib(5,[J. Hofbauer. Heteroclinic cycles in ecological differential equations. _Tatra Mountains Mathematical Publications_ *4* (1994), 105–116. #link("https://homepage.univie.ac.at/josef.hofbauer/94tatra1.pdf")[Author’s copy].])
