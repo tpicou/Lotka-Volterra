@@ -2,7 +2,7 @@
 #let title = [No bounded forbidden-subgraph test for\
 Lotka–Volterra permanence]
 #set document(title: "No bounded forbidden-subgraph test for Lotka–Volterra permanence",
-  author: ("Theodore J Picou", "ChatGPT (OpenAI Codex)"),
+  author: ("Theodore J Picou",),
   date: datetime(year: 2026, month: 12, day: 8, hour: 12, minute: 0, second: 0))
 #set page(paper: "us-letter", margin: (x: 0.98in, top: 0.78in, bottom: 0.83in),
   numbering: "1", number-align: center)
@@ -23,7 +23,7 @@ Lotka–Volterra permanence]
 #align(center)[
   #text(size: 21pt, weight: "semibold")[#title]\
   #v(4pt)
-  Theodore J Picou and ChatGPT (OpenAI Codex)\
+  Theodore J Picou\
   #v(1pt)
   #text(size: 10.5pt)[December 2026]
 ]
@@ -100,6 +100,8 @@ At a positive equilibrium $a$, let $V(y)=sum_i d_i (y_i-a_i-a_i log(y_i/a_i))$. 
 *Proof of the obstruction theorem.* Suppose that on strongly connected admissible inputs a forbidden family of order bounded by $k$ characterizes qualitative permanence. Some member must embed in the nonpermanent host constructed above. Its underlying graph is a forest. Complete each edge to an opposite-sign reciprocal pair and connect one vertex per component by such a pair to a common new root. The resulting bidirected tree is strongly connected and admissible. The same diagonal argument proves it qualitatively permanent, yet it contains the forbidden member. This contradicts the proposed test. #h(1fr)$square$
 
 *Formal verification.* The companion Lean development proves the obstruction theorem in #link(proofs+"StrongHosts.lean")[#raw("StrongHosts.lean")] and the open positive basin for the actual semiflow in #link(proofs+"CycleAttractor.lean")[#raw("CycleAttractor.lean")]. It also gives an independent nonpermanence proof by trapping a weighted population product. The #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/lotka-volterra-obstructions")[companion files] give both proofs and their replay instructions.
+
+*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
 
 #heading(numbering: none)[References]
 #set text(size: 10.4pt)

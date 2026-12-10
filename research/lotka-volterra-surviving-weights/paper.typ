@@ -1,5 +1,5 @@
 #let title = "Which persistence weights survive species elimination?"
-#set document(title: title, author: ("Theodore J Picou", "ChatGPT (OpenAI Codex)"), date: datetime(year: 2026, month: 12, day: 9))
+#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 9))
 #set page(paper: "us-letter", margin: (x: 1.00in, top: 0.77in, bottom: 0.77in), numbering: "1", number-align: center)
 #set text(font: "Libertinus Serif", size: 12pt, lang: "en")
 #set par(justify: true, leading: 0.67em, spacing: 0.78em)
@@ -13,7 +13,7 @@
 #let proofs = "https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/LotkaVolterraSurvivingWeights/"
 #align(center)[#text(size: 21pt, weight: "semibold")[Which persistence weights survive\ species elimination?]\
 #v(2pt)
-Theodore J Picou and ChatGPT (OpenAI Codex)\
+Theodore J Picou\
 #text(size: 10.5pt)[Research draft · December 2026]]
 #v(4pt)
 
@@ -81,11 +81,13 @@ Here $e_2$ denotes the unit weight on original species 2. The synthesized restri
 
 *An infeasible deletion.* In coordinates $(u,v,z)$ take per-capita rates $(0,1+z,-u-z)$ and target $v$. The source weighting $(0,1,0)$ works because $1+z>0$ throughout the orthant. Eliminate $z$. On the boundary line $v=0$, the target’s reduced rate is $1-u$. Every point on this line with $u>=0$ is an equilibrium. At $u=1$ every admissible weight gives zero. The algorithm returns infeasible, although the origin alone would pass.
 
+*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
+
 #v(2pt)
 #text(size: 10pt)[
 *References and replay*\
 [1] W. Jansen (1987). A permanence theorem for replicator and Lotka–Volterra systems. _Journal of Mathematical Biology_ 25, 411–422. #link("https://doi.org/10.1007/BF00277165")[doi:10.1007/BF00277165].\
 [2] K. Fukuda and A. Prodon (1996). Double description method revisited. _Lecture Notes in Computer Science_ 1120, 91–111. #link("https://doi.org/10.1007/3-540-61576-8_77")[doi:10.1007/3-540-61576-8_77].\
-[3] T. J. Picou and ChatGPT (2026). _When species elimination preserves persistence in Lotka–Volterra systems_. #link(repo + "research/lotka-volterra-species-elimination/")[Paper IV, coefficients and certificates].\
+[3] T. J. Picou (2026). _When species elimination preserves persistence in Lotka–Volterra systems_. #link(repo + "research/lotka-volterra-species-elimination/")[Paper IV, coefficients and certificates].\
 #link(repo + "research/lotka-volterra-surviving-weights/")[Paper V, Lean sources, executable examples and clean replay instructions.]
 ]

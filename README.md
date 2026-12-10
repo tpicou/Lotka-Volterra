@@ -56,8 +56,8 @@ Cite the paper corresponding to the result you use.
 
 - **Four-motif counterexample.** Theodore J Picou. *A six-species counterexample to four-motif containment for qualitative permanence*. Research draft, November 2026.
 - **Classification.** Theodore J Picou. *Qualitative permanence with six species: a complete signed-graph census*. Research draft, November 2026.
-- **Unbounded obstructions.** Theodore J Picou and ChatGPT (OpenAI Codex). *No bounded forbidden-subgraph test for Lotka–Volterra permanence*. Research draft, December 2026.
-- **Species elimination.** Theodore J Picou and ChatGPT (OpenAI Codex). *When species elimination preserves persistence in Lotka–Volterra systems*. Research draft, December 2026.
-- **Surviving weights.** Theodore J Picou and ChatGPT (OpenAI Codex). *Which persistence weights survive species elimination?* Research draft, December 2026.
+- **Unbounded obstructions.** Theodore J Picou. *No bounded forbidden-subgraph test for Lotka–Volterra permanence*. Research draft, December 2026.
+- **Species elimination.** Theodore J Picou. *When species elimination preserves persistence in Lotka–Volterra systems*. Research draft, December 2026.
+- **Surviving weights.** Theodore J Picou. *Which persistence weights survive species elimination?* Research draft, December 2026.
 
 For results reproduced with the Lean proofs or checkers, include the commit you used. On [GitHub](https://github.com/tpicou/Lotka-Volterra), open that commit and copy its permalink so readers can retrieve the same version.

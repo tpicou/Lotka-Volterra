@@ -5,7 +5,7 @@ For every size cutoff $k$, there is a strongly connected interaction graph with 
 * The graph admits an integer Lotka–Volterra system with a positive equilibrium and an asymptotically stable four-orbit cycle on the boundary. A nonempty open set of strictly positive trajectories approaches that cycle.
 * For every signed subgraph on at most $k$ vertices, every compatible realization with a positive equilibrium $a$ has every positive trajectory converging to $a$.
 
-Consequently, no family of forbidden signed subgraphs of bounded order characterizes qualitative permanence, even on strongly connected inputs satisfying the cycle condition. An embedding may omit vertices and arrows and must preserve the signs of the arrows it keeps. [Read the four-page paper](paper.pdf) · [Editable Typst source](paper.typ) · [Detailed proof and attribution](proof.md)
+Consequently, no family of forbidden signed subgraphs of bounded order characterizes qualitative permanence, even on strongly connected inputs satisfying the cycle condition. An embedding may omit vertices and arrows and must preserve the signs of the arrows it keeps. [Read the paper](paper.pdf) · [Editable Typst source](paper.typ) · [Detailed proof and attribution](proof.md)
 
 ## From six species to arbitrary dimension
 

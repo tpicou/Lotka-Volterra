@@ -1,6 +1,6 @@
 #let title = [When species elimination preserves persistence\ in Lotka–Volterra systems]
 #set document(title: "When species elimination preserves persistence in Lotka–Volterra systems",
-  author: ("Theodore J Picou", "ChatGPT (OpenAI Codex)"), date: datetime(year: 2026, month: 12, day: 9))
+  author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 9))
 #set page(paper: "us-letter", margin: (x: 0.98in, top: 0.81in, bottom: 0.83in), numbering: "1", number-align: center)
 #set text(font: "Libertinus Serif", size: 11.7pt, lang: "en")
 #set par(justify: true, leading: 0.59em, spacing: 0.73em)
@@ -13,7 +13,7 @@
 #let repo = "https://github.com/tpicou/Lotka-Volterra/tree/main/"
 #align(center)[#text(size: 21pt, weight: "semibold")[#title]\
 #v(3pt)
-Theodore J Picou and ChatGPT (OpenAI Codex)\
+Theodore J Picou\
 #text(size: 10.5pt)[Research draft · December 2026]]
 #v(5pt)
 
@@ -81,6 +81,8 @@ It follows that $w^top g(x) = c^top b + sum_(j in T)(c^top B)_j x_j >= 1$. On a 
 The catalogue generator solves rational linear systems to find the rows. All systems it solves on these inputs are nonsingular. For attainment it supplies a nonnegative rational vector with a missing target, zero resident growth and weighted invasion equal to one. Lean verifies those facts and casts the witness to the reals. Independently, direct rational enumeration reproduces the counts, heights and minima in Table 1 from the two public witness manifests and the stored weights. The generator checks the coefficients, pivot labels and face orderings against the Lean inputs.
 
 The executable theorem #raw("Catalogue.seven_original_weights") quantifies over all seven models. The project uses the repository's pinned Lean toolchain and mathlib revision. The paper's #link(repo + "research/lotka-volterra-species-elimination/")[replay instructions] cover the exact catalogue calculation, compilation, axiom audit and kernel replay.
+
+*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
 
 #heading(numbering: none)[References]
 
