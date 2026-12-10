@@ -2,6 +2,8 @@
 
 The unrestricted six-species classification is open in Lean. Its target quantifies over six-by-six matrices with negative diagonal and over each realization and growth vector admitting a strictly positive equilibrium. The graph criterion tests all simple directed cycles of length at least two and signed subgraph containment of any of the 49 printed rows. An absent edge of a seed may be present in the host. [Classification](../../Maths/SixSpeciesClassification/Classification.lean) · [Catalogue](minimal-obstructions.tsv)
 
+The size-at-most-two theorem covers failure for both same-sign reciprocal pairs. The 3–4 tier contains 39,354,259 census-positive classes. The reviewer note gives both theorem statements and explains what exact certificate would validate a reported failure of the Jansen test. [Block and sweep review](block-and-sweep-review.md)
+
 ## Author review of the definitions
 
 For a fixed realization and growth vector, every strictly positive start has a global, strictly positive forward solution. There are scalars `0 < l < u` such that every solution from a strictly positive start eventually stays in `[l,u]` in every coordinate. The same bounds work for all such solutions. Entry times may depend on the solution. Signs and zeros agree exactly between a pattern and its realizations. Rows receive interactions from columns. The shared predicate and its two-sided bridges are ready for mathematical sign-off. [Common definitions](../../Maths/LotkaVolterra/Permanence.lean)
