@@ -4,6 +4,8 @@
 
 **Edge-deletion corollary.** Deleting any set of off-diagonal interactions from a qualitatively permanent six-species pattern preserves qualitative permanence. The positive-equilibrium premise applies to each realization of the reduced pattern. Each surviving cycle keeps its signs, and each signed subgraph of the reduced pattern already occurred in the original. [Theorem and proof of the corollary, p. 1](paper.pdf#page=1)
 
+Lean proves the full equivalence for topological blocks of size at most two. The unrestricted theorem still uses the written proof and external certificates. [Formal statement](../../Maths/SixSpeciesClassification/Classification.lean) · [Theorem for small blocks](../../Maths/SixSpeciesClassification/TwoSpeciesBlocks.lean) · [Verification by implication](verification-review.md)
+
 **Start with the [reader’s guide](readers-guide.md).** It follows an attracting boundary cycle and then a positive class for which four lists of possible resident faces cover every candidate nonpositive boundary average.
 
 | Read or reproduce | Where to go |

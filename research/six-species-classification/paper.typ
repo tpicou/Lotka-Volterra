@@ -1,13 +1,13 @@
 // Compile from the classification directory with: typst compile paper.typ
 #set document(title: "Qualitative permanence with six species: a complete signed-graph census",
-  author: ("Theodore J Picou", "ChatGPT (OpenAI Codex)"))
+  author: ("Theodore J Picou",))
 #set page(paper: "us-letter", margin: (x: 0.92in, top: 0.76in, bottom: 0.8in), numbering: "1")
 #set text(font: "Libertinus Serif", size: 11.7pt, lang: "en")
 #set par(justify: true, leading: 0.62em, spacing: 0.78em)
 #set heading(numbering: "1.")
 #show heading.where(level: 1): set text(size: 16pt)
 #show link: set text(fill: rgb("#244d66"))
-#let base = "https://github.com/tpicou/Lotka-Volterra/blob/main/research/six-species-classification/"
+#let base = "https://github.com/tpicou/Lotka-Volterra/blob/ac2ef5e6490f228841a1032f68b1ef6776b4c3eb/research/six-species-classification/"
 #let source(name, body) = link(base + name, body)
 #let supp(body) = source("supplement/supplement.pdf", body)
 #let fmt(n) = {
@@ -29,15 +29,11 @@
   #text(size: 22pt, weight: "semibold")[Qualitative permanence with six species] \
   #text(size: 15pt)[A complete signed-graph census] \
   #v(0.35em)
-  Theodore J Picou and ChatGPT (OpenAI Codex) \
-  #text(size: 10.5pt)[Research draft · November 2026]
-  #v(0.2em)
-  #block(width: 92%)[#set text(size: 9.5pt)
-    OpenAI’s Astra 6 and Astra 6.2, used through Codex, drove the mathematical investigation, proof development and writing under Theodore J Picou’s direction. Claude Opus 5.5 provided limited input to the project.
-  ]
+  Theodore J Picou \
+
 ]
 #v(0.5em)
-*Abstract.* We determine which six-species Lotka–Volterra interaction diagrams guarantee permanence whenever a strictly positive equilibrium exists. With negative self-interactions, the criterion is that every simple directed cycle of length at least two has exactly one negative edge and that the diagram avoids 49 minimal signed subgraphs. Of the #fmt(count(table-rows,5)) classes satisfying the cycle condition, #fmt(count(pos,5)) are qualitatively permanent. The proof combines constructions of boundary attractors, estimates for invasion growth on recurrent communities, and an exhaustive finite census.
+*Abstract.* We give a computer-assisted classification determining which six-species Lotka–Volterra interaction diagrams guarantee permanence whenever a strictly positive equilibrium exists. With negative self-interactions, the criterion is that every simple directed cycle of length at least two has exactly one negative edge and that the diagram avoids 49 minimal signed subgraphs. Of the #fmt(count(table-rows,5)) classes satisfying the cycle condition, #fmt(count(pos,5)) are qualitatively permanent. The proof combines constructions of boundary attractors, estimates for invasion growth on recurrent communities, and an exhaustive finite census.
 
 = Introduction
 
@@ -45,7 +41,7 @@ An equilibrium with all species present is compatible with two quite different o
 
 Consider the system
 $ dot(x)_i = x_i g_(i) (x), quad g_(i) (x) = r_i + sum_(j=1)^6 A_(i j) x_j, quad A_(i i) < 0. $
-An arrow $j -> i$ has the sign of $A_(i j)$. Zero means that the arrow is absent. Fix the signs. We call the diagram *qualitatively permanent* if, for every such $A$ and every $r$ with $r+A z=0$ for some $z>0$, there are $0<eta<M$ such that every strictly positive trajectory eventually lies in $[eta,M]^6$. The bounds may depend on the realization. The entry time may also depend on the initial state.
+An arrow $j -> i$ has the sign of $A_(i j)$. Zero means that the arrow is absent. Fix the signs. We call the diagram *qualitatively permanent* if, for every such $A$ and every $r$ with $r+A z=0$ for some $z>0$, every positive initial state gives a solution for all forward time and there are $0<eta<M$ such that each of these trajectories eventually lies in $[eta,M]^6$. The bounds may depend on the realization. The entry time may also depend on the initial state.
 
 *Classification theorem.* A six-species diagram is qualitatively permanent if and only if (i) each simple directed cycle of length at least two contains exactly one negative edge, and (ii) none of the #seeds.len() patterns in Appendix~#ref(<catalogue>, supplement: none) embeds as a signed subgraph. An embedding is an injection preserving every specified signed arrow. Additional arrows are allowed.
 
@@ -71,7 +67,7 @@ At an equilibrium containing species 6, substitution recovers $g_5=-2+12x_2-x_5$
 
 Write $E_I$ for the equilibrium on the residents listed in $I$. The flow on the extinction boundary has four connections:
 $ E_(136) -> E_(1346) -> E_(1246) -> E_(1256) -> E_(136). $
-For example, $E_(136)=(7/3,0,2/3,0,0,1)$. Of the missing species, only species 4 has positive growth there. It enters along the first connection. On three connecting faces a diagonal Lyapunov estimate gives convergence to the target. On the remaining face a logarithmic derivative forces species 4 to decay and the remaining residents converge. The characteristic-matrix estimate has strict margins $13/3,1/3,19,15$. The cycle attracts an open set containing positive initial states. Along each such trajectory $min_i x_(i) (t) -> 0$. This disproves qualitative permanence and identifies a six-species obstruction. The #supp[technical supplement, “A six-species counterexample”], and the #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/counterexample")[standalone proof] give the connecting orbits and the attraction argument.
+For example, $E_(136)=(7/3,0,2/3,0,0,1)$. Of the missing species, only species 4 has positive growth there. It enters along the first connection. On three connecting faces a diagonal Lyapunov estimate gives convergence to the target. On the remaining face a logarithmic derivative forces species 4 to decay and the remaining residents converge. The characteristic-matrix estimate has strict margins $13/3,1/3,19,15$. The cycle attracts an open set containing positive initial states. Along each such trajectory $min_i x_(i) (t) -> 0$. This disproves qualitative permanence and identifies a six-species obstruction. The #supp[technical supplement, “A six-species counterexample”], and the #link("https://github.com/tpicou/Lotka-Volterra/tree/ac2ef5e6490f228841a1032f68b1ef6776b4c3eb/research/counterexample")[standalone proof] give the connecting orbits and the attraction argument.
 
 *From witnesses to forbidden subgraphs.* Four generators are five-species motifs, 37 are minimal relay extensions, and eight more are six-species witnesses. For simple attracting cycles with strict margins, sufficiently small extra coefficients of the prescribed signs preserve coexistence and the attracting boundary dynamics. Relay constructions obtain a fast resident that tracks the required input. Other witnesses require their own extension arguments: for example, a perturbation can break the invariant synchrony plane used to construct one witness. The proof for that generator controls the added transverse motion. The terminal-component witness instead uses a boundary trapping estimate. These arguments establish failure for every admissible diagram containing a generator. The supplement gives the separate hypotheses and estimates for #source("RELAYS.md")[relays], #source("CLONE-EXTENSIONS.md")[synchrony] and #source("TERMINAL-ATTRACTION.md")[terminal attraction].
 
@@ -132,10 +128,9 @@ The census checks signed embeddings on the negative side and sufficient permanen
 
 The zero in the fourth row completes sufficiency: every admissible graph avoiding the generators has a positive certificate. Necessity follows from the cycle condition and the witness and extension arguments. Independent enumeration recovers the admissible total. The deletion audit checks all 20,303 strict edge subsets of the generators. The input tables, algorithms and reproduction commands are in the #source("census.md")[census record].
 
-*Discussion.* The classification gives a decision from signs alone, under the positive-equilibrium hypothesis. An obstruction identifies a diagram on which extinction is possible for some coefficients. The positive verdict is stronger in its quantifiers and permits oscillating communities. Boundary cycles are relevant to both conclusions: the relay example realizes an attracting cycle, whereas in the positive example the faces of a possible cycle cannot support a nonpositive mean for every species. Testing disconnected communities together can obscure this distinction. In larger dimensions both the obstruction list and exhaustion require a new argument.
+*Discussion.* The classification gives a decision from signs alone, under the positive-equilibrium hypothesis. An obstruction admits a realization in which a positive trajectory approaches the boundary arbitrarily closely at arbitrarily late times. The positive verdict is stronger in its quantifiers and permits oscillating communities. Boundary cycles are relevant to both conclusions: the relay example realizes an attracting cycle, whereas in the positive example the faces of a possible cycle cannot support a nonpositive mean for every species. Testing disconnected communities together can obscure this distinction. In larger dimensions both the obstruction list and exhaustion require a new argument.
 
-*Verification.* The mathematical proof uses the written dynamical reductions, exact finite checks and selected end-to-end Lean theorems. The latter include the explicit counterexample. In the separately indexed cohort of 680 difficult positive classes, 36 have end-to-end Lean permanence proofs. The #source("lean-coverage.tsv")[class index] gives the relevant certificate tables and available theorems. The supplement contains their detailed hypotheses. The bounds in the theorem are specific to a realization.
-
+*Verification.* In the companion source, revision #raw("bc45ebaa841f"), Lean checks the graph decision, minimality of the catalogue as a graph test, and necessity of nonpositive cycle products. It proves global existence, a boundary-measure reduction, and transfer of ordered and common-weight invasion tests across components. It proves both implications for blocks of size at most two in topological order (#fmt(count(table-rows.filter(r => r.at(1) <= 2),5)) admissible classes in the census), three named obstructions including the explicit counterexample, and permanence for 36 of the 680 difficult positive classes in the #source("lean-coverage.tsv")[class index]. A kernel proof of the full classification remains open. The remaining steps include resident-graph localization, negative witnesses and their extensions, and the external certificates and census.
 #pagebreak()
 #counter(heading).update(0)
 #set heading(numbering: "A.")
@@ -154,13 +149,15 @@ Read each string as recipient rows separated by slashes, with species numbered f
 #text(size: 14pt, weight: "semibold")[Catalogue of minimal signed obstructions (continued)]
 #align(center, show-seeds(seeds.slice(21)))
 
+*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Anthropic’s Claude Opus 5.5 contributed two local Lean results used for certificate family B01.
+
 #heading(numbering: none)[References]
 #set text(size: 10.6pt)
 [1] J. Hofbauer, R. Kon and Y. Saito. Qualitative permanence of Lotka–Volterra equations. #emph[Journal of Mathematical Biology] 57 (2008), 863–881. #link("https://doi.org/10.1007/s00285-008-0192-0")[Article].
 
 [2] M.-M. Beldiman and A.-D. Halanay. A five-species counterexample to the Hofbauer–Kon–Saito conjecture on qualitative permanence. #link("https://arxiv.org/abs/2610.38374v3")[arXiv:2610.38374v3].
 
-[3] T. J. Picou and ChatGPT (OpenAI Codex). A six-species counterexample to four-motif containment for qualitative permanence. #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/counterexample")[Paper, source and verification].
+[3] T. J. Picou. A six-species counterexample to four-motif containment for qualitative permanence. #link("https://github.com/tpicou/Lotka-Volterra/tree/ac2ef5e6490f228841a1032f68b1ef6776b4c3eb/research/counterexample")[Paper, source and verification].
 
 [4] J. Hofbauer and S. J. Schreiber. Permanence via invasion graphs: incorporating community assembly into modern coexistence theory. #emph[Journal of Mathematical Biology] 85 (2022), article 54. #link("https://doi.org/10.1007/s00285-022-01815-2")[Article].
 

@@ -1,7 +1,7 @@
 // Compile from this directory with: typst compile paper.typ
 #set document(
   title: "A six-species counterexample to four-motif containment for qualitative permanence",
-  author: ("Theodore J Picou", "ChatGPT (OpenAI Codex)"),
+  author: ("Theodore J Picou",),
 )
 #set page(paper: "us-letter", margin: (x: 1.0in, top: 0.88in, bottom: 0.85in),
   numbering: "1", number-align: center)
@@ -21,18 +21,16 @@
   #text(20pt, weight: "semibold")[A six-species counterexample to four-motif\
   containment for qualitative permanence]
   #v(0.45em)
-  #text(12pt)[Theodore J Picou and ChatGPT (OpenAI Codex)]
+  #text(12pt)[Theodore J Picou]
   #v(0.2em)
-  Research draft #h(0.55em)·#h(0.55em) November 2026
-  #v(0.2em)
-  #block(width: 92%)[#set text(size: 9.5pt)
-    OpenAI’s Astra 6 and Astra 6.2, used through Codex, drove the mathematical investigation, proof development and writing under Theodore J Picou’s direction. Claude Opus 5.5 provided limited input to the project.
-  ]
+
 ]
 #v(0.65em)
 *Abstract.* Beldiman and Halanay ask whether every higher-dimensional counterexample to qualitative permanence satisfying the cycle conditions of Hofbauer, Kon and Saito contains one of four five-species sign patterns. We give a six-species system whose interaction graph has no directed triangle and whose boundary contains an asymptotically stable heteroclinic cycle. Subdividing one positive interaction preserves the equilibrium equations of the five-species seed while eliminating all four motifs. Three connecting faces admit diagonal Lyapunov functions. On the fourth, a logarithmic identity gives exponential decay of the disappearing species. Exact rational invasion rates establish attraction from the interior. On an open basin containing strictly positive initial states, the least of the six densities tends to zero.
 
 = The question and the witness
+
+Hofbauer, Kon and Saito asked when the signs of the interactions force all species to persist [1]. Beldiman and Halanay found a five-species system that passes the proposed cycle tests and still approaches extinction [2]. They asked whether every higher-dimensional failure contains one of four five-species motifs. The following six-species example answers their question.
 
 On $X=RR_(>=0)^6$ consider the Lotka–Volterra equation
 $ dot(x)_i = x_i f_(i)(x), quad f_(i)(x) = r_i + sum_(j=1)^6 a_(i j) x_j. $
@@ -127,7 +125,7 @@ The first connection can also be read off explicitly. Its residents $(x_1,x_3,x_
 
 The characteristic matrix has one row per node and one column per species, with entry $f_(j)(E)$ and zero for a resident. Species 1 and 6 are present throughout, so their columns are zero. In the order $(4,2,5,3)$ the remaining columns give
 $ C=mat(1,-5/3,-2,0; 0,31/3,-2,0; 0,0,37,-5/4; -23,0,0,7/4). $
-Every row and remaining column contains exactly one positive entry. This is simplicity in the sense of [2, §2]. The resident block estimates and nonzero absent rates give internal stability and hyperbolicity. Proposition 2.3 of [2] therefore gives asymptotic stability of $Gamma$ relative to $diff X$. Geometrically, a facet lacking one of the four invaders cuts the cyclic itinerary into directed paths ending in equilibria stable on that facet. The facets lacking species 1 or 6 miss the compact cycle.
+Every row and remaining column contains exactly one positive entry. This is simplicity in the sense of [2, §2]. The resident block estimates and nonzero absent rates give internal stability and hyperbolicity. Proposition 2.3 of [2] therefore gives asymptotic stability of $Gamma$ relative to $diff X$. The Lean theorem #raw("witness_boundary_attracts") proves boundary attraction directly for this flow by controlling exits from each saddle neighbourhood. Geometrically, a facet lacking one of the four invaders cuts the cyclic itinerary into directed paths ending in equilibria stable on that facet. The facets lacking species 1 or 6 miss the compact cycle.
 
 To pass from the boundary to $X$, let $q=(200,17,88,2620)^top$. Direct multiplication yields
 $ C q=(-13/3,-1/3,-19,-15)^top. $
@@ -142,11 +140,11 @@ Hofbauer, Kon and Saito formulated qualitative permanence and proved the necessi
 
 There is prior work on replacing an interaction by a path. Fathi's construction [4, Thm. 6.2] inserts two fast logistic species into a competitive system satisfying a permanence and global-attraction certificate. Our seed has mixed off-diagonal signs and our added species evolves on a fixed unit time scale. Bortolan, Kalita, Langa and Moura give sufficient conditions for acyclicity, including generalized strict diagonal dominance [5]. In the present loop the product of edge magnitudes divided by the product of the diagonal magnitudes is $3456/2=1728$, which rules out that dominance condition.
 
-*Relation to the six-species classification.* The complete #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/six-species-classification")[signed-graph census] includes this example as $W_6$. Its obstruction rule detects $M_1$ with the interaction from 2 to 5 routed through species 6. The explicit coefficients above show how a positive equilibrium and an attracting extinction boundary coexist in that sign class.
+*Formal verification.* The theorem #raw("six_species_counterexample") in the #link("https://github.com/tpicou/Lotka-Volterra/blob/ac2ef5e6490f228841a1032f68b1ef6776b4c3eb/Maths/Counterexample/Counterexample.lean")[accompanying Lean development] has no hypotheses. It constructs the global forward flow and the four connecting orbits, proves attraction on the boundary, and transfers attraction to the full orthant by contraction of a weighted product of species densities. Its transitive axioms are #raw("propext"), #raw("Classical.choice") and #raw("Quot.sound"). A corollary proves that the least population tends to zero throughout an open basin containing positive initial states.
 
-*Formal verification.* The theorem #raw("six_species_counterexample") in the #link("https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/Counterexample/Counterexample.lean")[accompanying Lean development] has no hypotheses. It constructs the global forward flow and the four connecting orbits, proves attraction on the boundary, and transfers attraction to the full orthant by contraction of a weighted product of species densities. Its transitive axioms are #raw("propext"), #raw("Classical.choice") and #raw("Quot.sound"). A corollary proves that the least population tends to zero throughout an open basin containing positive initial states.
+*Reproduction.* With the repository's pinned Lean 4.34.1 and mathlib, run #raw("bash scripts/check.sh") and #raw("python3 scripts/check_kernel.py") from the root of #link("https://github.com/tpicou/Lotka-Volterra/tree/ac2ef5e6490f228841a1032f68b1ef6776b4c3eb")[the archived code revision] on Linux or WSL. Independently, #raw("python3 research/counterexample/verify.py") checks the rational data, including all 2,880 motif injections.
 
-*Reproduction.* With the repository's pinned Lean 4.34.1 and mathlib, run #raw("bash scripts/check.sh") and #raw("python3 scripts/check_kernel.py") from the root on Linux or WSL. Independently, #raw("python3 research/counterexample/verify.py") checks the rational data, including all 2,880 motif injections.
+*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
 
 #heading(numbering: none)[References]
 #bib(1,[J. Hofbauer, R. Kon and Y. Saito. Qualitative permanence of Lotka–Volterra equations. _Journal of Mathematical Biology_ *57*, 863–881 (2008). #link("https://doi.org/10.1007/s00285-008-0192-0")[doi:10.1007/s00285-008-0192-0].])

@@ -1,6 +1,6 @@
 // From the classification directory: typst compile --root . supplement/supplement.typ
 #set document(title: "Technical supplement to Qualitative permanence with six species",
-  author: ("Theodore J Picou", "ChatGPT (OpenAI Codex)"))
+  author: ("Theodore J Picou",))
 #set page(paper: "us-letter", margin: (x: 0.93in, top: 0.85in, bottom: 0.8in), numbering: "1")
 #set text(font: "Libertinus Serif", size: 12pt, lang: "en")
 #set par(justify: true, leading: 0.65em, spacing: 0.8em)
@@ -27,15 +27,11 @@
   #text(size: 20pt, weight: "semibold")[Qualitative permanence with six species]\
   #text(size: 15pt)[Technical supplement: proofs and certificate methods]
   #v(0.6em)
-  Theodore J Picou and ChatGPT (OpenAI Codex)\
-  #small[Research draft · November 2026]
-  #v(0.2em)
-  #block(width: 92%)[#set text(size: 9.5pt)
-    OpenAI’s Astra 6 and Astra 6.2, used through Codex, drove the mathematical investigation, proof development and writing under Theodore J Picou’s direction. Claude Opus 5.5 provided limited input to the project.
-  ]
+  Theodore J Picou\
+
 ]
 #v(0.6em)
-This volume gives the detailed proofs and finite certificates for the classification. The #link("https://github.com/tpicou/Lotka-Volterra/blob/main/research/six-species-classification/paper.pdf")[main article] states the theorem and lists all 49 obstructions. Sections retain their numbers throughout this volume.
+This volume gives the detailed proofs and finite certificates for the classification. The main article states the theorem and lists all 49 obstructions. The proof combines mathematical arguments, finite computations and selected Lean theorems. The full equivalence remains open in Lean. *Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Anthropic’s Claude Opus 5.5 contributed two local Lean results used for certificate family B01.
 
 #[
 #set par(justify: false)
@@ -769,7 +765,7 @@ lake env leanchecker -v Maths.SixSpeciesClassification.DistinctPermanence
 lake env leanchecker -v Maths.SixSpeciesClassification.OrderedLossPermanence
 ```
 
-The #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/six-species-classification")[classification repository] links each family theorem to its input clauses, their mathematical interpretations and the refutations checked by Lean.
+The #link("https://github.com/tpicou/Lotka-Volterra/tree/ac2ef5e6490f228841a1032f68b1ef6776b4c3eb/research/six-species-classification")[classification repository] links each family theorem to its input clauses, their mathematical interpretations and the refutations checked by Lean.
 
 #pagebreak()
 #set text(size: 11.3pt)
@@ -894,7 +890,7 @@ The #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/six-speci
 
 2. M.-M. Beldiman and A.-D. Halanay. _A five-species counterexample to the Hofbauer–Kon–Saito conjecture on qualitative permanence._ #link("https://arxiv.org/abs/2610.38374v3")[arXiv:2610.38374v3].
 
-3. T. J. Picou and ChatGPT (OpenAI Codex). _A six-species counterexample to four-motif containment for qualitative permanence._ #link("https://github.com/tpicou/Lotka-Volterra/tree/main/research/counterexample")[Paper and Lean sources].
+3. T. J. Picou. _A six-species counterexample to four-motif containment for qualitative permanence._ #link("https://github.com/tpicou/Lotka-Volterra/tree/ac2ef5e6490f228841a1032f68b1ef6776b4c3eb/research/counterexample")[Paper and Lean sources].
 
 4. N. Fenichel. _Geometric singular perturbation theory for ordinary differential equations._ J. Differential Equations 31 (1979), 53–98. #link("https://doi.org/10.1016/0022-0396(79)90152-9")[Publisher].
 

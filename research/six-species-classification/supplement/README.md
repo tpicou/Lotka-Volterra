@@ -19,5 +19,10 @@ typst compile paper.typ
 typst compile --root . supplement/supplement.typ
 ```
 
+For the single-PDF edition, install `pypdf==6.21.4` and run
+`python supplement/combine.py classification-with-supplement.pdf` from the same
+directory. The combined file preserves the supplement's internal links and gives
+it a separate bookmark and page labels. [arXiv PDF submission instructions](https://info.arxiv.org/help/submit_pdf.html)
+
 The case-specific checker scripts, tables and certificate traces are distributed with their repository paths so the commands in the papers can be replayed from a clean checkout. For individual arithmetic and kernel checks, use the instructions beside the corresponding family. For the full enumeration, use the [census reproduction commands](../census.md#files-and-reproduction).
 
