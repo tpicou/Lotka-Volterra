@@ -110,7 +110,7 @@ def main():
              *sorted(Path('vendor').rglob('*.lean'))]
     sources = {}
     for path in files:
-        stripped = scrub(path.read_text())
+        stripped = scrub(path.read_text(encoding='utf-8'))
         match = FORBIDDEN.search(stripped)
         if match:
             raise SystemExit(f'Forbidden proof escape {match.group()} in {path}')

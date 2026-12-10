@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-audit = Path('Maths/Audit.lean').read_text()
+audit = Path('Maths/Audit.lean').read_text(encoding='utf-8')
 # Exercise the exact audit command in a minimal imported environment. The
 # successful full-project audit already runs immediately before this script.
 prefix = 'import Maths\n'
@@ -35,17 +35,17 @@ with tempfile.TemporaryDirectory(prefix='maths-negative-audit-') as directory:
     source = root/'Maths/GuardNegative.lean'
     compiled = root/'Maths/GuardNegative.olean'
     driver = root/'Check.lean'
-    driver.write_text('import Lean\nimport Maths.GuardNegative\n'+audit)
+    driver.write_text('import Lean\nimport Maths.GuardNegative\n'+audit, encoding='utf-8')
     env = os.environ.copy()
     env['LEAN_PATH'] = str(root)+os.pathsep+config['path']
     for label, bad_source, expected in cases:
-        source.write_text('import Init\n'+bad_source)
+        source.write_text('import Init\n'+bad_source, encoding='utf-8')
         build = subprocess.run([config['lean'], '-R', directory, '-o', str(compiled), str(source)],
-                               text=True, capture_output=True, env=env)
+                               encoding='utf-8', capture_output=True, env=env)
         if build.returncode:
             raise RuntimeError('Negative control failed to compile its probe:\n'+build.stdout+build.stderr)
         checked = subprocess.run([config['lean'], '-R', directory, str(driver)],
-                                 text=True, capture_output=True, env=env)
+                                 encoding='utf-8', capture_output=True, env=env)
         output = checked.stdout+checked.stderr
         if checked.returncode == 0 or 'Unexpected axiom' not in output or expected not in output:
             raise RuntimeError(f'Audit did not reject {label}:\n{output}')

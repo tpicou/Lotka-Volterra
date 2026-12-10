@@ -2,6 +2,10 @@ import Maths.Counterexample.Orbit
 import Maths.Counterexample.Counterexample
 import Maths.Counterexample.InvasionGraph
 import Maths.SixSpeciesClassification.Triangular
+import Maths.SixSpeciesClassification.OrderedInvasion
+import Maths.SixSpeciesClassification.ComponentInvasion
+import Maths.SixSpeciesClassification.NecessaryFeedback
+import Maths.SixSpeciesClassification.CatalogueCycles
 import Maths.SixSpeciesClassification.Relabeling
 import Maths.SixSpeciesClassification.Relay
 import Maths.SixSpeciesClassification.FourCore
