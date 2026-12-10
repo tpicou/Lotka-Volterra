@@ -1,0 +1,68 @@
+{
+  "public_comparison": "ac2ef5e6490f228841a1032f68b1ef6776b4c3eb",
+  "local_comparison": "536100eddc8349d3152b59bf70d9076b5051edda",
+  "files": {
+    "Maths/Counterexample/Counterexample.lean": {
+      "abbrev Interaction": "7ccff0e0533a873d8ed3a8a26c13af0e20b8f3f4dc2b6357646a1419f5a6c644",
+      "def realWitness": "6ba5ca425337eddcb4b30287c1f239f5bbab34175a4d1b0bf8ad4abdcc726b55",
+      "def perCapita": "2571cf44d0e46b9f4638b5c3fa56e812a7229eae8ab153e0183bceb3afc9bfea",
+      "def Permanent": "84f33bcd8bacb30a33a75ac81fedea4f654569354dd75dbc49cdb2f7d32c4a88",
+      "def QualitativelyPermanent": "ce1ebd0a2d0cc363950f140cde0973df266edd4fb93a1134b60e0f67c55ede9d",
+      "theorem six_species_counterexample": "ab17c44893777b5f10eeb32af54c6c2e532da1570600e9d4120e05386fd23dac"
+    },
+    "Maths/Counterexample/Certificate.lean": {
+      "abbrev State": "a9af945615e33b7c46581d840973df46d624375337b6223581c039ebcc350702",
+      "def witnessA": "a1d414cfa3036bb28a53d8fcd93425d58546113de62c4cec0eee23b54533524d",
+      "def intrinsic": "0b62d50f7430147efa9fdae6aba08c14a7f97405b211e85d6b49492815b52d32",
+      "def growth": "7c9a35a3882dc540417186d7b2e21eef94ded2654992670c68680f72a5e05851",
+      "def field": "21b2abd29880ea4cfda9eb9c49af43953f4be5038a4271bd91691d2a0d00f234",
+      "def returnEntries": "14deda1c53bf321f2c1f94911e2d2c13662b96530d169cd6dbab04aac3e06adb",
+      "def freshVertices": "3630a126c92f8765eb14209f41e1373e6c1d2f805115ef20fc35c298eccdf24b",
+      "def negativeFactors": "c05978b25402ae4b54a1a9b5bc12ede26a8a8f5951476f30202f85f467ec7a8b",
+      "def interior": "4d5cc412dc3b20738f56d768338b6f028d20c03b0426e77a21e4ba990892238e",
+      "def motif": "db525cda9f8670ea3ba37fb1c6831ec4d3b6acccd53471626734574521d1e032",
+      "def Embeds": "058e1d06385d90faa7081ee7def525c03eb3cc2939a9f31fd7acb01db7391ad8"
+    },
+    "Maths/LotkaVolterraObstructions/Obstructions.lean": {
+      "structure Pattern": "f2414070e8afd5fa6f31ea70b7351edc5ece5706311c705dfce607b2b40c5ca3",
+      "def Embeds": "54f297929a691f9d0e39258502babc48bb6c5cdcc11f75b0d573aea4a12bf68d",
+      "def Admissible": "840a7fa8ec48d1c43723075f914eff67ebc0675b9101b537af653531232bf83e",
+      "def QualitativelyPermanent": "a8deee4ca598dcf8a11f98a850f04bc7ab0a75577bbda99ca872984e7a0d4cb2"
+    },
+    "Maths/LotkaVolterraObstructions/Positive.lean": {
+      "def growth": "0e8e916d5f192e6f8017d9077f8e91f1ca7262e6e3c83aadf43a39697fd1480e",
+      "def Solution": "f444f23a6b050192052c776a42a106d5fcd8d8f7189c8300614877c3e8408077"
+    },
+    "Maths/SixSpeciesClassification/Triangular.lean": {
+      "def Solution": "e415968f891b59a19898ab85958fe8366bea8ba731ea4204981a104fbe7681a5"
+    },
+    "Maths/SixSpeciesClassification/AdmissibleFlow.lean": {
+      "def graph": "5001895f4b3887e6ced5055caf2ab5d11cecf1682d18a1080650a258a8a19c30"
+    },
+    "Maths/SixSpeciesClassification/Classification.lean": {
+      "structure Seed": "ceb766350ba82d95fcf08d92a99454e47827c54c6e1d6429d9fb95c04b2e6b39",
+      "elab \"signedSeed% \"": "e84ff48cf1da1738af8cf3d5610f04f5b06d08a68b68532247b5945f9b42e668",
+      "elab \"signedCatalogue% \"": "2a34888c117581cd6c1697b3df0752b859f514f9146e17e07d081e7a601772a2",
+      "def catalogue": "d8838bdadb131753c154cc5690afa831b7b6cf1e18765f7011c78132aad8b59e",
+      "def Seed.entry": "cb2199503926be1913d6db23dd67b71f70f2b97b431dab63bf89d4a9d0194e3d",
+      "abbrev Seed.graph": "25b3adc587df43c26fefcec5302bf14cb7a598570a557b9afc9373b10cdda3e0",
+      "def Criterion": "376e25ea28e67f9b281103b93061c89a036b761157c831134347414a90c1bd83",
+      "def SameSigns": "1fc8d28f645d0e0408646d1fcc3cedc694e6e08fe04ce75605a917daaeefadf4",
+      "def EcologicalPermanence": "47163bd0b868cfe9b3608d6c58392285ce7d480e0e7a0f2f5f4176aee8107677",
+      "def Classification": "da3218c9cc42d1a1a92d7a54b2f6a33daa442499215086bedcb3642f47eac151",
+      "def Seed.integerEntry": "8b2a168cb02414ce70119202f5dfe61d4f3ead2704c53689c201186ee32d1104"
+    },
+    "Maths/LotkaVolterra/Permanence.lean": {
+      "@file": "1556879180344d1b5a3b0aa9b6a7bb5259275ad76eb0ca6b68dcc25641414bad"
+    },
+    "Maths/SixSpeciesClassification/ClassificationObligations.lean": {
+      "def HKSCycleNecessity": "f9fee87e93eac8e9f885ec55514bb0976de59366878e74992b4288b0d57f69ed",
+      "def ObstructionHostFailure": "e29f45fbbc0f0d4ef21bf8da7153224bca7b2da18a2213c043d37b203eaf8b56",
+      "def CriterionSuffices": "00891db317d91e0e9e7d53e1463711fce1e3070be5b5362d052857d395a0bc6f",
+      "theorem classification_of_obligations": "b71fa13c34b347ea3deda5472f722795c6302fd2468ef7024707edc3cf1edbe9"
+    },
+    "research/six-species-classification/minimal-obstructions.tsv": {
+      "@file": "2dc6caba8acc43336c1ffe148b7c1d70f156fce9df1dedb8b80d370cd3525098"
+    }
+  }
+}

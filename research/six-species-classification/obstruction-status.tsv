@@ -1,0 +1,50 @@
+name	paper_argument	graph_minimality	exact_seed_failure	verified_sample_hosts	all_admissible_six_species_hosts
+M1	Five-species motif	minimal_graph_failure	open	—	open
+M2	Five-species motif	minimal_graph_failure	open	—	open
+M3	Five-species motif	minimal_graph_failure	open	—	open
+M4	Five-species motif	minimal_graph_failure	open	—	open
+M1-out1-2-pos	Relay construction	minimal_graph_failure	open	—	open
+M1-out1-2-neg	Relay construction	minimal_graph_failure	open	—	open
+M1-out1-3-pos	Relay construction	minimal_graph_failure	open	—	open
+M1-out1-3-neg	Relay construction	minimal_graph_failure	open	—	open
+M1-out1-23-pos	Relay construction	minimal_graph_failure	open	—	open
+M1-out1-23-neg	Relay construction	minimal_graph_failure	open	—	open
+M1-in1-2-pos	Relay construction	minimal_graph_failure	open	—	open
+M1-out2-5-pos	Relay construction	minimal_graph_failure	named_catalogue_witnesses	—	named_w6_host_failure
+M1-out2-15-pos	Relay construction	minimal_graph_failure	open	—	open
+M1-in2-4-pos	Relay construction	minimal_graph_failure	open	—	open
+M2-out1-3-pos	Relay construction	minimal_graph_failure	open	—	open
+M2-out1-3-neg	Relay construction	minimal_graph_failure	open	—	open
+M2-in1-2-pos	Relay construction	minimal_graph_failure	open	—	open
+M2-out2-5-pos	Relay construction	minimal_graph_failure	open	—	open
+M2-out2-15-pos	Relay construction	minimal_graph_failure	open	—	open
+M2-in2-3-pos	Relay construction	minimal_graph_failure	open	—	open
+M2-in2-4-pos	Relay construction	minimal_graph_failure	open	—	open
+M3-out1-3-pos	Relay construction	minimal_graph_failure	open	—	open
+M3-out1-3-neg	Relay construction	minimal_graph_failure	open	—	open
+M3-out1-5-pos	Relay construction	minimal_graph_failure	open	—	open
+M3-out1-35-pos	Relay construction	minimal_graph_failure	open	—	open
+M3-in1-2-pos	Relay construction	minimal_graph_failure	open	—	open
+M3-in1-3-pos	Relay construction	minimal_graph_failure	open	—	open
+M3-out3-4-pos	Relay construction	minimal_graph_failure	open	—	open
+M3-out3-14-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-out1-3-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-out2-4-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-out2-4-neg	Relay construction	minimal_graph_failure	open	—	open
+M4-in2-3-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-in2-4-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-out3-5-neg	Relay construction	minimal_graph_failure	open	—	open
+M4-out3-12-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-out3-25-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-out3-125-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-in3-4-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-in3-14-pos	Relay construction	minimal_graph_failure	open	—	open
+M4-in3-45-pos	Relay construction	minimal_graph_failure	open	—	open
+N1	Original six-dimensional cycle	minimal_graph_failure	named_source_failures	2088412,6289001,10723052	open
+N2	Original six-dimensional cycle	minimal_graph_failure	named_source_failures	8306138,10460748	open
+T1	Schur cycle	minimal_graph_failure	named_catalogue_witnesses	—	open
+T2	Schur cycle	minimal_graph_failure	named_catalogue_witnesses	—	open
+F1	Fast-species construction	minimal_graph_failure	open	—	open
+F2	Fast-species construction	minimal_graph_failure	open	—	open
+C1	Broken clone synchrony	minimal_graph_failure	open	—	open
+B1	Contracting terminal component	minimal_graph_failure	open	—	open

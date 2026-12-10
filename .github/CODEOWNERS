@@ -1,0 +1,7 @@
+# Review changes to the lock, its enforcement and the catalogue with the author.
+# Required review depends on repository branch protection.
+/.github/CODEOWNERS @tpicou
+/.github/workflows/definition-contract.yml @tpicou
+/scripts/check_definition_lock.py @tpicou
+/research/six-species-classification/definition-lock.json @tpicou
+/research/six-species-classification/minimal-obstructions.tsv @tpicou

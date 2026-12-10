@@ -1,5 +1,10 @@
 import Maths.Counterexample.Orbit
 import Maths.Counterexample.Counterexample
+import Maths.Counterexample.Permanence
+import Maths.SixSpeciesClassification.ClassificationObligations
+import Maths.SixSpeciesClassification.CatalogueSourceCycles
+import Maths.SixSpeciesClassification.WitnessHosts
+import Maths.SixSpeciesClassification.B1Realization
 import Maths.Counterexample.InvasionGraph
 import Maths.SixSpeciesClassification.Triangular
 import Maths.SixSpeciesClassification.OrderedInvasion
