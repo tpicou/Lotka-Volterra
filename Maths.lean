@@ -150,3 +150,4 @@ import Maths.SixSpeciesClassification.DistinctPermanence
 import Maths.SixSpeciesClassification.OrderedLossPermanence
 import Maths.LotkaVolterraObstructions
 import Maths.LotkaVolterraRelayReduction
+import Maths.LotkaVolterraSurvivingWeights
