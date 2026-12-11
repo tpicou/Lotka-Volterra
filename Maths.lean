@@ -2,6 +2,7 @@ import Maths.Counterexample.Orbit
 import Maths.Counterexample.Counterexample
 import Maths.Counterexample.Permanence
 import Maths.SixSpeciesClassification.ClassificationObligations
+import Maths.SixSpeciesClassification.CatalogueHostFailure
 import Maths.SixSpeciesClassification.ReciprocalFailure
 import Maths.SixSpeciesClassification.InvasionOrderWeights
 import Maths.SixSpeciesClassification.CatalogueSourceCycles

@@ -1,0 +1,51 @@
+name: Catalogue host proofs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Maths/SixSpeciesClassification/Hosts/**'
+      - 'Maths/SixSpeciesClassification/CatalogueHostFailure.lean'
+      - 'Maths/SixSpeciesClassification/ClassificationObligations.lean'
+      - 'research/six-species-classification/minimal-obstructions.tsv'
+      - 'research/six-species-classification/obstruction-status.tsv'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'scripts/audit_catalogue_hosts.lean'
+      - 'scripts/check_obstruction_status.py'
+      - '.github/workflows/catalogue-hosts.yml'
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          python3 scripts/check_definition_lock.py
+          python3 scripts/check_obstruction_status.py
+          python3 scripts/check_sources.py
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Fetch pinned mathlib dependencies
+        run: |
+          mapfile -t roots < <(rg --no-filename --only-matching '^import Mathlib[.][A-Za-z0-9_.]+' Maths | cut -d' ' -f2 | sort -u)
+          lake exe cache get "${roots[@]}"
+      - name: Build the combined theorem and check its axioms
+        run: |
+          lake build Maths.SixSpeciesClassification.CatalogueHostFailure
+          lake env lean scripts/audit_catalogue_hosts.lean
+      - name: Replay the host proofs in the kernel
+        run: |
+          lake env bash -eu <<'REPLAY'
+          for source in Maths/SixSpeciesClassification/Hosts/*.lean Maths/SixSpeciesClassification/CatalogueHostFailure.lean; do
+            module=${source%.lean}
+            leanchecker -v "${module//\//.}"
+          done
+          REPLAY
