@@ -1,4 +1,4 @@
-import Maths.SixSpeciesClassification.PermanenceContract
+import Maths.SixSpeciesClassification.PermanenceEquivalence
 
 /-! A decomposition of the locked target. HKS Theorem 2.3 (J. Math.
 Biol. 57, 2008, 863–881) is represented by an explicit proof argument. -/

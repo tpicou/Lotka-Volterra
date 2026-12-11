@@ -6,11 +6,13 @@ on:
       - 'Maths/SixSpeciesClassification/Hosts/**'
       - 'Maths/SixSpeciesClassification/CatalogueHostFailure.lean'
       - 'Maths/SixSpeciesClassification/ClassificationObligations.lean'
+      - 'Maths/SixSpeciesClassification/PermanenceEquivalence.lean'
       - 'research/six-species-classification/minimal-obstructions.tsv'
       - 'research/six-species-classification/obstruction-status.tsv'
       - 'lean-toolchain'
       - 'lake-manifest.json'
       - 'scripts/audit_catalogue_hosts.lean'
+      - 'scripts/catalogue_host_modules.py'
       - 'scripts/check_obstruction_status.py'
       - '.github/workflows/catalogue-hosts.yml'
 permissions:
@@ -21,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      LEAN_NUM_THREADS: 3
+      LEAN_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: |
@@ -37,23 +39,27 @@ jobs:
         run: |
           mapfile -t roots < <(rg --no-filename --only-matching '^import Mathlib[.][A-Za-z0-9_.]+' Maths | cut -d' ' -f2 | sort -u)
           lake exe cache get "${roots[@]}"
-      - name: Compile large Profile A certificates one at a time
-        env:
-          LEAN_NUM_THREADS: 1
+      - name: Build the complete project import closure
         run: |
-          for source in Maths/SixSpeciesClassification/ProfileAUVWProof/*.lean; do
-            module=${source%.lean}
-            lake build "${module//\//.}"
-          done
-      - name: Build the combined theorem and check its axioms
-        run: |
-          lake build Maths.SixSpeciesClassification.CatalogueHostFailure
-          lake env lean scripts/audit_catalogue_hosts.lean
-      - name: Replay the host proofs in the kernel
+          python3 scripts/catalogue_host_modules.py > "$RUNNER_TEMP/catalogue-modules"
+          while IFS= read -r module; do
+            if ! lake build "$module" < /dev/null > "$RUNNER_TEMP/module-build.log" 2>&1; then
+              cat "$RUNNER_TEMP/module-build.log"
+              exit 1
+            fi
+            echo "Built $module"
+          done < "$RUNNER_TEMP/catalogue-modules"
+          (cd .lake/build/lib/lean && find Maths -type f -name '*.olean') |
+            sed -e 's|/|.|g' -e 's/\.olean$//' | LC_ALL=C sort > "$RUNNER_TEMP/built-modules"
+          LC_ALL=C sort "$RUNNER_TEMP/catalogue-modules" > "$RUNNER_TEMP/expected-modules"
+          diff -u "$RUNNER_TEMP/expected-modules" "$RUNNER_TEMP/built-modules"
+          wc -l "$RUNNER_TEMP/catalogue-modules"
+      - name: Check the catalogue theorem axioms
+        run: lake env lean scripts/audit_catalogue_hosts.lean
+      - name: Replay the complete project import closure in the kernel
         run: |
           lake env bash -eu <<'REPLAY'
-          for source in Maths/SixSpeciesClassification/Hosts/*.lean Maths/SixSpeciesClassification/CatalogueHostFailure.lean; do
-            module=${source%.lean}
-            leanchecker -v "${module//\//.}"
-          done
+          while IFS= read -r module; do
+            leanchecker -v "$module" < /dev/null
+          done < "$RUNNER_TEMP/catalogue-modules"
           REPLAY
