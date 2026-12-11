@@ -37,6 +37,14 @@ jobs:
         run: |
           mapfile -t roots < <(rg --no-filename --only-matching '^import Mathlib[.][A-Za-z0-9_.]+' Maths | cut -d' ' -f2 | sort -u)
           lake exe cache get "${roots[@]}"
+      - name: Compile large Profile A certificates one at a time
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          for source in Maths/SixSpeciesClassification/ProfileAUVWProof/*.lean; do
+            module=${source%.lean}
+            lake build "${module//\//.}"
+          done
       - name: Build the combined theorem and check its axioms
         run: |
           lake build Maths.SixSpeciesClassification.CatalogueHostFailure
