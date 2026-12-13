@@ -1,0 +1,4 @@
+# Existing Windows certificate-workflow solver versions; no version changes.
+cvc5==1.4.2
+z3-solver==5.4.1.0
+sympy==1.14.0
