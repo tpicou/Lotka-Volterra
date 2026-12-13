@@ -35,3 +35,15 @@ Coverage limitations reviewed December 13, 2026 (PRO-122 / PRO-119):
 Owner: tpicou. Reassess residual coverage by December 20 or earlier on an
 actionable upstream change. This maintenance does not establish mathematical
 source exploitability, change research conclusions or constitute a proof audit.
+
+## Z3 5.5 proposal (December 13, PRO-125)
+
+The proposed Z3 wheel changes from 5.4.1.0 to 5.5.0.0; cvc5 and SymPy remain
+unchanged. The December 5 release exceeds the seven-day cooldown. Upstream
+replaces the legacy string/sequence solver and changes related solver internals.
+The existing certificate scripts use arithmetic, but that does not establish
+compatibility on its own. The required acceptance gate is an exact-commit replay
+of the existing Six-species classification workflow, including its reusable
+boundary and return-certificate jobs, plus dependency and definition PR checks.
+Record successful run evidence in the PR before merging. Preserve all certificate
+inputs, expectations and author-review fingerprints if a check fails.

@@ -1,4 +1,4 @@
-# Existing Windows certificate-workflow solver versions; no version changes.
+# Pinned Windows certificate-workflow solver versions; see DEPENDENCIES.md.
 cvc5==1.4.2
 z3-solver==5.5.0.0
 sympy==1.14.0
