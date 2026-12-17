@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 TARGET = "Maths.SixSpeciesClassification.Hybrid.FinalAssembly"
-GRAPH = "52ba96e8a0282cb05b78443fc2b672766c19aeac6ac7c6b00e3dcd3223dc01ba"
+GRAPH = "d2ce5f0f48a0d7baaf407acb7de51b8f0efdefdb7566e8f44b7c8bc5c1b30419"
 PINS = {
     "lakefile.lean": "367eb35cec70e0051a68118987a4f21d581d464f8801fbdb7df26c79a705a017",
     "lake-manifest.json": "6869b54bc7f87097d04419982399d0f643eae401e64b2092cbd1f66340bdaf45",

@@ -69,6 +69,7 @@ def product (z : X) : ℝ :=
   RealMonomialPersistence.value (fun _ : chosen B r => 1)
     (fun i => D.v i.val) z
 
+omit [CompactSpace X] in
 theorem product_zero (z : X) :
     D.product z = 0 ↔ ∃ i : chosen B r, D.v i.val z = 0 :=
   RealMonomialPersistence.value_eq_zero_iff (fun _ : chosen B r => 1)
