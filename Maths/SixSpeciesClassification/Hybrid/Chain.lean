@@ -17,6 +17,7 @@ abbrev variablesOnPrefix (i : chosen B r) : X →ᵇ ℝ := D.v i.val
 abbrev ratesOnPrefix (i : chosen B r) : X →ᵇ ℝ := rateFunction B r D.v i.val
 def sumRate : X →ᵇ ℝ := ∑ i, D.ratesOnPrefix i
 
+omit [CompactSpace X] in
 theorem evolve (t : ℝ) (ht : 0 ≤ t) (x : X) :
     D.product (D.F t x) =
       D.product x * Real.exp (∫ s in (0:ℝ)..t, D.sumRate (D.F s x)) := by
@@ -27,6 +28,7 @@ theorem evolve (t : ℝ) (ht : 0 ≤ t) (x : X) :
       (fun _ : chosen B r => 1) D.variablesOnPrefix D.ratesOnPrefix
       (fun i => D.nn i.val) (fun i => D.ode i.val) t ht x
 
+omit [CompactSpace X] in
 theorem zero_iff (t : ℝ) (ht : 0 ≤ t) (x : X) :
     D.product (D.F t x) = 0 ↔ D.product x = 0 := by
   rw [D.evolve t ht x,mul_eq_zero,or_iff_left (Real.exp_pos _).ne']
