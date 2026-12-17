@@ -50,9 +50,9 @@ remaining grouped arithmetic obligations receive independent solver receipts.
 Original-equilibrium normalization retains the positive speed of each
 growth row. Dividing a complete weighted row by that speed preserves its
 inequality; independent row scaling is not asserted to preserve trajectories.
-The class verdicts use the manuscript's boundary-component argument and
+This method uses the manuscript's boundary-component argument and
 the exact finite certificates. Lean verifies conditional scalar compositions
-in `AveragedTerminal60`; this is not an end-to-end Lean proof of these classes.
+in `AveragedTerminal60`. The [collective proof](../../Maths/SixSpeciesClassification/Hybrid/Combined680.lean) covers the 680 certificate classes.
 
 Independent mathematical and guard review
 · Thirteen-interaction replay

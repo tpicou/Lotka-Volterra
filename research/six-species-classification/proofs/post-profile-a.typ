@@ -167,11 +167,7 @@ inventories before and after execution.
 
 Together with the stated boundary-component argument, the complete
 certificates establish the qualitative-permanence verdicts for these three
-classes. Their private complete replays and publication/census integration
-are recorded separately; no census count is inferred from the local
-theorems alone. The proofs in this appendix are written arguments supported
-by exact symbolic checks and independently replayed finite arithmetic.
-They are not end-to-end Lean formalizations of these three classes.
-The separate unconditional Profile A Lean theorem remains the completed
-result established earlier; its verification scope is not silently
-transferred to these new sign patterns.
+classes. The local theorems alone give no census count. The argument here
+uses exact symbolic checks and independently replayed finite arithmetic.
+The earlier Profile A theorem concerns different sign patterns. The Lean
+classification in @verification-methods covers both groups.

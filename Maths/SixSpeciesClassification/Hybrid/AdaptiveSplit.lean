@@ -1,0 +1,319 @@
+import Maths.SixSpeciesClassification.Hybrid.ExtraForestSplit
+
+/-! Exact partition of the 480 point obligations outside the cohort and
+forest sets. Each tag records a zero-based point index and both signed
+masks. The three lists carry no assumed permanence or solver conclusion. -/
+namespace Maths.SixSpeciesClassification.Hybrid.Coverage.Extra
+open Points (Key PermanentKey)
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+abbrev PointTag := Fin 2230 × Key
+
+/-- All outside480 rows in the determinant matches, in source order. -/
+def determinantTags : List PointTag :=
+  [(1,0x5e8c20820,0x440420800), (2,0x5e8520820,0x500400820), (3,0x6ec810820,0x600010820),
+   (6,0x3ecc20820,0x308000820), (7,0x5ecc20820,0x500400820), (8,0x1e8420810,0x80420010),
+   (9,0x5e8420810,0x480420010), (10,0x2e4c10820,0x40c10800), (11,0x6e4c10820,0x600010820),
+   (12,0x6e4c10820,0x440c10800), (13,0x1e8c20810,0x80420010), (14,0x5e8c20810,0x480420010),
+   (15,0x1e8c30820,0x40430800), (16,0x5e8c30820,0x500400820), (17,0x5e8c30820,0x440430800),
+   (27,0x2ec810810,0x200010810), (28,0x6ec810810,0x600010810), (30,0x366c20420,0x100c00420),
+   (31,0x766c20420,0x500c00420), (32,0x1ecc20810,0x100400810), (33,0x5ecc20810,0x500400810),
+   (35,0x1eac30820,0x80430020), (36,0x5eac30820,0x480430020), (51,0x2e4c10810,0x80c10010),
+   (52,0x2e4c10810,0x200010810), (53,0x6e4c10810,0x480c10010), (54,0x6e4c10810,0x600010810),
+   (55,0x362c30420,0x100c00420), (56,0x362c30420,0x40c30400), (57,0x762c30420,0x500c00420),
+   (58,0x762c30420,0x440c30400), (59,0x1e8c30810,0x80430010), (60,0x1e8c30810,0x100400810),
+   (61,0x5e8c30810,0x480430010), (62,0x5e8c30810,0x500400810), (63,0x1e8c30c20,0x80430020),
+   (64,0x1e8c30c20,0x40430c00), (65,0x5e8c30c20,0x480430020), (66,0x5e8c30c20,0x440430c00),
+   (73,0x366c20410,0x100c00410), (74,0x766c20410,0x500c00410), (75,0x3a3c30810,0x80c30010),
+   (76,0x7a3c30810,0x480c30010), (77,0x1eac30810,0x80430010), (80,0x5eac30810,0x480430010),
+   (83,0x1e9c30c20,0x40430c00), (85,0x5e9c30c20,0x440430c00), (92,0x362c30410,0x100c00410),
+   (93,0x762c30410,0x500c00410), (94,0x3a1c30c10,0x80c30010), (95,0x7a1c30c10,0x480c30010),
+   (96,0x1e8c30c10,0x80430010), (97,0x5e8c30c10,0x480430010), (98,0x1e8c30c30,0x40430c00),
+   (99,0x5e8c30c30,0x440430c00), (100,0x762920420,0x440820400), (101,0x5e8c22820,0x440420800),
+   (102,0x5e8462820,0x440420800), (104,0x7a3920810,0x480820010), (107,0x3e9c22820,0x248020800),
+   (108,0x5e9c22820,0x440420800), (137,0x7a18b0810,0x500800810), (138,0x5e8c21c20,0x480420020),
+   (177,0x1e8520810,0x100400810), (178,0x5e8520810,0x500400810), (179,0x1e84b0820,0x80430020),
+   (180,0x5e84b0820,0x480430020), (182,0x1ecc20808,0x108000808), (183,0x3ecc20808,0x308000808),
+   (185,0x1eac28820,0x88028020), (186,0x3eac28820,0x288028020), (191,0x362910420,0x40810400),
+   (193,0x762910420,0x440810400), (195,0x362c28420,0x40c20400), (196,0x762c28420,0x440c20400),
+   (197,0x1e8c22420,0x40420400), (199,0x5e8c22420,0x440420400), (201,0x2e4c30a20,0x40c10800),
+   (202,0x6e4c30a20,0x440c10800), (205,0x3a58a0410,0x100800410), (207,0x7a58a0410,0x500800410),
+   (209,0x3a3c28810,0x80c20010), (210,0x7a3c28810,0x480c20010), (211,0x1eac21810,0x80420010),
+   (213,0x5eac21810,0x480420010), (215,0x2e5c30a20,0x40c10800), (216,0x6e5c30a20,0x440c10800),
+   (217,0x2e4910810,0x80810010), (218,0x6e4910810,0x480810010), (237,0x2e6910810,0x80810010),
+   (238,0x6e6910810,0x480810010), (261,0x3a18b0410,0x100800410), (263,0x7a18b0410,0x500800410),
+   (265,0x3a1c28c10,0x80c20010), (266,0x7a1c28c10,0x480c20010), (269,0x1e8c21c10,0x80420010),
+   (271,0x5e8c21c10,0x480420010), (273,0x2e4c30a30,0x40c10800), (274,0x6e4c30a30,0x440c10800),
+   (275,0x3628b0410,0x100800410), (276,0x7628b0410,0x500800410), (289,0x5ec520820,0x500400820),
+   (290,0x5ecd20820,0x500400820), (291,0x3a3520810,0x80420010), (292,0x7a3520810,0x480420010),
+   (293,0x1e9c12820,0x40410800), (295,0x5e9c12820,0x440410800), (296,0x3a3d20810,0x80c20010),
+   (297,0x7a3d20810,0x480c20010), (298,0x2e5cb0820,0x40c10800), (300,0x6e5cb0820,0x440c10800),
+   (301,0x366520420,0x100500420), (302,0x1eac12820,0x80412020), (304,0x366d20420,0x100d00420),
+   (305,0x2e6cb0820,0x80c90020), (322,0x1ec520810,0x100400810), (323,0x5ec520810,0x500400810),
+   (325,0x1ea4b0820,0x80430020), (326,0x5ea4b0820,0x480430020), (328,0x1ecd20810,0x100400810),
+   (329,0x5ecd20810,0x500400810), (331,0x1eacb0820,0x80430020), (332,0x5eacb0820,0x480430020),
+   (357,0x1ea4b0810,0x80430010), (358,0x5ea4b0810,0x480430010), (359,0x1e9470c20,0x40430c00),
+   (360,0x5e9470c20,0x440430c00), (361,0x1eacb0810,0x80430010), (362,0x5eacb0810,0x480430010),
+   (363,0x1e9c70c20,0x40430c00), (364,0x5e9c70c20,0x440430c00), (395,0x3a3c18810,0x80c10010),
+   (396,0x7a3c18810,0x480c10010), (398,0x2e5c30620,0x40c10400), (400,0x6e5c30620,0x440c10400),
+   (401,0x3a5ca0410,0x100c00410), (402,0x7a5ca0410,0x500c00410), (404,0x3a3d30810,0x80c30010),
+   (405,0x7a3d30810,0x480c30010), (406,0x2e6c70810,0x80c10010), (409,0x6e6c70810,0x480c10010),
+   (411,0x363d30c20,0x40c30400), (414,0x763d30c20,0x440c30400), (425,0x2e6d10810,0x80c10010),
+   (426,0x6e6d10810,0x480c10010), (495,0x1e8452820,0x40410800), (496,0x5e8452820,0x440410800),
+   (497,0x4e990a820,0xa8008020), (498,0x6e990a820,0x2a8008020), (499,0x1e9c0a820,0x48008800),
+   (500,0x3e9c0a820,0x248008800), (501,0x2e59b0820,0x44900800), (503,0x3e59b0820,0x144900800),
+   (504,0x1e8492820,0x80412020), (506,0x4ea90a820,0xaa008020), (508,0x1eac0a820,0x8800a020),
+   (510,0x2e69b0820,0x84980020), (533,0x2e6950810,0x80810010), (535,0x6e6950810,0x480810010),
+   (556,0x362520420,0x100500420), (557,0x362520420,0x40420400), (558,0x762520420,0x440420400),
+   (559,0x1e8c12820,0x80412020), (560,0x1e8c12820,0x40410800), (561,0x5e8c12820,0x440410800),
+   (562,0x56c8a0220,0x12c000220), (563,0x56c8a0220,0x68020200), (564,0x76c8a0220,0x268020200),
+   (565,0x4ea928820,0xaa008020), (566,0x4ea928820,0x68008800), (568,0x6ea928820,0x268008800),
+   (569,0x58e860808,0x8a020008), (570,0x4cb928820,0x49008800), (621,0x3a14a8810,0x804a0010),
+   (622,0x2e4470a20,0x40450800), (623,0x5aa870808,0xaa020008), (624,0x4e9928c20,0x69008800),
+   (727,0x7a6450408,0x682010008), (769,0x6e3518410,0x641008400), (811,0x1e84a1810,0x80420010),
+   (813,0x5e84a1810,0x480420010), (815,0x2e4c11a20,0x40c10800), (816,0x6e4c11a20,0x440c10800),
+   (817,0x1eac21808,0x88020008), (819,0x3eac21808,0x288020008), (821,0x1e9c28920,0x48028800),
+   (822,0x3e9c28920,0x248028800), (842,0x363898420,0x40810400), (843,0x763898420,0x440810400),
+   (848,0x3a34a8810,0x804a0010), (849,0x2e5470a20,0x40450800), (850,0x3a3ca8810,0x80ca0010),
+   (851,0x2e5c70a20,0x40c50800), (907,0x4cb90a820,0x8a008020), (908,0x2e61f0820,0x84180020),
+   (909,0x3a55a0810,0x100500810), (910,0x2e64f0820,0x80490020), (942,0x7a3508210,0x601008200),
+   (945,0x6e5590208,0x604000208), (963,0x6e350a410,0x682008010), (966,0x6e5498208,0x604000208),
+   (968,0x2e4451a20,0x40450800), (969,0x4e9909c20,0x69008800), (970,0x1e9c09920,0x48009800),
+   (971,0x4e5968c20,0x65100800), (979,0x362898420,0x40810400), (980,0x762898420,0x440810400),
+   (985,0x4e6908220,0x60008200), (987,0x6e6908220,0x260008200), (989,0x3a1c12810,0x200010810),
+   (990,0x7a1c12810,0x600010810), (991,0x1e8c30460,0x100400420), (992,0x5a8c30460,0x500400420),
+   (993,0x5e8c30460,0x500400420), (994,0x5aa868808,0x128000808), (995,0x7aa868808,0x328000808),
+   (996,0x4e9928a20,0xa8008020), (997,0x6a9928a20,0x2a8008020), (998,0x6e9928a20,0x2a8008020),
+   (1002,0x362c18420,0x200018420), (1003,0x362c18420,0x40c10400), (1004,0x762c18420,0x440c10400),
+   (1006,0x2e4c30620,0x200010620), (1007,0x2e4c30620,0x40c10400), (1008,0x6e4c30620,0x440c10400),
+   (1009,0x56c888220,0x68008200), (1011,0x76c888220,0x268008200), (1013,0x56c8a8220,0x12c000220),
+   (1014,0x56c8a8220,0x68028200), (1015,0x76c8a8220,0x268028200), (1016,0x4ea928220,0x68008200),
+   (1018,0x6ea928220,0x268008200), (1020,0x56c8a8a20,0x12c000220), (1021,0x56c8a8a20,0x68028200),
+   (1023,0x76c8a8a20,0x268028200), (1024,0x58e868808,0x10c000808), (1025,0x54d8a8a20,0x10c000220),
+   (1026,0x4ec908808,0xa8008008), (1027,0x6ec908808,0x2a8008008), (1034,0x6ee908220,0x268008200),
+   (1042,0x3a1c18910,0x200018810), (1043,0x362c18c24,0x200018420), (1044,0x5ac868c08,0x12c000808),
+   (1045,0x56c8a8a30,0x12c000220), (1076,0x56a898220,0x68008200), (1077,0x76a898220,0x268008200),
+   (1113,0x7a6458408,0x704000408), (1123,0x765498610,0x704000210), (1135,0x7a6550408,0x704000408),
+   (1153,0x6ed988808,0x2a8008008), (1162,0x5638a8208,0x120000208), (1164,0x7638a8208,0x320000208),
+   (1172,0x3a1c30610,0x100c00410), (1173,0x7a1c30610,0x500c00410), (1176,0x2e4c30c18,0x80c10010),
+   (1177,0x568c30c12,0x500400c10), (1178,0x6e4c30c18,0x480c10010), (1179,0x5aa868208,0x128000208),
+   (1181,0x7aa868208,0x328000208), (1183,0x5ac868a08,0xa8028008), (1184,0x7ac868a08,0x2a8028008),
+   (1185,0x4e9928a08,0xa8008008), (1187,0x6e9928a08,0x2a8008008), (1189,0x56c8a8a28,0x68028200),
+   (1190,0x6a9928a28,0x2a8008028), (1191,0x76c8a8a28,0x268028200), (1192,0x56a8a8208,0x128000208),
+   (1193,0x76a8a8208,0x328000208), (1200,0x76b8a8208,0x328000208), (1202,0x5a9868608,0x128000208),
+   (1203,0x7a9868608,0x328000208), (1204,0x5e3598410,0x582100010), (1205,0x6e3598410,0x682008010),
+   (1225,0x5ea4a1820,0x480420020), (1226,0x5eaca1820,0x480420020), (1237,0x1ea4a1810,0x80420010),
+   (1239,0x5ea4a1810,0x480420010), (1241,0x2e5c11a20,0x40c10800), (1242,0x6e5c11a20,0x440c10800),
+   (1243,0x1eaca1810,0x80420010), (1245,0x5eaca1810,0x480420010), (1247,0x1e9c70920,0x40430800),
+   (1248,0x5e9c70920,0x440430800), (1326,0x1ea491820,0x80410020), (1327,0x5ea491820,0x480410020),
+   (1328,0x2e6c52820,0x80c10020), (1330,0x6e6c52820,0x480c10020), (1331,0x1eac91820,0x80410020),
+   (1333,0x5eac91820,0x480410020), (1334,0x1eacb1820,0x80430020), (1336,0x5eacb1820,0x480430020),
+   (1341,0x2e5c11620,0x40c10400), (1342,0x6e5c11620,0x440c10400), (1343,0x2e6c52810,0x80c10010),
+   (1344,0x6e6c52810,0x480c10010), (1345,0x363d30460,0x40c30400), (1347,0x763d30460,0x440c30400),
+   (1348,0x1e9c70520,0x40430400), (1349,0x5e9c70520,0x440430400), (1350,0x1eacb1810,0x80430010),
+   (1352,0x5eacb1810,0x480430010), (1353,0x1e9c72c20,0x40430c00), (1392,0x1e84b0810,0x80430010),
+   (1393,0x5e84b0810,0x480430010), (1394,0x1e8470c20,0x40430c00), (1395,0x5e8470c20,0x440430c00),
+   (1396,0x1eac28808,0x88028008), (1397,0x3eac28808,0x288028008), (1398,0x1e9c28a20,0x48028a00),
+   (1399,0x3e9c28a20,0x248028a00), (1446,0x1ea492820,0x80412020), (1448,0x2e6c92820,0x80c90020),
+   (1451,0x1eac92820,0x80412020), (1453,0x1eacb2820,0x80432020), (1606,0x2e4c11620,0x40c10400),
+   (1607,0x6e4c11620,0x440c10400), (1608,0x4e990a808,0xa8008008), (1610,0x6e990a808,0x2a8008008),
+   (1611,0x56c8a8260,0x68028200), (1612,0x76c8a8260,0x268028200), (1613,0x1e9c28320,0x48028200),
+   (1614,0x3e9c28320,0x248028200), (1615,0x2e6970804,0x84900004), (1617,0x3e6970804,0x184900004),
+   (1618,0x2e59b0920,0x44900900), (1620,0x3e59b0920,0x144900900), (1746,0x2e5451a20,0x40450800),
+   (1747,0x2e5c51a20,0x40c50800), (1748,0x1e9c51920,0x40411800), (1749,0x2e5c71a20,0x40c50800),
+   (1901,0x3a1870610,0x100800410), (1902,0x7a1870610,0x500800410), (1910,0x6e358a410,0x682008010),
+   (1923,0x2e64d2820,0x80490020), (1924,0x1eac93820,0x80412020), (1937,0x6e359a410,0x682008010)]
+
+/-- The twenty additional optional assignments, in witness order. -/
+def adaptiveTags : List PointTag :=
+  [(255,0x364c10402,0x200010002), (256,0x3e4c10402,0x280010002), (1156,0x3a2c03410,0x200001400),
+   (1157,0x3e2c03410,0x240001400), (1166,0x3a2c11410,0x200011400), (1167,0x3e2c11410,0x240011400),
+   (1194,0x58b8a8208,0x109000200), (1195,0x5cb8a8208,0x149000200), (1867,0x56a908202,0x400008002),
+   (1869,0x5ec888204,0x500000204), (1996,0x5a9883208,0x400001200), (1997,0x5e9883208,0x440001200),
+   (2006,0x5a9889208,0x400009200), (2008,0x5ea84a208,0x48000a008), (2023,0x6a51e2104,0x400140100),
+   (2024,0x6e51e2104,0x440140100), (259,0x764c10402,0x600010002), (260,0x7e4c10402,0x680010002),
+   (1170,0x7a2c11410,0x600011400), (1171,0x7e2c11410,0x640011400)]
+
+/-- The exact complement, ordered by the original point index. -/
+def portfolioTags : List PointTag :=
+  [(20,0x6ec410820,0x68010800), (21,0x6ec410820,0x648010800), (23,0x4ecc10820,0x64c00800),
+   (24,0x4ecc10820,0x444400800), (25,0x5ecc10820,0x64c00800), (26,0x5ecc10820,0x544400800),
+   (41,0x76e420420,0x12c000420), (43,0x5eec10820,0xa6c00020), (67,0x766c10420,0x64800400),
+   (68,0x766c10420,0x544c00400), (70,0x56ac30420,0x62c20000), (72,0x5eac30420,0x4c2430000),
+   (119,0x6a5810808,0x224000808), (121,0x56a920420,0x122900020), (192,0x6a4850810,0x480850000),
+   (194,0x762910420,0x540900400), (198,0x5a8c21810,0x480421000), (200,0x5e8c22420,0x4c0422000),
+   (206,0x726860410,0x500840400), (208,0x7a58a0410,0x580880010), (212,0x5aac21810,0x480421000),
+   (219,0x5ec410808,0x488010008), (220,0x6ec410808,0x688010008), (221,0x7ec410808,0x688010008),
+   (222,0x56a520420,0x122500020), (224,0x56a520420,0x502400020), (229,0x766910420,0x544900400),
+   (262,0x722870410,0x500840400), (264,0x7a18b0410,0x580880010), (312,0x56ad20420,0x122d00020),
+   (415,0x6e6510420,0x444500400), (416,0x766510420,0x544500400), (417,0x7e6510420,0x544500400),
+   (421,0x766d10420,0x544d00400), (467,0x5aa160420,0x22060000), (530,0x6e6150810,0x4c0050000),
+   (531,0x7a6150810,0x480050000), (532,0x7e6150810,0x4c0050000), (534,0x6a6950810,0x480850000),
+   (591,0x662918420,0x440900400), (594,0x662918c20,0x440900400), (662,0x5a14a8210,0x500000210),
+   (664,0x4e4470a08,0x480010008), (680,0x4e91a8810,0x21100800), (682,0x6a3918810,0x480900010),
+   (737,0x76a508408,0x64a008000), (739,0x7a94a8210,0x709000200), (779,0x6ec498208,0x64c000200),
+   (834,0x5a9520804,0x128000804), (835,0x4ec4a2820,0xa8022020), (981,0x6a4150810,0x480050000),
+   (982,0x6e4190420,0x4c0090000), (983,0x7a4150810,0x480050000), (984,0x7e4190420,0x4c0090000),
+   (986,0x6a5908808,0x2a1008000), (988,0x6e6908220,0x2e2008000), (1010,0x6a9908808,0x2a9008000),
+   (1012,0x76c888220,0x36c000200), (1017,0x6a9928808,0x2a9008000), (1019,0x6ea928220,0x2ea008000),
+   (1030,0x68d908808,0x289008000), (1031,0x6ce908220,0x2ca008000), (1032,0x78d908808,0x289008000),
+   (1033,0x7ce908220,0x2ca008000), (1035,0x6ee908220,0x2ea008000), (1050,0x662198420,0x440100400),
+   (1053,0x666898220,0x264000200), (1070,0x66c898220,0x26c000200), (1078,0x64e898220,0x24c000200),
+   (1158,0x722c03410,0x600001400), (1159,0x762c03410,0x640001400), (1160,0x7a2c03410,0x600001400),
+   (1161,0x7e2c03410,0x640001400), (1163,0x7238a8208,0x321000200), (1165,0x7638a8208,0x361000200),
+   (1180,0x7298a8208,0x329000200), (1182,0x7aa868208,0x3aa000008), (1196,0x70b8a8208,0x309000200),
+   (1197,0x74b8a8208,0x349000200), (1198,0x78b8a8208,0x309000200), (1199,0x7cb8a8208,0x349000200),
+   (1201,0x76b8a8208,0x369000200), (1400,0x662910404,0x600000404), (1401,0x764890402,0x600010002),
+   (1402,0x762910404,0x700000404), (1403,0x7e2910404,0x700000404), (1405,0x7a18a2410,0x580880010),
+   (1406,0x568c22402,0x500400002), (1407,0x5e8c22402,0x580400002), (1410,0x6e6910404,0x604000404),
+   (1411,0x766910404,0x704000404), (1412,0x7e6910404,0x704000404), (1433,0x763892410,0x602012010),
+   (1434,0x7a3892410,0x682012010), (1435,0x7e3892410,0x682012010), (1855,0x722843410,0x600001400),
+   (1856,0x7a1883410,0x680002010), (1857,0x7a2843410,0x600001400), (1858,0x7e2843410,0x640001400),
+   (1861,0x721892410,0x600012010), (1862,0x7a2851410,0x600011400), (1863,0x7a1892410,0x680012010),
+   (1864,0x7e1892410,0x680012010), (1870,0x66c888204,0x600000204), (1871,0x76a908202,0x600008002),
+   (1872,0x76c888204,0x700000204), (1873,0x7ec888204,0x700000204), (1880,0x66a928202,0x600008002),
+   (1889,0x70b8a1208,0x309000200), (1890,0x78b862208,0x38a000008), (1891,0x78b8a1208,0x309000200),
+   (1892,0x7cb8a1208,0x349000200), (1998,0x729883208,0x600001200), (1999,0x7aa843208,0x680002008),
+   (2000,0x7a9883208,0x600001200), (2001,0x7e9883208,0x640001200), (2009,0x72a84a208,0x60000a008),
+   (2010,0x7a9889208,0x600009200), (2011,0x7aa84a208,0x68000a008), (2012,0x7ea84a208,0x68000a008),
+   (2025,0x7251e2104,0x500140100), (2026,0x7a61e1104,0x580180004), (2027,0x7a51e2104,0x500140100),
+   (2028,0x7e51e2104,0x540140100)]
+
+def determinantRows : List Key := determinantTags.map Prod.snd
+def adaptiveRows : List Key := adaptiveTags.map Prod.snd
+def portfolioRows : List Key := portfolioTags.map Prod.snd
+
+def packetTags := determinantTags ++ (adaptiveTags ++ portfolioTags)
+def packetRows := determinantRows ++ (adaptiveRows ++ portfolioRows)
+
+theorem packet_projection : packetRows = packetTags.map Prod.snd := by
+  simp only [packetRows, determinantRows, adaptiveRows, portfolioRows, packetTags, List.map_append]
+
+/-- Stripes bound comparison costs. All membership checks compare full keys. -/
+private def slot (k : Key) : Fin 37 := Fin.ofNat 37 (k.1 + 7*k.2)
+private def slice (xs : List Key) (i : Fin 37) := xs.filter fun k => slot k == i
+
+private theorem self_slice {k : Key} {xs : List Key} (hk : k ∈ xs) :
+    k ∈ slice xs (slot k) :=
+  List.mem_filter.mpr ⟨hk, beq_self_eq_true _⟩
+
+private theorem nodup_slices (xs : List Key) (h : ∀ i, (slice xs i).Nodup) :
+    xs.Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+    refine List.nodup_cons.mpr ⟨?_, ih ?_⟩
+    · intro hx
+      have hn := h (slot x)
+      unfold slice at hn
+      simp only [List.filter_cons, beq_self_eq_true, ↓reduceIte] at hn
+      exact (List.nodup_cons.mp hn).1 (self_slice hx)
+    · intro i
+      have hn := h i
+      unfold slice at hn ⊢
+      rw [List.filter_cons] at hn
+      split at hn
+      · exact (List.nodup_cons.mp hn).2
+      · exact hn
+
+private theorem packet_check (i : Fin 37) :
+    (∀ t ∈ packetTags.filter (fun t => slot t.2 == i), Points.representative t.1 = t.2) ∧
+    (slice packetRows i).Nodup ∧
+    ∀ k ∈ slice packetRows i, k ∉ slice WeakInventory.keys i ∧
+      k ∉ slice CertificateOrbits.keys i ∧ k ∉ slice splitRows i ∧
+      k ∉ slice ForestPoints.keys i := by
+  fin_cases i <;> (as_aux_lemma => decide +kernel)
+
+theorem checked_packet_index (t : PointTag) (ht : t ∈ packetTags) :
+    Points.representative t.1 = t.2 :=
+  (packet_check (slot t.2)).1 t (List.mem_filter.mpr ⟨ht,beq_self_eq_true _⟩)
+
+theorem packet_nodup : packetRows.Nodup :=
+  nodup_slices _ fun i => (packet_check i).2.1
+
+private theorem packet_point {k : Key} (hk : k ∈ packetRows) : k ∈ Points.keys.toList := by
+  rw [packet_projection] at hk
+  obtain ⟨t,ht,rfl⟩ := List.mem_map.mp hk
+  rw [← checked_packet_index t ht]
+  exact Array.getElem_mem_toList (xs := Points.keys) (i := t.1.val)
+    (by rw [Points.key_count]; exact t.1.isLt)
+
+theorem packet_subset : packetRows.toFinset ⊆ outsideAfterForest := by
+  intro k hk
+  have hm : k ∈ packetRows := List.mem_toFinset.mp hk
+  obtain ⟨hw,hc,hs,hf⟩ := (packet_check (slot k)).2.2 k (self_slice hm)
+  have ho : k ∈ Points.outsideCohort :=
+    Points.mem_outside_cohort.mpr ⟨Points.mem_residual.mpr
+      ⟨packet_point hm,fun w => hw (self_slice w)⟩,fun c => hc (self_slice c)⟩
+  exact Finset.mem_sdiff.mpr ⟨Finset.mem_sdiff.mpr
+    ⟨ho,fun s => hs (self_slice (List.mem_toFinset.mp s))⟩,
+    fun f => hf (self_slice (List.mem_toFinset.mp f))⟩
+
+theorem packet_complete : packetRows.toFinset = outsideAfterForest := by
+  apply Finset.eq_of_subset_of_card_le packet_subset
+  rw [outside_after_forest_count, List.toFinset_card_of_nodup packet_nodup]
+  decide +kernel
+
+theorem packet_counts :
+    determinantRows.toFinset.card = 336 ∧ adaptiveRows.toFinset.card = 20 ∧
+    portfolioRows.toFinset.card = 124 := by
+  have hn : (determinantRows ++ (adaptiveRows ++ portfolioRows)).Nodup := packet_nodup
+  obtain ⟨hd,ha,_⟩ := List.nodup_append.mp hn
+  obtain ⟨hw,hp,_⟩ := List.nodup_append.mp ha
+  rw [List.toFinset_card_of_nodup hd, List.toFinset_card_of_nodup hw,
+    List.toFinset_card_of_nodup hp]
+  decide +kernel
+
+theorem packet_disjoint :
+    Disjoint determinantRows.toFinset adaptiveRows.toFinset ∧
+    Disjoint determinantRows.toFinset portfolioRows.toFinset ∧
+    Disjoint adaptiveRows.toFinset portfolioRows.toFinset := by
+  have hn : (determinantRows ++ (adaptiveRows ++ portfolioRows)).Nodup := packet_nodup
+  obtain ⟨_,ha,separate⟩ := List.nodup_append.mp hn
+  have separate' := (List.nodup_append.mp ha).2.2
+  refine ⟨Finset.disjoint_left.mpr ?_, Finset.disjoint_left.mpr ?_,
+    Finset.disjoint_left.mpr ?_⟩
+  · intro k hd hw
+    exact separate k (List.mem_toFinset.mp hd) k
+      (List.mem_append.mpr (Or.inl (List.mem_toFinset.mp hw))) rfl
+  · intro k hd hp
+    exact separate k (List.mem_toFinset.mp hd) k
+      (List.mem_append.mpr (Or.inr (List.mem_toFinset.mp hp))) rfl
+  · intro k hw hp
+    exact separate' k (List.mem_toFinset.mp hw) k (List.mem_toFinset.mp hp) rfl
+
+theorem outside_packet_partition :
+    outsideAfterForest = determinantRows.toFinset ∪
+      (adaptiveRows.toFinset ∪ portfolioRows.toFinset) := by
+  rw [← packet_complete]
+  apply Finset.ext
+  intro k
+  simp only [packetRows, List.mem_toFinset, List.mem_append, Finset.mem_union]
+
+theorem outside_iff_packets :
+    (∀ k ∈ outsideAfterForest, PermanentKey k) ↔
+      Resolves determinantRows ∧ Resolves adaptiveRows ∧ Resolves portfolioRows := by
+  rw [← packet_complete]
+  constructor
+  · intro f
+    have h : Resolves packetRows := fun k hk => f k (List.mem_toFinset.mpr hk)
+    unfold packetRows at h
+    exact ⟨fun k hk => h k (List.mem_append.mpr (Or.inl hk)),
+      fun k hk => h k (List.mem_append.mpr (Or.inr (List.mem_append.mpr (Or.inl hk)))),
+      fun k hk => h k (List.mem_append.mpr (Or.inr (List.mem_append.mpr (Or.inr hk))))⟩
+  · rintro ⟨d,w,p⟩ k hk
+    exact join d (join w p) k (List.mem_toFinset.mp hk)
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``checked_packet_index, ``packet_nodup, ``packet_subset, ``packet_complete,
+      ``packet_counts, ``packet_disjoint, ``outside_packet_partition, ``outside_iff_packets] do
+    let axioms ← Lean.collectAxioms decl
+    for ax in axioms do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axioms.toList.map toString)}]"
+
+end Maths.SixSpeciesClassification.Hybrid.Coverage.Extra

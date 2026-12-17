@@ -44,8 +44,7 @@ Lean checks the reusable [concave interval lemmas](../../Maths/SixSpeciesClassif
 and [sign-aware five-weight elimination](../../Maths/SixSpeciesClassification/SignedFiveSupport.lean).
 Both modules pass kernel replay; the integrated dependency audit uses only
 the standard allowed axioms. The case-specific positivity arguments use
-written proofs and independently checked exact arithmetic. This is not an
-end-to-end Lean formalization of the dynamical permanence theorem.
+written proofs and independently checked exact arithmetic. See the [Lean proof map](verification-review.md) for the general sign criterion.
 
 The expanded public twelve-interaction package contains five classes,
 54 roots and 136 obligations: 76 arithmetic, 52 analytic and eight finite

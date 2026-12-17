@@ -1,5 +1,4 @@
-import Maths.Counterexample.Permanence
-import Maths.SixSpeciesClassification.Classification
+import Maths.SixSpeciesClassification.PermanenceEquivalence
 import Maths.SixSpeciesClassification.AveragedFamilyPermanence
 import Maths.SixSpeciesClassification.DistinctPermanence
 import Maths.SixSpeciesClassification.OrderedLossPermanence
@@ -7,16 +6,6 @@ import Maths.SixSpeciesClassification.ProfileAUVWPermanence
 
 namespace Maths.SixSpeciesClassification
 open Maths.Counterexample ProfileACanonical
-
-/-- Unconditional correspondence. No cycle, equilibrium or existence
-hypothesis is needed to identify the two formal statements. -/
-theorem ecological_iff_common (A : Interaction) :
-    EcologicalPermanence A ↔ Maths.LotkaVolterra.QualitativelyPermanent A := by
-  constructor
-  · intro h B signs r eq
-    exact ⟨h.2 B signs r eq, (permanent_iff_eventual_box B r).mp (h.1 B signs r eq)⟩
-  · intro h
-    exact ⟨qualitative_of_common h, fun B signs r eq => (h B signs r eq).1⟩
 
 private theorem transfer_sign {p : Fin 6 → Fin 6 → ArcSign} {A B : Interaction}
     (h : ∀ i j, RealizesSign (p i j) (A i j)) (signs : Maths.LotkaVolterra.SameSigns B A) :

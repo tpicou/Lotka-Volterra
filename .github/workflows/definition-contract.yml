@@ -9,3 +9,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python3 scripts/check_definition_lock.py
       - run: python3 scripts/check_obstruction_status.py
+      - run: python3 scripts/check_sources.py --self-test
+      - run: python3 scripts/check_sources.py
+      - run: python3 verification/test_replay.py
+      - run: python3 verification/test_release.py
+      - run: python3 verification/install_inputs.py --check-source

@@ -26,13 +26,15 @@ These two sixteen-specialization families overlap in eight classes. Their union 
 
 ## Two more twelve-interaction cases
 
-For `464198a30:20190020`, two separate growth rows constrain the fractions in a nested source pair and a nested terminal pair. An affine terminal comparison and an exact positive source-endpoint polynomial compose to exclude every required four-, five- and six-community family. The endpoint expansion has 3,100,926 positive integer coefficients, independently reproduced with a separate integer engine. A shared second-root exclusion also applies locally to two still-open classes; those partial results do not enter the census. Both-pair proof · Shared second-root proof · Independent compression audit · [Manuscript appendix](proofs/correlated-rectangles.typ)
+For `464198a30:20190020`, two separate growth rows constrain the fractions in a nested source pair and a nested terminal pair. An affine terminal comparison and an exact positive source-endpoint polynomial compose to exclude every required four-, five- and six-community family. The endpoint expansion has 3,100,926 positive integer coefficients, independently reproduced with a separate integer engine. A shared second-root exclusion also applied locally to two classes still open at that stage. Those partial results did not enter the census. Both-pair proof · Shared second-root proof · Independent compression audit · [Manuscript appendix](proofs/correlated-rectangles.typ)
 
 For `346c18460:240018400`, retaining the fifth loss inequality forces a strict bound on the coefficient region. The resulting affine gap is positive in three exhaustive parameter regimes. All 10,753 coefficients agree with an independent symbolic expansion, including the two weak boundaries. [Complete proof](continuation/twelve-next-2026-11-27/distinct/PROOF.md) · Independent audit · [Manuscript appendix](proofs/distinct-five.typ)
 
 ## Verification boundary and replay
 
-Four new generic Lean lemmas formalize the row-five product and weight-elimination steps. Compilation, fresh kernel replay, the integrated root build and the transitive standard-axiom audit pass. The audit covers 2,594 declarations, including 1,829 theorems; dependencies use the pinned prior build cache. Concrete face formulas, case-specific sign deductions, exact guard applicability and the dynamical permanence bridge retain their separate written/exact verification. This is not an end-to-end Lean classification claim.
+The earlier audit below concerns these local lemmas. See the [Lean proof map](verification-review.md) for the general sign criterion.
+
+Four generic Lean lemmas formalize the row-five product and weight-elimination steps. Compilation, fresh kernel replay, the integrated root build and the transitive standard-axiom audit pass. The audit covers 2,594 declarations, including 1,829 theorems; dependencies use the pinned prior build cache. Concrete face formulas, case-specific sign deductions, exact guard applicability and the dynamical permanence bridge retain their separate written/exact verification.
 
 ```sh
 python -B -O check_eleven_mixtures.py --package twelve --z3 Z3_EXECUTABLE --scope-command ANCHOR_SCOPES_EXECUTABLE --seconds 120

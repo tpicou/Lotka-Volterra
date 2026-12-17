@@ -95,6 +95,4 @@ the reusable local mixture exclusions for the distinct and averaged
 families, including source 53 and the optional-zero boundaries. The final
 receipt records the native kernel replay and project-origin axiom audit.
 Canonical sign-key binding, finite component enumeration and the residual
-solver refutations remain separately verified steps. This is not an
-end-to-end Lean proof of the 21 class permanence verdicts or of their ODE
-dynamical bridge.
+solver refutations remain separately verified steps. The local results alone do not imply permanence. See @verification-methods for the family proofs and the general classification.

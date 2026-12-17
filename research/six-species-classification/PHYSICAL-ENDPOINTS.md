@@ -34,6 +34,8 @@ Recent invasion-graph and cycle-prevention results require coefficient hypothese
 
 ## Verification scope
 
-Four new generic Lean endpoint lemmas pass compilation, fresh kernel replay, the integrated project build and the transitive standard-axiom audit: **2,598 declarations, including 1,833 theorems**. Prior dependencies use the pinned cache. Concrete face formulas, large coefficient expansions, applicability guards, full root coverage, and the dynamical permanence bridge have their separately stated exact or written verification. This is not an end-to-end Lean classification claim.
+This earlier audit concerns the endpoint calculation. See the [Lean proof map](verification-review.md) for the general sign criterion.
+
+Four generic Lean endpoint lemmas pass compilation, fresh kernel replay, the integrated project build and the transitive standard-axiom audit: **2,598 declarations, including 1,833 theorems**. Prior dependencies use the pinned cache. Concrete face formulas, large coefficient expansions, applicability guards, full root coverage, and the dynamical permanence bridge have their separately stated exact or written verification.
 
 [Supplementary proof and certificate methods](supplement/supplement.pdf) · Public twelve-package replay · Higher-density replay · Lean receipt

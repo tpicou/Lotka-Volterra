@@ -46,7 +46,7 @@ checks the common weight elimination and physical-face inequality
 contradiction. The new module compiled and passed its own kernel replay;
 the integrated project import and transitive axiom audit passed. The
 pattern-specific algebra and positivity arguments remain written proofs
-backed by exact polynomial checks, rather than an end-to-end Lean theorem.
+backed by exact polynomial checks. See the [Lean proof map](verification-review.md) for the general sign criterion.
 
 Complete derivations and evidence:
 

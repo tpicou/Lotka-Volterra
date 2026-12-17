@@ -1,0 +1,21 @@
+import Maths.SixSpeciesClassification.CondensedReturnRules
+
+namespace Maths.SixSpeciesClassification.FourSourceCoverage.Row663998420N440900400
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def records : List CondensedReturns.Record :=
+  [ ⟨0x1020000000c00000,0xb0b000000000f0f00000f0f000b00000000000000f0f0f0f0f0f0f0f30100000003000004050000050500000,0xffffffff00440055ffff0000ffff0000ff44ff55fffffffff0f0f0f0f0f0f0f0cceeddffccccffffbaaaaaaaaaaaaaaa⟩,
+    ⟨0x1060000000000000,0xf0f000000000f0f00000f0f000b00000000000000f0f0f0f0f0f0f0f30100000003000004050000050500000,0xffffffff00000000ffff0000ffff0000ff44ff55fffffffff0f0f0f0f0f0f0f0cceeddffccccffffbaaaaaaaaaaaaaaa⟩,
+    ⟨0x1100022000c0000,0xabbb0aaa0000f7f50000ffff00bb00aa000000000c0f0f0f0f0f0f0f33310000003300004105555555555555,0xffffffff00040055ffff0002ffff0000ff04ff05ff0fff0ff3f0f0f0f0f0f0f0cccecdffcccccfffaabaaaaaaaaaaaaa⟩,
+    ⟨0x1120000000c0000,0xabbb00000000f7ff0000ffff00bb0000000000000c0f0f0f0f0f0f0f33310000003300004105000055550000,0xffffffff00040055ffff0000ffff0000ff04ff05ff0fff0ff3f0f0f0f0f0f0f0cccecdffcccccfffaabaaaaaaaaaaaaa⟩,
+    ⟨0x114002200000000,0xafff0aaa0000f7f50000ffff00bb00aa000000000c0f0f0f0f0f0f0f33310000003300004105555555555555,0xffffffff00000000ffff0002ffff0000ff04ff05ff0fff0ff3f0f0f0f0f0f0f0cccecdffcccccfffaabaaaaaaaaaaaaa⟩,
+    ⟨0x116000000000000,0xafff00000000f7ff0000ffff00bb0000000000000c0f0f0f0f0f0f0f33310000003300004105000055550000,0xffffffff00000000ffff0000ffff0000ff04ff05ff0fff0ff3f0f0f0f0f0f0f0cccecdffcccccfffaabaaaaaaaaaaaaa⟩ ]
+
+condensed_return_refutation covered 0x663998420 0x440900400 records
+  (include_str "../../../research/six-species-classification/four-gain/663998420-440900400/cover.cnf")
+  (include_str "../../../research/six-species-classification/four-gain/663998420-440900400/cover.lrat")
+  (include_str "../../../research/six-species-classification/four-gain/663998420-440900400/cover.rules")
+
+end Maths.SixSpeciesClassification.FourSourceCoverage.Row663998420N440900400

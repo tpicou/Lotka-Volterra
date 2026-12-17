@@ -126,4 +126,4 @@ Complete fresh-root coverage yields the following class certificates.
  table.header([Canonical key], [Arcs], [Roots], [Obligations], [Analytic / arithmetic]),
  raw("6ea518420:4c2418000"), [13], [10], [31], [21 / 10],
  raw("6eb928420:63828000"), [14], [13], [58], [45 / 13])
-All twenty-three arithmetic obligations replay with Z3 and independently proof-checking cvc5. Each class replay includes three satisfiability controls. The sixty-six analytic applications use exactly the guarded theorem proved above. The concrete face arguments and existing boundary-dynamical bridge retain their separately stated verification scope; no end-to-end Lean classification is claimed.
+All twenty-three arithmetic obligations replay with Z3 and independently proof-checking cvc5. Each class replay includes three satisfiability controls. The sixty-six analytic applications use exactly the guarded theorem proved above. The concrete face arguments here are written proofs. See @verification-methods for the general Lean verdict.

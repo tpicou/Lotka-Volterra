@@ -1,0 +1,21 @@
+'expandedClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'expandedDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.criterion_suffices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.edge_deletion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.required' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.end_to_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.valid_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying InspectClassification

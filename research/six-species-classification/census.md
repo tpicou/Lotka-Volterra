@@ -1,5 +1,7 @@
 # Six-species census
 
+The [Lean theorem](../../Maths/SixSpeciesClassification/Hybrid/FinalAssembly.lean) characterizes qualitative permanence for an arbitrary matrix without assuming a count or a complete list of classes. This page describes the separate numerical enumeration.
+
 The census fixes a negative diagonal and allows each off-diagonal entry to be negative, zero or positive. Two patterns belong to the same class when a simultaneous permutation of rows and columns takes one to the other. There are 205,891,132,094,649 labelled patterns and 286,181,094,816 classes.
 
 | Six-species outcome | Labelled patterns | Classes |
@@ -10,9 +12,11 @@ The census fixes a negative diagonal and allows each off-diagonal entry to be ne
 | Pass and escape these certificates | 0 | 0 |
 | **Total** | **205,891,132,094,649** | **286,181,094,816** |
 
-Every one of the 451,168 cycle-admissible negative classes contains a signed obstruction. Four five-species motifs and 41 relay patterns account for 448,402 classes. The minimal list has 49 generators after redundant patterns are removed. All 20,303 proper edge subsets of those generators have positive certificates. The independent signed-extension enumeration counts 748 admissible classes containing F2 (538,560 labelled matrices) and 4,346 containing C1 (3,084,480 labelled matrices). Use `python extensions.py --seed F2`, `--seed C1`, or `--seed B1` for overlaps by density. [All 49 signed generators](minimal-obstructions.tsv) · [N1 and N2 representatives](new-obstructions.tsv) · [Fast-species and synchrony examples](new-obstructions-fast.tsv) · [Deletion audit](check_rule.py) · [C1 proof](CLONE-EXTENSIONS.md) · [B1 proof](check_terminal.py)
+Every one of the 451,168 cycle-admissible negative classes contains a signed obstruction. The four five-species motifs and 41 initial relay candidates account for 448,402 classes. Removing four redundant relays leaves 37, including W6. Together with the four motifs and eight other six-species entries, this gives the [49 rows covered by the host theorem](obstruction-status.tsv). All 20,303 proper edge subsets of those generators have positive certificates. The independent signed-extension enumeration counts 748 admissible classes containing F2 (538,560 labelled matrices) and 4,346 containing C1 (3,084,480 labelled matrices). Use `python extensions.py --seed F2`, `--seed C1`, or `--seed B1` for overlaps by density. [All 49 signed generators](minimal-obstructions.tsv) · [N1 and N2 representatives](new-obstructions.tsv) · [Fast-species and synchrony examples](new-obstructions-fast.tsv) · [Deletion audit](check_rule.py) · [C1 proof](CLONE-EXTENSIONS.md) · [B1 proof](check_terminal.py)
 
-The completed five-species classification settles every reducible case. At size five, all 211,555 admissible classes avoiding the four published motifs have positive certificates, and the remaining 603 contain an obstruction. [Five-species proof and Schur transfer](PIVOT-CERTIFICATES.md) · [Component tests](POSITIVE.md) · [Invasion graph theorem](WEAK-GRAPH.md) · [Resident-prefix theorem](HYBRID.md)
+The [680-key index](lean-coverage.tsv) concerns a subset of the positive cases. A [single theorem](../../Maths/SixSpeciesClassification/Hybrid/Combined680.lean) proves these are 680 distinct permanent sign classes, with additional family results indexed for 36. The 8,481 intervals in the [Lean proof map](verification-review.md) count placements and exclusions, which may overlap.
+
+The written census argument uses the five-species classification to settle every reducible case. At size five, all 211,555 admissible classes avoiding the four published motifs have positive certificates, and the remaining 603 contain an obstruction. [Five-species proof and Schur transfer](PIVOT-CERTIFICATES.md) · [Component tests](POSITIVE.md) · [Invasion graph theorem](WEAK-GRAPH.md) · [Resident-prefix theorem](HYBRID.md)
 
 ## Files and reproduction
 

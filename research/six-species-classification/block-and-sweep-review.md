@@ -1,4 +1,6 @@
-# The two-species equivalence and the next census tier
+# Small blocks and a separate numerical sweep
+
+This note reviews the earlier block proof and census tiers at [`f799b72`](verification/README.md). The [general theorem](../../Maths/SixSpeciesClassification/Hybrid/FinalAssembly.lean) covers all component sizes. The numerical sweep below asks a different question about the applicability of one sufficient test.
 
 For negative diagonal entries, `classification_of_two_species_blocks` proves both implications of the six-species classification for any topologically ordered partition into blocks of at most two vertices. A topological ordering of the strongly connected components gives such a partition whenever each component has size at most two. The theorem accepts the ordering as an input. Its proof covers every real realization with the specified signs and every growth vector admitting a positive equilibrium. [Equivalence](../../Maths/SixSpeciesClassification/TwoSpeciesBlocks.lean)
 
@@ -17,7 +19,7 @@ Both `++` and `−−` give a strictly positive reciprocal product. The proof co
 
 ## Ordered invasion and the 3–4 species tier
 
-The dynamical implication `admissible_permanent_of_ordered_invasion` is proved. `common_permanence_of_ordered_invasion` combines it with the existing global positive flow theorem. For a fixed admissible realization, its hypothesis is an ordering of the six species for which the first absent species has strictly positive per-capita growth at every feasible proper resident equilibrium. The order may depend on the coefficients and growth vector. A universal sign-pattern theorem still has to establish an applicable test for each realization, including the boundary input from other components. Size three or four alone does not supply this ordering. Other sufficient tests, including component-specific weights, can cover cases without that order. The failing direction also requires cycle necessity beyond reciprocal pairs. [Dynamical implication](../../Maths/SixSpeciesClassification/OrderedInvasion.lean) · [Ecological conclusion](../../Maths/SixSpeciesClassification/InvasionOrderWeights.lean) · [Component transfer](../../Maths/SixSpeciesClassification/ComponentInvasion.lean)
+The dynamical implication `admissible_permanent_of_ordered_invasion` is proved. `common_permanence_of_ordered_invasion` combines it with the existing global positive flow theorem. For a fixed admissible realization, its hypothesis is an ordering of the six species for which the first absent species has strictly positive per-capita growth at every feasible proper resident equilibrium. The order may depend on the coefficients and growth vector. Using this particular test for a whole sign class would require an order for each realization, including boundary input from other components. Size three or four alone does not supply this ordering. Other sufficient tests, including component-specific weights, can cover cases without that order. [Dynamical implication](../../Maths/SixSpeciesClassification/OrderedInvasion.lean) · [Ecological conclusion](../../Maths/SixSpeciesClassification/InvasionOrderWeights.lean) · [Component transfer](../../Maths/SixSpeciesClassification/ComponentInvasion.lean)
 
 ## What an exact Jansen failure can establish
 
@@ -27,4 +29,4 @@ An exact infeasibility certificate for those same rows rules out a global invasi
 
 A solver tolerance, a near-zero margin and recovery in a finite set of simulations do not establish this certificate or decide qualitative permanence of the sign pattern. The reported sweep of 680,000 realizations, including its 18 borderline and five clear candidates, is awaiting the underlying inputs for independent replay. Several realizations can share one sign pattern. The sweep counts alone do not establish the number of distinct affected classes.
 
-The full target and the remaining proof obligations are available for review together with the status of all 49 catalogue entries. [Unrestricted target](../../Maths/SixSpeciesClassification/Classification.lean) · [Proof obligations](../../Maths/SixSpeciesClassification/ClassificationObligations.lean) · [Obstruction ledger](obstruction-status.tsv)
+See the [proof map](verification-review.md) for the classification and [obstruction ledger](obstruction-status.tsv) for all 49 catalogue entries.

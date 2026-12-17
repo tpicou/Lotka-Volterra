@@ -29,11 +29,21 @@ def combine(output):
         for ref in page.get("/Annots", []):
             annotation = ref.get_object()
             action = annotation.get("/A")
-            if action and str(action.get("/URI", "")).endswith("/supplement/supplement.pdf"):
-                del annotation["/A"]
-                annotation[NameObject("/Dest")] = ArrayObject([
-                    writer.pages[start].indirect_reference, NameObject("/Fit")
-                ])
+            if not action:
+                continue
+            uri, _, fragment = str(action.get("/URI", "")).partition("#")
+            if not uri.endswith("/supplement/supplement.pdf"):
+                continue
+            offset = 0
+            if fragment:
+                target = supplement.named_destinations[fragment.removeprefix("nameddest=")]
+                offset = supplement.get_destination_page_number(target)
+                if not 0 <= offset < len(supplement.pages):
+                    raise ValueError(f"Invalid supplement destination: {fragment}")
+            del annotation["/A"]
+            annotation[NameObject("/Dest")] = ArrayObject([
+                writer.pages[start + offset].indirect_reference, NameObject("/Fit")
+            ])
     writer.write(output)
 
 

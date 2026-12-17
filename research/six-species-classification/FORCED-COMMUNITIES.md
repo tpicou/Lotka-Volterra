@@ -107,7 +107,7 @@ existing controls additionally require both solvers to admit the attracting
 N1 example in two query forms and reject the diagonal example.
 
 The query generator, complete root enumeration, LP-duality reduction and
-invasion-graph permanence argument remain outside an end-to-end Lean theorem.
+invasion-graph permanence argument lie outside the local Lean lemmas below. See the [Lean proof map](verification-review.md) for the general sign criterion.
 The local pair equations, singleton invasion gains and generic path insertion
 are also checked in `Maths/SixSpeciesClassification/ForcedCommunities.lean`, which
 compiled and passed a separate kernel replay. The pattern-specific zero

@@ -3,5 +3,8 @@ research/** -text
 Maths/**/*.lean -text
 scripts/** -text
 lean-toolchain -text
+lakefile.lean -text
+Maths.lean -text
+verification/** -text
 lake-manifest.json -text
 *.pdf binary

@@ -1,0 +1,22 @@
+import Maths.SixSpeciesClassification.CondensedReturnRules
+
+namespace Maths.SixSpeciesClassification.RingRows.Row6AA14A90CN20008908
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def records : List CondensedReturns.Record :=
+  [ ⟨0x1000600000000000,0xffffffff0000bfff0000000000ff00ff000000000b000f000000000030001000000000004500550000000000,0xffffffff00000000ffff4000ffffffffff00ff00ff00ff00f0f0f0f0f0f0f0f0ccccefffefffefffbaffaafffafffaff⟩,
+    ⟨0x120008000000c000,0xbfffbfff0000bfff0000000000ff00cf000000cf0f00070000000f0030003303000030004500450000004500,0xffffffff00004000ffff4000ffffffffff00ff00ff00ff00f0f0f8fcf0f0f0f0cfcfcccccfcfcfcfbaffaaffbaffbaff⟩,
+    ⟨0x1200480000000000,0xffffffff0000bfff0000000000ff00cf000000000f0005000000000030001303000000004500450000000000,0xffffffff00000000ffff4000ffffffffff00ff00ff00ff00f0f0f8fcf0f0f0f0cfcfcccccfcfcfcfbaffaaffbaffbaff⟩,
+    ⟨0x25008000000c000,0xbfffbfff0000bfff0000000000cf00cf000000cf0f05070100050f0530103313000030104500450000004500,0xffffffff00004000ffff4000ffffffffff10ff00ff10ff10f0f0f8fcf0f0f0f0cfcfcccccfcfcfcfbaffaaffbaffbaff⟩,
+    ⟨0x250480000000000,0xffffffff0000bfff0000000000cf00cf000000000f0507010005000530103313000000004500450000000000,0xffffffff00000000ffff4000ffffffffff10ff00ff10ff10f0f0f8fcf0f0f0f0cfcfcccccfcfcfcfbaffaaffbaffbaff⟩,
+    ⟨0x414600000000000,0xffffffff0000bfff0000000000cf00ff000000000f010f050005000533131000000000004500550000000000,0xffffffff00000000ffff4000ffffffffff10ff00ff50ff50f0fcf0f0f0f0f0f0ccccefffffffffffbaffaafffafffaff⟩,
+    ⟨0x50600000000000,0xffffffff0000bfff0000000000cf00ff000000000f050f050005000530101000000000004500550000000000,0xffffffff00000000ffff4000ffffffffff10ff00ff50ff50f0f0f0f0f0f0f0f0ccccefffffffffffbaffaafffafffaff⟩ ]
+
+condensed_return_refutation covered 0x6aa14a90c 0x20008908 records
+  (include_str "../../../research/six-species-classification/ring-rows/6aa14a90c-20008908/cover.cnf")
+  (include_str "../../../research/six-species-classification/ring-rows/6aa14a90c-20008908/cover.lrat")
+  (include_str "../../../research/six-species-classification/ring-rows/6aa14a90c-20008908/cover.rules")
+
+end Maths.SixSpeciesClassification.RingRows.Row6AA14A90CN20008908

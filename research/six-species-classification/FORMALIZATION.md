@@ -1,5 +1,7 @@
 # Local growth inequalities in Lean
 
+This note records an earlier verification of local growth inequalities. The [general proof map](verification-review.md) covers both implications of the classification. The [680-key theorem](../../Maths/SixSpeciesClassification/Hybrid/Combined680.lean) gives all cohort verdicts.
+
 Seven modules supply 67 public theorems for these local exclusions. They derive rate signs and strict comparisons from the resident equations. The matrix normalization, support means and boundary dynamics are developed in the companion proofs. [Matrix and means](MATRIX-AND-MEANS.md) · [Invariant probabilities](INVARIANT-MEASURES.md) · [End-to-end Profile A theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean)
 
 The main improvement is logical composition: important rate signs and
@@ -21,9 +23,7 @@ support alternatives are included where the theorem statements permit them.
 ## Precisely what remains outside these theorems
 
 The combined profile A, averaged-population and profile562 theorems accept
-explicit resident-coordinate data. Lean has not yet constructed those data
-from each canonical signed matrix, support mask and arbitrary compatible
-coefficient realization. In particular, the averaged theorem takes its
+explicit resident-coordinate data. Constructing these data for arbitrary compatible realizations requires further arguments. In particular, the averaged theorem takes its
 two terminal alternatives as an explicit input; the exact proof separately
 establishes why the original selected terminals reduce to those alternatives.
 
@@ -35,12 +35,12 @@ identities. It does not assert that the algebraic endpoint is an equilibrium.
 The general 4e source 45/39 sectors and final actual-rate transport have not
 been packaged into a single Lean exclusion theorem in this pass.
 
-These local theorems take resident equations and growth signs as hypotheses. The original-coordinate Profile A proof derives the data it needs from the boundary dynamics. Other sign classes use the combination of written and machine-checked arguments stated in the classification guide. [Profile A theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) · [Classification](README.md)
+These local theorems take resident equations and growth signs as hypotheses. The original-coordinate Profile A proof derives the data it needs from the boundary dynamics. The general proof can reach the same verdict by another method. [Profile A theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) · [Classification](README.md)
 
 See the [Supplementary proof and certificate methods](supplement/supplement.pdf)
 and module-specific scope notes for the exact interfaces.
 
-## Verification
+## Earlier verification of these seven modules
 
 All seven modules are imported by `Maths.lean`. The integrated verifier freshly
 compiles the seven modules and root, kernel-replays each addition and the

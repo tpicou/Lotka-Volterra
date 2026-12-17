@@ -47,5 +47,4 @@ The checked data are [the table](extended-mixtures.tsv),
 [assertion archive](extended-mixture-assertions.jsonl).
 The helpers are `extended_five_supports.py`, `extended_four_supports.py`
 and `extended_four_coefficients.py`. The new positivity arguments are
-written proofs with independently checked exact arithmetic. They are not
-claimed as new end-to-end Lean theorems.
+written proofs with independently checked exact arithmetic. See the [Lean proof map](verification-review.md) for the general sign criterion.

@@ -1,6 +1,6 @@
 # Certificate sources
 
-The [class index](../lean-coverage.tsv) lists certificate tables for all 680 classes in the difficult positive cohort. The [census instructions](../census.md) describe how to regenerate and compare the totals.
+These dated records describe the methods available at each stage. The [class index](../lean-coverage.tsv) lists certificate tables and a [collective Lean proof](../../../Maths/SixSpeciesClassification/Hybrid/Combined680.lean) for all 680 classes in this cohort. See the [proof map](../verification-review.md) for the unrestricted theorem. The [census instructions](../census.md) describe how to regenerate and compare the totals.
 
 | Family or argument | Evidence |
 | --- | --- |

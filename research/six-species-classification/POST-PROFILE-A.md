@@ -46,8 +46,7 @@ Full frontier checks ·
 All relabellings
 
 These three class proofs use the manuscript's boundary-component argument,
-written local mathematics and exact computation. They are **not new
-end-to-end Lean formalizations**. Original-equilibrium normalization retains
+written local mathematics and exact computation. The [general Lean proof](verification-review.md) also gives the sign verdicts. Original-equilibrium normalization retains
 the positive speed in each growth row; dividing a complete row inequality
 by that speed does not assert a dynamical equivalence under row scaling.
 The separate [Profile A theorem](../../Maths/SixSpeciesClassification/ProfileAUVWPermanence.lean) is fully proved in

@@ -1,0 +1,37 @@
+import Maths.SixSpeciesClassification.CondensedReturnRules
+import Lean.Util.CollectAxioms
+
+namespace Maths.SixSpeciesClassification.Hybrid.Point1798Rows
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+def records : List CondensedReturns.Record :=
+  [ ⟨0x10140004080000,0xff77ffff0000fbfa00000f0a00cd00ff00ff00ff0f070f0f0000000033320300030200004455555500555555,0xffffffff00080000ffff0405ffff0055ff30ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x1020140004080000,0xff77ffff0000fbaa00000f0a00dd00ff00ff00ff0f030f0f0000000033220300030200005515555500555555,0xffffffff00080000ffff0405ffff0055ff20ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x1420000008080000,0xff33ffff0000f7aa00000f0a00dd00ff00ff00ff0f030f0f0000000023220000020200005111515515555555,0xffffffff00080000ffff0000ffff0000ff20ff00ff00ff00f0f8f0f0ffffffffdcdcccfcddddffffaeaaaaaaaaaaaaaa⟩,
+    ⟨0x1428000000000000,0xffffffff0000ffaa0000050000dd00ff00ff00ff0f030f0f0000000023220000000000005155555500000000,0xffffffff00000000ffff0000ffff0000ff20ff00ff00ff00f0f8f0f0ffffffffdcdcccfcddddffffaeaaaaaaaaaaaaaa⟩,
+    ⟨0x20140004080000,0xff77ffff0000fbaa00000f0a00cd00ff00ff00ff0f030f0f0000000023220300030200004415555500555555,0xffffffff00080000ffff0405ffff0055ff20ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x20240004080000,0xff77ffff0000fbaa00000f0a00cd00ff00ff00ff0f030f0f0000000023220300030200004415555500555555,0xffffffff00080000ffff0405ffff0055ff20ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x202c0004080000,0xff77ffff0000fbaa00000f0a00cd00ff00ff00ff0f030f0f0000000023220300030200004415555500555555,0xffffffff00080000ffff0405ffff0055ff20ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x20340004080000,0xff77ffff0000fbaa00000f0a00cd00ff00ff00ff0f030f0f0000000023220300030200004415555500555555,0xffffffff00080000ffff0405ffff0055ff20ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x30140004080000,0xff77ffff0000fbfa00000f0a00cd00ff00ff00ff0f030f0f0000000023220300030200004415555500555555,0xffffffff00080000ffff0405ffff0055ff30ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x50140004080000,0xff77ffff0000fbfa00000f0a00cd00ff00ff00ff0f070f0f0000000033320300030200004445555500555555,0xffffffff00080000ffff0405ffff0055ff10ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaaaaaaaaaeaaaaaa⟩,
+    ⟨0x50240004080000,0xff77ffff0000fbfa00000f0a00cd00ff00ff00ff0f070f0f0000000033320300030200004445555500555555,0xffffffff00080000ffff0405ffff0055ff10ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaabaaaaaaeaaaaaa⟩,
+    ⟨0x502c0004080000,0xff77ffff0000fbfa00000f0a00cd00ff00ff00ff0f070f0f0000000033320300030200004445555500555555,0xffffffff00080000ffff0405ffff0055ff10ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaabaaaaaaeaaaaaa⟩,
+    ⟨0x50340004080000,0xff77ffff0000fbfa00000f0a00cd00ff00ff00ff0f070f0f0000000033320300030200004445555500555555,0xffffffff00080000ffff0405ffff0055ff10ff00ff00ff00f0f8f0f0ffffffffccccfcfcccddffffaabaaaaaaeaaaaaa⟩ ]
+
+condensed_return_refutation covered 0x1cbc72a10 0x9020a00 records
+  (include_str "../../../research/six-species-classification/extensions23/1cbc72a10-9020a00/cover.cnf")
+  (include_str "../../../research/six-species-classification/extensions23/1cbc72a10-9020a00/cover.lrat")
+  (include_str "../../../research/six-species-classification/extensions23/1cbc72a10-9020a00/cover.rules")
+
+open Lean Elab Command in
+run_cmd do
+  let decl := ``covered
+  let axs ← Lean.collectAxioms decl
+  for ax in axs do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "Unexpected axiom {ax} in {decl}"
+  logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end Maths.SixSpeciesClassification.Hybrid.Point1798Rows

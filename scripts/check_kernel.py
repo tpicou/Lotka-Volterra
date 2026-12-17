@@ -1,24 +1,40 @@
-"""Replay each project module through Lean's kernel, one module at a time.
+"""Replay the default build with Lean's kernel and check the exact module set.
 
 Imported mathlib is trusted as the pinned dependency. This is Lean's own
 kernel replay tool, not an independent theorem prover.
 """
 import json
+import os
 import subprocess
-import time
 from pathlib import Path
 
-modules = [p.with_suffix('').as_posix().replace('/', '.') for p in sorted(Path('Maths').rglob('*.lean'))
-           if p != Path('Maths/Audit.lean')]
-modules += [p.relative_to('vendor').with_suffix('').as_posix().replace('/', '.')
-            for p in sorted(Path('vendor').rglob('*.lean'))]
-results = []
-for module in modules:
-    started = time.monotonic()
-    print(f'KERNEL REPLAY {module}', flush=True)
-    subprocess.run(['lake', 'env', 'leanchecker', module], check=True)
-    results.append({'module': module, 'kernel_replay': 'passed',
-                    'seconds': round(time.monotonic()-started, 2)})
-Path('verification').mkdir(exist_ok=True)
-Path('verification/kernel-replay.json').write_text(json.dumps(results, indent=2)+'\n')
-print(f'KERNEL REPLAY PASSED: {len(results)} modules', flush=True)
+from check_sources import load_sources, reachable_sources
+
+def checked_modules(expected, output):
+    actual = [s.removeprefix('replaying ') for s in output.splitlines() if s.startswith('replaying ')]
+    if sorted(actual) != sorted(expected):
+        raise ValueError(f'Unexpected kernel coverage: {len(actual)} reports, '
+                         f'missing {set(expected)-set(actual)}, extra {set(actual)-set(expected)}')
+    return sorted(actual)
+
+
+def main():
+    modules = reachable_sources(load_sources())
+    if len(modules) != 753 or 'Maths' not in modules:
+        raise SystemExit('Unexpected default closure, review the module list')
+    # Lean 4.34.1 selects module prefixes. Requesting Maths already selects
+    # every descendant. Require an exact list even after a successful exit.
+    result = subprocess.run(['lake', 'env', 'leanchecker', '-v', 'Maths'],
+                            env=dict(os.environ, LEAN_NUM_THREADS='1'),
+                            stdout=subprocess.PIPE, encoding='utf8')
+    print(result.stdout, end='', flush=True)
+    result.check_returncode()
+    checked = checked_modules(modules, result.stdout)
+    results = [{'module': name, 'kernel_replay': 'passed'} for name in checked]
+    Path('verification').mkdir(exist_ok=True)
+    Path('verification/kernel-replay.json').write_text(json.dumps(results, indent=2)+'\n')
+    print(f'KERNEL REPLAY PASSED: {len(results)} modules', flush=True)
+
+
+if __name__ == '__main__':
+    main()

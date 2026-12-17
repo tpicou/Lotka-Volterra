@@ -1,0 +1,328 @@
+import Maths.SixSpeciesClassification.Hybrid.PortfolioEightResident
+
+/-! The common fourteen-edge pattern and the extra 3→0 loss in point 368.
+All gains are independent and optional. The mask translation is checked
+separately for each resident and absent coordinate. -/
+namespace Maths.SixSpeciesClassification.Hybrid.Portfolio368Resident
+open Maths.Counterexample
+open ProfileAFormalFaces (formalFace formalFace_absent formalRate_resident_of_principal)
+open ProfileARowCertificates (maskFace)
+open PortfolioEightResident (Gains Good z1 z2 z3 z4 z5)
+
+noncomputable section
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 10000
+
+def key : ℕ × ℕ := (0x5ebcb0810,0xa3ca0000)
+
+def label : Species → Species := ![1,2,5,3,0,4]
+private def back : Species → Species := ![4,0,1,3,5,2]
+
+private def perm : Equiv.Perm Species :=
+  ⟨label, back,
+    show ∀ i, back (label i) = i from by decide +kernel,
+    show ∀ i, label (back i) = i from by decide +kernel⟩
+
+def slot (m : ℕ) : Face :=
+  maskFace (match m with
+    | 6 => 36
+    | 22 => 37
+    | 38 => 52
+    | 37 => 50
+    | 44 => 56
+    | 48 => 17
+    | 49 => 19
+    | 52 => 49
+    | _ => 0)
+
+def group : Finset Face :=
+  {slot 6, slot 22, slot 38, slot 37, slot 44, slot 48, slot 49, slot 52}
+
+def z0 (g : Gains) (δ : ℝ) (x : State) : ℝ := x 0 + g.u*x 2 + g.e*x 5 + δ*x 3
+
+def row (g : Gains) (δ : ℝ) (x : State) : State :=
+  ![z0 g δ x, z1 g x, z2 g x, z3 g x, z4 g x, z5 g x]
+
+theorem r0 (g : Gains) (δ : ℝ) (x : State) : row g δ x 0 = z0 g δ x := rfl
+theorem r1 (g : Gains) (δ : ℝ) (x : State) : row g δ x 1 = z1 g x := rfl
+theorem r2 (g : Gains) (δ : ℝ) (x : State) : row g δ x 2 = z2 g x := rfl
+theorem r3 (g : Gains) (δ : ℝ) (x : State) : row g δ x 3 = z3 g x := rfl
+theorem r4 (g : Gains) (δ : ℝ) (x : State) : row g δ x 4 = z4 g x := rfl
+theorem r5 (g : Gains) (δ : ℝ) (x : State) : row g δ x 5 = z5 g x := rfl
+
+private def speed (B : Interaction) (q : State) (i : Species) := -B i i * q i
+
+private def scaled (B : Interaction) (q : State) (i j : Species) :=
+  (-B i j * q j) / speed B q i
+
+private def M (B : Interaction) (q : State) (i j : Species) :=
+  scaled B q (label i) (label j)
+
+private def gains (C : Interaction) : Gains :=
+  ⟨C 0 2,C 0 5,-C 1 2,-C 2 0,C 2 1,C 2 3,C 2 5,-C 3 5,-C 4 2,C 4 5,-C 5 1,-C 5 2,C 5 3,-C 5 4⟩
+
+private structure Sparse (C : Interaction) : Prop where
+  diag : ∀ i, C i i = 1
+  z01 : C 0 1 = 0
+  z04 : C 0 4 = 0
+  z10 : C 1 0 = 0
+  z13 : C 1 3 = 0
+  z14 : C 1 4 = 0
+  z15 : C 1 5 = 0
+  z24 : C 2 4 = 0
+  z30 : C 3 0 = 0
+  z31 : C 3 1 = 0
+  z32 : C 3 2 = 0
+  z34 : C 3 4 = 0
+  z40 : C 4 0 = 0
+  z41 : C 4 1 = 0
+  z43 : C 4 3 = 0
+  z50 : C 5 0 = 0
+
+private theorem extract {B : Interaction} {q : State}
+    (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B) (hq : ∀ i, 0 < q i) :
+    Sparse (M B q) ∧ Good (gains (M B q)) ∧ 0 ≤ M B q 0 3 := by
+  have pos (i : Species) : 0 < speed B q i := mul_pos (neg_pos.mpr (diag i)) (hq i)
+  let sign (i j : Species) := CondensedFacetRules.pattern key.1 key.2 (label i) (label j)
+  have zero (i j : Species) (h : sign i j = 0) : M B q i j = 0 := by
+    have z : B (label i) (label j) = 0 :=
+      (fit (label i) (label j)).elim id (fun g => g.1 h)
+    rw [M,scaled,z,neg_zero,zero_mul,zero_div]
+  have gain (i j : Species) (h : sign i j = 0 ∨ sign i j = 1) : 0 ≤ -M B q i j := by
+    have v : 0 ≤ B (label i) (label j) :=
+      (fit (label i) (label j)).elim (fun z => z.ge)
+        (fun g => h.elim (fun z => (g.1 z).ge) (fun p => (g.2.1 p).le))
+    exact neg_nonneg.mpr (div_nonpos_of_nonpos_of_nonneg
+      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr v) (hq (label j)).le)
+      (pos (label i)).le)
+  have loss (i j : Species) (h : sign i j = 0 ∨ sign i j = 2) : 0 ≤ M B q i j := by
+    have v : B (label i) (label j) ≤ 0 :=
+      (fit (label i) (label j)).elim (fun z => z.le)
+        (fun g => h.elim (fun z => (g.1 z).le) (fun p => (g.2.2 p).le))
+    exact div_nonneg (mul_nonneg (neg_nonneg.mpr v) (hq (label j)).le) (pos (label i)).le
+  refine ⟨?_,?_,?_⟩
+  · exact ⟨fun i => div_self (pos (label i)).ne',
+      zero 0 1 (by dsimp only [sign]; decide +kernel),
+      zero 0 4 (by dsimp only [sign]; decide +kernel),
+      zero 1 0 (by dsimp only [sign]; decide +kernel),
+      zero 1 3 (by dsimp only [sign]; decide +kernel),
+      zero 1 4 (by dsimp only [sign]; decide +kernel),
+      zero 1 5 (by dsimp only [sign]; decide +kernel),
+      zero 2 4 (by dsimp only [sign]; decide +kernel),
+      zero 3 0 (by dsimp only [sign]; decide +kernel),
+      zero 3 1 (by dsimp only [sign]; decide +kernel),
+      zero 3 2 (by dsimp only [sign]; decide +kernel),
+      zero 3 4 (by dsimp only [sign]; decide +kernel),
+      zero 4 0 (by dsimp only [sign]; decide +kernel),
+      zero 4 1 (by dsimp only [sign]; decide +kernel),
+      zero 4 3 (by dsimp only [sign]; decide +kernel),
+      zero 5 0 (by dsimp only [sign]; decide +kernel)⟩
+  · exact ⟨loss 0 2 (by dsimp only [sign]; decide +kernel),
+      loss 0 5 (by dsimp only [sign]; decide +kernel),
+      gain 1 2 (by dsimp only [sign]; decide +kernel),
+      gain 2 0 (by dsimp only [sign]; decide +kernel),
+      loss 2 1 (by dsimp only [sign]; decide +kernel),
+      loss 2 3 (by dsimp only [sign]; decide +kernel),
+      loss 2 5 (by dsimp only [sign]; decide +kernel),
+      gain 3 5 (by dsimp only [sign]; decide +kernel),
+      gain 4 2 (by dsimp only [sign]; decide +kernel),
+      loss 4 5 (by dsimp only [sign]; decide +kernel),
+      gain 5 1 (by dsimp only [sign]; decide +kernel),
+      gain 5 2 (by dsimp only [sign]; decide +kernel),
+      loss 5 3 (by dsimp only [sign]; decide +kernel),
+      gain 5 4 (by dsimp only [sign]; decide +kernel)⟩
+
+  · exact loss 0 3 (by dsimp only [sign]; decide +kernel)
+
+private def linear (C : Interaction) (x : State) (i : Species) : ℝ :=
+  C i 0 * x 0 + (C i 1 * x 1 + (C i 2 * x 2 + (C i 3 * x 3 + (C i 4 * x 4 + C i 5 * x 5))))
+
+private theorem rows {C : Interaction} (s : Sparse C) (x : State) (i : Species) :
+    linear C x i = row (gains C) (C 0 3) x i := by
+  have split : ∀ j : Species, j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 := by decide +kernel
+  rcases split i with rfl | rfl | rfl | rfl | rfl | rfl
+  · rw [r0,linear,s.diag,s.z01,s.z04]
+    dsimp only [z0,gains]
+    ring
+  · rw [r1,linear,s.diag,s.z10,s.z13,s.z14,s.z15]
+    dsimp only [z1,gains]
+    ring
+  · rw [r2,linear,s.diag,s.z24]
+    dsimp only [z2,gains]
+    ring
+  · rw [r3,linear,s.diag,s.z30,s.z31,s.z32,s.z34]
+    dsimp only [z3,gains]
+    ring
+  · rw [r4,linear,s.diag,s.z40,s.z41,s.z43]
+    dsimp only [z4,gains]
+    ring
+  · rw [r5,linear,s.diag,s.z50]
+    dsimp only [z5,gains]
+    ring
+
+private def residual (B : Interaction) (r q : State) (S : Face) (j : Species) :=
+  (q - formalFace B r S) j / q j
+
+private theorem expanded {B : Interaction} {q r : State}
+    (hq : ∀ i, 0 < q i) (eq : ∀ i, perCapita B r q i = 0)
+    (S : Face) (i : Species) :
+    rate B r S (label i) / speed B q (label i) =
+      linear (M B q) (fun j => residual B r q S (label j)) i := by
+  have full (i : Species) : rate B r S i = ∑ j, -B i j * (q - formalFace B r S) j := by
+    change r i + ∑ j, B i j * formalFace B r S j = _
+    have h : r i + ∑ j, B i j * q j = 0 := eq i
+    simp only [Pi.sub_apply,mul_sub,neg_mul,Finset.sum_sub_distrib,Finset.sum_neg_distrib]
+    linarith only [h]
+  have same (i : Species) : rate B r S i / speed B q i =
+      ∑ j, scaled B q i j * residual B r q S j := by
+    rw [full,Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [scaled,residual,div_mul_eq_mul_div,mul_assoc,mul_comm (q j),div_mul_cancel₀ _ (hq j).ne']
+  rw [same,← Equiv.sum_comp perm
+    (fun j => scaled B q (label i) j * residual B r q S j)]
+  simp only [Fin.sum_univ_succ,Finset.univ_eq_empty,Finset.sum_empty,add_zero]
+  rfl
+
+private theorem list_sum (w : Face → ℝ) (nn : ∀ S, 0 ≤ w S)
+    (support : ∀ S, 0 < w S → S ∈ group) (f : Face → ℝ) :
+    ∑ S, w S*f S =
+      w (slot 6)*f (slot 6) +
+      w (slot 22)*f (slot 22) +
+      w (slot 38)*f (slot 38) +
+      w (slot 37)*f (slot 37) +
+      w (slot 44)*f (slot 44) +
+      w (slot 48)*f (slot 48) +
+      w (slot 49)*f (slot 49) +
+      w (slot 52)*f (slot 52) := by
+  have h : ∑ S ∈ group, w S*f S = ∑ S, w S*f S := by
+    apply Finset.sum_subset (Finset.subset_univ _)
+    intro S _ hS
+    rw [le_antisymm (not_lt.mp fun hp => hS (support S hp)) (nn S), zero_mul]
+  rw [← h, group,
+    Finset.sum_insert (by decide +kernel),
+    Finset.sum_insert (by decide +kernel),
+    Finset.sum_insert (by decide +kernel),
+    Finset.sum_insert (by decide +kernel),
+    Finset.sum_insert (by decide +kernel),
+    Finset.sum_insert (by decide +kernel),
+    Finset.sum_insert (by decide +kernel),
+    Finset.sum_singleton]
+  simp only [add_assoc]
+
+structure Witness (g : Gains) (δ : ℝ) (w : ℕ → ℝ) (x : ℕ → State) : Prop where
+  good : Good g
+  δ0 : 0 ≤ δ
+  nn : ∀ m, 0 ≤ w m
+  mass : w 6 + w 22 + w 38 + w 37 + w 44 + w 48 + w 49 + w 52 = 1
+  f6 : x 6 0 = 1 ∧ z1 g (x 6) = 0 ∧ z2 g (x 6) = 0 ∧ x 6 3 = 1 ∧ x 6 4 = 1 ∧ x 6 5 = 1
+  f22 : x 22 0 = 1 ∧ z1 g (x 22) = 0 ∧ z2 g (x 22) = 0 ∧ x 22 3 = 1 ∧ z4 g (x 22) = 0 ∧ x 22 5 = 1
+  f38 : x 38 0 = 1 ∧ z1 g (x 38) = 0 ∧ z2 g (x 38) = 0 ∧ x 38 3 = 1 ∧ x 38 4 = 1 ∧ z5 g (x 38) = 0
+  f37 : z0 g δ (x 37) = 0 ∧ x 37 1 = 1 ∧ z2 g (x 37) = 0 ∧ x 37 3 = 1 ∧ x 37 4 = 1 ∧ z5 g (x 37) = 0
+  f44 : x 44 0 = 1 ∧ x 44 1 = 1 ∧ z2 g (x 44) = 0 ∧ z3 g (x 44) = 0 ∧ x 44 4 = 1 ∧ z5 g (x 44) = 0
+  f48 : x 48 0 = 1 ∧ x 48 1 = 1 ∧ x 48 2 = 1 ∧ x 48 3 = 1 ∧ z4 g (x 48) = 0 ∧ z5 g (x 48) = 0
+  f49 : z0 g δ (x 49) = 0 ∧ x 49 1 = 1 ∧ x 49 2 = 1 ∧ x 49 3 = 1 ∧ z4 g (x 49) = 0 ∧ z5 g (x 49) = 0
+  f52 : x 52 0 = 1 ∧ x 52 1 = 1 ∧ z2 g (x 52) = 0 ∧ x 52 3 = 1 ∧ z4 g (x 52) = 0 ∧ z5 g (x 52) = 0
+  mean : ∀ i, w 6 * row g δ (x 6) i +
+      w 22 * row g δ (x 22) i +
+      w 38 * row g δ (x 38) i +
+      w 37 * row g δ (x 37) i +
+      w 44 * row g δ (x 44) i +
+      w 48 * row g δ (x 48) i +
+      w 49 * row g δ (x 49) i +
+      w 52 * row g δ (x 52) i ≤ 0
+
+theorem normalized {B : Interaction} {q r : State}
+    (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    (principal : PrincipalGrowth.PrincipalPositive 6 (-B))
+    (hq : ∀ i, 0 < q i) (eq : ∀ i, perCapita B r q i = 0)
+    (w : Face → ℝ) (nn : ∀ S, 0 ≤ w S) (total : ∑ S, w S = 1)
+    (support : ∀ S, 0 < w S → S ∈ group)
+    (mean : ∀ i, (∑ S, w S * rate B r S i) ≤ 0) :
+    ∃ g δ v x, Witness g δ v x := by
+  obtain ⟨s,good,hδ⟩ := extract diag fit hq
+  let g := gains (M B q)
+  let δ := M B q 0 3
+  let v (m : ℕ) := w (slot m)
+  let x (m : ℕ) (j : Species) := residual B r q (slot m) (label j)
+  have scale (m : ℕ) (i : Species) : row g δ (x m) i =
+      rate B r (slot m) (label i) / speed B q (label i) :=
+    (rows s (x m) i).symm.trans (expanded hq eq (slot m) i).symm
+  have absent (m : ℕ) (i : Species) (hi : label i ∉ slot m) : x m i = 1 := by
+    dsimp only [x,residual]
+    rw [Pi.sub_apply,formalFace_absent B r _ _ hi,sub_zero,div_self (hq _).ne']
+  have resident (m : ℕ) (i : Species) (hi : label i ∈ slot m) : row g δ (x m) i = 0 := by
+    have h : rate B r (slot m) (label i) = 0 :=
+      formalRate_resident_of_principal B r principal _ _ hi
+    rw [scale,h,zero_div]
+  refine ⟨g,δ,v,x,good,hδ,fun m => nn _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · have h := list_sum w nn support (fun _ => 1)
+    simp only [mul_one,total] at h
+    exact h.symm
+  · exact ⟨absent 6 0 (by decide +kernel),
+      resident 6 1 (by decide +kernel),
+      resident 6 2 (by decide +kernel),
+      absent 6 3 (by decide +kernel),
+      absent 6 4 (by decide +kernel),
+      absent 6 5 (by decide +kernel)⟩
+  · exact ⟨absent 22 0 (by decide +kernel),
+      resident 22 1 (by decide +kernel),
+      resident 22 2 (by decide +kernel),
+      absent 22 3 (by decide +kernel),
+      resident 22 4 (by decide +kernel),
+      absent 22 5 (by decide +kernel)⟩
+  · exact ⟨absent 38 0 (by decide +kernel),
+      resident 38 1 (by decide +kernel),
+      resident 38 2 (by decide +kernel),
+      absent 38 3 (by decide +kernel),
+      absent 38 4 (by decide +kernel),
+      resident 38 5 (by decide +kernel)⟩
+  · exact ⟨resident 37 0 (by decide +kernel),
+      absent 37 1 (by decide +kernel),
+      resident 37 2 (by decide +kernel),
+      absent 37 3 (by decide +kernel),
+      absent 37 4 (by decide +kernel),
+      resident 37 5 (by decide +kernel)⟩
+  · exact ⟨absent 44 0 (by decide +kernel),
+      absent 44 1 (by decide +kernel),
+      resident 44 2 (by decide +kernel),
+      resident 44 3 (by decide +kernel),
+      absent 44 4 (by decide +kernel),
+      resident 44 5 (by decide +kernel)⟩
+  · exact ⟨absent 48 0 (by decide +kernel),
+      absent 48 1 (by decide +kernel),
+      absent 48 2 (by decide +kernel),
+      absent 48 3 (by decide +kernel),
+      resident 48 4 (by decide +kernel),
+      resident 48 5 (by decide +kernel)⟩
+  · exact ⟨resident 49 0 (by decide +kernel),
+      absent 49 1 (by decide +kernel),
+      absent 49 2 (by decide +kernel),
+      absent 49 3 (by decide +kernel),
+      resident 49 4 (by decide +kernel),
+      resident 49 5 (by decide +kernel)⟩
+  · exact ⟨absent 52 0 (by decide +kernel),
+      absent 52 1 (by decide +kernel),
+      resident 52 2 (by decide +kernel),
+      absent 52 3 (by decide +kernel),
+      resident 52 4 (by decide +kernel),
+      resident 52 5 (by decide +kernel)⟩
+  · intro i
+    have hp : 0 < speed B q (label i) :=
+      mul_pos (neg_pos.mpr (diag (label i))) (hq (label i))
+    have h := div_nonpos_of_nonpos_of_nonneg (mean (label i)) hp.le
+    rw [list_sum w nn support (fun S => rate B r S (label i))] at h
+    simp only [scale,v,← mul_div_assoc,← add_div]
+    exact h
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``r0, ``r1, ``r2, ``r3, ``r4, ``r5, ``normalized] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.Portfolio368Resident

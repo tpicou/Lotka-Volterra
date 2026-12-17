@@ -59,17 +59,25 @@ def scrub(text):
     return ''.join(out)
 
 
-def reachable_sources(sources):
+CLASSIFICATION = 'Maths.SixSpeciesClassification.Hybrid.FinalAssembly'
+
+
+def reachable_sources(sources, roots=('Maths',)):
     seen = set()
-    pending = ['Maths']
+    pending = list(roots)
     while pending:
         module = pending.pop()
         if module in seen:
             continue
         seen.add(module)
         for line in sources[module].splitlines():
-            if re.match(r'^\s*import\s+', line):
-                pending.extend(x for x in line.split()[1:] if x in sources and x not in seen)
+            match = re.match(r'^\s*(?:(?:public|private|meta)\s+)*import\s+(.+)$', line)
+            if match:
+                for dep in match[1].split():
+                    if dep.startswith('Maths.') and dep not in sources:
+                        raise ValueError(f'Missing import {dep} in {module}')
+                    if dep in sources and dep not in seen:
+                        pending.append(dep)
     return seen
 
 
@@ -102,10 +110,12 @@ def self_test():
     sources = {'Maths': 'import Maths.A', 'Maths.A': 'import Maths.B',
                'Maths.B': '', 'Maths.Forgotten': ''}
     assert reachable_sources(sources) == {'Maths', 'Maths.A', 'Maths.B'}
+    sources[CLASSIFICATION] = 'public import Maths.B'
+    assert reachable_sources(sources, ('Maths', CLASSIFICATION)) == set(sources) - {'Maths.Forgotten'}
     print('SOURCE GUARD SELF-TEST PASSED: placeholders, nested comments, strings, import closure')
 
 
-def main():
+def load_sources():
     files = [Path('Maths.lean'), *sorted(Path('Maths').rglob('*.lean')),
              *sorted(Path('vendor').rglob('*.lean'))]
     sources = {}
@@ -116,10 +126,17 @@ def main():
             raise SystemExit(f'Forbidden proof escape {match.group()} in {path}')
         module_path = path.relative_to('vendor') if path.parts[0] == 'vendor' else path
         sources['.'.join(module_path.with_suffix('').parts)] = stripped
-    missing = set(sources) - reachable_sources(sources) - {'Maths.Audit'}
+    return sources
+
+
+def main():
+    sources = load_sources()
+    default = reachable_sources(sources)
+    proof = reachable_sources(sources, (CLASSIFICATION,))
+    missing = set(sources) - default - proof - {'Maths.Audit'}
     if missing:
-        raise SystemExit('Unaudited Lean sources are not imported by Maths.lean: ' + ', '.join(sorted(missing)))
-    print(f'SOURCE SCAN PASSED: {len(files)} Lean source files; complete audited import closure')
+        raise SystemExit('Unaudited Lean sources are outside both roots: ' + ', '.join(sorted(missing)))
+    print(f'SOURCE SCAN PASSED: {len(sources)} files, {len(default)} default, {len(proof)} classification')
 
 
 if __name__ == '__main__':

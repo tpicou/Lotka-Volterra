@@ -1,0 +1,7268 @@
+import Maths.SixSpeciesClassification.Hybrid.DualRefute1832
+import Maths.SixSpeciesClassification.Hybrid.TraceBlocks
+import Maths.SixSpeciesClassification.Hybrid.LastThreeCore
+import Maths.SixSpeciesClassification.Hybrid.LastThreeGainTest
+import Maths.SixSpeciesClassification.Hybrid.PortfolioDualResident
+import Maths.SixSpeciesClassification.Hybrid.LastThreeConnective
+import Maths.SixSpeciesClassification.Hybrid.Trace414Real
+import Maths.SixSpeciesClassification.Hybrid.WallClauses
+import Maths.SixSpeciesClassification.Hybrid.MinorProducts
+import Maths.SixSpeciesClassification.Hybrid.MinorAtoms
+import Maths.SixSpeciesClassification.Hybrid.LastThreeArithmetic
+
+-- cert35 section MultiRefute1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.TraceBlocks
+
+/-! The point 1832 reverse unit propagation certificate.
+Both branches of the original query remain. The suffix is one portfolio excluding support inside the indicated group. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+open TraceBlocks
+
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+noncomputable def raw : Clauses := decode input
+
+theorem impossible (v : Nat → Prop) : ¬ All v raw :=
+  fun sat => refutation (AveragedFamilyClauses.valuation v) (TraceBlocks.satisfy sat)
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``impossible] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext,``Classical.choice,``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+
+-- cert35 section MultiPrefix1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiRefute1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.LastThreeCore
+
+/-! All ten retained input blocks, in LRAT order. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+open TraceBlocks (Clauses All join)
+open LastThree.Masks
+noncomputable section
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def weak : Clauses := raw.take 5196
+def cramer : Clauses := (raw.drop 5196).take 280
+def walls : Clauses := (raw.drop 5476).take 210
+def columns : Clauses := (raw.drop 5686).take 294
+def incidence : Clauses := (raw.drop 5980).take 2334
+def gains : Clauses := (raw.drop 8314).take 665
+def ordered : Clauses := (raw.drop 8979).take 170
+def connected : Clauses := (raw.drop 9149).take 2236
+def saturation : Clauses := (raw.drop 11385).take 106
+def portfolios : Clauses := raw.drop 11491
+def arithmetic : Clauses := cramer ++ (walls ++ (columns ++ incidence))
+
+theorem sizes : raw.length = 11492 ∧
+    weak.length = 5196 ∧
+    cramer.length = 280 ∧
+    walls.length = 210 ∧
+    columns.length = 294 ∧
+    incidence.length = 2334 ∧
+    gains.length = 665 ∧
+    ordered.length = 170 ∧
+    connected.length = 2236 ∧
+    saturation.length = 106 ∧
+    portfolios.length = 1 := by
+  have total : raw.length = 11492 := by decide +kernel
+  simp [weak,cramer,walls,columns,incidence,gains,ordered,connected,saturation,portfolios,total]
+
+theorem assemble {v : Nat → Prop}
+    (h0 : All v weak)
+    (h1 : All v cramer)
+    (h2 : All v walls)
+    (h3 : All v columns)
+    (h4 : All v incidence)
+    (h5 : All v gains)
+    (h6 : All v ordered)
+    (h7 : All v connected)
+    (h8 : All v saturation)
+    (h9 : All v portfolios) : All v raw := by
+  refine join 5196 h0 ?_
+  refine join 280 h1 ?_
+  rw [List.drop_drop]
+  refine join 210 h2 ?_
+  rw [List.drop_drop]
+  refine join 294 h3 ?_
+  rw [List.drop_drop]
+  refine join 2334 h4 ?_
+  rw [List.drop_drop]
+  refine join 665 h5 ?_
+  rw [List.drop_drop]
+  refine join 170 h6 ?_
+  rw [List.drop_drop]
+  refine join 2236 h7 ?_
+  rw [List.drop_drop]
+  refine join 106 h8 ?_
+  rw [List.drop_drop]
+  exact h9
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``sizes,``assemble] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+
+-- cert35 section MultiGraph1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiPrefix1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.LastThreeGainTest
+
+/-! Bind the weak and strict graph blocks to their exact positions in
+the retained formula. The origin file supplies suggestions only. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+open TraceBlocks (All)
+open LastThree.Masks
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+open Lean Elab Command in
+run_cmd do
+  let data := include_str "../../../research/six-species-classification/multi/1832.origins"
+  let ty := mkConst ``Nat
+  let listTy := mkApp (mkConst ``List [.zero]) ty
+  let cons := fun (t x xs : Expr) => mkApp3 (mkConst ``List.cons [.zero]) t x xs
+  let nil := fun (t : Expr) => mkApp (mkConst ``List.nil [.zero]) t
+  let mut pages := nil listTy
+  let mut row := nil ty
+  let mut count := 0
+  for line in (data.splitOn "\n").reverse do
+    let token := line.trimAscii.toString
+    if token.isEmpty then continue
+    let some n := token.toNat? | throwError "Invalid weak rule number"
+    row := cons ty (mkNatLit n) row
+    count := count + 1
+    if count % 64 == 0 then
+      pages := cons listTy row pages
+      row := nil ty
+  if count % 64 != 0 then pages := cons listTy row pages
+  let ns ← getCurrNamespace
+  liftTermElabM do
+    addDecl <| Declaration.defnDecl {
+      name := ns ++ `witnesses, levelParams := [], type := listTy,
+      value := mkApp2 (mkConst ``List.flatten [.zero]) ty pages,
+      hints := ReducibilityHints.regular 1, safety := DefinitionSafety.safe }
+
+theorem graph_checked : Trace414.matchesRows witnesses weak = true := by decide +kernel
+
+theorem gains_checked : gains.all GainTest.check = true := by decide +kernel
+
+theorem graph_sound {v : Nat → Prop} (g : Trace414.GraphRules v) : All v weak :=
+  Trace414.graph_block g witnesses weak graph_checked
+
+theorem gains_sound {v : Nat → Prop} (s : PortfolioPredecessor.Strict v) : All v gains :=
+  GainTest.all_sound s gains_checked
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``graph_checked,``gains_checked,``graph_sound,``gains_sound] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+
+-- cert35 section MultiPortfolio1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.PortfolioDualResident
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.LastThreeConnective
+
+/-! The retained portfolio at point 1832 excludes subsets of the given
+9-face group. The proper-face branch has zero total weight and satisfies
+the leading flag. On the other branch the same matrix, growth vector and
+chosen weights interpret both the resident theorem and all Boolean inputs. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiPortfolio1832
+open Maths.Counterexample
+open ProfileARowCertificates (maskFace)
+open ProfileAFormalFaces (formalFace_unique_of_principal)
+open ProfileAUVWClauses (Atom faces)
+open AveragedFamilyClauses (Literal holds)
+open TraceBlocks (Clauses All)
+open LastThree.Masks
+
+noncomputable section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 100000
+
+def outside (proper : Nat) : List Literal :=
+  (proper,true) :: (faces.filter fun s => decide (maskFace s.val ∉ (PortfolioCAResident.group))).map
+    (fun s => ((Atom.chosen s).code,true))
+
+def covers (proper : Nat) (cs : Clauses) : Bool :=
+  cs.all fun c => (outside proper).all fun l => decide (l ∈ c)
+
+theorem portfolios_sound {d : Core.Layout}
+    {B : Interaction} {r : State} {a : Face → Prop} {w : Face → ℝ} {v : Nat → Prop}
+    {cs : Clauses}
+    (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits (PortfolioCAResident.key) B)
+    (pp : PrincipalGrowth.PrincipalPositive 6 (-B))
+    (eq : ∃ q : State, (∀ i, 0 < q i) ∧ ∀ i, perCapita B r q i = 0)
+    (e : Core.Evidence B r a w) (p : Core.Primaries B r a w v)
+    (aux : Core.Aux d B r a w v) (ok : covers d.proper cs = true) : All v cs := by
+  have h : ∃ l ∈ outside d.proper, holds v l := by
+    rcases e.branch with ⟨none,_⟩ | mass
+    · exact ⟨(d.proper,true),List.mem_cons_self,aux.flag.mpr (fun S => by rw [none])⟩
+    by_contra no
+    refine PortfolioCAResident.not_saturated diag fit pp eq w e.law.nn mass
+      (fun S hit => e.strong.physical S (e.occupied S hit)) ?_ e.law.mean
+    intro S hit
+    by_contra out
+    obtain ⟨s,eqS⟩ := ProfileAStateSupport.maskFace_surjective S
+    rw [← eqS] at hit out
+    have good := Trace414.WeakReal.listed B r a e.strong.toWitness.family s (e.occupied _ hit)
+    apply no
+    exact ⟨((Atom.chosen s).code,true),List.mem_cons_of_mem _
+      (List.mem_map.mpr ⟨s,List.mem_filter.mpr ⟨good,decide_eq_true out⟩,rfl⟩),
+      (p.binds.chosen s).mpr hit⟩
+  obtain ⟨l,hl,hv⟩ := h
+  intro c hc
+  unfold covers at ok
+  exact ⟨l,of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp ok c hc) l hl),hv⟩
+
+/-- Keep the exact proper flag, the two trees and the weighted law together.
+There are no dynamic rows or new variables after saturation. -/
+theorem required (d : Core.Layout)
+    {raw weak gains initial finalRows arithmetic connected portfolios : Clauses}
+    {table : MinorLinks.Dictionary} {hints : List Nat}
+    (graph : ∀ {v}, Trace414.GraphRules v → All v weak)
+    (strict : ∀ {v}, PortfolioPredecessor.Strict v → All v gains)
+    (short : ((weak ++ gains).all fun c => c.all fun l => decide (l.1 < 60501)) = true)
+    (prefix_ok : Core.sub (Core.ordered d) initial = true)
+    (sat_ok : Core.sub (Core.saturation d) finalRows = true)
+    (space : ((arithmetic ++ connected).all fun c => c.all fun l => Core.freeSlot d l.1) = true)
+    (small : (arithmetic.all fun c => c.all fun l => decide (l.1 < d.first)) = true)
+    (tree : Core.Tree.check d hints connected = true)
+    (portfolio : covers d.proper portfolios = true)
+    (assemble : ∀ {v}, All v (weak ++ gains) → All v initial → All v finalRows →
+      All v (arithmetic ++ connected) → All v portfolios → All v raw)
+    (arith : Core.Arithmetic (PortfolioCAResident.key) table arithmetic)
+    (impossible : ∀ v, ¬ All v raw) : WallInput.Required (PortfolioCAResident.key) := by
+  intro B r diag fit pp eq
+  have full : feasible B r Finset.univ := by
+    obtain ⟨q,hq,zero⟩ := eq
+    have unique := formalFace_unique_of_principal B r pp Finset.univ q
+      (fun i hi => (hi (Finset.mem_univ i)).elim) (fun i _ => zero i)
+    intro i _
+    rw [← unique]
+    exact hq i
+  have no (bad : Core.Failed B r) : False := by
+    obtain ⟨a,w,e⟩ := Core.witness bad
+    obtain ⟨v,keep,_,ar⟩ := arith B r a w diag fit pp eq e
+    obtain ⟨u,ag,conn⟩ := Core.Tree.extension e.strong ((Core.primaries pp).of_agree keep) tree
+    have cut : ∀ n < d.first, u n ↔ v n := fun n hn => ag n (.inl (by omega))
+    have primary : ∀ n < 60501, u n ↔ Core.primary B r a w n :=
+      fun n hn => (cut n (lt_trans hn (lt_of_le_of_lt d.large d.separate))).trans (keep n hn)
+    obtain ⟨z,ok,p,aux⟩ := Core.extend_aux d ((Core.primaries pp).of_agree primary)
+    have rest := Core.all_append (Core.preserve cut (Core.bounded_of_all small) ar) conn
+    apply impossible z
+    refine assemble ?_ (Core.sub_sound prefix_ok (Core.ordered_sound d e p aux))
+      (Core.sub_sound sat_ok (Core.saturation_sound d e p aux pp))
+      (Core.free_sound d space ok rest) (portfolios_sound diag fit pp eq e p aux portfolio)
+    exact Core.preserve (fun n hn => (ok n (Core.below_free d hn)).trans (primary n hn))
+      (Core.bounded_of_all short) (Core.all_append (graph (Core.primary_graph e pp full))
+        (strict (Core.primary_strict e pp)))
+  exact ⟨Classical.byContradiction fun cyc => no (.inl cyc),fun comp => no (.inr comp)⟩
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``portfolios_sound,``required] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MultiPortfolio1832
+
+-- cert35 section MultiTrace1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiPortfolio1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiGraph1832
+
+/-! One group of 9 faces at point 1832. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+open TraceBlocks (Clauses All join)
+open LastThree.Masks
+noncomputable section
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def layout : Core.Layout := ⟨62777,599958,647841,by decide,by decide,by decide⟩
+
+def treeHints : List Nat :=
+  [ 1702,2962,4222,6742,8002,9262,26902,1722,2982,4242,6762,8022,9282,26922,28362,29622,28382,29642,28402,29662,28422,29682,
+    28442,29702,28462,29722,28482,29742,28502,29762,28522,29782,28542,29802,28562,29822,2122,3382,4642,7162,8422,9682,27322,41182,
+    42442,43702,44962,46222,47482,48742,50002,51262,52522,53782,3402,4662,8442,9702,41202,43722,44982,46242,48762,50022,51282,53802,
+    2162,3422,4682,7202,8462,9722,27362,41222,42482,43742,45002,46262,47522,48782,50042,51302,52562,53822,3442,4702,8482,9742,
+    41242,43762,45022,46282,48802,50062,51322,53842,28682,29942,55142,56402,57662,58922,28702,29962,55162,57682,28722,29982,55182,56442,
+    57702,58962,2282,3542,4802,7322,8582,9842,27482,41342,42602,43862,45122,46382,47642,48902,50162,51422,52682,53942,61502,62762,
+    64022,41402,42662,43922,45182,46442,47702,48962,50222,51482,52742,54002,61562,62822,64082,2462,3722,4982,7502,8762,10022,27662,
+    41522,42782,44042,45302,46562,47822,49082,50342,51602,52862,54122,61682,62942,64202,443,1703,2963,4223,5483,6743,8003,9263,
+    10523,11783,13043,14303,15563,16823,18083,19343,20603,21863,23123,24383,25643,26903,346944,346945,346946,267564,267565,267566,188184,188185,
+    188186,108804,108805,108806,29424,29425,29428,30683,31943,33203,34463,35723,36983,38243,39503,40763,42023,43283,44543,45803,47063,48323,
+    49583,50843,52103,53363,54623,55883,57143,58403,59663,60923,62183,63443,64703,65963,67223,68483,69743,71003,72263,73523,74783,76043,
+    77303,78563,449,463,1723,2983,4243,5503,6763,8023,9283,10543,11803,13063,14323,15583,16843,18103,19363,20623,21883,23143,
+    24403,25663,26923,28183,30703,31963,33223,34483,35743,37003,38263,39523,40783,42043,43303,44563,45823,47083,48343,49603,50863,52123,
+    53383,54643,55903,57163,58423,59683,60943,62203,63463,382244,382245,382246,302864,302865,302866,223484,223485,223486,144104,144105,144106,64724,
+    64725,64727,64728,65983,67243,68503,69763,71023,72283,73543,74803,76063,77323,78583,469,863,2123,3383,4643,5903,7163,8423,
+    9683,10943,12203,13463,14723,15983,17243,18503,19763,21023,22283,23543,24803,26063,27323,28583,29843,31103,32363,33623,34883,36143,
+    37403,38663,39923,41183,42443,43703,44963,46223,47483,48743,50003,51263,52523,53783,56303,373824,373825,373826,294444,294445,294446,215064,
+    215065,215066,135684,135685,135686,56304,56306,56308,57563,375084,375085,375086,295704,295705,295706,216324,216325,216326,136944,136945,136946,57564,
+    57566,57567,58823,376344,376345,376346,296964,296965,296966,217584,217585,217586,138204,138205,138206,58824,58826,58827,60083,61343,62603,63863,
+    65123,66383,67643,68903,70163,71423,72683,73943,75203,76463,77723,78983,869,883,2143,3403,4663,5923,7183,8443,9703,10963,
+    12223,13483,14743,16003,17263,18523,19783,21043,22303,23563,24823,26083,27343,28603,29863,31123,32383,33643,34903,36163,37423,38683,
+    39943,41203,42463,43723,44983,46243,47503,48763,50023,51283,52543,53803,55063,57583,58843,60103,61363,62623,63883,65143,66403,67663,
+    68923,70183,71443,72703,73963,75223,394004,394005,394006,314624,314625,314626,235244,235245,235246,155864,155865,155866,76484,76486,76487,77743,
+    79003,889,903,2163,3423,4683,5943,7203,8463,9723,10983,12243,13503,14763,16023,17283,18543,19803,21063,22323,23583,24843,
+    26103,27363,28623,29883,31143,32403,33663,34923,36183,37443,38703,39963,41223,42483,43743,45003,46263,47523,48783,50043,51303,52563,
+    53823,55083,56343,58863,60123,61383,62643,63903,65163,66423,67683,68943,70203,71463,72723,73983,75243,394024,394025,394026,314644,314645,
+    314646,235264,235265,235266,155884,155885,155886,76504,77763,79023,909,923,2183,3443,4703,5963,7223,8483,9743,11003,12263,13523,
+    14783,16043,17303,18563,19823,21083,22343,23603,24863,26123,27383,28643,346164,346165,346166,266784,266785,266786,187404,187405,187406,108024,
+    29903,31163,32423,33683,34943,36203,37463,38723,39983,41243,42503,43763,45023,46283,47543,48803,50063,51323,52583,53843,55103,56363,
+    57623,60143,61403,62663,63923,65183,66443,67703,68963,386484,386485,386486,307104,307105,307106,227724,227725,227726,148344,148345,148346,68964,
+    70223,71483,72743,74003,75263,76523,77783,79043,929,1023,2283,3543,4803,6063,7323,8583,9843,11103,12363,13623,14883,16143,
+    17403,18663,19923,21183,22443,23703,24963,26223,27483,28743,30003,31263,32523,33783,35043,36303,37563,38823,40083,41343,42603,43863,
+    45123,46383,47643,48903,50163,51423,52683,53943,372724,372725,372726,293344,293345,293346,213964,213965,213966,134584,134585,134586,55204,55205,
+    55206,55207,55208,56463,57723,58983,60243,61503,62763,64023,66543,67803,69063,70323,71583,72843,74103,75363,76623,77883,79143,1029,
+    1083,2343,3603,4863,6123,7383,8643,9903,11163,12423,13683,14943,16203,17463,18723,19983,21243,22503,23763,25023,26283,27543,
+    28803,30063,31323,32583,33843,35103,36363,37623,38883,40143,41403,42663,43923,45183,46443,47703,48963,50223,51483,52743,54003,55263,
+    56523,57783,59043,60303,61563,62823,64083,382864,382865,382866,303484,303485,303486,224104,224105,224106,144724,144725,144726,65344,65345,65348,
+    66603,67863,70383,71643,72903,74163,75423,76683,77943,79203,1089,1203,2463,3723,4983,6243,7503,8763,10023,11283,12543,13803,
+    15063,16323,17583,18843,20103,21363,22623,23883,25143,26403,27663,28923,346444,346445,346446,267064,267065,267066,187684,187685,187686,108304,
+    108305,28924,30183,31443,32703,33963,35223,36483,37743,39003,40263,41523,42783,44043,45303,46563,47823,49083,50343,51603,52863,54123,
+    55383,56643,57903,59163,60423,61683,62943,64203,65463,66723,67983,69243,386764,386765,386766,307384,307385,307386,228004,228005,228006,148624,
+    148625,148626,69244,70503,71763,73023,74283,75543,78063,79323,1209,33,2553,3813,5073,6333,7593,8853,10113,11373,12633,13893,
+    15153,16413,17673,18933,20193,21453,22713,23973,25233,26493,27753,29013,30273,31533,32793,34053,35313,36573,37833,39093,40353,41613,
+    42873,44133,45393,46653,47913,49173,50433,51693,52953,54213,55473,56733,57993,59253,60513,61773,63033,64293,65553,66813,68073,69333,
+    70593,71853,73113,74373,75633,76893,78153,39,53,1313,3833,5093,6353,7613,8873,10133,11393,12653,13913,15173,16433,17693,
+    18953,20213,21473,22733,23993,25253,26513,27773,29033,30293,31553,32813,34073,35333,36593,37853,39113,40373,41633,42893,44153,45413,
+    46673,47933,49193,50453,51713,52973,54233,55493,56753,58013,59273,60533,61793,63053,64313,65573,66833,68093,69353,70613,71873,73133,
+    74393,75653,76913,78173,59,73,1333,2593,5113,6373,7633,8893,10153,11413,12673,13933,15193,16453,17713,18973,20233,21493,
+    22753,24013,25273,26533,27793,29053,30313,31573,32833,34093,35353,36613,37873,39133,40393,41653,42913,44173,45433,46693,47953,49213,
+    50473,51733,52993,54253,55513,56773,58033,59293,60553,61813,63073,64333,65593,66853,68113,69373,70633,71893,73153,74413,75673,76933,
+    78193,79,113,1373,2633,3893,5153,7673,8933,10193,11453,12713,13973,15233,16493,17753,19013,20273,21533,22793,24053,25313,
+    26573,27833,29093,30353,31613,32873,34133,35393,36653,37913,39173,40433,41693,42953,44213,45473,46733,47993,49253,50513,51773,53033,
+    54293,55553,56813,58073,59333,60593,61853,63113,64373,65633,66893,68153,69413,70673,71933,73193,74453,75713,76973,78233,119,133,
+    1393,2653,3913,5173,6433,8953,10213,11473,12733,13993,15253,16513,17773,19033,20293,21553,22813,24073,25333,26593,27853,29113,
+    30373,31633,32893,34153,35413,36673,37933,39193,40453,41713,42973,44233,45493,46753,48013,49273,50533,51793,53053,54313,55573,56833,
+    58093,59353,60613,61873,63133,64393,65653,66913,68173,69433,70693,71953,73213,74473,75733,76993,78253,139,153,1413,2673,3933,
+    5193,6453,7713,10233,11493,12753,14013,15273,16533,17793,19053,20313,21573,22833,24093,25353,26613,27873,29133,30393,31653,32913,
+    34173,35433,36693,37953,39213,40473,41733,42993,44253,45513,46773,48033,49293,50553,51813,53073,54333,55593,56853,58113,59373,60633,
+    61893,63153,64413,65673,66933,68193,69453,70713,71973,73233,74493,75753,77013,78273,159,433,1693,2953,4213,5473,6733,7993,
+    9253,10513,11773,13033,14293,15553,16813,18073,19333,20593,21853,23113,24373,25633,28153,29413,30673,31933,33193,34453,35713,36973,
+    38233,39493,40753,42013,43273,44533,45793,47053,48313,49573,50833,52093,53353,54613,55873,57133,58393,59653,60913,62173,63433,64693,
+    65953,67213,68473,69733,70993,72253,73513,74773,76033,77293,78553,439,653,1913,3173,4433,5693,6953,8213,9473,10733,11993,
+    13253,14513,15773,17033,18293,19553,20813,22073,23333,24593,25853,27113,28373,29633,30893,32153,33413,34673,35933,37193,38453,39713,
+    42233,43493,44753,46013,47273,48533,49793,51053,52313,53573,54833,56093,57353,58613,59873,61133,62393,63653,64913,66173,67433,68693,
+    69953,71213,72473,73733,74993,76253,77513,78773,659,673,1933,3193,4453,5713,6973,8233,9493,10753,12013,13273,14533,15793,
+    17053,18313,19573,20833,22093,23353,24613,25873,27133,28393,29653,30913,32173,33433,34693,35953,37213,38473,39733,40993,43513,44773,
+    46033,47293,48553,49813,51073,52333,53593,54853,56113,57373,58633,59893,61153,62413,63673,64933,66193,67453,68713,69973,71233,72493,
+    73753,75013,76273,77533,78793,679,693,1953,3213,4473,5733,6993,8253,9513,10773,12033,13293,14553,15813,17073,18333,19593,
+    20853,22113,23373,24633,25893,27153,28413,29673,30933,32193,33453,34713,35973,37233,38493,39753,41013,42273,44793,46053,47313,48573,
+    49833,51093,52353,53613,54873,56133,57393,58653,59913,61173,62433,63693,64953,66213,67473,68733,69993,71253,72513,73773,75033,76293,
+    77553,78813,699,713,1973,3233,4493,5753,7013,8273,9533,10793,12053,13313,14573,15833,17093,18353,19613,20873,22133,23393,
+    24653,25913,27173,28433,29693,30953,32213,33473,34733,35993,37253,38513,39773,41033,42293,43553,46073,47333,48593,49853,51113,52373,
+    53633,54893,56153,57413,58673,59933,61193,62453,63713,64973,66233,67493,68753,70013,71273,72533,73793,75053,76313,77573,78833,719,
+    733,1993,3253,4513,5773,7033,8293,9553,10813,12073,13333,14593,15853,17113,18373,19633,20893,22153,23413,24673,25933,27193,
+    28453,29713,30973,32233,33493,34753,36013,37273,38533,39793,41053,42313,43573,44833,47353,48613,49873,51133,52393,53653,54913,56173,
+    57433,58693,59953,61213,62473,63733,64993,66253,67513,68773,70033,71293,72553,73813,75073,76333,77593,78853,739,753,2013,3273,
+    4533,5793,7053,8313,9573,10833,12093,13353,14613,15873,17133,18393,19653,20913,22173,23433,24693,25953,27213,28473,29733,30993,
+    32253,33513,34773,36033,37293,38553,39813,41073,42333,43593,44853,46113,48633,49893,51153,52413,53673,54933,56193,57453,58713,59973,
+    61233,62493,63753,65013,66273,67533,68793,70053,71313,72573,73833,75093,76353,77613,78873,759,773,2033,3293,4553,5813,7073,
+    8333,9593,10853,12113,13373,14633,15893,17153,18413,19673,20933,22193,23453,24713,25973,27233,28493,29753,31013,32273,33533,34793,
+    36053,37313,38573,39833,41093,42353,43613,44873,46133,47393,49913,51173,52433,53693,54953,56213,57473,58733,59993,61253,62513,63773,
+    65033,66293,67553,68813,70073,71333,72593,73853,75113,76373,77633,78893,779,793,2053,3313,4573,5833,7093,8353,9613,10873,
+    12133,13393,14653,15913,17173,18433,19693,20953,22213,23473,24733,25993,27253,28513,29773,31033,32293,33553,34813,36073,37333,38593,
+    39853,41113,42373,43633,44893,46153,47413,48673,51193,52453,53713,54973,56233,57493,58753,60013,61273,62533,63793,65053,66313,67573,
+    68833,70093,71353,72613,73873,75133,76393,77653,78913,799,813,2073,3333,4593,5853,7113,8373,9633,10893,12153,13413,14673,
+    15933,17193,18453,19713,20973,22233,23493,24753,26013,27273,28533,29793,31053,32313,33573,34833,36093,37353,38613,39873,41133,42393,
+    43653,44913,46173,47433,48693,49953,52473,53733,54993,56253,57513,58773,60033,61293,62553,63813,65073,66333,67593,68853,70113,71373,
+    72633,73893,75153,76413,77673,78933,819,833,2093,3353,4613,5873,7133,8393,9653,10913,12173,13433,14693,15953,17213,18473,
+    19733,20993,22253,23513,24773,26033,27293,28553,29813,31073,32333,33593,34853,36113,37373,38633,39893,41153,42413,43673,44933,46193,
+    47453,48713,49973,51233,53753,55013,56273,57533,58793,60053,61313,62573,63833,65093,66353,67613,68873,70133,71393,72653,73913,75173,
+    76433,77693,78953,839,853,2113,3373,4633,5893,7153,8413,9673,10933,12193,13453,14713,15973,17233,18493,19753,21013,22273,
+    23533,24793,26053,27313,28573,29833,31093,32353,33613,34873,36133,37393,38653,39913,41173,42433,43693,44953,46213,47473,48733,49993,
+    51253,52513,55033,56293,57553,58813,60073,61333,62593,63853,65113,66373,67633,68893,70153,71413,72673,73933,75193,76453,77713,78973,
+    859,973,2233,3493,4753,6013,7273,8533,9793,11053,12313,13573,14833,16093,17353,18613,19873,21133,22393,23653,24913,26173,
+    27433,28693,29953,31213,32473,33733,34993,36253,37513,38773,40033,41293,42553,43813,45073,46333,47593,48853,50113,51373,52633,53893,
+    55153,56413,57673,58933,60193,62713,63973,65233,66493,67753,69013,70273,71533,72793,74053,75313,76573,77833,79093,979,993,2253,
+    3513,4773,6033,7293,8553,9813,11073,12333,13593,14853,16113,17373,18633,19893,21153,22413,23673,24933,26193,27453,28713,29973,
+    31233,32493,33753,35013,36273,37533,38793,40053,41313,42573,43833,45093,46353,47613,48873,50133,51393,52653,53913,55173,56433,57693,
+    58953,60213,61473,63993,65253,66513,67773,69033,70293,71553,72813,74073,75333,76593,77853,79113,999,1013,2273,3533,4793,6053,
+    7313,8573,9833,11093,12353,13613,14873,16133,17393,18653,19913,21173,22433,23693,24953,26213,27473,28733,29993,31253,32513,33773,
+    35033,36293,37553,38813,40073,41333,42593,43853,45113,46373,47633,48893,50153,51413,52673,53933,55193,56453,57713,58973,60233,61493,
+    62753,65273,66533,67793,69053,70313,71573,72833,74093,75353,76613,77873,79133,1019 ]
+
+theorem blocks_checked :
+    Core.sub (Core.ordered layout) ordered = true ∧
+    Core.sub (Core.saturation layout) saturation = true := by decide +kernel
+
+theorem short : ((weak ++ gains).all fun c => c.all fun l => decide (l.1 < 60501)) = true := by
+  decide +kernel
+
+theorem free : ((arithmetic ++ connected).all fun c => c.all fun l => Core.freeSlot layout l.1) = true := by
+  decide +kernel
+
+theorem small : (arithmetic.all fun c => c.all fun l => decide (l.1 < layout.first)) = true := by
+  decide +kernel
+
+theorem tree_checked : Core.Tree.check layout treeHints connected = true := by decide +kernel
+
+theorem portfolio_checked : MultiPortfolio1832.covers layout.proper portfolios = true := by
+  decide +kernel
+
+theorem join_rest {v : Nat → Prop} (graph : All v (weak ++ gains))
+    (ord : All v ordered) (sat : All v saturation)
+    (h : All v (arithmetic ++ connected)) (ps : All v portfolios) : All v raw := by
+  obtain ⟨w,g⟩ := Core.split_all graph
+  obtain ⟨ar,conn⟩ := Core.split_all h
+  unfold arithmetic at ar
+  obtain ⟨cr,ar⟩ := Core.split_all ar
+  obtain ⟨wa,ar⟩ := Core.split_all ar
+  obtain ⟨col,inc⟩ := Core.split_all ar
+  exact assemble w cr wa col inc g ord conn sat ps
+
+theorem required_of_arithmetic {t : MinorLinks.Dictionary}
+    (arith : Core.Arithmetic (0x723d12164,0x23802000) t arithmetic) :
+    WallInput.Required (0x723d12164,0x23802000) :=
+  MultiPortfolio1832.required layout graph_sound gains_sound short
+    blocks_checked.1 blocks_checked.2 free small tree_checked portfolio_checked
+    join_rest arith impossible
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``blocks_checked,``short,``free,``small,``tree_checked,``portfolio_checked,``join_rest,``required_of_arithmetic] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+
+-- cert35 section MultiCramer1832
+-- Generated by generate.py from the portfolio core at 1832 and model.py.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiPrefix1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.Trace414Real
+
+/-! Each page stores up to 64 entries in little-endian order.
+Each entry encodes the six sorted labels in base 13 and a polarity bit.
+The link checker verifies the decoded meaning at each use. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MinorDictionary1832
+open Coverage.Points (Key)
+open MinorLinks (Dictionary Meaning)
+noncomputable section
+
+def key : Key := (0x723d12164,0x23802000)
+
+private def page (p : Nat) : Nat :=
+  if p < 18 then
+    if p < 9 then
+      if p < 4 then
+        if p < 2 then
+          if p < 1 then
+            0x8c092d4262749143f9479d4090d468472daf9064d746be1e8ff546464e8d92c581491ec892bcec491633924d5b48a6a292b457490d9e9244c6489e0d91d535482e7c92a32d48fc7492339c488ce391c40b481d5291547a47adc1929a9848f3df922b0748844e91bb764814bd914be547a52c92920348eb4a922272487bb991b2e1480c2890642e46bd758ff49d464de492896e48e2b59219dd48732491aa4c4803938bffef425936913abb479402905b9946b4e08fec0846454f8f7c7745d5be
+          else
+            0x90dda64736ed906e1546c75c92c62a491f7192bd954916dc924e0448a74b8ca3a742fcee92b500490e4792456f489eb691d5de482f258c2b814284c892ac6b4905b2923cda48962191cd494826908c22ec427c33915db847b6ff92a3d648fd1d923445488d8c91c4b4481dfb8c1a5742739e91552347ae6a8600693c59b090e592473ed9929b4148f488922bb04884f791bc1f4815668c11c2426b09914c8e47a5d590dcfd473644906d6c46c6b39292ac48ebf392231b487c6291b38a480cd1
+        else
+          if p < 3 then
+            0x915fb347b8fa92c77c4920c392bee749182e924f5648a89d92b652490f999246c148a00891d73048307792adbd490704923e2c48977391ce9b4827e2915f0a47b85192a52848fe6f923597488ede91c606481f4d91567547afbc92c6d349201a92be3e491785924ead48a7f492b5a9490ef0924618489f5f91d687482fce92ad1449065b923d834896ca91cdf248273992a47f48fdc69234ee488e3591c55d481ea49155cc47af1390e63b473f82929bea48f53191bcc848160f914d3747a67e
+          else
+            0x922bbd48850491bc2c481573914c9b47a5e290dd0a4736519292b948ec00922328487c6f91b397480cde914406479d4d90d475472dbc9064e446be2b8ff553464e9a92ca2049236792c9774922be92c0e2491a2992515148aa9892c8ce49221592c0394919809250a848a9ef92b7a44910eb92481348a15a91d8824831c992c82549216c92bf904918d7924fff48a94692b6fb49104292476a48a0b18c9d0d42f65491d7d948312086831f3cdc6692ae664907ad923ed548981c91cf4448288b
+      else
+        if p < 6 then
+          if p < 5 then
+            0x92ad21490668923d904896d791cdff48274692a48c48fdd39234fb488e4291c56a481eb19155d947af2090e648473f8f929bf748f53e922c664885ad91bcd548161c914d4447a68b90ddb34736fa92c637491f7e92bda24916e9924e1148a7588ca3b442fcfb92b50d490e5492457c489ec391d5eb482f328c2b8e4284d592ac784905bf923ce748962e91cd5648269d8c22f9427c40915dc547b70c92a3e348fd2a923452488d9991c4c1481e0891553047ae7790e59f473ee6929b4e48f495
+          else
+            0x92c8db49222292c04649198d9250b548a9fc92b7b14910f892482048a16791d88f4831d692c83249217992bf9d4918e492500c48a95392b70849104f92477748a0be91d7e648312d92ae734907ba923ee248982991cf51482898915fc047b90792c7894920d092bef449183b924f6348a8aa92b65f490fa69246ce48a01591d73d48308492adca490711923e3948978091cea84827ef915f1747b85e92c6e049202792be4b491792924eba48a80192b5b6490efd924625489f6c91d694482fdb
+        else
+          if p < 7 then
+            0x90e6fe47404592c6ed49203492be5849179f924ec748a80e8ca46a42fdb192b5c3490f0a924632489f798c9bd542f51c91d6a1482fe88c2c4442858b8681e73cdb2e92ad2e490675923d9d4896e491ce0c4827538c23af427cf6915e7b47b7c292a49948fde0923508488e4f91c577481ebe9155e647af2d90e655473f9c85919b3beae2929c0448f54b922c734885ba91bce2481629914d5147a69890ddc0473707906e2f46c77692ca2d49237492c9844922cb92c0ef491a3692515e48aaa5
+          else
+            if p < 8 then
+              0x8ca5bc42ff0392b71549105c92478448a0cb91d7f348313a8c2d964286dd92ae804907c7923eef4898368c949242edd991cf5e4828a58c2501427e48867aa43cd3eb915fcd47b914860b133c645a92c7964920dd92bf01491848924f7048a8b78ca51342fe5a92b66c490fb39246db48a02291d74a4830918c2ced42863492add749071e923e4648978d8c93e942ed3091ceb54827fc8c2458427d9f8679fb3cd342915f2447b86b92a54248fe899235b1488ef891c620481f6791568f47afd6
+            else
+              0x915fda47b92192c7a34920ea92bf0e491855924f7d48a8c492b679490fc09246e848a02f91d75748309e92ade449072b923e5348979a91cec2482809915f3147b87892a54f48fe969235be488f0591c62d481f7491569c47afe390e70b47405292ca3a49238192c9914922d892c0fc491a4392516b48aab28ca70e43005592c8e849222f92c05349199a9250c248aa098ca66542ffac92b7be49110592482d48a17491d89c4831e38c2e3f42878692c83f49218692bfaa4918f192501948a960
+    else
+      if p < 13 then
+        if p < 11 then
+          if p < 10 then
+            0x92c8594921a092bfc449190b92503348a97a92b72f49107692479e48a0e591d80d48315492ae9a4907e1923f0948985091cf784828bf915fe747b92e92ca4749238e92c99e4922e592c109491a5092517848aabf8ca71b43006292c8f549223c92c0604919a79250cf48aa1692b7cb49111292483a48a18191d8a94831f092c84c49219392bfb74918fe92502648a96d92b72249106992479148a0d891d80048314792ae8d4907d4923efc4898438c949f42ede691cf6b4828b2867ab13cd3f8
+          else
+            0x90d476472dbd9064e546be2c8ff554464e9b92ca7b4923c292ca6e4923b592c9c549230c92c130491a7792519f48aae692ca614923a892c9b84922ff92c123491a6a92519248aad992c90f49225692c07a4919c19250e948aa308ca68c42ffd392b7e549112c92485448a19b8c9df742f73e91d8c348320a8684093cdd5092ca5449239b92c9ab4922f292c116491a5d92518548aacc92c90249224992c06d4919b49250dc48aa238ca67f42ffc692b7d849111f92484748a18e91d8b64831fd
+        else
+          if p < 12 then
+            0x929bf848f53f922c674885ae91bcd648161d90ddb44736fb906e2346c76a92c638491f7f92bda34916ea924e1248a7598ca3b542fcfc92b50e490e5592457d489ec491d5ec482f3392ac794905c0923ce848962f91cd5748269e8c22fa427c41915dc647b70d92a3e448fd2b923453488d9a91c4c2481e098c1a654273ac91553147ae7890e5a0473ee7929b4f48f496922bbe48850591bc2d481574914c9c47a5e390dd0b473652906d7a46c6c19292ba48ec01922329487c7091b398480cdf
+          else
+            0x92500d48a95492b70949105092477848a0bf91d7e748312e92ae744907bb923ee348982a91cf52482899915fc147b90892c78a4920d192bef549183c924f6448a8ab92b660490fa79246cf48a01691d73e48308592adcb490712923e3a48978191cea94827f0915f1847b85f92a53648fe7d9235a5488eec91c614481f5b91568347afca92c6e149202892be4c491793924ebb48a80292ad22490669923d914896d891ce0048274792a48d48fdd49234fc488e4391c56b481eb290e649473f90
+      else
+        if p < 15 then
+          if p < 14 then
+            0x91d6a2482fe992ad2f490676923d9e4896e58c934142ec8891ce0d4827548c23b0427cf78679533cd29a915e7c47b7c392a49a48fde1923509488e5091c578481ebf8c1b1b4274629155e747af2e90e656473f9d929c0548f54c922c744885bb91bce348162a914d5247a69990ddc1473708906e3046c77792ca2e49237592c9854922cc92c0f0491a3792515f48aaa692c8dc49222392c04749198e9250b648a9fd92b7b24910f992482148a16891d8904831d792c83349217a92bf9e4918e5
+          else
+            0x923ef048983791cf5f4828a68c2502427e49915fce47b915860b143c645b92c7974920de92bf02491849924f7148a8b88ca51442fe5b92b66d490fb49246dc48a02391d74b48309292add849071f923e4748978e91ceb64827fd8c2459427da0915f2547b86c860a6b3c63b292a54348fe8a9235b2488ef98c8b5542e49c91c621481f688c1bc442750b8671673ccaae91569047afd790e6ff47404692c6ee49203592be594917a0924ec848a80f8ca46b42fdb292b5c4490f0b924633489f7a
+        else
+          if p < 16 then
+            0x923e5448979b91cec348280a915f3247b87992a55048fe979235bf488f0691c62e481f7591569d47afe490e70c47405392ca3b49238292c9924922d992c0fd491a4492516c48aab38ca70f43005692c8e949223092c05449199b9250c348aa0a8ca66642ffad92b7bf49110692482e48a1758c9dd142f71891d89d4831e48c2e404287878683e33cdd2a92c84049218792bfab4918f292501a48a9618ca5bd42ff0492b71649105d92478548a0cc91d7f448313b8c2d974286de92ae814907c8
+          else
+            if p < 17 then
+              0x92ae9b4907e2923f0a48985191cf794828c0915fe847b92f92ca4849238f92c99f4922e692c10a491a5192517948aac092c8f649223d92c0614919a89250d048aa178ca67342ffba92b7cc49111392483b48a18291d8aa4831f192c84d49219492bfb84918ff92502748a96e92b72349106a92479248a0d991d80148314892ae8e4907d5923efd48984491cf6c4828b3915fdb47b92292c7a44920eb92bf0f491856924f7e48a8c592b67a490fc19246e948a03091d75848309f92ade549072c
+            else
+              0x8ca74343008a92ca624923a992c9b949230092c124491a6b92519348aada92c91049225792c07b4919c29250ea48aa3192b7e649112d92485548a19c8c9df842f73f91d8c448320b86840a3cdd5192ca5549239c92c9ac4922f392c117491a5e92518648aacd92c90349224a92c06e4919b59250dd48aa2492b7d949112092484848a18f8c9deb42f73291d8b74831fe8683fd3cdd4492c85a4921a192bfc549190c92503448a97b8ca5d742ff1e92b73049107792479f48a0e691d80e483155
+  else
+    if p < 27 then
+      if p < 22 then
+        if p < 20 then
+          if p < 19 then
+            0x92add9490720923e4848978f91ceb74827fe915f2647b86d92a54448fe8b9235b3488efa91c622481f6991569147afd890e70047404792c6ef492036924ec948a81092b5c5490f0c924634489f7b91d6a3482fea92ad30490677923d9f4896e691ce0e482755915e7d47b7c492a49b48fde292350a488e5191c579481ec09155e847af2f90e657473f9e922c754885bc914d5347a69a90ddc2473709906e3146c77892ca7c4923c392ca6f4923b692c9c649230d92c131491a789251a048aae7
+          else
+            0x92c9934922da92c0fe491a4592516d48aab48ca71043005792c8ea49223192c05549199c9250c448aa0b8ca66742ffae92b7c049110792482f48a17691d89e4831e58c2e4142878892c84149218892bfac4918f392501b48a9628ca5be42ff0592b71749105e92478648a0cd91d7f548313c8c2d984286df92ae824907c9923ef148983891cf604828a78c2503427e4a915fcf47b9168bb572420eb98060b836b9ff92c7984920df924f7248a8b992b66e490fb59246dd48a02491d74c483093
+        else
+          if p < 21 then
+            0x92517a48aac192c8f749223e92c0624919a99250d148aa1892b7cd49111492483c48a18391d8ab4831f292c84e49219592bfb949190092502848a96f92b72449106b92479348a0da91d80248314992ae8f4907d6923efe48984591cf6d4828b4915fdc47b92392c7a54920ec924f7f48a8c692b67b490fc29246ea48a03191d7594830a092ade649072d923e5548979c91cec448280b915f3347b87a92a55148fe989235c0488f0791c62f481f7691569e47afe590e70d47405492ca3c492383
+          else
+            0x92c125491a6c92519448aadb92c91149225892c07c4919c39250eb48aa3292b7e749112e92485648a19d91d8c548320c8c2e684287af92ca5649239d92c9ad4922f492c118491a5f92518748aace92c90449224b92c06f4919b69250de48aa2592b7da49112192484948a19091d8b84831ff92c85b4921a292bfc649190d92503548a97c92b7314910789247a048a0e791d80f48315692ae9c4907e3923f0b48985291cf7a4828c1915fe947b93092ca4949239092c9a04922e792c10b491a52
+      else
+        if p < 24 then
+          if p < 23 then
+            0x92479448a0db8c9d3742f67e91d80348314a8c2da64286ed8683493cdc9092ae904907d7923eff48984691cf6e4828b58c2511427e58915fdd47b92492c7a64920ed924f8048a8c792b67c490fc39246eb48a03291d75a4830a192ade749072e923e5648979d91cec548280c915f3447b87b92a55248fe999235c1488f0891c630481f7791569f47afe68601e53c5b2c90e70e47405592ca7d4923c492ca704923b792c9c749230e92c132491a799251a148aae892ca634923aa92c9ba492301
+          else
+            0x9247a148a0e88c9d4442f68b91d8104831578c2db34286fa8683563cdc9d92ae9d4907e4923f0c4898538c94af42edf691cf7b4828c28c251e427e65867ac13cd408915fea47b93192ca4a49239192c9a14922e892c10c491a5392517b48aac28ca71e43006592c8f849223f92c0634919aa9250d248aa198ca67542ffbc92b7ce49111592483d48a1848c9de042f72791d8ac4831f38c2e4f4287968683f23cdd3992c84f49219692bfba49190192502948a9708ca5cc42ff1392b72549106c
+        else
+          if p < 25 then
+            0x8ca74543008c92ca644923ab92c9bb49230292c126491a6d92519548aadc8ca73843007f92c91249225992c07d4919c49250ec48aa338ca68f42ffd692b7e849112f92485748a19e91d8c648320d8c2e694287b092ca5749239e92c9ae4922f592c119491a6092518848aacf8ca72b43007292c90549224c92c0704919b79250df48aa268ca68242ffc992b7db49112292484a48a19191d8b94832008c2e5c4287a392c85c4921a392bfc749190e92503648a97d8ca5d942ff2092b732491079
+          else
+            if p < 26 then
+              0x92c07e4919c59250ed48aa3492b7e949113092485848a19f91d8c748320e92ca5849239f92c9af4922f692c11a491a6192518948aad092c90649224d92c0714919b89250e048aa2792b7dc49112392484b48a19291d8ba48320192c85d4921a492bfc849190f92503748a97e92b73349107a9247a248a0e98c9d4542f68c91d8114831588683573cdc9e92ae9e4907e5923f0d48985491cf7c4828c3915feb47b93292ca7e4923c592ca714923b892c9c849230f92c133491a7a9251a248aae9
+            else
+              0x92c9cb49231292c136491a7d9251a548aaec92ca804923c792ca734923ba92c9ca49231192c135491a7c9251a448aaeb92ca664923ad92c9bd49230492c128491a6f92519748aade8ca73a43008192c91449225b92c07f4919c69250ee48aa358ca69142ffd892b7ea49113192485948a1a091d8c848320f92ca7f4923c692ca724923b992c9c949231092c134491a7b9251a348aaea8ca74643008d92ca654923ac92c9bc49230392c127491a6e92519648aadd8ca73943008092c91349225a
+    else
+      if p < 31 then
+        if p < 29 then
+          if p < 28 then
+            0x3cc0ac41fb7836a6be8b32a03be18a7fdde67a33898ac30f3b71f97f6e5579c3f842d205865ed03c4886369e298b2a0b857fae7fd5518aba7a85101d7f65c03014aa74110640a430354f7629fabc24505f42f3b042841f3cd9c28c893f4272f5866f5142036480556342d9f18c11198ba18836a6158c7815865e274113187f65178a4a408655928b905e85e601803ba48ab13c3b60267f5c8279b225409af23546382f9bdb3a810434d6a76d7e4992ca824923c992ca814923c892ca744923bb
+          else
+            0x7fd55e85102a79bb707411133af9e02fa5268ca64b8c9db68c2e258683c88ca5a28c2d7c8c9478427e2e867a8a420e9d80609c42fe408c9c6442861a42ed168c243e3cd3288bb4ad36b93a42e4818c1ba93cca938bac1836b0a58ca45042f5023cdb148c93268c23958679388c8a918c1b008670a34204b68056b58b3bde36406b426bb28ba2da418c907fde8f411cff7f6efe3cda6b42ebc486788f8bb35b8608fe805ea142e32f866ffa8baac680560c41947c8590d8363fc23095658c8153
+        else
+          if p < 30 then
+            0x8683d58ca5af8c9d1a4286d086832c8c9485427e3b867a97420eaa8060a942fe4d42f5b88c2ce03cdbca42ed238c244b8bb4ba36b94742fda48c9bc88c2c378681da8c93338679458c8a9e8670b08bab7c36b0098b3beb36407842db503cc16241fc2e804e2d418c9d42f46686813186789c8bb36886090b805eae42e33c86700742041a86007636af604194898590e5363fcf3095728c81603cc0b98ba23e3c5128804d848b32ad7fddf37a33968c78cb3cb8248b99a985ef4c8044ef857fbb
+          else
+            0x8c9d348c2da38683468c250e420ec48060c38ca52042f5d24286413cdbe48c93f6427dac867a088bb4d48c8b618671738bac3f36b0cc8b3cae36413b8683e242f66e8683398bb5708060b68c9c7e3cdbd7420e0e36b95442e49b8671664205798601d536b0bf4195e885924436412e3096d142ec878679523c630836b8ab42e3f28670bd4204d03c5a7336b01641953f3640857a3ce18c82163cc16f8ba2f485f897804e3a8b33633be24d7fdea93b72bc301e022a73a58ca7018c9dc38c2e32
+      else
+        if p < 33 then
+          if p < 32 then
+            0x8c23a386794642e3e63cc9f88b3bec3640798c820a86681c418c9e7fde9d8ac3c68c9b203cda7942ebd286789d8bb36986090c805eaf3cc94f42041b3c59be36af6141948a8590e6363fd030957342daa886677385f7e28b32ae3be1987fddf47a3397411c6435c7aa301d4d42d213865ede8b2a19857fbc7fd55f3b697235bf1574111484a09a29faca43007c4287ad8ca72842f7318c2e5942ff1d42f6888c2db03cdc9a42edf38c251b3cd4058bb58a36ba1742ffb98c9ddd8683ef42ff10
+          else
+            0x8060b742f5c68682918c93ea3cd343420e0f36b9558bac338057794195e985924536412f3096d242f51d8681e8420d663c630936b8ac8c8aac3cca0586012d8056d04195403beae33640867a3ce242db5e8668293c51df8b33648589077fdeaa308d94411d1a85197635c8602a73a64300498ca6598c9dc48c2e338683d642f6624286d13cdc748c9486427e3c867a98420eab8060aa8ca5078c9c7286828442ed248c244c3cd3368bb4bb36b9488c8b484274fe42056d80576c8ca45e8c9334
+        else
+          if p < 34 then
+            0x3641303096d38c9bd73cdb308c93423cd29b8bb4208609c3805f6642e3f48670bf4204d23c5a7536b0183beae436408730962a85f8998589087a344e3b72be301e0442ffd44287ae4300708ca6808c2e5a8c9d424286f842edf48c251c3cd4068bb58b36ba184300638c9dde8c2e4d8683f08ca5ca42f67c3cdc8e8c94a08c250f867ab2420ec58060c442fe688c9c8c86829e42ed3e427dad3cd3508bb4d536b96242e4a98c1bd13ccabb4205878b3caf36413c3cdc8142edda867aa58bb571
+          else
+            if p < 35 then
+              0x36b0cf4195f885925436413e8ca74443007e42f7403cdd528ca72a8ca6818c9dec4287a28683fe42ff1f42f68a8c2db23cdc9c42edf58c251d8bb58c36ba198ca71d8ca67442f7264287953cdd3842ff128c9d368c2da58683488c94a1867ab38bb57f36ba0c42f5d43cdbe642ed3f3cd351420e1d80601c8c8b638671758bac4136b0ce8b3cb08c9dd23cdd2b42f67086833b867aa6860b158c9c803cdbd98c93eb3cd3448bb4c93c63b380600f42e49d86716842057b8601d736b0c14195ea
+            else
+              0x8ca7478c9dfc4287b28ca69042f7423cdd5443007342ffca8c9dee8c2e5d8684008ca5da4286fb8c94b0427e66867ac28bb58e3cdd5342f7348683ff420ed436ba1a42ede9867ab43c646a36ba0d8c9c8e3cdbe78c93f93cd3528bb4d7860a7a80601d42e4ab867176420589
+
+private def decode (n : Nat) : Meaning :=
+  ⟨fun i => ⟨n / 13 ^ i.val % 13, Nat.mod_lt _ (by decide)⟩, decide (13^6 ≤ n)⟩
+
+def table (id : Nat) : Option Meaning :=
+  if 60501 ≤ id ∧ id ≤ 62776 then
+    let n := id - 60501
+    some (decode (page (n / 64) / 16777216 ^ (n % 64) % 16777216))
+  else none
+
+theorem outside (id : Nat) (h : id < 60501 ∨ 62776 < id) : table id = none := by
+  rw [table,ite_eq_right (by omega)]
+
+theorem free (s : Fin 64) : table (833 + s.val) = none := by
+  exact outside _ (by omega)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``outside, ``free] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MinorDictionary1832
+
+/-! Interpret the entire Cramer block in exactly the valuation of the
+wall and product clauses. Negative pairs assert incompatibility only.
+The two possible atom implications are verified individually. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+open Maths.Counterexample TraceBlocks
+open AveragedFamilyClauses (Literal holds)
+open MinorDictionary1832 (table)
+open MinorIncidence (atomTruth speciesAt faceAt negativeAt)
+open MinorSigns (Columns strict basisColumns value)
+open ProfileARowCertificates (maskFace)
+noncomputable section
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+
+open Trace414 (Opposed position)
+abbrev Low := Trace414.Low
+
+def opposite (a b : Nat) : Bool :=
+  match table a, table b with
+  | some d, some e => Opposed d e
+  | _, _ => false
+
+def sameSlot (a b : Nat) : Bool :=
+  decide (1 ≤ a ∧ a ≤ 768) && match table b with
+  | some d => MinorLinks.fits (Trace414.numerator a) (negativeAt a) (position (Trace414.numerator a)) d
+  | none => false
+
+def cramerCheck : List Literal → Bool
+  | [(a,false),(b,false)] => opposite a b
+  | [(a,false),(b,true)] => sameSlot a b
+  | [(a,true),(b,false)] => sameSlot a b
+  | _ => false
+
+variable {v : Nat → Prop} {B : Interaction} {r : State}
+
+theorem different (h : MinorLinks.Binds table v B r) {a b : Nat}
+    (ok : opposite a b = true) : v a → ¬ v b := by
+  intro va vb
+  unfold opposite at ok
+  split at ok
+  · rename_i d e hd he
+    simp only [Opposed,Bool.and_eq_true,decide_eq_true_eq] at ok
+    have eq : d.columns = e.columns := funext ok.1
+    have x := (h a d hd).mp va
+    have y := (h b e he).mp vb
+    rw [eq] at x
+    have ne := ok.2
+    cases ha : d.negative <;> cases hb : e.negative <;>
+      simp [ha,hb,strict] at ne x y
+    · exact x.not_gt y
+    · exact y.not_gt x
+  · contradiction
+
+theorem agree (h : MinorLinks.Binds table v B r) (low : Low v B r) {a b : Nat}
+    (ok : sameSlot a b = true) : v a ↔ v b := by
+  simp only [sameSlot,Bool.and_eq_true,decide_eq_true_eq] at ok
+  obtain ⟨⟨lo,hi⟩,ok⟩ := ok
+  split at ok
+  · rename_i d hd
+    exact (low a lo hi).trans ((h b d hd).trans
+      (MinorLinks.fits_strict B r _ _ _ d ok)).symm
+  · contradiction
+
+theorem cramer_checked : cramer.length = 280 ∧ cramer.all cramerCheck = true :=
+  by decide +kernel
+
+theorem cramer_sound (h : MinorLinks.Binds table v B r) (low : Low v B r) :
+    All v cramer := by
+  intro c hc
+  have ok := List.all_eq_true.mp cramer_checked.2 c hc
+  unfold cramerCheck at ok
+  split at ok
+  · rename_i a b
+    by_cases x : v a
+    · exact ⟨(b,false),by simp, different h ok x⟩
+    · exact ⟨(a,false),by simp,x⟩
+  · rename_i a b
+    by_cases x : v a
+    · exact ⟨(b,true),by simp,(agree h low ok).mp x⟩
+    · exact ⟨(a,false),by simp,x⟩
+  · rename_i a b
+    by_cases x : v b
+    · exact ⟨(a,true),by simp,(agree h low ok).mpr x⟩
+    · exact ⟨(b,false),by simp,x⟩
+  · contradiction
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``different,``agree,``cramer_checked,``cramer_sound] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext,``Classical.choice,``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+
+-- cert35 section WallGroup1832
+-- Generated by generate.py from 1832 and model.py.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.WallClauses
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiCramer1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.WallGroup1832
+open Maths.Counterexample
+open WallClauses (Row Bundle checked accepts Active Satisfied group)
+open MinorLinks (Binds)
+open MinorDictionary1832 (key table)
+noncomputable section
+
+set_option maxRecDepth 25000
+set_option maxHeartbeats 6000000
+
+-- Optional core positions 5477 through 5501.
+def bundle0 : Bundle :=
+  ⟨(![0,1,2,3,5],true,4), ⟨60504,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows0 : List Row :=
+  [⟨1,[(834,false),(60504,false)]⟩,
+   ⟨2,[(835,false),(60504,false)]⟩,
+   ⟨3,[(836,false),(60504,false)]⟩,
+   ⟨4,[(837,false),(60504,false)]⟩,
+   ⟨5,[(838,false),(60504,false)]⟩,
+   ⟨6,[(839,false),(60504,false)]⟩,
+   ⟨7,[(840,false),(60504,false)]⟩,
+   ⟨12,[(845,false),(60504,false)]⟩,
+   ⟨13,[(846,false),(60504,false)]⟩,
+   ⟨14,[(847,false),(60504,false)]⟩,
+   ⟨32,[(865,false),(60504,false)]⟩,
+   ⟨33,[(866,false),(60504,false)]⟩,
+   ⟨34,[(867,false),(60504,false)]⟩,
+   ⟨35,[(868,false),(60504,false)]⟩,
+   ⟨36,[(869,false),(60504,false)]⟩,
+   ⟨37,[(870,false),(60504,false)]⟩,
+   ⟨38,[(871,false),(60504,false)]⟩,
+   ⟨39,[(872,false),(60504,false)]⟩,
+   ⟨40,[(873,false),(60504,false)]⟩,
+   ⟨41,[(874,false),(60504,false)]⟩,
+   ⟨42,[(875,false),(60504,false)]⟩,
+   ⟨43,[(876,false),(60504,false)]⟩,
+   ⟨44,[(877,false),(60504,false)]⟩,
+   ⟨45,[(878,false),(60504,false)]⟩,
+   ⟨46,[(879,false),(60504,false)]⟩]
+
+theorem verified0 : checked key table bundle0 = true := by decide +kernel
+
+theorem accepts0 : rows0.all (accepts bundle0) = true := by decide +kernel
+
+theorem decoded0 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows0, Satisfied v w :=
+  group diag fit bound active verified0 accepts0
+
+-- Optional core positions 5502 through 5502.
+def bundle1 : Bundle :=
+  ⟨(![0,1,2,3,6],false,4), ⟨60505,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62235,![0,1,2,3,5,4]⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows1 : List Row :=
+  [⟨43,[(876,false),(60505,false),(62235,false)]⟩]
+
+theorem verified1 : checked key table bundle1 = true := by decide +kernel
+
+theorem accepts1 : rows1.all (accepts bundle1) = true := by decide +kernel
+
+theorem decoded1 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows1, Satisfied v w :=
+  group diag fit bound active verified1 accepts1
+
+-- Optional core positions 5503 through 5531.
+def bundle2 : Bundle :=
+  ⟨(![0,1,2,4,5],false,3), ⟨60517,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows2 : List Row :=
+  [⟨1,[(834,false),(60517,false)]⟩,
+   ⟨2,[(835,false),(60517,false)]⟩,
+   ⟨3,[(836,false),(60517,false)]⟩,
+   ⟨4,[(837,false),(60517,false)]⟩,
+   ⟨5,[(838,false),(60517,false)]⟩,
+   ⟨6,[(839,false),(60517,false)]⟩,
+   ⟨7,[(840,false),(60517,false)]⟩,
+   ⟨16,[(849,false),(60517,false)]⟩,
+   ⟨17,[(850,false),(60517,false)]⟩,
+   ⟨18,[(851,false),(60517,false)]⟩,
+   ⟨19,[(852,false),(60517,false)]⟩,
+   ⟨20,[(853,false),(60517,false)]⟩,
+   ⟨21,[(854,false),(60517,false)]⟩,
+   ⟨22,[(855,false),(60517,false)]⟩,
+   ⟨23,[(856,false),(60517,false)]⟩,
+   ⟨32,[(865,false),(60517,false)]⟩,
+   ⟨33,[(866,false),(60517,false)]⟩,
+   ⟨34,[(867,false),(60517,false)]⟩,
+   ⟨36,[(869,false),(60517,false)]⟩,
+   ⟨37,[(870,false),(60517,false)]⟩,
+   ⟨38,[(871,false),(60517,false)]⟩,
+   ⟨39,[(872,false),(60517,false)]⟩,
+   ⟨48,[(881,false),(60517,false)]⟩,
+   ⟨49,[(882,false),(60517,false)]⟩,
+   ⟨50,[(883,false),(60517,false)]⟩,
+   ⟨51,[(884,false),(60517,false)]⟩,
+   ⟨52,[(885,false),(60517,false)]⟩,
+   ⟨53,[(886,false),(60517,false)]⟩,
+   ⟨54,[(887,false),(60517,false)]⟩]
+
+theorem verified2 : checked key table bundle2 = true := by decide +kernel
+
+theorem accepts2 : rows2.all (accepts bundle2) = true := by decide +kernel
+
+theorem decoded2 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows2, Satisfied v w :=
+  group diag fit bound active verified2 accepts2
+
+-- Optional core positions 5532 through 5532.
+def bundle3 : Bundle :=
+  ⟨(![0,1,2,4,9],true,5), ⟨60522,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62236,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62252,![0,1,2,3,4,5]⟩,⟨0,id⟩]⟩
+
+def rows3 : List Row :=
+  [⟨30,[(863,false),(60522,false),(62252,true)]⟩]
+
+theorem verified3 : checked key table bundle3 = true := by decide +kernel
+
+theorem accepts3 : rows3.all (accepts bundle3) = true := by decide +kernel
+
+theorem decoded3 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows3, Satisfied v w :=
+  group diag fit bound active verified3 accepts3
+
+-- Optional core positions 5533 through 5535.
+def bundle4 : Bundle :=
+  ⟨(![0,1,2,5,10],true,3), ⟨60532,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows4 : List Row :=
+  [⟨21,[(854,false),(60532,false)]⟩,
+   ⟨48,[(881,false),(60532,false)]⟩,
+   ⟨52,[(885,false),(60532,false)]⟩]
+
+theorem verified4 : checked key table bundle4 = true := by decide +kernel
+
+theorem accepts4 : rows4.all (accepts bundle4) = true := by decide +kernel
+
+theorem decoded4 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows4, Satisfied v w :=
+  group diag fit bound active verified4 accepts4
+
+-- Optional core positions 5536 through 5542.
+def bundle5 : Bundle :=
+  ⟨(![0,1,2,5,11],true,4), ⟨60534,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62249,![0,1,2,4,5,3]⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62240,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows5 : List Row :=
+  [⟨40,[(873,false),(60534,false),(62249,false)]⟩,
+   ⟨41,[(874,false),(60534,false),(62249,false)]⟩,
+   ⟨42,[(875,false),(60534,false),(62249,false)]⟩,
+   ⟨43,[(876,false),(60534,false),(62249,false)]⟩,
+   ⟨44,[(877,false),(60534,false),(62249,false)]⟩,
+   ⟨45,[(878,false),(60534,false),(62249,false)]⟩,
+   ⟨46,[(879,false),(60534,false),(62249,false)]⟩]
+
+theorem verified5 : checked key table bundle5 = true := by decide +kernel
+
+theorem accepts5 : rows5.all (accepts bundle5) = true := by decide +kernel
+
+theorem decoded5 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows5, Satisfied v w :=
+  group diag fit bound active verified5 accepts5
+
+-- Optional core positions 5543 through 5568.
+def bundle6 : Bundle :=
+  ⟨(![0,1,3,4,5],true,2), ⟨60556,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows6 : List Row :=
+  [⟨1,[(834,false),(60556,false)]⟩,
+   ⟨2,[(835,false),(60556,false)]⟩,
+   ⟨3,[(836,false),(60556,false)]⟩,
+   ⟨10,[(843,false),(60556,false)]⟩,
+   ⟨11,[(844,false),(60556,false)]⟩,
+   ⟨16,[(849,false),(60556,false)]⟩,
+   ⟨17,[(850,false),(60556,false)]⟩,
+   ⟨19,[(852,false),(60556,false)]⟩,
+   ⟨25,[(858,false),(60556,false)]⟩,
+   ⟨26,[(859,false),(60556,false)]⟩,
+   ⟨27,[(860,false),(60556,false)]⟩,
+   ⟨32,[(865,false),(60556,false)]⟩,
+   ⟨33,[(866,false),(60556,false)]⟩,
+   ⟨34,[(867,false),(60556,false)]⟩,
+   ⟨35,[(868,false),(60556,false)]⟩,
+   ⟨40,[(873,false),(60556,false)]⟩,
+   ⟨41,[(874,false),(60556,false)]⟩,
+   ⟨42,[(875,false),(60556,false)]⟩,
+   ⟨43,[(876,false),(60556,false)]⟩,
+   ⟨48,[(881,false),(60556,false)]⟩,
+   ⟨49,[(882,false),(60556,false)]⟩,
+   ⟨50,[(883,false),(60556,false)]⟩,
+   ⟨51,[(884,false),(60556,false)]⟩,
+   ⟨56,[(889,false),(60556,false)]⟩,
+   ⟨57,[(890,false),(60556,false)]⟩,
+   ⟨58,[(891,false),(60556,false)]⟩]
+
+theorem verified6 : checked key table bundle6 = true := by decide +kernel
+
+theorem accepts6 : rows6.all (accepts bundle6) = true := by decide +kernel
+
+theorem decoded6 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows6, Satisfied v w :=
+  group diag fit bound active verified6 accepts6
+
+-- Optional core positions 5569 through 5579.
+def bundle7 : Bundle :=
+  ⟨(![0,1,3,5,10],false,2), ⟨60581,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows7 : List Row :=
+  [⟨1,[(834,false),(60581,false)]⟩,
+   ⟨2,[(835,false),(60581,false)]⟩,
+   ⟨3,[(836,false),(60581,false)]⟩,
+   ⟨18,[(851,false),(60581,false)]⟩,
+   ⟨19,[(852,false),(60581,false)]⟩,
+   ⟨32,[(865,false),(60581,false)]⟩,
+   ⟨33,[(866,false),(60581,false)]⟩,
+   ⟨34,[(867,false),(60581,false)]⟩,
+   ⟨35,[(868,false),(60581,false)]⟩,
+   ⟨48,[(881,false),(60581,false)]⟩,
+   ⟨50,[(883,false),(60581,false)]⟩]
+
+theorem verified7 : checked key table bundle7 = true := by decide +kernel
+
+theorem accepts7 : rows7.all (accepts bundle7) = true := by decide +kernel
+
+theorem decoded7 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows7, Satisfied v w :=
+  group diag fit bound active verified7 accepts7
+
+-- Optional core positions 5580 through 5581.
+def bundle8 : Bundle :=
+  ⟨(![0,1,4,5,8],false,3), ⟨60629,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows8 : List Row :=
+  [⟨21,[(854,false),(60629,false)]⟩,
+   ⟨52,[(885,false),(60629,false)]⟩]
+
+theorem verified8 : checked key table bundle8 = true := by decide +kernel
+
+theorem accepts8 : rows8.all (accepts bundle8) = true := by decide +kernel
+
+theorem decoded8 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows8, Satisfied v w :=
+  group diag fit bound active verified8 accepts8
+
+-- Optional core positions 5582 through 5586.
+def bundle9 : Bundle :=
+  ⟨(![0,1,4,5,11],false,2), ⟨60633,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨62249,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62269,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows9 : List Row :=
+  [⟨42,[(875,false),(60633,false),(62249,false)]⟩,
+   ⟨43,[(876,false),(60633,false),(62249,false)]⟩,
+   ⟨56,[(889,false),(60633,false),(62249,false)]⟩,
+   ⟨57,[(890,false),(60633,false),(62249,false)]⟩,
+   ⟨58,[(891,false),(60633,false),(62249,false)]⟩]
+
+theorem verified9 : checked key table bundle9 = true := by decide +kernel
+
+theorem accepts9 : rows9.all (accepts bundle9) = true := by decide +kernel
+
+theorem decoded9 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows9, Satisfied v w :=
+  group diag fit bound active verified9 accepts9
+
+-- Optional core positions 5587 through 5587.
+def bundle10 : Bundle :=
+  ⟨(![0,1,4,10,11],false,2), ⟨60661,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨62253,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62281,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows10 : List Row :=
+  [⟨56,[(889,false),(60661,false),(62253,false)]⟩]
+
+theorem verified10 : checked key table bundle10 = true := by decide +kernel
+
+theorem accepts10 : rows10.all (accepts bundle10) = true := by decide +kernel
+
+theorem decoded10 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows10, Satisfied v w :=
+  group diag fit bound active verified10 accepts10
+
+-- Optional core positions 5588 through 5597.
+def bundle11 : Bundle :=
+  ⟨(![0,1,5,8,10],false,3), ⟨60681,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows11 : List Row :=
+  [⟨1,[(834,false),(60681,false)]⟩,
+   ⟨2,[(835,false),(60681,false)]⟩,
+   ⟨3,[(836,false),(60681,false)]⟩,
+   ⟨5,[(838,false),(60681,false)]⟩,
+   ⟨6,[(839,false),(60681,false)]⟩,
+   ⟨7,[(840,false),(60681,false)]⟩,
+   ⟨23,[(856,false),(60681,false)]⟩,
+   ⟨49,[(882,false),(60681,false)]⟩,
+   ⟨52,[(885,false),(60681,false)]⟩,
+   ⟨53,[(886,false),(60681,false)]⟩]
+
+theorem verified11 : checked key table bundle11 = true := by decide +kernel
+
+theorem accepts11 : rows11.all (accepts bundle11) = true := by decide +kernel
+
+theorem decoded11 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows11, Satisfied v w :=
+  group diag fit bound active verified11 accepts11
+
+-- Optional core positions 5598 through 5598.
+def bundle12 : Bundle :=
+  ⟨(![0,2,5,7,10],true,3), ⟨60838,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows12 : List Row :=
+  [⟨21,[(854,false),(60838,false)]⟩]
+
+theorem verified12 : checked key table bundle12 = true := by decide +kernel
+
+theorem accepts12 : rows12.all (accepts bundle12) = true := by decide +kernel
+
+theorem decoded12 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows12, Satisfied v w :=
+  group diag fit bound active verified12 accepts12
+
+-- Optional core positions 5599 through 5599.
+def bundle13 : Bundle :=
+  ⟨(![0,2,8,9,10],true,5), ⟨60886,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62407,![0,1,3,4,5,2]⟩],
+   ![⟨0,id⟩,⟨62263,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62384,![0,1,3,4,5,2]⟩,⟨62399,![0,1,3,4,5,2]⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows13 : List Row :=
+  [⟨30,[(863,false),(60886,false),(62407,false)]⟩]
+
+theorem verified13 : checked key table bundle13 = true := by decide +kernel
+
+theorem accepts13 : rows13.all (accepts bundle13) = true := by decide +kernel
+
+theorem decoded13 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows13, Satisfied v w :=
+  group diag fit bound active verified13 accepts13
+
+-- Optional core positions 5600 through 5602.
+def bundle14 : Bundle :=
+  ⟨(![0,4,5,7,8],false,3), ⟨61055,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows14 : List Row :=
+  [⟨35,[(868,false),(61055,false)]⟩,
+   ⟨52,[(885,false),(61055,false)]⟩,
+   ⟨54,[(887,false),(61055,false)]⟩]
+
+theorem verified14 : checked key table bundle14 = true := by decide +kernel
+
+theorem accepts14 : rows14.all (accepts bundle14) = true := by decide +kernel
+
+theorem decoded14 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows14, Satisfied v w :=
+  group diag fit bound active verified14 accepts14
+
+-- Optional core positions 5603 through 5615.
+def bundle15 : Bundle :=
+  ⟨(![0,5,7,8,10],true,3), ⟨61144,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows15 : List Row :=
+  [⟨3,[(836,false),(61144,false)]⟩,
+   ⟨5,[(838,false),(61144,false)]⟩,
+   ⟨7,[(840,false),(61144,false)]⟩,
+   ⟨19,[(852,false),(61144,false)]⟩,
+   ⟨21,[(854,false),(61144,false)]⟩,
+   ⟨23,[(856,false),(61144,false)]⟩,
+   ⟨35,[(868,false),(61144,false)]⟩,
+   ⟨36,[(869,false),(61144,false)]⟩,
+   ⟨48,[(881,false),(61144,false)]⟩,
+   ⟨50,[(883,false),(61144,false)]⟩,
+   ⟨51,[(884,false),(61144,false)]⟩,
+   ⟨52,[(885,false),(61144,false)]⟩,
+   ⟨54,[(887,false),(61144,false)]⟩]
+
+theorem verified15 : checked key table bundle15 = true := by decide +kernel
+
+theorem accepts15 : rows15.all (accepts bundle15) = true := by decide +kernel
+
+theorem decoded15 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows15, Satisfied v w :=
+  group diag fit bound active verified15 accepts15
+
+-- Optional core positions 5616 through 5620.
+def bundle16 : Bundle :=
+  ⟨(![1,2,3,4,5],true,0), ⟨61200,![0,1,2,3,4,5]⟩,
+   ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62504,![0,1,2,3,4,5]⟩,⟨0,id⟩]⟩
+
+def rows16 : List Row :=
+  [⟨22,[(855,false),(61200,false),(62504,true)]⟩,
+   ⟨44,[(877,false),(61200,false),(62504,true)]⟩,
+   ⟨52,[(885,false),(61200,false),(62504,true)]⟩,
+   ⟨56,[(889,false),(61200,false),(62504,true)]⟩,
+   ⟨60,[(893,false),(61200,false),(62504,true)]⟩]
+
+theorem verified16 : checked key table bundle16 = true := by decide +kernel
+
+theorem accepts16 : rows16.all (accepts bundle16) = true := by decide +kernel
+
+theorem decoded16 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows16, Satisfied v w :=
+  group diag fit bound active verified16 accepts16
+
+-- Optional core positions 5621 through 5625.
+def bundle17 : Bundle :=
+  ⟨(![1,2,3,4,10],true,0), ⟨61208,![0,1,2,3,4,5]⟩,
+   ![⟨62237,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62504,![0,1,2,3,5,4]⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows17 : List Row :=
+  [⟨44,[(877,false),(61208,false),(62237,false)]⟩,
+   ⟨46,[(879,false),(61208,false),(62237,false)]⟩,
+   ⟨52,[(885,false),(61208,false),(62237,false)]⟩,
+   ⟨56,[(889,false),(61208,false),(62237,false)]⟩,
+   ⟨60,[(893,false),(61208,false),(62237,false)]⟩]
+
+theorem verified17 : checked key table bundle17 = true := by decide +kernel
+
+theorem accepts17 : rows17.all (accepts bundle17) = true := by decide +kernel
+
+theorem decoded17 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows17, Satisfied v w :=
+  group diag fit bound active verified17 accepts17
+
+-- Optional core positions 5626 through 5626.
+def bundle18 : Bundle :=
+  ⟨(![1,2,3,5,6],true,4), ⟨61212,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows18 : List Row :=
+  [⟨40,[(873,false),(61212,false)]⟩]
+
+theorem verified18 : checked key table bundle18 = true := by decide +kernel
+
+theorem accepts18 : rows18.all (accepts bundle18) = true := by decide +kernel
+
+theorem decoded18 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows18, Satisfied v w :=
+  group diag fit bound active verified18 accepts18
+
+-- Optional core positions 5627 through 5631.
+def bundle19 : Bundle :=
+  ⟨(![1,2,3,8,10],false,0), ⟨61247,![0,1,2,3,4,5]⟩,
+   ![⟨62246,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62520,![0,1,2,4,5,3]⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows19 : List Row :=
+  [⟨44,[(877,false),(61247,false),(62246,false)]⟩,
+   ⟨46,[(879,false),(61247,false),(62246,false)]⟩,
+   ⟨52,[(885,false),(61247,false),(62246,false)]⟩,
+   ⟨56,[(889,false),(61247,false),(62246,false)]⟩,
+   ⟨60,[(893,false),(61247,false),(62246,false)]⟩]
+
+theorem verified19 : checked key table bundle19 = true := by decide +kernel
+
+theorem accepts19 : rows19.all (accepts bundle19) = true := by decide +kernel
+
+theorem decoded19 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows19, Satisfied v w :=
+  group diag fit bound active verified19 accepts19
+
+-- Optional core positions 5632 through 5633.
+def bundle20 : Bundle :=
+  ⟨(![1,2,4,5,6],false,3), ⟨61259,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows20 : List Row :=
+  [⟨21,[(854,false),(61259,false)]⟩,
+   ⟨51,[(884,false),(61259,false)]⟩]
+
+theorem verified20 : checked key table bundle20 = true := by decide +kernel
+
+theorem accepts20 : rows20.all (accepts bundle20) = true := by decide +kernel
+
+theorem decoded20 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows20, Satisfied v w :=
+  group diag fit bound active verified20 accepts20
+
+-- Optional core positions 5634 through 5636.
+def bundle21 : Bundle :=
+  ⟨(![1,2,4,10,11],false,0), ⟨61287,![0,1,2,3,4,5]⟩,
+   ![⟨62253,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62512,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62542,![0,1,2,4,5,3]⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows21 : List Row :=
+  [⟨46,[(879,false),(61287,false),(62253,false)]⟩,
+   ⟨56,[(889,false),(61287,false),(62253,false)]⟩,
+   ⟨60,[(893,false),(61287,false),(62253,false)]⟩]
+
+theorem verified21 : checked key table bundle21 = true := by decide +kernel
+
+theorem accepts21 : rows21.all (accepts bundle21) = true := by decide +kernel
+
+theorem decoded21 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows21, Satisfied v w :=
+  group diag fit bound active verified21 accepts21
+
+-- Optional core positions 5637 through 5638.
+def bundle22 : Bundle :=
+  ⟨(![1,2,5,6,11],false,4), ⟨61295,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62538,![0,1,3,4,5,2]⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62515,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows22 : List Row :=
+  [⟨43,[(876,false),(61295,false),(62538,false)]⟩,
+   ⟨45,[(878,false),(61295,false),(62538,false)]⟩]
+
+theorem verified22 : checked key table bundle22 = true := by decide +kernel
+
+theorem accepts22 : rows22.all (accepts bundle22) = true := by decide +kernel
+
+theorem decoded22 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows22, Satisfied v w :=
+  group diag fit bound active verified22 accepts22
+
+-- Optional core positions 5639 through 5640.
+def bundle23 : Bundle :=
+  ⟨(![1,2,8,10,11],true,0), ⟨61354,![0,1,2,3,4,5]⟩,
+   ![⟨62265,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62537,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62561,![0,1,3,4,5,2]⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows23 : List Row :=
+  [⟨56,[(889,false),(61354,false),(62265,false)]⟩,
+   ⟨60,[(893,false),(61354,false),(62265,false)]⟩]
+
+theorem verified23 : checked key table bundle23 = true := by decide +kernel
+
+theorem accepts23 : rows23.all (accepts bundle23) = true := by decide +kernel
+
+theorem decoded23 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows23, Satisfied v w :=
+  group diag fit bound active verified23 accepts23
+
+-- Optional core positions 5641 through 5657.
+def bundle24 : Bundle :=
+  ⟨(![1,4,5,6,8],true,3), ⟨61512,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows24 : List Row :=
+  [⟨1,[(834,false),(61512,false)]⟩,
+   ⟨2,[(835,false),(61512,false)]⟩,
+   ⟨3,[(836,false),(61512,false)]⟩,
+   ⟨6,[(839,false),(61512,false)]⟩,
+   ⟨7,[(840,false),(61512,false)]⟩,
+   ⟨16,[(849,false),(61512,false)]⟩,
+   ⟨17,[(850,false),(61512,false)]⟩,
+   ⟨18,[(851,false),(61512,false)]⟩,
+   ⟨23,[(856,false),(61512,false)]⟩,
+   ⟨32,[(865,false),(61512,false)]⟩,
+   ⟨33,[(866,false),(61512,false)]⟩,
+   ⟨34,[(867,false),(61512,false)]⟩,
+   ⟨36,[(869,false),(61512,false)]⟩,
+   ⟨37,[(870,false),(61512,false)]⟩,
+   ⟨38,[(871,false),(61512,false)]⟩,
+   ⟨48,[(881,false),(61512,false)]⟩,
+   ⟨50,[(883,false),(61512,false)]⟩]
+
+theorem verified24 : checked key table bundle24 = true := by decide +kernel
+
+theorem accepts24 : rows24.all (accepts bundle24) = true := by decide +kernel
+
+theorem decoded24 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows24, Satisfied v w :=
+  group diag fit bound active verified24 accepts24
+
+-- Optional core positions 5658 through 5658.
+def bundle25 : Bundle :=
+  ⟨(![1,4,6,7,11],true,2), ⟨61546,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨62544,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨62315,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62590,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62618,![0,1,3,4,5,2]⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows25 : List Row :=
+  [⟨43,[(876,false),(61546,false),(62544,false)]⟩]
+
+theorem verified25 : checked key table bundle25 = true := by decide +kernel
+
+theorem accepts25 : rows25.all (accepts bundle25) = true := by decide +kernel
+
+theorem decoded25 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows25, Satisfied v w :=
+  group diag fit bound active verified25 accepts25
+
+-- Optional core positions 5659 through 5683.
+def bundle26 : Bundle :=
+  ⟨(![1,5,6,8,10],false,3), ⟨61591,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows26 : List Row :=
+  [⟨1,[(834,false),(61591,false)]⟩,
+   ⟨2,[(835,false),(61591,false)]⟩,
+   ⟨3,[(836,false),(61591,false)]⟩,
+   ⟨4,[(837,false),(61591,false)]⟩,
+   ⟨5,[(838,false),(61591,false)]⟩,
+   ⟨6,[(839,false),(61591,false)]⟩,
+   ⟨7,[(840,false),(61591,false)]⟩,
+   ⟨17,[(850,false),(61591,false)]⟩,
+   ⟨18,[(851,false),(61591,false)]⟩,
+   ⟨19,[(852,false),(61591,false)]⟩,
+   ⟨20,[(853,false),(61591,false)]⟩,
+   ⟨21,[(854,false),(61591,false)]⟩,
+   ⟨22,[(855,false),(61591,false)]⟩,
+   ⟨23,[(856,false),(61591,false)]⟩,
+   ⟨32,[(865,false),(61591,false)]⟩,
+   ⟨33,[(866,false),(61591,false)]⟩,
+   ⟨34,[(867,false),(61591,false)]⟩,
+   ⟨36,[(869,false),(61591,false)]⟩,
+   ⟨37,[(870,false),(61591,false)]⟩,
+   ⟨38,[(871,false),(61591,false)]⟩,
+   ⟨48,[(881,false),(61591,false)]⟩,
+   ⟨49,[(882,false),(61591,false)]⟩,
+   ⟨50,[(883,false),(61591,false)]⟩,
+   ⟨52,[(885,false),(61591,false)]⟩,
+   ⟨54,[(887,false),(61591,false)]⟩]
+
+theorem verified26 : checked key table bundle26 = true := by decide +kernel
+
+theorem accepts26 : rows26.all (accepts bundle26) = true := by decide +kernel
+
+theorem decoded26 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows26, Satisfied v w :=
+  group diag fit bound active verified26 accepts26
+
+-- Optional core positions 5684 through 5685.
+def bundle27 : Bundle :=
+  ⟨(![2,3,5,10,11],false,0), ⟨61725,![0,1,2,3,4,5]⟩,
+   ![⟨62370,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨62522,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows27 : List Row :=
+  [⟨22,[(855,false),(61725,false),(62370,false)]⟩,
+   ⟨54,[(887,false),(61725,false),(62370,false)]⟩]
+
+theorem verified27 : checked key table bundle27 = true := by decide +kernel
+
+theorem accepts27 : rows27.all (accepts bundle27) = true := by decide +kernel
+
+theorem decoded27 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows27, Satisfied v w :=
+  group diag fit bound active verified27 accepts27
+
+-- Optional core positions 5686 through 5686.
+def bundle28 : Bundle :=
+  ⟨(![2,6,7,8,11],false,3), ⟨61897,![0,1,2,3,4,5]⟩,
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61729,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩],
+   ![⟨62412,![1,2,3,4,5,0]⟩,⟨62564,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61730,![0,2,3,4,5,1]⟩,⟨62708,![0,2,3,4,5,1]⟩,⟨62721,![0,2,3,4,5,1]⟩],
+   ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]⟩
+
+def rows28 : List Row :=
+  [⟨51,[(884,false),(61897,false),(61729,false)]⟩]
+
+theorem verified28 : checked key table bundle28 = true := by decide +kernel
+
+theorem accepts28 : rows28.all (accepts bundle28) = true := by decide +kernel
+
+theorem decoded28 {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows28, Satisfied v w :=
+  group diag fit bound active verified28 accepts28
+
+theorem append_rows {v : Nat → Prop} {a b : List Row}
+    (x : ∀ w ∈ a, Satisfied v w) (y : ∀ w ∈ b, Satisfied v w) :
+    ∀ w ∈ a ++ b, Satisfied v w := by
+  intro w h
+  exact (List.mem_append.mp h).elim (x w) (y w)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``append_rows, ``decoded0, ``decoded1, ``decoded2, ``decoded3, ``decoded4, ``decoded5, ``decoded6, ``decoded7, ``decoded8, ``decoded9, ``decoded10, ``decoded11, ``decoded12, ``decoded13, ``decoded14, ``decoded15, ``decoded16, ``decoded17, ``decoded18, ``decoded19, ``decoded20, ``decoded21, ``decoded22, ``decoded23, ``decoded24, ``decoded25, ``decoded26, ``decoded27, ``decoded28] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.WallGroup1832
+
+-- cert35 section WallGroups1832
+-- Generated by generate.py from 1832 and model.py.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.WallClauses
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiCramer1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.WallGroup1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.WallGroup1832
+open Maths.Counterexample
+open WallClauses (Row Bundle checked accepts Active Satisfied group)
+open MinorLinks (Binds)
+open MinorDictionary1832 (key table)
+noncomputable section
+
+set_option maxRecDepth 25000
+set_option maxHeartbeats 6000000
+
+def rows : List Row := ((((((((((((((((((((((((((((rows0 ++ rows1) ++ rows2) ++ rows3) ++ rows4) ++ rows5) ++ rows6) ++ rows7) ++ rows8) ++ rows9) ++ rows10) ++ rows11) ++ rows12) ++ rows13) ++ rows14) ++ rows15) ++ rows16) ++ rows17) ++ rows18) ++ rows19) ++ rows20) ++ rows21) ++ rows22) ++ rows23) ++ rows24) ++ rows25) ++ rows26) ++ rows27) ++ rows28)
+
+theorem rows_sound {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    {r : State} {v : Nat → Prop} (bound : Binds table v B r) (active : Active v B r) :
+    ∀ w ∈ rows, Satisfied v w :=
+  (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (append_rows (decoded0 diag fit bound active)
+    (decoded1 diag fit bound active))
+    (decoded2 diag fit bound active))
+    (decoded3 diag fit bound active))
+    (decoded4 diag fit bound active))
+    (decoded5 diag fit bound active))
+    (decoded6 diag fit bound active))
+    (decoded7 diag fit bound active))
+    (decoded8 diag fit bound active))
+    (decoded9 diag fit bound active))
+    (decoded10 diag fit bound active))
+    (decoded11 diag fit bound active))
+    (decoded12 diag fit bound active))
+    (decoded13 diag fit bound active))
+    (decoded14 diag fit bound active))
+    (decoded15 diag fit bound active))
+    (decoded16 diag fit bound active))
+    (decoded17 diag fit bound active))
+    (decoded18 diag fit bound active))
+    (decoded19 diag fit bound active))
+    (decoded20 diag fit bound active))
+    (decoded21 diag fit bound active))
+    (decoded22 diag fit bound active))
+    (decoded23 diag fit bound active))
+    (decoded24 diag fit bound active))
+    (decoded25 diag fit bound active))
+    (decoded26 diag fit bound active))
+    (decoded27 diag fit bound active))
+    (decoded28 diag fit bound active))
+
+theorem rows_direct {B : Interaction} (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    (r : State) (v : Nat → Prop) (active : Active v B r) :
+    ∀ w ∈ rows, Satisfied (MinorLinks.extend table v B r) w := by
+  refine rows_sound diag fit (MinorLinks.binds_extend table v B r) ?_
+  intro s h
+  rw [MinorLinks.extend,MinorDictionary1832.free] at h
+  exact active s h
+
+theorem rows_length : rows.length = 210 := by decide +kernel
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``rows_sound, ``rows_direct, ``rows_length] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.WallGroup1832
+
+-- cert35 section MinorProducts1832
+-- Generated by generate.py from 1832 and model.py.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MinorProducts
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiCramer1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.WallClauses
+
+/-! Sparse dictionary of all 1,676 product atoms used by the optional
+point-1832 core. A second packed table selects 1,691 of their defining
+clauses, retaining the original one-based core position. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MinorProducts1832
+open Maths.Counterexample
+open MinorDictionary1832 (table)
+open AveragedFamilyClauses (Literal)
+open MinorProducts (Database Ref Satisfied)
+noncomputable section
+
+set_option maxRecDepth 15000
+set_option maxHeartbeats 4000000
+
+private def productPage0 (x : Nat) : Nat :=
+  if x < 99527 then
+    if x < 83730 then
+      if x < 69832 then
+        if x < 63318 then
+          0xec6e0f6e0f320ec6d0f6dff329ec640f6ddf31dec760f6d80000ec750f6d7f31bec760f6c90000ec750f6c60000ec6c0f6c4f320ec6b0f6c30000ec620f6c0f329ec610f6bff31ef32d0f699000000000f6960000ec720f689f31dec710f6860000ec660f5e0f31fec650f5dff329ec560f5c10000ec560f5c0f329ec550f5bf0000ec550f5bef31dec650f5bc0000ec660f5bb0000ec650f5b9f31cec650f5b80000ec660f5b7f31cec660f5b6f31bf3290f5a7000000000f5a4f329f31d0f5a30000ec570f595f31dec580f592
+        else
+          0xf33a0000110c7f31deda3107440000eda4107430000ed4210264f320ed4110263f320ed401020d0000ed3f1020a0000ed3f101b8f31bed40101b7f31eecf5101690000ecf610166000000000ff58f31ef3710ff57f33bec7d0fefd0000ec7e0fefa0000ec750fd38f33aec760fd37f329ec9a0fc03f33dec6d0fc010000ec6e0fbfe0000ecda0fbfdf31decd90fbfaf33cec650faad0000ec660faaaf31eec980fa410000ec970fa3ef31deca00f9980000ec9f0f997f31eec8c0f7c90000ec8b0f7c60000ec8b0f759f31dec8c0f756
+      else
+        if x < 76244 then
+          0xef70129d3f428ec7d129d00000ec7e129cff428ec711284c0000ec721284b0000ef5012748f31bef4f127470000ef2612699f31def25126960000ec6312695f428ec6412692f31eef18126690000ef1712666f31def1c125540000ef1b12553f428ec59125500000ec5a1254f0000ec57124cdf428ec58124ca0000edda123ecf33bedd9123ebf329ee3c11dc90000ee3b11dc60000ed7211340f33bed711133ff33bed70113110000ed6f1130e0000ee1d11135f31dee1e111320000ecb811131f390ecb71112e0000f3ad110c8
+        else
+          0xf33b0000142c10000f46a142bef427ed1f142bd0000ed20142baf31df094142200000f0931421ff428ed191421c0000ed1a1421b0000f4b4140b5f31d0000140b20000f385140b1f4280000140ae0000ed0713f31f428ed0813f2e0000ef7013d64f33bef6f13d630000ecfd13d60f427ecfe13d5ff33b0000131dd0000f440131daf427ecab131d90000ecac131d60000ec9f12fedf428eca012fea0000ef8112b95f31def8212b920000ec8712b91f428ec8812b8e0000ef5b129dcf320ef5c129dbf329ef31129d9f31def6f129d4
+    else
+      if x < 93311 then
+        if x < 85641 then
+          0xf11e14e86f427ed7114e1d0000ed7214e1af31df11714e100000f11814e0ff31df11814e0ef390ef3f14e0c0000ef4014e0bf428ed6f14e080000ed7014e07f428ed7014e060000f0f514d44f320f0f614d43f31df10b14bf80000f10c14bf7f390ef3114bf40000ef3214bf3f428ed5f14bf00000ed6014beff31df0e6148800000ef171487df390ef181487a0000ed4914879f428ed4a148760000ef1714871f38fef181486ef427ed491486d0000ed4a1486af31bf0e6148690000f0e5148660000f42714715f390000014712
+        else
+          0xf14316c7cf33af14416c7b0000f119166a0f33bf11a1669f0000ee311669cf427ee321669b0000f1171666cf33af1181666b0000f1c015aedf31df1c015aecf31df1bf15aea0000efa915ae9f390efaa15ae60000edd915ae5f428edd915ae4f428edda15ae2f31bf1c015acd0000f1bf15aca0000f1bc15a95f31df1bc15a94f31df1bb15a920000efa515a91f390efa615a8e0000edd515a8df428edd615a8af31ef19315a7f0000efa515a7df38fefa615a7af38fef671525c0000ef681525bf38ff45615216f31bf11d14e89
+      else
+        if x < 99312 then
+          0x19df31d183ef001df31d183ee01910000183e50011f31d183e201850000183d900050000183d80185f31d183d70005f31d183d601a80000183cd0028f31c183ca019c0000183c1001cf31c183be01900000183b50010f31c183b2018a0000183b1000af31c183ae01b1f31b183ad00310000183aa0199f31b183a10019f31b183a0019900001839f001900001839e0181f31b1839900010000183960000f1bb17e28f33af1bc17e27f31e000017b710000f52d17b6e0000f09b17b6df38ff09c17b6a0000f26616c80f31bf26516c7f
+        else
+          0x2690000184bd00e90000184bc0269f31d184bb00e9f31d184ba00dd0000184b0025df31d184af02510000184a500d1f31d184a200ee000018494026ef31c184930115f31b18490029500001848f00e800001848c0268f31c1848b00dc000018480025cf31c1847f00e5f31b1846402650000184630259f31b1846100d900001845e0241f31b1845900c100001845601a90000183fd00290000183fc01a9f31d183fb0029f31d183fa01a30000183f90023f31d183f601f9f31b183f500790000183f2019d0000183f1001d0000183f0
+  else
+    if x < 104655 then
+      if x < 103119 then
+        if x < 102459 then
+          0x1e4000018f590064f32818f5601ef000018f4d006ff32618f4a01e3000018f410063f32618f3e01e1f32318f390061000018f360005f31d18e980185000018e97009600001864c0216f3201864b012400001864802a4f31f18647006600001861801e6f3201861700480000185e401c8f320185e300d60000185e00256f31f185df018c00001859d000cf3201859a01830000185190003f31e18516010d0000184f4028df31d184f3013c0000184f002bcf31c184ef00f50000184cc0275f31d184cb01240000184c802a4f31c184c7
+        else
+          0x42f329192c001c20000192bf002af329192b001aa0000192af0024f329192ac01a40000192ab012f00001924c02aff3271924b012300001924002a3f3271923f012100001923802a1f3241923700cd0000191dc024df324191db00c10000191d80241f324191d7013c00001907402bcf32819073015300001907002d3f3261906f012400001905802a4f3281905702af00001904d012f00001904c02aff3261904b012ff3261904a02a3000019041012300001904002a3f3261903f0123f3261903e012df3231903c02ad00001903b
+      else
+        if x < 103803 then
+          0xdc000019570025cf31c1956f0035f32c1952801b500001952700490000194d001c9f32a194cf00310000194c801b1f32a194c700aef32919308022e00001930700a2f3291930002220000192ff0096f329192f802160000192f70090f329192f402100000192f3008af329192f0020a0000192ef0084f329192ec02040000192eb01fef329192e9007ef329192e801fe0000192e7007e0000192e6006cf329192dc01ec0000192db01e6f329192d90066f329192d801e60000192d700660000192d6005af329192d001da0000192cf
+        else
+          0xddf32d198ce00c50000198b80245f32d198b70115f32b198b402950000198b300e5f32b198a402650000198a30259f32b198a100d9f32b198a000d900001989e0241f32b1989900c1000019896020a000019839008af3291983601a90000198350029f32d1983200420000197d401c2f329197d3028df32c19601010df32c19600028d0000195ff010d0000195fe0281f32c195f50101f32c195f402810000195f301010000195f20275f32c195e900f50000195e600f10000195880271f32a1958700e800001957c0268f31c1957b
+    else
+      if x < 110457 then
+        if x < 105453 then
+          0x9c000019bea0216f33019be90096f33019be80216000019be70096000019be601c8f33019b750048000019b7201c2f33019b710042000019b6e01bcf33019b6d003c000019b6a01b6f33019b690036000019b66021ff32e19b11009f000019b0e01c5f32e19ad50045000019ad2010d000019900028df32d198ff02810000198f501010000198f40281f32d198f30101f32d198f202750000198e900f5f32d198e602690000198dd00e90000198dc0269f32d198db00e9f32d198da025d0000198d100dd0000198d0025df32d198cf
+        else
+          0x15100001af7602b0f3281af45013000001af42021f00001ae8d009f00001ae8c021ff3371ae8b009ff3371ae8a0211f3341ae79009100001ae760041f32c1ae0401c100001ae0300fbf33119ed402aa000019ed1012af33019ece00d1f33119e8c02b0000019e890130f32019e8600cbf33119e8402aa000019e81012af32019e7e00c5f33119e7c02a4000019e790124f32019e7600d1f32919dec0250000019de900d0f32019de600cbf32919de4024a000019de100caf32019dde0210000019c750090f33119c72021cf33019bed
+      else
+        if x < 111205 then
+          0x72f3311b26201e600001b2590066f3311b256015f00001b18c02dff3381b18b02d300001b181015300001b18002d3f3381b17f0153f3381b17e015100001b17802d1f3351b17700ff00001b12c027ff3381b12b00f900001b1280279f3381b127010900001b1240289f3351b12300fd00001b11c027df3351b11b00f100001b1180271f3351b1170096f3301b098021600001b09701c2f3301b005004200001b00201b6f3301aff9003600001aff602d300001af81015300001af8002d3f3371af7f0153f3371af7e02d1f3341af79
+        else
+          0x66f33d1b4f6001800001b4740198f33d1b47300c800001b4700248f33b1b46f00cd00001b46c024df33a1b46b007c00001b43801fcf33c1b437015300001b38002d3f3391b37f02d1f3361b379015100001b37602af00001b36d012f00001b36c02aff3391b36b012ff3391b36a012300001b36002a3f3391b35f012df3361b35c02ad00001b35b02a1f3361b359012100001b3560251f32d1b2e500d100001b2e20245f32d1b2d900c500001b2d6020a00001b289008af3311b28601ef00001b285006ff3391b28201f200001b265
+
+private def productPage1 (x : Nat) : Nat :=
+  if x < 177116 then
+    if x < 141401 then
+      if x < 129590 then
+        if x < 125281 then
+          0x13c00001e95e0216f3601e931009600001e92e0275f35f1e92d00f500001e92a02a4f35e1e929012400001e92601daf3601e8c9005a00001e8c60268f35e1e8c500e800001e8c2002400001cc5001a4f3531cc4f00d900001cc4c0259f34a1cc4b001e00001cc48019ef3531cc47001a00001cb3c019af34e1cb3b001900001cb380199f34a1cb37025df3491c59900dd00001c59600c800001c5240248f3451c52300cd00001c520024df3421c51f00c200001c51c0242f3451c51b00c100001c5180241f3421c51701e600001b4f9
+        else
+          0x20a00001f999008af3531f99601faf3601f995007a00001f99202bcf3631f879013c00001f876007cf3631f73801fc00001f73701faf35f1f6fd007a00001f6fa0079ecab1f6f601e300001f6d90063f3261f6d601a900001f6590029f3471f656019af35f1f655001a00001f652019100001f6350011f3471f632018f00001f631000ff3261f62e0182f35f1f62d000200001f62a018500001f61d0005f3471f61a018300001f6190003f3261f616022ef3601e96900ae00001e966028df35f1e965010d00001e96202bcf35e1e961
+      else
+        if x < 133311 then
+          0x920000208bc0212f366208bb004900002086801c9f36420867003800002086401b8f36620863003d00002086001bdf3642085f003200002085c01b2f3662085b003100002085801b1f364208570090f368207f402100000207f3013a00002044c02baf3622044b012800002044402a8f36220443012d00002044002adf35d2043f02a200002043d012200002043c02a2f3622043b0122f3622043a012100002043802a1f35d20437025d0000203b900ddf349203b602baf3601fabd013a00001faba0259f35b1fa3900d900001fa36
+        else
+          0xf100002285600ae0000227ec022ef369227eb004d0000227e801cdf376227e700c10000223180241f36d22317027500002206900f5f3742206601cd000021fc1004df37421fbe01c9f36c21f510049000021f4e013cf33d20c8c02bc000020c8b0123f36820c86022e0000209f900ae0000209f8022ef369209f700aef369209f600960000209d80216f369209d7004200002094801c2f3692094700f20000209440272f3662094302290000208c900a9f364208c600980000208c40218f366208c3009d0000208c0021df364208bf
+    else
+      if x < 163032 then
+        if x < 148296 then
+          0x229f3792434700980000243440218f37e24343009d000024340021df3792433f009200002433c0212f37e2433b00380000242e401b8f37e242e3003d0000242e001bdf379242df00320000242dc01b2f37e242db0090f38223ef40210000023ef30054000023dc001d4f38123dbf0109000023dbc0289f37723dbb004e000023db801cef38123db70229000023d0900a9f37723d06004a000023c8c01caf37c23c8b028d0000228f9010d0000228f8028df376228f7010df376228f60272f3722285d00f200002285a0271f36f22859
+        else
+          0x2b9ed2027cd702a3f33927cb90123000027cb6025df37527c4900dd000027c46016a000027a8c02eaf38c27a8b02e9000027a890169f38927a8602d3f33827a690153000027a660109000027a080289f38927a070273f338279e900f30000279e601cef381278b9004e0000278b602d3f337277e901530000277e602bcf363277c9013c0000277c6028df37427779010d000027776022a0000276cd00aa0000276cc022af38b276cb00aaf38b276ca0059f3742764801d9000027647004a00002764401caf38b2764300a9000024348
+      else
+        if x < 166332 then
+          0x1faf395289bb007af395289ba0029f395282fc01a90000282fb011f000028094029ff39028093016500002809002e5f38f2808f027f00002803100fff38f2802e027900002802d00f9f38f2802a027300002802900f3f38f28026024300002801900c3f38f280160169000027f8802e9f38a27f870152000027f7c02d2f38e27f7b0151000027f7802d1f38a27f77010d000027f18028df37627f170170000027d1402f0f38d27d130175ed2027d0e016a000027d0c02eaf38d27d0b02d3f33927ce90153000027ce60139ed1f27cd8
+        else
+          0x1e6f3b12b3db0122f3262b3d802a200002b3d7020a00002b259008af39f2b25601faf3ad2b255007a00002b25200c900002ace80249f3ae2ace700d900002ace40259f3a62ace300cd00002acdc024df3a62acdb012400002ab5802a4f3af2ab5701ef00002aa4d006ff3ad2aa4a0005f3952a998018500002a9970240f3a22959500c000002959202cef3a129591014e00002958e02e5f39f2958d016500002958a006cf3a22951c01ec00002951b008af390289c4020a0000289c3006f0000289c001eff397289bf007a0000289bc
+  else
+    if x < 242567 then
+      if x < 208530 then
+        if x < 194147 then
+          0x158f3c62f65e02a400002f5fd0124f3a22f5fa02a200002f5f90122f3312f5f600c000002f1940240f3ca2f193016500002f19002e5f3c72f18f021900002f04d0099f3c72f04a021000002e5750090f3c62e57201c8f3c52e475004800002e47201b9f3c32e3cd003900002e3ca012f00002bfcc02aff3b12bfcb008af3a22bea8020a00002bea7006f00002bea401eff3b12bea30269f3b12b79900e900002b79602baf3ae2b795013a00002b7920251f3982b6b100d100002b6ae0242f3ae2b6ad00c200002b6aa006600002b3dc
+        else
+          0x29ff3df32e91011f000032e8e02cef3de32e8d014e000032e8a02f5f3d932e890175000032e860198f3dd32ab50018000032ab2024df3d832ab100cd000032aae0192f3dd32aad0012000032aaa0029000032a2c01a9f3dc32a2b018df3d8329a5000d0000329a2016500003279402e5f3d732793017500003279002f5f3d33278f0148f3b1324b802c80000324b7013a0000324b402baf3d6324b300baf3c731c48023a000031c4700aa000031c44022af3d431c43027df3ce3181d00fd00003181a013600002f66402b6f3ca2f663
+      else
+        if x < 225306 then
+          0x2a000036f5c01aaf3f936f5b002e000036e9401aef3f836e930055000036e9001d5f3ef36e8f0028000036e8c01a8f3f836e8b0025000036e4401a5f3ef36e43019af34e36e39001a000036e360015f39b36e340195000036e33000d000036e30018df3ef36e2f0269f3ee34ead00e9000034eaa00cd000034e24024df3e534e23010d000034574028df3ec34573013c00003457002bcf3eb3456f00f500003454c0275f3ec3454b012400003454802a4f3eb3454700e800003450c0268f3eb3450b0240f3e032e9500c0000032e92
+        else
+          0xe800003b3840268f4003b3830269f3ec3b31d00e900003b31a020800003b2cd008800003b2cc0208f4003b2cb0088f4003b2ca01faf35f3b279007a00003b27600e90000383080269f3fb38307013a00003830402baf3f9383030240f3fb3801500c000003801202cef3fa38011014e00003800e02f5f3f43800d017500003800a008af3fb37fac020a000037fab01edf3f1374c5006d0000374c201a9f3dc3744d002900003744a00900000370240210f3f937023014500003702002c5f3ef3701f020a00003701d008af3f93701a
+    else
+      if x < 255241 then
+        if x < 251787 then
+          0x1d9f4083d70d005900003d70a003d00003d66401bdf4013d6630090f4073d5f4021000003d5f3012f00003c94402aff3b13c943012300003c93802a3f3b13c937020a00003c82d008af3fb3c82a0269f3ee3bf4d00e900003bf4a014500003b64402c5f3fd3b64302baf3603b639013a00003b63602aff3ae3b62d012f00003b62a00daf3603b5b8025a00003b5b701aaf3f93b45d002a00003b45a012ff3ad3b3ac02af00003b3ab0123f3ad3b39c02a300003b39b0122f35f3b39802a200003b3970119f3ec3b388029900003b387
+        else
+          0x17500003e50600e8f40c3e408026800003e407010af4073e404028a00003e40300dcf3e03e394025c00003e39300daf3683e390025a00003e38f00c000003e0140240f40c3e013011f00003e010029ff40b3e00f017500003e00c02f5f4033e00b01da00003df2d01daf40c3df2b005af40c3df2a01ce00003df2101cef40c3df1f004ef40c3df1e00e900003dd040269f40a3dd030148f3dd3dd0002c800003dcff012ff4073dcfa0250f4093dc5900d000003dc56027f00003dc5500fff3b23dc52004200003d78c01c2f4093d78b
+      else
+        if x < 277483 then
+          0x92000043be80212f37c43be701d5f41943b950055000043b92004a000043b8801caf37c43b870299000040d0d0119f41740d0a028d000040d01010df41740cfe00f5000040ce80275f41740ce7025d000040cd100ddf41740cce0259f41040ca100d9000040c9e0241f41040c9900c1000040c9601aa000040bbd002af40740bba0192000040ba50012f40740ba20186000040b990006f40740b9600490000408d001c9f40f408cf029ff40d3e515011f00003e51202cef40c3e511014e00003e50e0170f4073e50c02f5f4043e509
+        else
+          0x17000004548e02f5f4204548d017500004548a013cf3fb4541402bc00004541302baf38245411013af3824541002ba00004540f0240f42444d9500c0000044d9202f5f41e44d910175000044d8e021df41b44285009d0000442820210000043df50090f42343df200baf42243d8c023a000043d8b00aef42243d7c022e000043d7b016a000043d7802eaf37c43d7701daf42243ccd005a000043cca01cef42243cbd004e000043cba028a000043cb9010af37c43cb6009f000043bfc021ff3c343bfb0093000043bec0213f3c343beb
+
+private def productPage2 (x : Nat) : Nat :=
+  if x < 355089 then
+    if x < 312763 then
+      if x < 296928 then
+        if x < 296478 then
+          0x1d3f428486050053f4284860401d30000486030053000048602003bf428485ec01bb0000485eb0005f428485b801850000485b701a00000485a50020f427485a2017500004859402f5f4264859302eaf38d48089016a00004808602aff3d64804d012f00004804a0269f41747fdd00e9f41747fdc0269000047fdb00e9000047fda020a000047f3d008af42347f3a010af38c47d88028a000047d870119f41647b0c0299000047b0b022af38b47a4900aa000047a4602cef42445495014e00004549202f0f423454910170f42345490
+        else
+          0x262f42a487df00d90000487a80259f31b487a7018b000048701000bf42b486fe018a0000486c1000af42a486be00190000486a80199f31b486a70001f31b48696028df42848681010d00004867e027bf4284866d00fbf4284866c027b00004866b00fb00004866a0275f4284866900f50000486660263f4284865500e3000048652024bf4284863d00cbf4284863c024b00004863b00cb00004863a01100000486340290f42748633010a000048630028af4274862f010af4274862e00da000048620025af4274861f00daf4274861e
+      else
+        if x < 302118 then
+          0x84000049b1c0204f43a49b1b0129000049b1802a9f43849b1701e30000499c10063f438499be00480000491e401c8f433491e300d60000491e00256f432491df01a3f430490550023000049052001df43049050019d00004904f01fe000048e05007ef42848e020079f31d48e0000fb000048848027bf42b48847012a00004884402aaf42a48843026300004882100e30000488200263f42b4881f00e3f42b4881e00cb000048800024bf42b487ff00ee0000487f4026ef42a487f30110f429487f002900000487ef00e20000487e0
+        else
+          0x12200004c5b802a2f4474c5b7020400004c49d0084f43a4c49a01e9f4494c499006900004c496006c00004c47c01ecf43a4c47b010900004bd600289f3274bd5f01fef4494bb85007e00004bb8202b900004bb810139f3264bb7e01e6f4494bb5d006600004bb5a02a100004bb590121f3264bb560249f4414aab100c900004aaae0248f43e4aaa500c800004aaa200c100004aa980241f3244aa970129f4404a8b002a900004a8af00cb00004a7e0024bf42b4a7df01a3f43a49c2d0023000049c2a01f9f43349c290079000049c26
+    else
+      if x < 324996 then
+        if x < 316166 then
+          0x259f32b4d2e900d900004d2e60241f32b4d2d900c100004d2d600f500004cfdc0275f4514cfdb015100004cfd802d1f32a4cfd70110f44f4cf74029000004cf73010900004cf680289f32a4cf670262f42a4cf4100e200004cf3e01d300004cf010053f4514cefe01bb00004cee1003b00004cee001bbf4514cedf003bf4514cede004900004ce6801c9f32a4ce67003100004ce5801b1f32a4ce57028df44d4c901010d00004c8fe024bf44d4c8bd00cb00004c8ba0090f44a4c674021000004c673012800004c5bc02a8f4474c5bb
+        else
+          0x21900004f5830093f4604f580021300004f57f004e00004e37c01cef4594e37b00f300004e3780273f4574e377004800004e37401c8f4594e37300a500004e3140225f4574e313009300004e3080213f4574e307003900004e2cc01b9f4574e2cb013cf4304e0a402bc00004e0a30139f32d4e09e027bf4524d36100fbf4524d360027b00004d35f00fb00004d35e026ff4524d35500ef00004d35202c000004d3510140f4504d34e024bf4524d32100cb00004d31e029000004d3150110f4504d3120289f32b4d309010900004d306
+      else
+        if x < 337400 then
+          0x2e90000525f7009c0000525d4021cf46f525d30151f468525d002d10000525cf02d90000513810159f46a5137e02a90000513510129f46a5134e02a10000513390121f3365133600fbf452512f0027b0000512ef02d90000511010159f469510fe00f90000510800279f4695107f00f80000510740278f4665107302d9000050e810159f46850e7e0153000050e7c02d3f46850e7b0169000050e7802e9f33450e770099000050d400219f46850d3f00c100004f8180241f3304f817021cf4624f6dd009c00004f6da0099f4604f584
+        else
+          0x84000056b0e01a4f48d56a510024000056a4e0200f488569c500800000569c200e3000054a200263f48254a1f0248f47e549a500c80000549a200c10000549980241f3425499701aff48053fb5002f000053fb20200000053fb10080f47b53fae000af47f53f40018a000053f3f0024000052ec001a4f47352ebf0018000052eb40198f47352eb300c8000052eb00248f47052eaf01a3f47252e210023000052e1e000bf47252e00018b000052dff0008000052da40188f47052da300b40000525fc0234f46f525fb0169f468525f8
+  else
+    if x < 433367 then
+      if x < 401538 then
+        if x < 373331 then
+          0x12800005b24402a8f4975b243026300005b1c100e300005b1c00263f4825b1bf00e3f4825b1be024b00005b1a100cbf4825b19e02c0f4955a8c5014000005a8c200d900005a8380259f35b5a83702cef4985a695014e00005a69202f0f00c5a6910170f00b5a68e02c0f00b5a643012900005a62002a9f4405a61f00e300005a5900263f4805a58f0289f353588e101090000588de01fc000058601007cf492585fe01e9f438585bd00690000585ba0068000056fc401e8f48a56fc30023000056f4001a3f47256f3f0204f48d56b11
+        else
+          0x1bbf4b26206d003b00006206a018bf4b26203d000b00006203a010d00006087c028df4ae6087b016900006087802e9f36f6087700b40000607780234f49d60777005300006077401d3f4ae60773000cf49b600a0018c00006009f010df4a45e780028d00005e77f027bf4a45e76d00fb00005e76a01d4f49d5d6a1005400005d69e005300005d60001d3f49c5d5ff01b8f4995d565003800005d56202a9f4495cf3d012900005cf3a025df4875cec100dd00005cebe0204f4935ce25008400005ce22014000005b25402c0f4975b253
+      else
+        if x < 423999 then
+          0x1090000675880289f3896758700990000672300219f4686722f02c20000670b10142f497670ae0129f0c0670ac022e00006550100aef4bc654fe0219f4606537d009900006537a00980000637040218f4b5637030091f379636f800b40000632000234f4b8631ff005400006314001d4f4b86313f00b00000630940230f4b36309300a9f37763088022900006308701c9f37763009004900006300601b9f45762ff10039000062fee028df4b262101010d0000620fe00e00000620a40260f4b0620a301d3f4b2620850053000062082
+        else
+          0x11f000069514029ff4c669513014e00006951002cef4c56950f016500006950c02e5f4c46950b015200006924c02d2f4286924b0152f4286924a0151f3906924802d100006924702a800006921502a8f4c2692130128f4c26921202adf4c069211012d00006920e010af4c168f6a0115f38f68f680295000068f670241f38f68f1900c1000068f1601c9f38f68e610049000068e5e029ff4c268e15011f000068e1202e5f4c168e110165000068e0e00fff4c168d90027f000068d8f0151f38a67af6012900006784002a9f46a6783f
+    else
+      if x < 455869 then
+        if x < 445745 then
+          0x8500006cd2e020000006cd250080f4386cd2201f9f4d76cd21007900006cd1e0240f4df6c79500c000006c79202cef4de6c791014e00006c78e02e5f4dc6c78d016500006c78a01fef4d26ad05007e00006ad0202b900006ad010139f3976acfe01e6f4d26acdd006600006acda02a100006acd90121f3976acd6008af4c26a4c8020a00006a4c7006f00006a4c401eff4cd6a4c30085f3956a4be0012f4c26a3b4019200006a3b3000d00006a3b0018df3956a3af0078000069cdc01f8f4cb69cdb0128f4c669cd802a8000069cd7
+        else
+          0x12d00006f4ba0084f4da6f3a0020400006f39f006900006f39c01e9f4e56f39b0135f1216e24402b5f1226e243014e00006e01402cef4e36e013016500006e01002e5f4e26e00f02d3f4e16d671015300006d66e02eaf43a6d66d016a00006d66a02e900006d6690169f3a26d6660182f43a6d41d000200006d41a018100006d4190001f3a26d416010900006d0e00289f3a06d0df01f8f4e16cee5007800006cee202a800006cee10128f4dc6cede02adf4d76cedd012d00006ceda020000006cd350080f4dc6cd320205f4d76cd31
+      else
+        if x < 490510 then
+          0xb4f4ff754fc02e90000754f90169f4f7754f6009cf4ff754d402d10000754d10151f4f7754ce011f000073394029ff4f673393016500007339002e5f4f47338f029ff4f572f95011f000072f9202e5f4f372f910165000072f8e02a9f4e7707cd01290000707ca02c0f447707c901400000707c6020a0000706ad008af4df706aa01eff4e7706a9006f0000706a601f2f4e76fb75007200006fb7202adf3ad6fb6f008af4dc6f9dc020a00006f9db008500006f9d80205f3ad6f9d702b500006f4d50135f4e56f4d202adf3ab6f4bd
+        else
+          0x12df3cf79d4202a8000079d410128f46779d3e027df3ce79a7500fd000079a720278f46679a7100f8000079a6e0272f46679a6d00f2000079a6a0271f3ce79a6900f1000079a6601c8f502799250048000079922016500007989402e5f50d7989300eff4f4794f4026f0000794f300eef121794ee02cef4e178ab5014e000078ab202c0000078ab10140f50a78aae02c5f50678aad0145000078aaa023000007839500b0f508783920235f5047839100b500007838e0240f50b77c1500c0000077c1202e5f50877c110165000077c0e
+
+private def productPage3 (x : Nat) : Nat :=
+  if x < 548700 then
+    if x < 518690 then
+      0x198f5137e8b5001800007e8b20192f5137e8b1001200007e8ae018df3e57e8ad000d00007e8aa011f00007e194029ff5207e193014e00007e19002cef51f7e18f01a000007df410020f47b7df3e0240f51a7ca1500c000007ca12029ff5197ca11011f00007ca0e02cef5187ca0d014e00007ca0a001800007bc340198f5137bc3301aff5127bbb5002f00007bbb2016500007b79402e5f5107b79302e5f50f7aa95016500007aa92014ef4e57a7c20140f50e7a7c002c000007a7bf0165000079d9402e5f50e79d9302ad000079d45
+    else
+      0x1a5f3fd85f5b02cef52785f15014e000085f120085ee3b85d840205ee3c85d830085ee3c85d8200c00000840940240f52684093014e00008409002cef5258408f020a000084031008af5268402e0030000081d6401b0f52481d630200f48881cc10080000081cbe01a5f3ef81c450025000081c420020f48881c4001a0000081c3f019af48881c3d001a000081c3a0199f3ef81c390019000081c3601b0f5157f255003000007f25200eff5227eab4026f00007eab300d7f5227ea94025700007ea93024df3e57ea2500cd00007ea22
+  else
+    if x < 574320 then
+      0x29000008c36f00e5f4108c344026500008c34300e0f4a88c340026000008c33f00daf4a88c33c025a00008c33b00d9f4108c338025900008c337011f00008c014029ff5338c0130240f52f8a39500c000008a392029ff52e8a391011f00008a38e012f00008814802aff4e788147020a000088031008af5268802e02a8f49786ac10128000086abe014500008614402c5f3fd8614302650000860c500e5f3fd860c202600000860c100e0f495860be0030000085f6401b0f52485f63002a000085f6001aaf52485f5f0025000085f5c
+    else
+      if x < 597263 then
+        0x10af4bd91d0c028a000091d0b0109f42591d080289000091d0702cef53891195014e00009119202f5f53791191017500009118e0148f5269112c02c800009112b02c5f423911290240f53890a9500c0000090a92023a00008ed9100baf5368ed8e02f5f4198ed8d017500008ed8a01d5f4198eb95005500008eb920050f4b38eb9001d000008eb8f01caf4b38eb8d004a00008eb8a01c9f4198eb89004900008eb86006000008d1b401e0f52c8d1b3011f00008ca14029ff5358ca13029ff5348c415011f00008c4120110f4a88c370
+      else
+        0xfffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff00000000fffff0240f2fb9241500c0f2fc9241202f0f0bf920110170f0c09200e0269f53491f6100e9000091f5e0265eeef91f5d00e5eef091f5a0115f42591d140295000091d130110f4bd91d100290000091d0f
+
+private def productPage (x : Nat) : Nat :=
+  if x < 283792 then
+    if x < 111865 then
+      productPage0 x
+    else
+      productPage1 x
+  else
+    if x < 499013 then
+      productPage2 x
+    else
+      productPage3 x
+
+private def refPage0 (x : Nat) : Nat :=
+  if x < 8 then
+    if x < 4 then
+      if x < 2 then
+        if x < 1 then
+          0x21c497bd290e0cbd02c87005e806437d2f3fb21bb979fc10dd0bcfb886dc5e00e436b2efff21af9776190d70bbaec86a65d99043502ecc621a5173ad90d1cb9d4c86825cc18433e2e60221991725090cbcb927486585c93243262e48821919724310c74b916c86345c8a643142e44d21889722490c38b910486165c87a43052e3cb2181171e110bf0b8e7085f25c72442f02e1a12176970ce90b90b850c85c25c28242de2e13d216d9709d90b54b84d085a45c26442c92e12c21631709410b0cb849885805c24442ba2e0f7215a1707610ac4b83a485505c18042a52e0b6
+        else
+          0x22369bebd111a8df5c088ce6fadc445e378e4222d9bc7111154dd76488a46ebaa4446373cc22219b9e111100dcf00887a6e76c44373733b221a1b999910b8dbff088566dff4442836ff022129b7f71107cdb9a088386dcbc441336bc522081b5e091028d656c880e6b2a643fe339c121fd99cde90fd4ce4cc87e46725643ec333a021f4999cb10f98cce5087c66671443dd3325921ed1992a90f50c573087a262b9443c83072d21e29839490efcc189c877860c3e43b03052921d69829290e9cc10ec874860866439e2fe0821cd97f0310e54bf3dc87245f9de438c2f7a9
+      else
+        if x < 3 then
+          0x22999f1ed114c0f8f408a5a7c79c45213d982228f1ecbc1146cf65b88a307b2d845153d96222879ecaa11430f65288a0c7b29045033d93f227e9ec9d913e8f64cc89e87aa8044f13d53622759e421913a0f20ec89ca7906e44e23c82f226e1e33011364f197889ac78ca844d33c65222669e11011328f0858898e7842844c43c20a225f1deca112ecef628896a7705a44b23b82922579dc10912b0ee074894672b2e44a03958f224e9cac591268e560c892871f90449138fbe22459c16011220e0ad8890a705684482382aa223e1beca911e4df64488ec6fb1a447037d7c
+        else
+          0x22f9a22ba917c1115c48bd4867c245e7433dd22f2219ea917850cf448bb68668a45d84334122e7a086411731043188b928217c45c6410bc22e1a085911701042c08b7a8215c45ba410a622da20833916c50417c8b5081f8045a540fbe22d1207db1167d03ed08b3881f54459940fa822cb207cf1164103dfc8b1a81ef0458a40f6e22c21fb8a11604fdc488af67ec8845753eb9b22b91f5c9915b0fa95c8ad27d49e45603ea3022ae9f51711568fa8b08aae7d44845543ea2222a89f50c11538fa8588a967d42845453e7cd22a11f3e4914f0f8fa08a727c7cc45363e3dc
+    else
+      if x < 6 then
+        if x < 5 then
+          0x236d245fa11b5d22fcc8da8917e446d148bef2367245f711b2122fac8d8a917c446c248be0235fa45eb11ad922f4c8d66917a046b048bce2356a45e591aa922f288d429175e469e48ba72349245c591a3d22e208d189170c468948b852343245c211a0d22e0c8cfa916ce467a48b5f233a245a1919c522cec8cd69163e466848b172331245899197d22c2c8cb891610465948afe2320a4572118f922b8c8c76915c4463848ae1231aa456e918c922b688c3491598461748ac22308a3d3c918391e9d48c108e4a646054724b230123924117fd1c8fc8bf288b0245f64457d
+        else
+          0x23dda55e491ee12af148f64925c847af492e223d62496c11ea524b588f469249047a04924623cd248d611e5d246a88f289234047914919e23c5a486b91e212433c8f0491e96477f48f4323b6a476e11da923b688ece91da0476448ece23af2473211d6d239888eb091cb0475548e5623a4a471b91d19238d08e8691c66474048e32239ea471791cdd238408e6891c1c472e48def2395a46f391c89236f08e3e91b74471c48db1238ca46d691c4d236908e2091b44470748d802382246bf11bf9234b48df691a5246f548d2423792468d11bb1234308dd291a0446dd48bf7
+      else
+        if x < 7 then
+          0x2473a5c48923792e23091b69711248d84b885246aa5c411233d2e1c49198970da48c64b8412461a5c1e922f52e04491749701a48b44b8052458a5c00921b12db9090d296dc448634b6c0243025b5f121692daa090ae96d4c48514b594242725ac9120fd2d620907896b0c48364b15c2419a58ad120c12c540905a9629c48244b1082410a5883120612c39c902a961c848124b0e22407a586f920192c30c90069618048004b0be23fea585d91fdd2c2d48fe89616247ee4ae0b23f5a570191f952b79c8fc495bbe47df4adde23eca56e191f592b6ec8f8895b5847c14ada2
+        else
+          0x24f9264ed127753273093b49938449d44c8ab24e8a6451927393227c93969912c49c54c77c24e1263bd126e530810936c9840249b34c1fd24d8260fd1269d307809348983ba49a14c1d924cf260eb12661306f0932a98364498f4c09824c62604b1260d301d09300980e4497a4c05024bba6027125c52fde492dc97eea49594be7024ab25f37124ed2f960927097cac49324b9192497a5c8a924a52e404924c971fa49204b8e9248ea5c729245d2e3709228971b2490e4b8d12485a5c66924152e31492049718248f94b8bc247b25c5c923cd2e2d491e09716448ea4b895
+  else
+    if x < 12 then
+      if x < 10 then
+        if x < 9 then
+          0x257126cd992b71366b895b29b3464ad64d99b256826aaf92b3535558958e9a7904ac44d3be255da69de12ae134ee4956a9a76a4ab24d3b225562693012aa53495895469a4a84aa04d24a254d2692412a5d348f895229a4784a8e4d23225442689a12a15344a894fe9a1004a7c4d0762532265801298532bf894b0995be4a554cadc25292656d1293d32b5c9492995764a464cab3251ea654b928e932a50946e995244a344ca8e2515a6539928a1329c0944a994dc4a224ca6a250e26514128653289894269943a4a104ca192505264f69281d327a493f0993c849f54c9e2
+        else
+          0x25dd28a3412edd451989762a27084bae5138225d4289bc12e9544dd89744a26d84b9f5136a25cca89aa12e5944d489714a26904b875134625c0a88e492df94471496f0a20204b755100625b7a87f612db143f8896c6a1d064b6050e8025aea873f12d69439ec96a8a1cd84b5150e6225a5a86e812d2143718967ea174e4b3c50ba4259ca85d112cd942e7c9654a16d84b2750b622590a850692c794282496309b8fc4b154dc73258926e3592c3136e9896129b7364b064db93258026dc712bf536e0c95f49b6f64af44db762578a6db592bb936d8c95d09b38c4ae54d9bb
+      else
+        if x < 11 then
+          0x2647aa7aa1323153d48990ca9e904c8354f46263ea8f75931e947b8c98e8a3ab84c7151d5a263728ea8131ad4753898d0a3a884c6551d42262fa8e54131714729898a6a35004c5051a7e2626a8d3e9311d469b09888a34c44c3b51a47261c28d22130d5469089864a347e4c2f51a3e2614a8d1013099468789840a342a4c1d51a112608a8d0613039468089810a31604c05518a625ffa8c4612ff14620897eca2f364bf35179325f828bc792fb545e1897cea2e5e4be45172725ef28b8592f6d45c0c97aaa29484bd2514a225e4a8a4192f19452009786a28fc4bc05147b
+        else
+          0x26a4af245935197920c9a80bc6164d3d5e303269d2f180134dd78bd89a62bc53e4d2e5e2972695af149934a178a2c9a4abc5104d225e27e268caf12b934597893c9a26bc4964d105e24326852de1e1341d6f0c89a08b78604d015bc26267f2de12133ed6f06899eab77284cf25bb8a2677addc4133b16edf899d2b76f84ce65bb7226702dd2e133756e94899b4b74a04cd75ba462668ab27813339593b89996ac9c84cc8564e226612b26c132fd593589972ac3684cb6561b226582b0d4132b558698994eaa1984ca4550c2264f2a7b61326d53da89930a9ec04c9554f5e
+    else
+      if x < 14 then
+        if x < 13 then
+          0x2710b0d299386d869309c30c34944e1561a40270930d1f13831868d09c12c34644e006193826feb0c9b137dd864b09be8c32544df16192026f730c8f137a1864509bcac32244ddf6190826ee30c831375985f709ba6c2fb24dcd60ce426e53067113711833309b82c19944dbe60cc026ddb065f136c9832dc9b5ec19684dac60cb226d4b06579368d832a09b40c194c4d9a60b2b26cbb0591936457c0e09b1cbe05c4d885eeac26c2af751135fd7b32c9af8bd9864d795ecc026bb2f65b135c17a5b09adabd2c44d675e5a926b22f2d29356d793e09ab0bc9dc4d525e4e4
+        else
+          0x2788b644a13c39b22489e10d79b84f056bcd9277fb5ca013bf1ae4f89df2d72684ef66b932277835c9413bb5ae4989dced6e364ee46b713276f35ad213b6dad6889da4cf5d64ecf67ae8276633d7313b259eb8c9d86cf2304ec06790e275d33c8613add9e4089d62cef884eae677c22755b3bdc13aa19ded89d32cd2904e96669462746b309d93a29984cc9d08cbe864e8165f3b273932efa139bd977a89cb4c4b4a4e57625a1272a312ca1392d877ac9c90c3bd04e4561de6272130ef1938f1876209c72c3b0c4e3361bd8271830deb138b586f309c54c37944e2461a5b
+      else
+        if x < 15 then
+          0x27f33bb9113f81ddaf09fbaeed644fd47768a27e8bbb4493f39dda149f90eec584fc57762227dfbba6e13ef1dd3489f6cedf484fb376fa227d6bb7cd93ea9dbe4c9f48ede784fa176f3227cdbb70c13e61db8589f24edb784f8f76db227c4bb51613e19da8889f00ecf784f7d767b227bbbb3ae13dd1d9d489edceccd84f6b7666227b13b23393d7dd91909eb8ec8c44f597645e27a9bb16c93d41d8b549e9aec5984f4a762ca27a2364ec13d05b27549e76d93984f386c9ca279ab64e013cc9b26f89e52d93684f266c9b227903645613c75b22a89e34d91404f176c89e
+        else
+          0x287d40349143ae00820a1d10040c50e27fee7286fbff6f1434dff324a1a0ff98a50ca7c0c02863be05b14311f02d0a182f815450be7c0a8285dbe04f142d5efd50a164f7ea250a379d4d28503cea494275e7500a134f3a7c509779d34284a3ce9914245e74c0a116f11e85088788f1283cbc0de141d9e06e8a0e6f03605070781ae28353c0499419de022ca0c2f010e505e7807f282c3c03d94155e01cca086f0096504078043280e3bf4c14065dfa58a020efce8500d77e722803bbf3414011df9949ffcefa904ffb77d4627fabbb9e13fc9ddce89fdeeee584fe977724
+
+private def refPage1 (x : Nat) : Nat :=
+  if x < 24 then
+    if x < 20 then
+      if x < 18 then
+        if x < 17 then
+          0x28e94a42c1473e52138a38d1c65851c38e32a28e04718e146ea387dca36f1c3de51b48e1eb28d8c70f1946ae352f0a3511a97451a58d4b028d146a57146723439ca3331a1bc518d8b05f28c54582b146122b580a30315aac517b8ab6828bc455af145820fd90a2bb07ec4515783bf928aa41dfa945460efb0a29d077d45148826cc28a2c13611450a09b00a27f04d6c513982414289b41205144ce09020a261047fc512a81b942893c0dc91449206e24a2430370a511b8170b288c40b819445605c00a22502dec510c806b82884c035b1441a01ab0a20700d5450fd80694
+        else
+          0x29495254e94a3e92a64a519495205289a4a8e2941cf60414a027aff8a4f53d4d852779ea6a2938ce82e149ba74168a4d73a0a052689d04e29314e7f21497e73f88a4b939fb052599cfd62929ce7921494273c88a48931780524198bb6291f4c5da148ee62ea8a47131750523598b9e29194c5ce148be62e48a453300405226980162911cc00a1488260028a43530010521797ffe2908cbf421483a5fa08a4112f9e0520597ce628ffcbb5e147f25dae8a3f32ed6051f6976ae28f84b714947b65b894a3d52dc3851e796e1a28f0caa6c9477a55354a3b72a99851d8954ca
+      else
+        if x < 19 then
+          0x29add8d6494d62c6b14a6a563532534fb1a9529a658d4614d26c6a28a687632b05340b194e299bd8c3394cd2c6190a663630c4532eb185f299458bb614c96c5d88a63f51230531ca8916298cd448614c5aa2428a62150080530da803629855401a14c1ea00a8a609500505301a801e297dd3f8294be29fc04a5e54bca052efa5e462974d2e7414b9a97378a5c14a0d852dda506a296d5283014b5e94178a5a34a0ae52cea504f29645270a14b1693848a57f4977852bca4bba295cd25d814ada92eb8a5614974852ada4ba229525256614a8692b28a537495585298a4aa2
+        else
+          0x2a16dd012150aae8088a84373b0e541eb9d832a0ddcebf9504ae758ca81f73abe540cb9d5b2a04dcead1500ee5c30a80172e1453fdb970129fd5cb7e94fdee5bc0a7e372a1853eeb950229f5dca7f94fa2e53dca7c570d4853dfb86a229ecdc29414f5ae1478a7a17065853cdb832a29e3dc0ee14f12e0764a7776b79853b8b5bca29d95add414ebed6e98a7536b10e53a6b587f29d059ef414e76cf778a72f645985394b22ca29c75915614e2ec8a88a70b645105382b227e29be5909494de6c8494a6e763a305370b1d0e29b558d8294d9ec6c04a6c3635aa535eb1ad1
+    else
+      if x < 22 then
+        if x < 21 then
+          0x2a85e59f9154172cf10aa059678454ffcb3b82a7e659db153db2cb00a9e79656c54edcb2982a756594b1539309c9ca9c384e3e54dbc27032a6c6137d9534b09ae0a99f84d6c54c9c26732a6361335952f709790a97584bb454aec25cc2a55e12e11527f08cdca9398465e5496c22ef2a49e11739523708b2ca915845865484c1a702a40e0d37151beebd00a8d975e6c5469baf342a335d7951518eebc98a8c175e38545dbaf122a2bdd60c95152eb054a8a37581a544ebac092a245d55e95116eaae4a88575562543fbaaad2a1cdd01e150dae80e8a867740605430ba02e
+        else
+          0x2af1ec0c915777603a0abb5b01bc55d1d7f982ae76bfca9572f5fe44ab91aff1c55c2d7db72adfebed7956e75e264ab6daf12a55b0d71252ad6eb8909569f5bb70ab49adda4559bcfdc02acc67edb156573f6d0ab259fb64558fcfdaa2ac667ed4156273f678ab019f87a557dcfc392abd67e1a955df3f0c4aae99f85a556ece8c02ab5e745b155a33a2d0aacb9d154555fcc7902aae663c31555b2e77caaa7973ac553ecb8a52a9de5c50954d72e1d4aa65970e2552fcb8682a9665c331549b2d9a0aa4796cbc551dcb6382a8d65b171545f2d8acaa2996c46550ecb3f4
+      else
+        if x < 23 then
+          0x2b7eecbd015beb65e78ade9b2df056f1d96f62b75eca8195ba3653ecadc5b288656dfd943b2b6b6c9fc15b4f64fd8ad9bb278856c4d93852b60ec9c215afb64de8ad6bb269056b2d93452b57ec9a095ab364cf8ad4db267856a3d93322b4eec98015a6b64bd8ad23b2570568ed92b52b45ec95895a2364ab8ad05b2538567fd929a2b3b6c948159cf64a38ace1b251a566dd928c2b27ec9301593364974ac93b24b8562ed92102b15ec906958a364824ac4bb240c561fd91c52b0e6c8e09585b644a4ac27b224a55fed90ef2afdec873957bf642f0abd9b217455e6d819c
+        else
+          0x2bf3f190715f938c82cafc3c640657dbe00142bec7000515f4b7ffc0af9fbffcc57c9dffc82be36ffe315f037e844af7bbf41a57b7df7a02bda6fbcf15ebb75220af57ba8fc57a8dd47c2bd2eea3915e7f74550af39ba2a45799dd1482bcb6e8a315e437350caf1bb9a765787db5ac2bc26dad515e076d680aefdb6b3c5763db1002bb06d87b15d6b6c3c4aeafb61da5742daa0f2b9fed50395cf36a808ae6db31b05733d98d62b986cc6615cb766328ae49b30c65721d98602b8f6cc2f15c6f6616cae2bb30005712d97fe2b866cbee15c2765f68ae0db2fa25703d97cd
+  else
+    if x < 28 then
+      if x < 26 then
+        if x < 25 then
+          0x2c65f3c89162ff9e2f0b179cf16458b6e788c2c59f3c41162b79be50b155cdf2458a7e6f882c52737c31627b9b974b137cdcb25895e6e382c497371b162339b710b113cdb745883e6d032c407367d961df9b28cb0e9cd9405871e6c9e2c377364d9617f9ace0b0b9cd66c5856e6b082c29f35831613796c10b095cb5f45844e5a382c20f2d17160e394d70b06bca6b2582fe51342c16728991608f944a0b041ca24c581ae4dd72c0bf26e79605393730b023c9b84580be4d742c04726b91600b8e080afffc703c57f9e32902bfb7194315fcf8ca0cafe1c64f657eae3218
+        else
+          0x2cd4f98c01669bcc5f8b341e62b8599df315a2ccbf95c196653cadecb31de56e8598bf2b722cc4795b416617cad98b2ffe4f80597cf27be2cbb77424165cfba118b2dbdc930596aee48e2cb27704696587b8224b2b7dc1025958ee07d2ca97553a1653faa9c8b299d54d05949eaa662ca1f552e16503aa968b275d52785937ea93a2c98f548c164bbaa458b251d50c85925ea8622c88750f696437a87a4b215d43b858fee7a242c7df3d10963e39e874b1ebcf43458efe7a002c7673cfb163a79e7ccb1cdcf3d658e0e79642c6ef3cad1635f9e4fcb1a9cf26e58cee791c
+      else
+        if x < 27 then
+          0x2d410209a169fc104a8b4f207de85a7603eea2d3801ea8169b40f518b4c1fbcc05a5dfde5e2d2bfee7816953f7398b49dfb9905a4bfdcc62d22fdf901690befc58b47ff7e265a3cfbf0b2d1b7dee0968cfef6f4b44ff18805a24f8c3e2d0f7c60e1686fe3068b431f18205a15f8c0e2d07fc53216833e2968b40df14025a03f89fd2cfefc476167ebe23a8b3e9ee3e859f1f71f22cf77b8f4967afdc794b3cbee2f859e2f717a2ceffb8b896773dc5b4b3ade750659d3f3a7b2ce6f9cf99672bce7acb389e735659c1f39a32cddf9c68966e3ce334b365e660659aff32fb
+        else
+          0x2dbc0db3e96dc86d920b6de36c7c5b5a183e42dab8c1ed16d4460800b69c303fc5b45180302da10c01316ccc5b6e0b6602db5c5b2a16c442d938b61d16c845a9c0b63c2d4cc5b18116fc2d8a88b7d16c3c45b30b61822d945b03115432d8008aa016bf4454f8b5f422a765af4114e32d7888a6d96bac3e940b5d01f48c5ae20f8a82d6f87c5316b643cf00b5ac1e76c5ad30f3b42d68079d516b283cb2cb5881e4c05ac10f25e2d5d8785816ae03c2b8b564135485aaf09a9a2d548490196a98247ecb53a122705a9a0912e2d4a027a616a4413d28b51609b805a8804dbe
+    else
+      if x < 30 then
+        if x < 29 then
+          0x2e509b45f1726cd8260b9306c12c5c92356902e479ab4717224d484cb90c6a4165c83352062e3e97f81971e8bfbecb8e85f4f05c712fa6e2e3595286171a0a9428b8c4549d45c3e296002e1d94aff170d4a4f00b8645277c5c2c291bc2e14948dd1708ca4664b8405232a5c1a2901c2e0b9480917044a3f50b81c51f945c08263042e029317d16fd8987b0b7e64c3d45bdb261902dec130c316f4898520b79e4c27c5bc9260b82de31305716ea0865d0b74a432e45ba2219682dcf90cb316e64859a0b72c42ccc5b932165c2dc810b2d16e1c80784b708403ba5b7b1b681
+        else
+          0x2eb82034c175b501a38bad480d165d67406832eb09f72c97578fb954bab67dc985d583ee4a2eaa9f71e1753cfac74ba987d6325d493eb102ea31f58717500f5a50ba7a7ad245d3a3d6892e9b9eb42974c4efcf0ba5c77e745d2b3bf302e941df9717494efc90ba4477e445d193b6e42e8b1db711744cedb80ba2076db25d0d3b6d52e821db1f97404ed8ecb9fc76c6e5cfb3b6342e7c1db15173c8eb900b9de75c725cec3ae352e731d6a61738ceb508b9ba756485cda3ab1a2e6a1d52017344ea8d8b99c754685ccb3aa2a2e629d45817308ea2b4b9546e1c85ca4368c0
+      else
+        if x < 31 then
+          0x2f1226f1c17885378b8bc369b5c25e184dadd2f0aa6d6a1784936b48bc1894d985e094a6ca2f01a501e17801280e8bbfa940605dfa4a02e2efa241aa177c520d28bbdc906905deb4833e2ef42419d9779520cccbbbe8f8b05ddc47c4e2eeca3e25977591f10cbba08e5405dcd4729e2ee3a3658177111b298bb828d9465dbe46c9b2edda364c176e11b238bb648cf3e5daf467972ed6233ca176a519e28bb468cede5da0467672ecea33b21766919d68bb288ad805d91456b62ec722b5a1762d15aa8bb108ad505d854569e2ebfa0388175f101c18baf280e065d76406fb
+        else
+          0x2f70b5f6e97b79afb64bdb6d7d985ed56a0202f693500b17b3da804cbd98d40165ec96a0082f6334fff17b01a2afcbd7ad156e5eba68ab42f5bb455517ac59d100bd5cce86c5eab674342f5433a1517a897fbd8bd3ebfdd65e9c5fee32f4b2ff3f17a4d7f9ccbd20bfcd65e8a59abc2f43acd5d17a1166ac0bd02b355c5e7b58ec02f3c2c75b179d563ad0bce4b1d545e6c517682f34a8baf1799945d70bcc6a2ea45e5a514072f2ba89ff9795144ff0bca2a27e45e4b4f2602f242792b179153c93cbc7e9db2a5e3c4ed912f1ca76c4178d93b618bc609bcfe5e2d4de76
+
+private def refPage2 (x : Nat) : Nat :=
+  if x < 34 then
+    if x < 33 then
+      0x2fd53df3317e91ee880bf42f742c5f9b7ba142fcc3dd0517e55ee820bf24f73fc5f8c7a4bc2fc4bd25d17e19e92c0bf06f495c5f7d79dc32fbd3cedd97dd1d7900bee2ebc6c5f6e75e342fb5baf1517da1d78a0becaebc3c5f5f7349c2fae39a4d17d59ccc80bea6e662c5f4d726bc2fa53935d17d11bff00be82dff6c5f3b6f7482f9c37ba097cd5bdcf4be5edb1785f2c6d8ba2f9336be797c8db5f1cbe3adaf865f1a6d7bb2f8a367b017c45b3d58be16d9ea85f086cf4a2f81367a417bfdb3cf8bdf8d9e785ef96cf322f79b65b817bc1b2d98bdd4d93785ee76c9ba
+    else
+      0x303ccc1ec181da60f58c0e130126606d9808b3033ca02218192500e8c0bd24798605b923ca302ac91279814a4891cc0992448660499223b3021c8f1618102478a8c07523c40603791e1e301a48f0a180c647848c05723a80602891d36300fc8c461807246228c0332311060138c1bc3008460dd18036306c0c0151835c60048c0933000c604597fee160b0bff10b0545ff2856442ff7c2b1d17fa615340bfcd0a98c5fe0854c12feec2a5e97f5e152e0bfa90a95c5fd1854ac2fe742a5117f21f5c00bf8afadec5fbf7c01d2fde3e00c97ed9efef4bf66f7f725fad7be70
+  else
+    if x < 35 then
+      0x309fdab96984e6d5c94c26d6ae426133b571930985ab8a984aacd300c24f6696c6124b34b43090d9a551846ecce14c231667026115b337d3087d8fe018432c7ed8c20d591666103ac8ab308056454183f6b2278c1ef5858060f4ac2b6307756158983aeb0ab4c1cb5855060e2ac29e306fd614e18372b0a48c1ad4ea3860d3a751a3066d2f1e1832a978e8c1894988060c1a4c36305dd2528982e292934c1654939a60afa49c93054d24e09829a926f4c1414936a609da49b1304d524d49825e92694c12348078608ea403a30444f560182167aad8c1053d568607f9eaaa
+    else
+      0x185b2db100c2d36d86c6163b603430b05b0151856ad7890c2af6bc346154b5e1730a8daf079852ed5cf4c2916ae726142b5731
+
+private def refPage (x : Nat) : Nat :=
+  if x < 16 then
+    refPage0 x
+  else
+    if x < 32 then
+      refPage1 x
+    else
+      refPage2 x
+
+/-- A 52-bit record stores a 20-bit variable and two 16-bit factors. -/
+private def entry (p k : Nat) : Nat := p / 4503599627370496^k % 4503599627370496
+
+private def seek (w p : Nat) : Nat → Nat → Nat
+  | 0, lo => entry p lo
+  | n+1, lo =>
+    let mid := lo + 2^n
+    seek w p n (if w < entry p mid % 1048576 then lo else mid)
+
+private def lookup (w : Nat) : Nat × Nat :=
+  let z := seek w (productPage w) 5 0
+  if z % 1048576 = w then (z / 1048576 % 65536, z / 68719476736)
+  else (0,0)
+
+def db : Database := MinorProducts.database 62778 (by decide) lookup
+
+def refAt (k : Nat) : Ref :=
+  let z := refPage (k / 48) / 137438953472^(k % 48) % 137438953472
+  (z / 3145728, z / 3 % 1048576, ⟨z % 3,Nat.mod_lt _ (by decide)⟩)
+
+def item (k : Nat) : Nat × List Literal :=
+  let t := refAt k
+  (t.1,MinorProducts.clause db t.2.1 t.2.2)
+
+def rows : List (Nat × List Literal) := (List.range 1691).map item
+
+theorem count : rows.length = 1691 := by
+  rw [rows,List.length_map,List.length_range]
+
+/-- Unit, both forward implications, reverse implication, atom 1,
+and the final row exercise both lookup tables. -/
+theorem examples :
+    item 0 = (5687,[(62866,false),(60504,true)]) ∧
+    item 1 = (5688,[(62869,false)]) ∧
+    item 4 = (5694,[(62887,true),(62249,false),(62235,false)]) ∧
+    item 51 = (5769,[(65367,false),(62238,true)]) ∧
+    item 1466 = (8007,[(447510,false),(1,true)]) ∧
+    item 1690 = (8313,[(599061,false),(576,true)]) := by decide +kernel
+
+theorem sound {v : Nat → Prop} (bound : MinorProducts.Binds db v) :
+    ∀ row ∈ rows, Satisfied v row.2 := by
+  intro row hr
+  obtain ⟨k,_,rfl⟩ := List.mem_map.mp hr
+  exact MinorProducts.clause_sound bound (refAt k).2.1 (refAt k).2.2
+
+def truth (base : Nat → Prop) (B : Interaction) (r : State) :=
+  MinorProducts.extend db (MinorLinks.extend table base B r)
+
+theorem lower (base : Nat → Prop) (B : Interaction) (r : State) (id : Nat) (h : id < 60501) :
+    truth base B r id ↔ base id := by
+  rw [truth,MinorProducts.below db _ id (show id < 62778 by omega),
+    MinorLinks.extend,MinorDictionary1832.outside _ (Or.inl h)]
+
+theorem bindings (base : Nat → Prop) (B : Interaction) (r : State) :
+    MinorProducts.Binds db (truth base B r) ∧ MinorLinks.Binds table (truth base B r) B r := by
+  refine ⟨MinorProducts.binds_extend _ _,?_⟩
+  intro id meaning lookupEq
+  have h : id < 62778 := by
+    by_contra! h
+    rw [MinorDictionary1832.outside _ (Or.inr (show 62776 < id by omega))] at lookupEq
+    contradiction
+  exact (MinorProducts.below db _ id h).trans
+    (MinorLinks.binds_extend table base B r id meaning lookupEq)
+
+theorem active {base : Nat → Prop} {B : Interaction} {r : State}
+    (h : WallClauses.Active base B r) : WallClauses.Active (truth base B r) B r := by
+  intro s hs
+  exact h s ((lower base B r (833 + s.val) (by omega)).mp hs)
+
+theorem direct (base : Nat → Prop) (B : Interaction) (r : State) :
+    ∀ row ∈ rows, Satisfied (truth base B r) row.2 :=
+  sound (bindings base B r).1
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``count, ``examples, ``sound, ``lower, ``bindings, ``active, ``direct] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MinorProducts1832
+
+-- cert35 section ProductTrace1832
+-- Generated by generate.py from 1832 and model.py.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.TraceBlocks
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MinorProducts1832
+
+/-! Decode the exact interleaving of product clauses with the remaining
+sum-sign clauses. Positions in this file are zero-based. Position zero
+is core input 5687. Literal numbers stay one-based throughout. -/
+namespace Maths.SixSpeciesClassification.Hybrid.ProductTrace1832
+open AveragedFamilyClauses (Literal)
+open TraceBlocks (Clauses All)
+open MinorProducts1832 (db refAt item)
+noncomputable section
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 6000000
+
+private def selectorPage0 (x : Nat) : Nat :=
+  if x < 8 then
+    if x < 4 then
+      if x < 2 then
+        if x < 1 then
+          0x1b2c04e01346ca1b2404c012c6c801280491b1c6c601200471b1404601146c4011004301080411b0c04000fc6c200f803d1b046c000f003b1afc03a00e46be1af46bc00e00371aec03600d46ba00d00331ae403200c46b800c002f1adc02e00b402c1ad802b00a86b500a40281ad06b31ac802700986b11ac002500906af008c0221ab802100806ad1ab06ab007c01e00746aa007001b1aa401a00646a8006001700580151a9c014004c6a600480111a946a4004000f1a8c6a2003800d003000b1a8400a00246a01a7c008001c006001469e001069d000c0021a7069b0004000
+        else
+          0x2ac0aa02a40a8029c6ee02980a502906ed028c0a21bb00a11bac0a0027c6ea027809d1ba46e8027009b0268099026009702580951b9c094024c6e60248091024008f023808d1b946e41b8c08c022c08a02240881b8808702186e102140841b8008302086df02040801b7807f01f807d01f06dd01ec07a01e40781b7007701d807501d06db01cc0721b6807101c006f01b86d91b6006d01b006b01a86d701a40681b58067019806501906d5018c06201846d4018005f017805d1b4c6d2017005b1b4405a01646d01b3c6ce016005701580551b34054014c6cc0148051014004f
+      else
+        if x < 3 then
+          0x3f80fd03f00fb1c6c0fa03e471a1c640f803dc71803d80f51c5c0f403cc71603c80f11c547141c4c0f003bc0ee03b40ec03ac71203a80e903a00e71c4471003980e503900e3038870f1c380e1038070d1c3070b037c0de03740dc036c0da1c280d90360709035c0d61c200d50350707034c0d203440d01c187051c107031c087011c000cf03380cd03300cb03286ff1bf86fd1bf06fb1be86f903240c81be00c703186f703140c4030c0c21bd80c103000bf02f86f502f40bc02ec0ba1bd00b902e06f31bc80b702d80b502d00b302c80b102c06f102bc0ae1bc06ef02b40ac
+        else
+          0x1d5c7561d547541d4c7521d447501d3c74e1d3474c1d2c74a1d247481d1c74605081411d1414004fc74404f813d1d0c13c04ec7421d047401cfc13a04e473e04e013704d81351cf473c04d01331cec73a04c813104c012f1ce473804b812d04b012b1cdc12a04a473604a01271cd412604941241cd012304887331cc87311cc072f04841201cb811f047872d047411c046c11a1cb0119046072b045c11604541141ca8113044872904441101ca07271c987251c9010f043810d0430723042c10a04241081c887211c80107041810504101031c7c102040471e04000ff1c7471c
+    else
+      if x < 6 then
+        if x < 5 then
+          0x620791061c1861e40185061078f060c1821e3878d1e3078b060418005fc78a1e247881e1c7861e1417e05f478405f017b05e81791e0c17805dc7821e0417605d417405cc7801dfc17205c417005bc77e05b816d1df416c05ac77c1dec16a05a477a05a01671de416605947781ddc7761dd47741dcc164058c7721dc47701dbc76e1db476c1dac162058476a058015f1da415e0574768057015b1d9c15a056476605601571d9415605547641d8c154054c1520544762054014f1d84760053814d053014b1d7c14a052475e05201471d74146051475c05101431d6c75a1d64758
+        else
+          0x7641d81f001d707587bf1ef87bd07541d41ef01d307487bb07441d01ee81cf07387b91ee01cd07301cb07287b707241c81ed81c707187b51ed01c507101c307087b31ec87b107041c01ec01bf06f87af06f41bc06ec7ae06e81b906e07ad06dc1b606d47ac06d01b306c87ab06c41b006bc7aa06b81ad06b07a906ac1aa1ea01a906a07a71e981a706981a506907a5068c1a21e901a106807a3067c19e1e8819d06707a1066c19a1e80199066079f1e7879d1e7079b1e68799065c1961e607970654194064c1921e5819106407951e5018f063818d06307931e4818b0628189
+      else
+        if x < 7 then
+          0x8d07e51f9023308c823108c07e308bc22e08b422c08ac22a1f8822908a0227089822508907e1088c22208842201f8021f087821d08707df086c21a1f7821908607dd085c2161f7021508507db084c21208442101f6820f08387d9083420c1f6020b08287d70824208081c20608142041f5820308087d51f5020108001ff1f4c1fe07f47d21f441fc07ec1fa07e41f81f401f707d87cf07d41f41f387cd1f301f307c87cb07c41f01f281ef07b87c907b41ec07ac1ea1f201e907a07c7079c1e61f181e507907c51f101e307881e107807c3077c1de1f081dd07707c1076c1da
+        else
+          0x205081320482850a1081120402830a0880f0a04280203880d203080b09fc27e20288092020807201880509f427c09ec804200c27a09e427809dc80209d8275200427409cc27209c480009c026f1ffc26e09b426c09ac7fe09a82691ff47fc09a02671fec2660994264098c7fa09882611fe4260097c7f8097825d1fdc25c096c7f6096825909602571fd47f4095825509502531fcc25209447f2094024f1fc424e09347f0093024b1fbc24a0924248091c7ee09182451fb4244090c7ec1fac24209047ea09007e91fa023f08f87e708f423c08ec23a1f9823908e023708d8235
+  else
+    if x < 12 then
+      if x < 10 then
+        if x < 9 then
+          0x20f883d0b6c2da20f083b0b642d820e82d70b588390b542d420e02d30b482d120dc2d00b3c8360b382cd20d48340b302cb0b288330b242c820c82c70b188310b142c420c02c30b0882f0b042c020b82bf0af882d0af42bc20b02bb0ae882b0ae42b820a82b70ad88290ad42b420a08270acc2b20ac42b020982af0ab82ad0ab08250aac2aa20902a90aa02a70a9882320882a50a908210a8c2a20a842a0208029f0a7881f0a7429c207829b0a682990a6081d0a5c29620702950a5081b0a4c29220688190a442900a3c28e206028d0a308170a2c28a20582890a202870a18815
+        else
+          0xc8c8760c8832121d487421cc3200c7c8720c7831d21c431c0c6c87021bc86e21b486c21ac86a0c6831921a43180c5c3160c548680c503130c48311219c3100c3c30e0c348660c3030b0c2830921943080c1c3060c148640c103030c08301218c3000bfc8622184860217c2fe0bf485e0bf02fb217485c216c2fa0be485a0be02f70bd82f50bd02f321642f20bc4858215c85621542f00bbc2ee0bb42ec0bac2ea21502e90ba0853214885121402e70b982e50b9084f0b8c2e221382e10b8084d0b7c2de213084b212884921202dd0b70847211884521108432108841210083f
+      else
+        if x < 11 then
+          0x22603810e0037f0df88970df437c0dec37a0de437822583770dd88950dd437422503730dc88930dc43700dbc36e224836d0db08910dac36a22403690da03670d9888f0d94364223888d0d8c36222303610d8088b0d7c35e0d7435c222835b0d688890d6435822203570d583550d508870d4c3520d44350221834f0d3888522108830d3434c0d2c34a0d243480d1c34622083450d103430d088810d04340220033f0cf887f0cf433c21f833b0ce83390ce087d0cdc3360cd433421f03330cc83310cc087b0cbc32e21e88790cb432c0cac8780ca83290ca032721dc3260c94324
+        else
+          0x22fc3da0f648be0f603d722f43d60f548bc0f503d322ec8ba22e48b822dc3d20f443d00f3c3ce0f343cc22d83cb0f283c90f208b50f1c3c60f143c422d03c30f083c10f003bf0ef88b322c83bd0ef03bb22c48b00ee83b90ee03b722bc3b60ed43b40ecc3b222b83b10ec03af0eb88ad0eb43ac22b03ab0ea88ab0ea43a822a83a70e988a922a03a50e908a70e8c3a222983a10e808a50e7c39e229039d0e708a30e6c39a22883990e608a10e5c39622803950e5089f0e4c39222783910e4038f0e3889d0e3438c0e2c38a22703890e2089b22683870e183850e108990e0c382
+    else
+      if x < 14 then
+        if x < 13 then
+          0x23c4428109c8f0109842523bc8ee23b48ec23ac8ea109042323a48e8239c42210848e6108041f239441e10748e4238c41c106c41a10648e21060417238441610548e01050413237c41210448de2374410103c40e103440c102c40a23708db1024408101c40610148da1010403100840123644000ffc8d80ff83fd235c8d623548d4234c8d20ff03fb23443fa0fe43f80fdc8d00fd83f5233c3f40fcc3f20fc48ce0fc03ef23343ee0fb43ec0fac8cc0fa83e9232c3e80f9c8ca0f983e523243e40f8c8c80f883e1231c3e00f7c8c623143de0f748c4230c8c20f703db23048c0
+        else
+          0x24ac46e11b446c11ac92a11a846924a4468119c4661194928249c9262494924248c9222484464118c9201188461247c91e247491c246c91a118045f1178919117445c116c45a24609171164458115c45624584551150915114c4521144450245044f1138913113444c244844b11289111124448244090f111c4462438445243490c1110443110890b2428441110043f10f890910f443c242043b10e8907241843910e043710d890510d4434241090310cc43210c4430240890124008ff23f88fd23f08fb23e842f10b842d23e48f823dc8f623d48f423cc8f210b042b10a8429
+      else
+        if x < 15 then
+          0x25689592560957255895512fc4be12f4954254c95212f04bb12e84b925444b812dc4b612d495012d04b3253c4b212c494e12c04af253494c252c4ae12b494a12b04ab25244aa12a44a8129c94812984a5251c4a4128c94612884a125144a0127c944250c49e127449c126c942250494024fc49a126493e126049724f4496125493c125049324ec93a124849124e4490123c93824dc48e1234936123048b122848924d4488121c934121848524cc484120c4821204932120047f11f847d24c447c11ec93011e847924bc47811dc92e11d847524b447411cc92c11c847111c046f
+        else
+          0x26109831454514260851314489811444510260050f143897f143450c25f850b142897d25f097b142450825e85071418979141450425e05031408501140097713fc4fe25d897525d04fd13f097313ec4fa13e44f825c84f713d897113d44f425c04f313c896f13c44f013bc4ee25b84ed13b04eb13a896d13a44e825b04e7139896b13944e425a84e3138896913844e025a04df137896713744dc25984db136896513644d8135c4d625904d51350963134c4d225884d11340961133c4ce25804cd133095f132c4ca13244c825784c7131895d13144c425704c3130895b13044c0
+
+private def selectorPage1 (x : Nat) : Nat :=
+  if x < 18 then
+    if x < 17 then
+      0x156855926fc558155c9be155855526f4554154c9bc26ec9ba26e455215449b826dc9b626d49b426cc9b2154054f26c454e15349b0153054b26bc9ae26b49ac26ac9aa26a49a8269c54a1524548151c9a61518545151054326949a41508541268c9a2150053f268453e14f49a0267c99e267499c266c53c14ec99a14e8539266499814e0537265c996265499414d8535264c53414cc99214c8531264453014bc99014b852d263c98e14b052b14a85292634528149c98c1498525262c524148c98a1488521148051f262451e262051d1470987146c51a26185191460985145c516
+    else
+      0x16b45ac16ac5aa27b05a916a05a716985a516909eb168c5a216845a027a859f167859d16709e9166c59a1664598165c9e816585951650593279c5921644590163c9e6163858d163058b162858927949e41620587161858516109e327885831608581160057f278457e15f457c278057b15e89df15e4578277857715d857515d09dd15cc57227709db27689d927609d72758571275457015bc9d415b856d274c56c15ac9d215a856915a09d1159c566274056515909cf158c562273856127349cc272c9ca27249c8271c9c627149c4270c560157c9c2157855d270455c156c9c0
+  else
+    if x < 19 then
+      0x1838a0b183460c282860b1828a091824608282060718186051810a07180c60228186011800a0517fc5fe17f4a0417f05fb17e85f917e05f7280c5f617d45f417cca0217c85f117c05ef28045ee17b45ec28005eb17a85e927fc5e8179c5e617949fe17905e317885e127f45e0177c5de17749fc27ec5dc176c5da17649fa17605d717589f917545d4174c5d227e05d117409f727d85cf17389f517345cc172c5ca27d05c917209f3171c5c617145c427c85c317085c117005bf16f89f116f45bc16ec5ba27c05b916e09ef16dc5b616d45b416cc5b227b85b116c05af16b89ed
+    else
+      if x < 20 then
+        0x28c066919a06671998a2f199466428b866319886611980a2d197c65e28b065d1970a2b196c65a28a86591960a29195c65628a06551950a27194c6522898651194064f1938a25193464c2890a23192c64a1924a22192064719186452884644190ca201908641287c64018fca1e18f863d287463c18eca1c18e863918e0637286c63618d4a1a18d0633286463218c4a1818c062f285c62e18b4a1618b062b18a86292854628189c6261894a141890623284c6221884620187c61e1874a12187061b284461a1864a101860617283c6161854a0e18506131848a0d1844610283060f
+      else
+        0x290c69a1a64a421a6069729046961a546941a4ca401a4869128fc6901a3ca3e1a3868d1a3068b28f468a1a246881a1ca3c1a186851a10a3b1a0c68228e86811a0067f19f8a3919f467c28e067b19e8a3719e467819dc67628d867519d0a3519cc67228d067119c0a3319bc66e28c866d19b0a3119ac66a
+
+private def selectorPage (x : Nat) : Nat :=
+  if x < 16 then
+    selectorPage0 x
+  else
+    selectorPage1 x
+
+private def offsetPage0 (x : Nat) : Nat :=
+  if x < 5 then
+    if x < 2 then
+      if x < 1 then
+        0x5c4816d405a5016450579815860551014e605218144404f98137704d0c131304bc812b4049d01216046d81174043e010d2042c81065040cc0ff403ed00f7403c940ec6039980e24037540db2035940d24033180c84030980c0202f100b8402d880b4202b980ab3029580a14027c809b40260c09620249008e40221808440201007e201ecc078301d88074201c4c06d401a8c06730190c06040174c0594015c80534013d004b4011d004340100c03e200f08038400d10031300ad802830091002220079001a4005900133003d000b4002480063001080004
+      else
+        0xad482b320ac482af20ab482ab20aa482a720a9482a320a84829f20a74829b20a64829720a54829320a44828f20a2d028740a0d027f409f4827b209e48275409bd826b4099d02634097d025b4095d02534093d024b4091d02452090c8241208fc823b408dd0231608b502276088d021f40874821b2086482136083582076080d01ff407f0c1f8407d101ee607a181e44078101dc4076101d44074101cc4072101c5306fd81bb406dd01b3406bd01ab4069d01a430681019c40661019260640818e206308188406110180405f4c17b205e48177205d481732
+    else
+      if x < 3 then
+        0xff903fa40fd903f240fb903ea40f9903e420f8883de40f6903d640f4903ce40f2903c640f0903be40ee903b640ec903ae40ea903a640e89039e40e69039820e58839420e48839020e38838a40e19038240df9037a40dd9037240db9036a40d99036240d80835e20d69035730d54835320d44834f20d34834940d0d833f40ced033740ccd032f40cad032740c8d031f40c6d031740c54831320c44830f20c2d030740c14830320c0482ff20bf482fb20be482f540bc502ed40ba502e540b8502dd40b6502d540b4502cd40b2502c540b0502bd40ae502b72
+      else
+        if x < 4 then
+          0x1609057e415e90576415c1856e215b0856a21599056421581055c41568855821558855241540854e21530854a21520854441501053c414e10532614b905286149105222147905186145105104143105084140984fe413e904f6413c904ee413a904e46138104dc4136104d441344c4cd4132504c3612ee04b5612bd84a871285c49c51259849241239048a412190480611f10478411d1046c811a1046621189045e41169045641149044e41130844a211190442410f90438610d10430410b1042841091042041071041661049041021038840a4101904024
+        else
+          0x1b7886da41b5546cf61b2d06c921b1c86c341afd06bb41ae486b721ad486b321ac486af21aad06a561a81469b51a59469151a2d868741a14868321a04867d419e50677219d48671419a606654198c866121969c65461941064e21930864a219118640418f10638418d88634218c88630218b1062a218a0862621890862221880861e21870861a21860861441848860e4182906064180545fd417e505f5417c8c5ee417a905e64178905de4176905d64174905ce4172905c64170905be416e185b4416b985aa4169905a061671059841649858e4162905864
+  else
+    if x < 7 then
+      if x < 6 then
+        0x21b1886842191086222180885e22170885a22159085062131084662109083c620e10834420c1082c420a1082442088881e42070881a22059081422048880e42029080642009080021ff887fc21fe887f281fb547e851f8207dc41f64c7d541f48c7cc61f1d47c341efd07bb41edd07b341ebd07ab41e9d07a341e7d079b41e5d079341e3d078b41e15877f61ded077741dcd076f41da9476281d79075a41d59075061d31074841d09873e41ce9073641cc9072c61ca1072441c79871861c51071221c408706a1c0186fc41be106f441bb986e951b9146e04
+      else
+        0x26e909b6426c909ae426a189a442684c99c5265d49934263d098b4261d0983425f94978625d1096e625b0896a225a0896622590896222580895c42561095622550895222540894e22529094462501093c424e10932624b9092a42499092242480891c42464c91632449090e4242909064240908fe423e908f6423c908ef323b488eb223a488e72239488e32238488dd42368c8d82235888d42234888d02233888ca4231908c2422f908bc222e888b8222d888b4222c108ae222b088a84229108a042271089842251089042231088842205c87b621d948724
+    else
+      if x < 8 then
+        0x2c8d0b1f42c6d0b1922c5c8b1342c3d0b0b42c1d0b0342bfd0afb42bdd0af342bbd0aeb42b958ae232b790ada42b5ccad342b3d0acb42b1d0ac342afd0abb42add0ab522acc8aaf42aad0aa742a858a9d42a6c8a9922a550a8f62a2d0a8742a0d0a7e529e54a75429c50a6d429a50a65429850a5d429650a536293d0a4c329210a44429010a3a628d90a32428b90a2a428a08a26228908a22228808a1c428688a16428490a0c628210a044280109fe227f089f8427d109ee627a909e64278909de4276909d64275089d22274089cc4272109c44270109be2
+      else
+        if x < 9 then
+          0x31c90c6d531a50c65431850c5b6315d0c5163129cc4553108cc3b730d94c31530a60c245307d4c19630514c0f5301e0c0252ff90bf952fd50bf142fb8cbeb32f958be142f7c8bdd22f6c8bd922f5c8bd522f48cbce42f290bc642f090bbe42ee90bb642ecccbb122ebc8bad22eac8ba922e9c8ba522e8c8ba122e7c8b9b42e5d0b9342e3d0b8b42e1d0b8342e048b7f22df48b7942ddc8b7522dcc8b7122dbc8b6d22da50b6542d850b5f22d748b5b22d648b5722d548b5322d448b4b62d158b4322cfd0b3d22ce50b3542ccc8b3122cbc8b2d22cac8b274
+        else
+          0xdc2436f90db8636d10db0436a98da5536850d9d4365d8d934363d0d89636150d81435f50d79435d50d71435ad8d67435858d5d435650d55435450d4d435250d45434fd8d3b434dd0d34334b98d2a434990d22434790d1a434518d10434310d08434110d00433e98cf4633c10ce8833910ce0433710cd8433510cd0433310cc8433110cc0432e98cb6432c90cae4329dcca2532718c98432510c8e632218c82631f18c766
+
+private def offsetPage (x : Nat) : Nat :=
+  offsetPage0 x
+
+private def payloadPage0 (x : Nat) : Nat :=
+  if x < 8 then
+    if x < 4 then
+      if x < 2 then
+        if x < 1 then
+          0xec6107ccc43e65e1d9250ecc50766343e6621f32f0ec9107be4c3df1a1d8b10eca007bacc3dd5a1d9300ec568764903b2461d8aa0ec7687b7043db7e1edba0ec8987b6c43db5e1d8da0f6c987b6343b1f41d8e90f6c487b61c3db021ed7f0ec8907b4cc3da5a1e6720ec8587b44c3da1a1d8d40ec658763a03d7821ebbf0ec588763883b1961eb810f5bf8763683b1b61eb830f5be8763283d6f21eb770ec6b07adcc3d6da1d8ab0ec6a0763543d6e21eb6f0ec5507995c3d69c1eb490f5a38799683cc761e6580ec6187acac3d64a1d8aa
+        else
+          0xef1a07784c48fb2247d70ed3b08ee4c4771a1ddde0f4078799483b98a226811133f8766383b97e226231130e8766303b97e2226b1113288898c444ba1dbea0f31b8886444431e1dc760edd0883a2441d0e1db200f3c687994840992204c70ed5f08106c4082a1daac0ed4b8769f83b5121d8aa101b8880dbc3b5041da7710169880b343b2241feb10ff57879c583fbf61fdf50ed1907e9c43f4de1d9fc0ecd987e00c3effa1f8060fbfd87dfd43b3d41d9190faad87d5543b3601d8cb0ecd507d20c3e8fa1d8c50ecc50766343e9061f47d
+      else
+        if x < 3 then
+          0xf06a8a10e45086e1e194140b58a05943d2a228163140ae8786003c2ce27e6313f2e8782c04f59227ac713d6089eafc3c2501e8a10f4a8098eec4c76a263b3131d68780583bffe25fdb12fea877d883beb22572b12b92895c8c4ae3a1deca0ef6f894ee44a76e253b20ef97894ea44a74e253a1129cf877ae03b1da1dede0ef808942644a12e1dea00ef57893a4449d1e1d8d40f45687a1403b1961de960ef4a8934cc49a5a24d2b126928778d0499a624ccd0ef3f0779844955224aa712550892a7c3bc441de47124cd8926543bc401de21
+        else
+          0x15a8a8ad4a056a562b52515a918ad47456a362b5150f1940ad3ec569ea2b4fe1525c8a92dc3c65c1e9ff152160789dc53a2629d0d0ed79077a145387629c350f1440787dc5383229c1714e088a703c5383829c2114e0f8787dc5383229c1714e06078a645351229a870f1120789dc52fe2297ef14bf48a5f9c52fc2297df0f0f0076ab43c42c1e1e10ed4b0a43ec521ea290f3148768a4400521c6290dd0f0fb0778c4521b6290d50f0f5078774521a6290cd0ed4907a61451c5628e250f4280a160c50afa2857b142ba878600508822843f
+    else
+      if x < 6 then
+        if x < 5 then
+          0xec56800d503b15600054000248c1d0c60e7a1d8aa0ec568c1d0c60e7a003480ec558c1d0460e7e000480ec5680012460e800003d0ec550762b4006781d8ab0001e0000943b1541d8ad001920762ac0004800019183998c1cb43b1541e5fb17e288bf13c3bb902f6e317b6e8bdb6c5edaa1e5f80f27f8b64045b1fe2d8f916c7b87731059a822cd3f0f0018b34e459a6e1e4ca0f2548b3364599ae1dc600f1978ad74c56b9a2b5cb15ae28ad76056bb62b5d50f1978ad74c56b9a2b5c815acd8ad6543b76a1e3aa0f1938ad48c56a3a2b51b
+        else
+          0xec558c2404611fe0009c0ec558c23246118e00060000248c230c6117a1d8aa0000c8c22cc6115a1d8aa0008a8c1fec60fea1d8aa0ec558c1fe460fee001140ec5680045460fec00109183f98c1fb460fd6307e50ec550003f460fc6307dd0ec550762ac60fc2307df0007e00039460f96307c50ec550762b460f96307c5001f20762b460f66307ad001e60762ac60f62307af000660762ac0079a307ac0005a8c1e6c60f2a1d8aa0004e8c1e0c60efa1d8aa000428c1dac60eca1d8aa0003c8c1d8c60eba3075b183aa8762a8000aa1d8aa
+      else
+        if x < 7 then
+          0x1861780062c3b16030bc9185e380083c6178230bbf0ec580762c46167630b35000cb0762c46146630a2d0001d0762c40005c1d8b1000110762c40002c0045d184f48c279c613c2309df0ec560762ac613d2309e7184f08c277c002b81d8ab184cc8c265c613223098f00096000454612f6309750ec550762ac612f2309770008a0762b40022a309760ec558c2584612be000fc000728c252c6128a1d8aa001e08c24a46124e309211848f8762b03b15630929184938c24846123e000c00ec558c24646122e000b4001ce8c2404611fe1d8ac
+        else
+          0xec6400068c3b1901d8c9000d107631c0094400197191d88c8ebc3b1901d8c3190748c839c641c2320df000ae0010b464162320af0ec6207630c64162320af0009600045464136320950ec6107630c64132320970008a0003f4641063207d0ec6107630c641023207f0007e07630c640f232077000780004b463d6631ead0ec6100045463d3631e950ec610003f463d0631e7d0ec610003943b184003e50ec62076314007c81d8c30007200036463ce631e6d0ec6107630c63a6231d2f000060c32646192e001eb186488c323c3b16030c31
+  else
+    if x < 12 then
+      if x < 10 then
+        if x < 9 then
+          0x192d68009243b1941d8cb192d88c96bc004901d8cb192d08c967c003a01d8cb192c08c95fc003401d8cb192b08c957c003a01d8cb192ac8c955c003881d8cb0008e076334008201d8cb000880004143b1941d8cb000820003e43b1941d8cb0007c07632c001d81d8cb0007007632c001a81d8cb00064076334006b81d8cb0002e0001443b1941d8cd001a807632c000a01d8cb0002207632c000701d8cb0001607632c000401d8cb0000a00074c64932324970ec640006ec649023247f0ec6400065c648e23246f0ec640006bc64772323b7
+        else
+          0x1aa0000f4655c232adf0ec6a0004b4654a232a4f0ec6a000ed43b1a4000b50ec6a076354001681d8d3001da0002a4653423299f0ec6a07634c653423299f001d4000e743b1a40009d0ec6a076354001381d8d3001ce0002143b1a81d8d50004207634c0070800079194c88ca63c3b1a81d8cb193088c983c004f01d8cb193008c97fc004c01d8cb192f88c97bc004901d8cb192f48c979c005381d8cb192f08c977c005201d8cb192ec8c975c00508325d3192e68009e43b1941d8cb192e88c973c004f01d8cb192dc8c96dc004a8325b3
+      else
+        if x < 11 then
+          0x198cf8009e03b1b633171198b78009203b1b633169198b38007703b1b633149198a3800770003a21d8da0ec6d8007400038a331431989e8763683b1ba001c5198a00006e43b1b41d8db000dc0006843b1b41d8dd0025007636c0034000195198998cc4b43b1b433073198368cc1ac660ca001110ec6d07636c65f5232fa7000100005746580232bff0ec6a0763546580632bfd000ae000514657d232be70ec6a076354657d632be5000a2076354657a632bcd000960001e46562232b0f0ec6a000154655f232af70ec6a07634c655f232af7
+        else
+          0x19c72800a7066fb6337d5000fb87638866fa6337cd000f58763883b1c6337d119be78007a866dd6336e50010787638866dc6336dd0010187638866db6336d5000fb87638866da6336cd000f5876388001663362319b0e8763880017e335ab19ad28763880011e1d8e20ec71800238001061d8e20ec71800208000ee1d8e20ec718001d83b1b633201198ff8009e0663d6331e5001308763683b1b6331e9198f3800980663a6331cd0012487636866376331b5001488763683b1b6331b9198db800a40663463319d0013c8763683b1b6331a1
+    else
+      if x < 14 then
+        if x < 13 then
+          0xec88800808003ee362311b1178764406c2623612f000358764403b2223600b1b0028002083b22235ff31aff68001a8002ba35f031af7e8764283b21635f011af7f8005700027235ef31af76876428001ca35e8b1af42876428002ea35d1b1ae8a8764283b21635d191ae8b8005d00028a1d90a0ec858005100027235cf31ae768764283b21635c091ae038002103b1da33da319ece8cf6a03b1da33d1319e868cf4603b1da33d0319e7e8cf4203b1da33cf319e768cf3e03b1da33bd319de68cef603b1da33bc319dde8cef203b1d2338eb
+        else
+          0x1b37687644800522366db1b36a8764483b226366d91b36b800a403b226366c11b35f8009e03b226366b91b35b8009b0004c21d9120ec89800980004aa366b31b3568764486cb96365c5000d08764486cb66365ad000c48764486ca263650d000888d942c6ca0a1d9121b2658d9314001c21d9121b2598d92b4001921d912001198d8c646c62e1d9100010d8d8c046c5fe1d9100ec888d8c0c6c5fa0021a000fb8d8bc46c5de1d910001198d89646c4ae1d910001138d89446c49e362491b1238764400041e362391b11b876440004061d910
+      else
+        if x < 15 then
+          0x60f4b4c7a59a3d2cb1e9628f4b0c7a57a1d96e1e9318f49747a4b63d2551e9298f49343b2dc3d1931e8c68f462c7a30a1d96e1cc508e627c0038e398991cc4b876500731223988f000dd876500000a6396791cb3b8765000008e396711cb378765003b26a38b331c5968009180035638a491c5238e29047147e1d934000cf8e28e47146e1d934000c98e28c47145e1d9340ec8c8da7cc6d3da002461b4748da39c00356368e11b46f8da3646d1ae1d9181b4388da1bc0024e1d9180ec8c8003183b226367011b37f8009e0004aa366f3
+        else
+          0x2043b8766803b3424087b2043a800978004a640871204378766803b34240773203b6800618003a63f57b1faba8766380038e3f4731fa368766387e6663f32d000298fccac7e64a1d98e0022e8fc3cc7e1da1d98a000ae8fb9c47dcde1d98c0020a8fb7ec7dbea1d98a0ecc68fb7ec7dbea001140ecc58004247dbd8003cd1f6d98fb6b43b3141d98d1f6d98fb6b4001981d98d1f6598fb2b47d9563eca50002a0766347d8d63ec651f6318fb1747d8b63ec5500012000c347d8763ec351f6198fb0b43b3141d98d1f61d8fb0d47d8663ec2d
+
+private def payloadPage1 (x : Nat) : Nat :=
+  if x < 24 then
+    if x < 20 then
+      if x < 18 then
+        if x < 17 then
+          0xecec800e10000da1d9d60ecec800db03b3ae0006c0ecd99064648322e4190c209f8904fbc0054e1d9b00ecd8904fcc827da002a6209d8904ebc0054e1d9b020948904a3c003fe41289209438766c03b36241193208c68004c80029641189208c3904604822fe1d9b00009f9045e4822ee1d9b00ecd8800498000e6410d1208678766c000116410c9208639043048217e1d9b00003f9042e48216e1d9b0000399042c48215e1d9b00ecd5903fa481fce0029c0012f9022648112e1d9a0001359022248110e408812043f876680004be40879
+        else
+          0x3f9216e490b6e1da1c0ed0991f7a48fbce0029c23dc091edfc0044e47b7923dbb8768408f6e247b6f0010d8768403b42247a1323d06800298001664791923c8b8768408a3e6451ed001538767983b3ce451f1228f7800a98003fe450bb2285a876798003e6450b3228568767983b3ce44fd9227eb913f4489f9e00126000e88767803b3be004d0000d08767800032a4463122317876780003121d9e00009691034c8819a1d9d6000ae90fe0c87efa1d9d60005a8767583b3b2003b40eceb8002d00015243ea321f4e8767580010a1d9d6
+      else
+        if x < 19 then
+          0x27cb68769d89f1264f88d000dc8769d8004664f51927a8b8769d03b4ea4f51327a868008983b4ea4f4d327a668007a80044e4f41127a078769d03b4ea4f3d3279e68007a83b4ea4f173278b68002680025a4efd3277e68769b8001fa4ef93277c68769b80013a4eef3277768769b8002ea4ed9b276ca8769b83b4de4ed99276cb8005d03b4de4ec912764793b2249d90e000b400099921a4490d1e1da1c000a5921a2490d0e486812433f8768700027e486792433b8768703b436486792433b8010f800116485c9242e392170490b7e1da1c
+        else
+          0x2802d940154004421da7e280299401340042a1da7e000f88769f83b502004f0000f28769f83b502004e4280199400b40036a1da7e000c88769f83b50200490000c28769f83b50200484000388769f83b50200370000328769f83b50200364000088769f83b502003100015993fc449fe1e1da7c0ed3e800a980057e4fef927f7b8769f0005664fef127f778769f09fc624fe2f000f38769f03b4ee0059d27d1493e89c9f4381da7727d0c93e85c005200024927ce993e7343b4ec1da7727cd893e6bc005081da790014293e6c0004924f973
+    else
+      if x < 22 then
+        if x < 21 then
+          0x2ace895673cab392559c70ed6a0006bcab372559b70ed6a00062c3b5a81dad5000c5076b4c009141dacf2ab58955abc00258001152aa4d9552543b59c000cd0ed67076b3c001981dacf2a998954cbc000181daa92959594ac94a564652b1d2958d94ac54005c052a392951b8009443b550000d10ed54076a9c007a051389289c3944e04a26fe51379289bb876a503b52651389289c3944e04a26fe513740008a9417e4a0bee1da880002a876a200007a1da880ed448000303b4fe5012928093940484a023e002e0280319401740042a1da7e
+        else
+          0xf5876e883b6ce5ecc92f66397b2f0bd7f65ebf52f5f997afb43b6cc1db5f2f194978c9cbc6425e31f0017017826cbc12a001610edaf0004c43b6bc1db6100218076d34b95d65cae50014e1723acb91ca0020f0eda300029cb8f365c7950eda300023c3b68c1db4700047076d1c000d4001d10ed930006e43b64c1db210005a076bccaff3257f970013a076bccafaa257d4f2bea495f51c001e856f332b79695bcacade4a1dae22b6b195b574adab656d550ed71159ee4acf6e567b12b3d7876b80ac966564ad2b2559592943b5bc001c7
+      else
+        if x < 23 then
+          0x36e339b7184db8be1dc3c0edfe9a756cd3aaa0025e000d59a7124d388e1dbfc0edf59a2ba4d15ce68ae13456f8005703b7d668a993454b9a2a44d151e0012c0edf59a2864d142e000b400012876fa80001a1dbea0ede29974accba4a65d2332e8e99746ccba2a65d1332e86800b80caad665565000d599558ccaaba1dbbe32aad9955540033e1dbbe0eddf995164ca8ae000de00015994d2cca68a1dbbe0eddb993ca4c9e4e64f213278f800b80c92e26496f324b499259c3b7686389131c4798e224c710e1dbac0010798c0ecc606a1dba2
+        else
+          0x5a000154ecc76766350ee5f0005d4ecb36765950ee5f0772fcecb3276597000ba0003f4ec9e6764ed0ee5f1c1844e0c1e70609383038771903b8c27002b380129c008ce003a7001b3800a800b80dfeb26ff570013a877180001d66e98b374c2877138dd1366e8950000f877138dc0926e047000ef9b8104dc07e1dc3c0ee1e9b80ecdc06a001d236f5c9b7adc003a61dc3c0005f9b74a4dba4e6dd2136e8f8770f0001666dd1936e8b8770f0000be6dc8936e438770f03b8766dc8936e43800d783b87a6dc7336e368000e80005e6dc69
+  else
+    if x < 28 then
+      if x < 26 then
+        if x < 25 then
+          0x3dd039ee804f73fe7b9f43dc599ee2b4f71567b8a50ee851ebc64f5e2e001ff0ee82077414f5c367ae150009f00022cf59927acc70ee820773fcf57d27abe70014e1e4a24f250e002450ee7207738cf251279287002a21e49c4f24de002450ee72077394f20b6790550007a1dfa6cefd2a0019f0ee6900077ced91276c870ee62077314ed8e676c6d000dd077314ed8b676c55000d10006eced6e276b6f0ee62077314ed176768b5000290772fceceb276757000720772fcece72767373b3989d9cbc001981dcbf3b3889d9c3cece1276707
+        else
+          0x40c9e877578003721dd5e000d08775780032a8193340c96877578003121dd5e0eeaf80062102ef6817750002887757902e96817450001087757902e668172d0000487757800152811a1408cf8775600013a1dd58000428775603baae00384000368775603ba327ca2b3e5129f288cf943a7ca133e5069f2860f90227c80f3e4049f201c3ba307c7293e3939f1c84f8e3e1dd180ee879f00a4f804e7c0213e00f9f0064f802e002e03df2d9ef9540042a1dd0e0ee88800854f7cac7be433df1e8008543ba1c1dd110010a9ef8f83ba167ba09
+      else
+        if x < 27 then
+          0x44d92a26c8d1363a002e0000a5a2142d10a0a1ddba0eed8a1efad0f7ca0029c000828776c03bb62001040eed88001103bb62000200eed88000203bb5687b1943d8b8008c83bb5687af943d7ba1ebc50f5de0021a43ccda1e654004661ddaa43cbda1e5d4004368797343cb68776a83bb56877f943bfb8002083bb56877d943beba1df450ef9e0006a0005fa1dcad0ee4a1ddaa0eed5a1dc450ee1e0009a40d0da06854005221dd5e40d01a067f4004f21dd5e0eeafa067450339e0024840cd1a06674004f21dd5e000d08775780038a81943
+        else
+          0x61877880001261de200ef108002483bc3e003920ef108001883bc3e003620ef10a42d2d2168a0004a000198778803bc42000320ef0da42ca52164e002e00013ca4044d2021a1de1200130a4026d2012a1de1247fdda3fed4003a21de120ef09a3fee51ff6e001d047f3da3f9d4002221de120010da3ec451f61e1de100ef05a3d8651ec2e000b4000aea3d24d1e91a1de0a45495a2a495152468a91d4548da2a4543bb9c1ddd145495a2a495152368a9154549022a0a51504e8a8214540f8777403bb9e8a82945413a2a0883bb9289b2b
+    else
+      if x < 30 then
+        if x < 29 then
+          0x1518778803bc4290cdb4866a800a89219a690ccd002d18778783bc4290cab486528009c9218f690c75002a1877879218f290c7700121877881218d290c6700115877881218c290c5f001158778803bc3e0022b4862e00144c3bc3c002130ef10077884004241de1f0028900078c3bc401de21000f107787c009c490c414861f80072c3bc401de1f000e5a430f0003661de200ef108006c83bc3e004b2000c18778803bc42001820ef0f8012092181690c05002298778792181290c07000a9877881217b290bd700091877881216e290b6f
+        else
+          0xef1aa482ad2414a000f249050a4827c001e61de34000318778d0000661de340ef19800cc8000061de340ef1a8000083bc6291c0b48e02a470003bc469109148847a442252210e0013800084a4410d2207a1de220ef11a441052207e001080ef11a4400521ffe000d80ef11a43fa521fce90fe1487ef8003003bc4690fc1487df8002a03bc4690f51487a78000f0001b290e03486fe877888000f290d83486be877888000921de220ef11a4354521a9e0003c0ef11800c3521a581de1f00169a434083bc4290d034867e800b49219b290cd7
+      else
+        if x < 31 then
+          0x4c5b78015683bd2a9893b4c49aa624cd3125a000f24c47ca623dc001861de944bd60a5eafc3bd089770b4bb82a5dc0d2edfa1de7e4bb5da5dad52ed66976ad0ef3f00071d2aac69555d0ef310006bd2aa96955450ef3107798d2aa629552f000c50004252a2c29515f0ef3000006529f8294fbf0ef3024e16d270aa9385349c268779283bc8e9363949b1ba4d8c526c5e00272499c1a4cdf4001e61de46491e4a48f1c0041e923c1491df8778e0004261de340ef19801448003c61de340ef1a8007883bc66004e2000d98778d03bc66004b2
+        else
+          0xe2877ae03bd72001c40ef5ca6974d34b9a001b80ef5ca696cd34b5a001880ef57a67ee533f6e99fb14cfd78004b03bd5e99ee94cf738003003bd5e99ed14cf678002700009299e834cf3e877ab8002d299e034cefe877ab80027299dc34cede877ab83bd5e99dc14cedf8004e0001521deae0ef58800ea03bd5e000a80ef57a673453399e0009c0ef57a672c53395e0006c4c901a647f400ba61de9e0ef50a645ed322ea002420ef508000c83bd2e98ce94c673800a71316f298b770012d877a51316e298b6f0012d877a503bd2698b71
+
+private def payloadPage2 (x : Nat) : Nat :=
+  if x < 38 then
+    if x < 35 then
+      if x < 33 then
+        0xef9427c0c53e05e1df040ef80a7b6ed3db6a002a24f584a7ac1c002a61df004f580a7abfc002a61df004e37ca71bdc004369c6f14e377877b6138dd29c6e700107877b600017e9c6294e313877b60001369c6114e307877b600014e9c5994e2cb877b600011e1ded800041877b603bdb20008200035877b603bdb20006a0ef67a705253828e9c13c0ef6580000934d829a6bf0012a877ae03bd729a6c34d35e8009503bd729a6ab4d352a69a8d34d3a0029c0ef5ca6990d34c7a002540ef5ca698ad34c4a001dc0ef5ca6984d34c1a001b8
+      else
+        if x < 34 then
+          0x53f40a9f9fc3bef0000190efbc00060c3bec4a5d8152ebf80064c3beb8a5d6952eb38006ad4bac2a5d5f0efae077d754b886a5c3d000692970054b7fe000d30efae0000ad4b692a5b470efae292fe5497eea4bf1525f7877d3149752a4ba7525d0a92e7c3be980028551381a89bf43be5c0028551351a89a743be5c0024951339a899b43be5c1df2f512f0a8977c003281df2d51101a887f40044c0022751080a883fc3be580020f51074a8839c3be580016950e81a873f43be4c1df2750e7ca873dd439e2a1cef000ae0011a543502a1a7f
+        else
+          0xf01d0780ed6a0e2b506f000dd0780e569a56b4d255a691ad3474003001e03900210ad3218001b2b4c415a61f8780e000092b4b215a58f8780e162386b11bd0f0012c300d617fa001530efff2c2ded616ea000c30efff078005616f6b0b75001e10003ad5bf12adf870efee2b7a055bcfe000130efee2b588d5ac3a001c70efe32b528d5a93a001c70efe300017d5a716ad3850efe300084c3bf601dfaf00241077e1d52882a943f001290006ad52696a93450efc3077e1d52662a932f000c3077de54fed6a7f6553fb1a9fd740024000079
+    else
+      if x < 36 then
+        0xf0700001e43c1acbcf015e77f800b4c3c1601e0b15e76daf3b5400544002130f0580782c400424001e30f05800018c3c1601e0af001b12eb50d75a7a001f30f04907824d75802babff0009900022d75596baac50f04907825575596baac5001c50000543c1201e091000042e79ed73cea002430f04107821573cf6b9e75002a12e760d73afa001b30f0412e712d7388a000f30f0410009ad6c952b64a70f0260009ad6c912b64870f0262d8e056c6fe001930f0260781356c706b637d000c90781356c686b633d000c900077d6a316b5185
+      else
+        if x < 37 then
+          0xf0960784b58c026c600d0004d0784b58bfc6c5fdd0003b07844588406c41fd0016900078c3c2201e111000f107843c009c4c4149620a380072c3c220001b30f088078444003641e10f0025900060c3c2201e111000c107843c009041e11162085b10414002a41e1116206db10354002441e1116203db101d400184000930f08807843c00724000630f0880000cc3c2201e10f0019900000c3c2201e1110000107843c006041e0e76087cb043dd821e2c10ef0015307839d81de2c0eef60774b03b9c00264001950f0703005058027e00015
+        else
+          0xf0e207870c009f40019b0f0e207870c009340007b0f0e207870c006f41e1a3002d3b3d7b0004aacf0816783f8786803c336ceb116758780086800272ce4616722f8786603c32ace163670aeb3856195406ca9fd001698785983c2d2ca6fb6537a80108800296c6e09637038784f03c27a00427636f80784bc002381e12f000880784bc000a01e12f000220784bc00070000210f0970784bc00040000150f0970784bc000281e12f000043190058c7fe002270f096318a058c4fe002270f0960002fd8c252c61270f09600026d8c222c610f
+  else
+    if x < 41 then
+      if x < 39 then
+        0x6c795b63c95b1e46d8f1d6c78db63c54005d4d5a0b6ad02b5680dab3fa1e1f66acddb566d5ab366d59ad0f0fb0787ada9322d498f6a4c4b5261da92f8d47696a3b3b51d85a8ebe1e1ec69cdcb4e6dda7362d39af0f0ee07873da5452d2a2769510b4a87da5432d2a17000c0349265a492ed2491692478787303c396d249169247b49251a4856d242569211b490743c3941e1cd69211b49075a484c1e1c768f68b47b3da3da8d1e3368f16878719a3986d1cbd0f0e3078715a3856d1c2568e11b47074005d4d1b2168d8f8008ac3c388001fb
+      else
+        if x < 40 then
+          0x706a9b83534008161e2960f14cb8356dc1aaae0d53706a68004283c50adf6eb6fb72b7db79be772df3b76f9d8b7cebc3c508de9ab6f4d2800a043c4ec002456f4bdb7a5d43c4ec1e2796f4bdb7a5d400a881e2776f3a0b79cfdbce72de7370008000077db8912dc4870f12c07894db8052dc0276e010b7007c00300dace36d66eb6b36db59aadacd36d6668788e9b5076da8356d419b6a0b43c474da1c16d0df8788d1b3b96d9dc56cee1b676f5b3b76d9db50f1173669adb34cad9a636cd2e8788b9b3496d9a456cd21b668f43c45c1e225
+        else
+          0x130bcea2de750a1e39e0012abcea0de74fa1e39e0f1cebcd3ade69ca002020f1cebcd38de69ba001f60f1cebcd36de69aaf34d379a668007a83c73af324b799228002383c72ef3129798938006003c726f29e9794f3bca771e2ad6f156578ab1bc5575e2ab6f15550f1bf3c1cade0e4af07237838e878dd83c6daef82b77c12bbe08ddf03a002ea0f194baa7cdd53daea9f80f194baa68dd533aea9a80f179b99ca5cce4ee67217338f800a703c5dae5f2b72f92b97c8dcbe3a001800f14cb83e6dc1f2ae0f93707c68009c9c1ab6e0d55
+    else
+      if x < 43 then
+        if x < 42 then
+          0x81c428001480008f0388181c3f8791f03c8fb0387b81c3ac0e1ce070da0003a7f255bf9294000821e42a7eab4bf559c004d61e4147ea94bf549c004d61e4140f20abf512dfa88a0019e0f20abf45adfa2ca0002a0f20abf458dfa2bafd15b7e8aa8000783c806fc3297e193bf0c85f863e0018000024befa0df7cfa1e4020f1f0be50adf284af94237ca0ebe506df282a002ea7bc34bde19c003561e3c80f1e4bdddadeeeca000ea0f1dfbdbca5ede4e002ea0f1d8bd54adeaa4a002e00f1d5bd3e05e9efef4f840f1cfbceca5e764e0029c
+        else
+          0x8c33cc619de30ce31866f0f2d007965e3005318027000c00795c628e57147258a391c51c74005d5102918814780096c3ca681e53588031c40174002141e51186ac1c355f4004a41e4ff86144c30a1c003a4001d3860c5c306143c9fc001c7860c1c305f43c9fc1e4ff85f64c2fb1c000bc1e4ff85f60c2fafe17d730beb7000290793f617c570be25000c0000456176130bb070f27e0793ec0022b0bb040f263c204a61024f081218408f800ba83c993080638402e80162a0759303ac7000ef8791f03c8fb0398381cbe8001183c8fb0388b
+      else
+        if x < 44 then
+          0x9200e87989a47d8723ebd000e8c8faee47d6a1e62600119c8e8a64744e1e62400113c8e8864743e1e6240010dc8e8664742f23a1191d07879892446572232591191c88c743cc241e6139112cc8895e444a41e60d90a95c85494005d41e5dd8ed91c76c763b6371db15001190797763ae571d7250005900029e3ae431d71f0f2ee0797763ae371d7158eb89c75c34001351a3698d1b38002843cb701e5a78ca14c6509c005941e5a18c415c6209400538001c58c370c61b7c3cb40001d18c344c61a1c3cb40001c58c340c619fc3cb40001b9
+        else
+          0x24905724825000b08798b80050b24023
+
+private def payloadPage (x : Nat) : Nat :=
+  if x < 16 then
+    payloadPage0 x
+  else
+    if x < 32 then
+      payloadPage1 x
+    else
+      payloadPage2 x
+
+def selector (i : Nat) : Nat := selectorPage (i / 128) / 16384^(i % 128) % 16384
+
+private def offset (i : Nat) : Nat := offsetPage (i / 96) / 262144^(i % 96) % 262144
+
+private def literal (k : Nat) : Literal :=
+  let n := payloadPage (k / 80) / 2097152^(k % 80) % 2097152
+  (n / 2,decide (n % 2 = 1))
+
+def remaining (i : Nat) : List Literal :=
+  let code := offset i
+  (List.range (code % 16)).map fun j => literal (code / 16 + j)
+
+def leftover : Clauses := (List.range 937).map remaining
+
+def row (i : Nat) : List Literal :=
+  if selector i < 1691 then (item (selector i)).2
+  else remaining ((selector i - 1691) % 937)
+
+def suffix : Clauses := (List.range 2628).map row
+
+def block (start count : Nat) : Clauses := (List.range' start count).map row
+
+theorem counts : leftover.length = 937 ∧ suffix.length = 2628 := by
+  simp [leftover,suffix]
+
+theorem row_sound {v : Nat → Prop} (bound : MinorProducts.Binds db v)
+    (rest : All v leftover) (i : Nat) : MinorProducts.Satisfied v (row i) := by
+  rw [row]
+  split
+  · exact MinorProducts.clause_sound bound (refAt (selector i)).2.1 (refAt (selector i)).2.2
+  · apply rest
+    exact List.mem_map.mpr ⟨(selector i - 1691) % 937,
+      List.mem_range.mpr (Nat.mod_lt _ (by decide : 0 < 937)),rfl⟩
+
+theorem sound {v : Nat → Prop} (bound : MinorProducts.Binds db v)
+    (rest : All v leftover) : All v suffix := by
+  intro c hc
+  obtain ⟨i,_,rfl⟩ := List.mem_map.mp hc
+  exact row_sound bound rest i
+
+theorem block_sound {v : Nat → Prop} (bound : MinorProducts.Binds db v)
+    (rest : All v leftover) (start count : Nat) : All v (block start count) := by
+  intro c hc
+  obtain ⟨i,_,rfl⟩ := List.mem_map.mp hc
+  exact row_sound bound rest i
+
+/-- A small cost and ordering check. The full input equality must be
+verified at the point of application to the raw SAT proof. -/
+theorem first64 : block 0 64 =
+    [[(62866,false),(60504,true)],
+     [(62869,false)],
+     [(60501,false),(62866,true),(62869,true),(60513,true)],
+     [(62252,false),(62237,true)],
+     [(62883,false),(62237,true)],
+     [(62884,false)],
+     [(62253,false),(62883,true),(62884,true)],
+     [(62887,true),(62249,false),(62235,false)],
+     [(62887,false),(62251,true)],
+     [(62902,false),(60518,true)],
+     [(62903,false)],
+     [(62904,false),(60517,true)],
+     [(62905,false)],
+     [(60501,false),(62903,true),(62904,true),(60522,true)],
+     [(60522,false),(60501,true),(62902,true),(62905,true)],
+     [(62907,false)],
+     [(62908,false),(60517,true)],
+     [(60523,false),(62907,true),(62908,true)],
+     [(62910,false)],
+     [(62911,false),(60501,true)],
+     [(62912,false)],
+     [(62913,false),(60502,true)],
+     [(60517,false),(62910,true),(62913,true),(60525,true)],
+     [(60525,false),(62911,true),(62912,true),(60517,true)],
+     [(62943,false),(60517,true)],
+     [(62944,false)],
+     [(60529,false),(60504,true),(62943,true),(62944,true)],
+     [(60532,false),(60517,true)],
+     [(63110,false),(60529,true)],
+     [(63113,false)],
+     [(60522,false),(63110,true),(63113,true),(60549,true)],
+     [(63126,false)],
+     [(63129,false),(62253,true)],
+     [(62265,false),(63126,true),(63129,true)],
+     [(63167,false),(60513,true)],
+     [(63168,false)],
+     [(63171,false),(60523,true)],
+     [(63172,false)],
+     [(60553,false),(63167,true),(63168,true),(63171,true),(63172,true),(60532,true)],
+     [(63174,false)],
+     [(63177,false),(60534,true)],
+     [(60541,false),(63174,true),(63177,true)],
+     [(63191,false)],
+     [(63192,false),(60534,true)],
+     [(60525,false),(63191,true),(63192,true),(60553,true)],
+     [(63197,true),(60516,false),(62249,false)],
+     [(63199,false),(60525,true)],
+     [(63200,false)],
+     [(63197,false),(63199,true),(63200,true),(60534,true)],
+     [(60501,false),(60561,true)],
+     [(60562,false),(60502,true)],
+     [(63318,false),(60556,true)],
+     [(63321,false)],
+     [(60568,false),(63318,true),(63321,true)],
+     [(63430,false)],
+     [(63433,false),(60556,true)],
+     [(60576,false),(60504,true),(63430,true),(63433,true)],
+     [(63895,false)],
+     [(63896,false),(60576,true)],
+     [(60561,false),(63895,true),(63896,true),(60614,true)],
+     [(60613,false),(60562,true),(63895,true),(63896,true)],
+     [(64062,false)],
+     [(64065,false),(60568,true)],
+     [(60513,false),(64062,true),(64065,true),(60614,true)]] := by decide +kernel
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``counts, ``row_sound, ``sound, ``block_sound, ``first64] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.ProductTrace1832
+
+-- cert35 section SumBatch1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.ProductTrace1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.Trace414Real
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MinorAtoms
+
+/-! Certify the remaining point-1832 sum clauses against their exact
+one-based core positions. A frame is checked once for every mode that
+uses it. All column modes share the 36 right-hand factor pairs. -/
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+open Maths.Counterexample
+open MinorDictionary1832 (key table)
+open MinorIncidence (Mode Data label factors Atoms)
+open MinorSigns (Five appendColumn basisColumns interactionCode)
+open MinorLinks (Link)
+open MinorProducts1832 (db)
+open ProductTrace1832 (selector remaining)
+noncomputable section
+
+abbrev Columns := Species → Species → Bool → Link
+
+structure Frame where
+  H : Five
+  links : Fin 13 → Bool → Link
+
+def validColumns (cols : Columns) : Bool :=
+  (List.finRange 6).all fun j => (List.finRange 6).all fun i =>
+    MinorIncidence.pair key table (Function.update (basisColumns ∅) i (interactionCode j))
+      (cols j i)
+
+def validFrame (f : Frame) : Bool :=
+  (List.finRange 13).all fun j =>
+    MinorIncidence.pair key table (appendColumn f.H j) (f.links j)
+
+def system (cols : Columns) (f : Frame) (m : Mode) : Data :=
+  ⟨f.H,m,fun i => f.links (label m i),match m with
+    | .column j => cols j
+    | .face _ => fun _ _ => ⟨0,id⟩⟩
+
+theorem checked {cols : Columns} {f : Frame} (vc : validColumns cols = true)
+    (vf : validFrame f = true) (m : Mode) :
+    MinorIncidence.checked key table (system cols f m) = true := by
+  rw [MinorIncidence.checked,Bool.and_eq_true]
+  constructor
+  · apply List.all_eq_true.mpr
+    intro i _
+    exact List.all_eq_true.mp vf (label m i) (List.mem_finRange _)
+  · cases m with
+    | face _ => rfl
+    | column j => exact List.all_eq_true.mp vc j (List.mem_finRange _)
+
+structure Request where
+  index : Nat
+  core : Nat
+  term : Fin 7
+  negative : Bool
+  leftNegative : Bool
+  trigger : Nat
+
+structure Group where
+  mode : Mode
+  requests : List Request
+
+def aligned (q : Request) : Prop :=
+  5687 ≤ q.core ∧ q.core ≤ 8314 ∧ q.index < 937 ∧
+    selector (q.core - 5687) = 1691 + q.index
+
+instance (q : Request) : Decidable (aligned q) := by unfold aligned; infer_instance
+
+def accepts (a : Data) (q : Request) : Bool :=
+  decide (aligned q) &&
+    SumClauses.accepts db (factors a) q.term q.negative q.leftNegative q.trigger (remaining q.index)
+
+def passed (cols : Columns) (f : Frame) (gs : List Group) : Bool :=
+  gs.all fun g => g.requests.all (accepts (system cols f g.mode))
+
+def indices (gs : List Group) : List Nat :=
+  gs.flatMap fun g => g.requests.map Request.index
+
+def Located (k : Nat) : Prop :=
+  ∃ n : Nat, 5687 ≤ n ∧ n ≤ 8314 ∧ selector (n - 5687) = 1691 + k ∧
+    ProductTrace1832.row (n - 5687) = remaining k
+
+theorem located {q : Request} (h : aligned q) : Located q.index := by
+  obtain ⟨lo,hi,small,eq⟩ := h
+  refine ⟨q.core,lo,hi,eq,?_⟩
+  rw [ProductTrace1832.row,eq,ite_eq_right (by omega),
+    Nat.add_sub_cancel_left,Nat.mod_eq_of_lt small]
+
+def Result (k : Nat) : Prop :=
+  Located k ∧
+  ∀ {B : Interaction} {r : State} {v : Nat → Prop},
+    (∀ i, B i i < 0) → WallOptional.Fits key B →
+    PrincipalGrowth.PrincipalPositive 6 (-B) →
+    MinorLinks.Binds table v B r → Atoms v B r → MinorProducts.Binds db v →
+    MinorProducts.Satisfied v (remaining k)
+
+def Covers (ks : List Nat) : Prop := ∀ k ∈ ks, Result k
+
+theorem batch {cols : Columns} {f : Frame} {gs : List Group}
+    (vc : validColumns cols = true) (vf : validFrame f = true)
+    (ok : passed cols f gs = true) : Covers (indices gs) := by
+  intro k mem
+  obtain ⟨g,hg,hit⟩ := List.mem_flatMap.mp mem
+  obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hit
+  have good := List.all_eq_true.mp (List.all_eq_true.mp ok g hg) q hq
+  rw [accepts,Bool.and_eq_true] at good
+  refine ⟨located (of_decide_eq_true good.1),?_⟩
+  intro B r v diag fit principal bound atoms products
+  exact MinorIncidence.sound diag fit principal bound atoms (checked vc vf g.mode) products good.2
+
+theorem Covers.append {xs ys : List Nat} (a : Covers xs) (b : Covers ys) :
+    Covers (xs ++ ys) := by
+  intro k hk
+  exact (List.mem_append.mp hk).elim (a k) (b k)
+
+theorem Covers.transport {xs ys : List Nat} (a : Covers xs) (eq : xs = ys) : Covers ys :=
+  eq ▸ a
+
+theorem all {B : Interaction} {r : State} {base : Nat → Prop}
+    (complete : Covers (List.range 937))
+    (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    (principal : PrincipalGrowth.PrincipalPositive 6 (-B))
+    (low : Trace414.Low base B r) :
+    TraceBlocks.All (MinorProducts1832.truth base B r) ProductTrace1832.leftover := by
+  intro c hc
+  obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hc
+  obtain ⟨products,bound⟩ := MinorProducts1832.bindings base B r
+  exact (complete k hk).2 diag fit principal bound
+    (MinorIncidence.atoms_of_lower (fun n lo hi =>
+      (MinorProducts1832.lower base B r n (by omega)).trans (low n lo hi))) products
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``checked, ``located, ``batch, ``Covers.append, ``Covers.transport, ``all] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section SumOrder1832
+-- Generated by generate.py. Indices are zero-based. Core positions are one-based.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def packet0 : List Nat :=
+  ((((List.range' 0 1 ++ (List.range' 1 1 ++ List.range' 2 1)) ++ (List.range' 3 1 ++ (List.range' 4 5 ++ List.range' 9 2))) ++ ((List.range' 11 1 ++ (List.range' 12 1 ++ List.range' 13 1)) ++ (List.range' 14 3 ++ (List.range' 17 3 ++ List.range' 20 1)))) ++ (((List.range' 21 2 ++ (List.range' 23 2 ++ List.range' 25 2)) ++ (List.range' 27 2 ++ (List.range' 29 1 ++ List.range' 30 1))) ++ ((List.range' 31 1 ++ (List.range' 32 1 ++ List.range' 33 3)) ++ (List.range' 36 1 ++ (List.range' 37 1 ++ List.range' 38 1)))))
+
+def packet1 : List Nat :=
+  ((((List.range' 39 1 ++ (List.range' 40 1 ++ List.range' 41 1)) ++ (List.range' 42 1 ++ (List.range' 43 1 ++ List.range' 44 1))) ++ ((List.range' 45 1 ++ (List.range' 46 1 ++ List.range' 47 1)) ++ (List.range' 48 1 ++ (List.range' 49 1 ++ List.range' 50 1)))) ++ (((List.range' 51 1 ++ (List.range' 52 1 ++ List.range' 53 1)) ++ (List.range' 54 1 ++ (List.range' 55 1 ++ List.range' 56 1))) ++ ((List.range' 57 2 ++ (List.range' 59 1 ++ List.range' 60 1)) ++ (List.range' 61 1 ++ (List.range' 62 1 ++ List.range' 63 1)))))
+
+def packet2 : List Nat :=
+  ((((List.range' 64 1 ++ (List.range' 65 1 ++ List.range' 66 1)) ++ (List.range' 67 1 ++ (List.range' 68 1 ++ List.range' 69 4))) ++ ((List.range' 73 1 ++ (List.range' 74 1 ++ List.range' 75 1)) ++ (List.range' 76 1 ++ (List.range' 77 2 ++ List.range' 79 1)))) ++ (((List.range' 80 1 ++ (List.range' 81 1 ++ List.range' 82 1)) ++ (List.range' 83 3 ++ (List.range' 86 3 ++ List.range' 89 1))) ++ ((List.range' 90 1 ++ (List.range' 91 1 ++ List.range' 92 1)) ++ (List.range' 93 1 ++ (List.range' 94 45 ++ List.range' 139 8)))))
+
+def packet3 : List Nat :=
+  ((((List.range' 147 17 ++ (List.range' 164 8 ++ List.range' 172 36)) ++ (List.range' 208 24 ++ (List.range' 232 23 ++ List.range' 255 15))) ++ ((List.range' 270 1 ++ (List.range' 271 6 ++ List.range' 277 10)) ++ (List.range' 287 13 ++ (List.range' 300 14 ++ List.range' 314 4)))) ++ (((List.range' 318 4 ++ (List.range' 322 4 ++ List.range' 326 3)) ++ (List.range' 329 11 ++ (List.range' 340 3 ++ List.range' 343 6))) ++ ((List.range' 349 1 ++ (List.range' 350 12 ++ List.range' 362 1)) ++ (List.range' 363 11 ++ (List.range' 374 5 ++ List.range' 379 5)))))
+
+def packet4 : List Nat :=
+  ((((List.range' 384 4 ++ (List.range' 388 1 ++ List.range' 389 6)) ++ (List.range' 395 6 ++ (List.range' 401 6 ++ List.range' 407 7))) ++ ((List.range' 414 5 ++ (List.range' 419 19 ++ List.range' 438 4)) ++ (List.range' 442 2 ++ (List.range' 444 4 ++ List.range' 448 5)))) ++ (((List.range' 453 5 ++ (List.range' 458 2 ++ List.range' 460 2)) ++ (List.range' 462 2 ++ (List.range' 464 1 ++ List.range' 465 2))) ++ ((List.range' 467 5 ++ (List.range' 472 1 ++ List.range' 473 4)) ++ (List.range' 477 2 ++ (List.range' 479 2 ++ List.range' 481 1)))))
+
+def packet5 : List Nat :=
+  ((((List.range' 482 1 ++ (List.range' 483 1 ++ List.range' 484 4)) ++ (List.range' 488 1 ++ (List.range' 489 5 ++ List.range' 494 2))) ++ ((List.range' 496 9 ++ (List.range' 505 2 ++ List.range' 507 2)) ++ (List.range' 509 1 ++ (List.range' 510 7 ++ List.range' 517 5)))) ++ (((List.range' 522 1 ++ (List.range' 523 4 ++ List.range' 527 1)) ++ (List.range' 528 3 ++ (List.range' 531 2 ++ List.range' 533 5))) ++ ((List.range' 538 3 ++ (List.range' 541 5 ++ List.range' 546 14)) ++ (List.range' 560 8 ++ (List.range' 568 6 ++ List.range' 574 1)))))
+
+def packet6 : List Nat :=
+  ((((List.range' 575 1 ++ (List.range' 576 4 ++ List.range' 580 2)) ++ (List.range' 582 1 ++ (List.range' 583 5 ++ List.range' 588 1))) ++ ((List.range' 589 38 ++ (List.range' 627 12 ++ List.range' 639 1)) ++ (List.range' 640 14 ++ (List.range' 654 1 ++ List.range' 655 2)))) ++ (((List.range' 657 1 ++ (List.range' 658 2 ++ List.range' 660 3)) ++ (List.range' 663 2 ++ (List.range' 665 1 ++ List.range' 666 5))) ++ ((List.range' 671 1 ++ (List.range' 672 3 ++ List.range' 675 12)) ++ (List.range' 687 10 ++ (List.range' 697 1 ++ List.range' 698 1)))))
+
+def packet7 : List Nat :=
+  ((((List.range' 699 10 ++ (List.range' 709 3 ++ List.range' 712 1)) ++ (List.range' 713 3 ++ (List.range' 716 3 ++ List.range' 719 4))) ++ ((List.range' 723 2 ++ (List.range' 725 5 ++ List.range' 730 1)) ++ (List.range' 731 3 ++ (List.range' 734 3 ++ List.range' 737 2)))) ++ (((List.range' 739 3 ++ (List.range' 742 2 ++ List.range' 744 3)) ++ (List.range' 747 1 ++ (List.range' 748 4 ++ List.range' 752 2))) ++ ((List.range' 754 5 ++ (List.range' 759 4 ++ List.range' 763 2)) ++ (List.range' 765 4 ++ (List.range' 769 7 ++ List.range' 776 1)))))
+
+def packet8 : List Nat :=
+  ((((List.range' 777 2 ++ (List.range' 779 2 ++ List.range' 781 22)) ++ (List.range' 803 6 ++ (List.range' 809 10 ++ List.range' 819 2))) ++ ((List.range' 821 2 ++ (List.range' 823 1 ++ List.range' 824 1)) ++ (List.range' 825 1 ++ (List.range' 826 1 ++ List.range' 827 1)))) ++ (((List.range' 828 8 ++ (List.range' 836 3 ++ List.range' 839 4)) ++ (List.range' 843 1 ++ (List.range' 844 1 ++ List.range' 845 2))) ++ ((List.range' 847 2 ++ (List.range' 849 1 ++ List.range' 850 3)) ++ (List.range' 853 1 ++ (List.range' 854 2 ++ List.range' 856 1)))))
+
+def packet9 : List Nat :=
+  ((((List.range' 857 1 ++ (List.range' 858 4 ++ List.range' 862 2)) ++ (List.range' 864 3 ++ (List.range' 867 1 ++ List.range' 868 1))) ++ ((List.range' 869 2 ++ (List.range' 871 1 ++ List.range' 872 1)) ++ (List.range' 873 1 ++ (List.range' 874 1 ++ List.range' 875 1)))) ++ (((List.range' 876 4 ++ (List.range' 880 3 ++ List.range' 883 1)) ++ (List.range' 884 1 ++ (List.range' 885 1 ++ List.range' 886 2))) ++ ((List.range' 888 1 ++ (List.range' 889 2 ++ List.range' 891 5)) ++ (List.range' 896 1 ++ (List.range' 897 5 ++ List.range' 902 2)))))
+
+def packet10 : List Nat :=
+  (((List.range' 904 3 ++ (List.range' 907 5 ++ List.range' 912 1)) ++ ((List.range' 913 2 ++ List.range' 915 1) ++ (List.range' 916 1 ++ List.range' 917 5))) ++ (((List.range' 922 1 ++ List.range' 923 1) ++ (List.range' 924 4 ++ List.range' 928 1)) ++ ((List.range' 929 2 ++ List.range' 931 3) ++ (List.range' 934 2 ++ List.range' 936 1))))
+
+def ordered : List Nat :=
+  (((packet0 ++ packet1) ++ (packet2 ++ (packet3 ++ packet4))) ++ ((packet5 ++ (packet6 ++ packet7)) ++ (packet8 ++ (packet9 ++ packet10))))
+
+theorem partition : ordered = List.range 937 := by decide +kernel
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``partition] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section SumColumns1832
+-- Generated by generate.py. Indices are zero-based. Core positions are one-based.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def cols : Columns :=
+  ![fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62266,![0,1,5,2,3,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨62235,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 6 → MinorLinks.Link) i,
+    fun i b => (if b then ![⟨62503,![5,0,1,2,3,4]⟩,⟨0,id⟩,⟨62267,![0,1,5,2,3,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 6 → MinorLinks.Link) i,
+    fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62238,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨62351,![0,5,1,2,3,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 6 → MinorLinks.Link) i,
+    fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62268,![0,1,5,2,3,4]⟩,⟨0,id⟩,⟨62239,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62236,![0,1,2,3,4,5]⟩] : Fin 6 → MinorLinks.Link) i,
+    fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨62504,![5,0,1,2,3,4]⟩,⟨62352,![0,5,1,2,3,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62237,![0,1,2,3,4,5]⟩] : Fin 6 → MinorLinks.Link) i,
+    fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62269,![0,1,5,2,3,4]⟩,⟨62249,![0,1,2,5,3,4]⟩,⟨62240,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩] : Fin 6 → MinorLinks.Link) i]
+
+theorem columns_checked : validColumns cols = true := by decide +kernel
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``columns_checked] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section SumPilot1832
+-- Generated by generate.py. Indices are zero-based. Core positions are one-based.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumColumns1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame0 : Frame :=
+  ⟨![0,1,2,3,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60501,![0,1,2,3,5,4]⟩,⟨60503,![0,1,2,3,5,4]⟩,⟨60505,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60507,![0,1,2,3,5,4]⟩,⟨60511,![0,1,2,3,5,4]⟩,⟨60513,![0,1,2,3,5,4]⟩,⟨60515,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60502,![0,1,2,3,5,4]⟩,⟨60504,![0,1,2,3,5,4]⟩,⟨60506,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60508,![0,1,2,3,5,4]⟩,⟨60512,![0,1,2,3,5,4]⟩,⟨60514,![0,1,2,3,5,4]⟩,⟨60516,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame0_checked : validFrame frame0 = true := by decide +kernel
+
+def groups0 : List Group :=
+  [⟨.column 4,[⟨0,5689,4,true,true,60501⟩]⟩]
+
+theorem match0 : passed cols frame0 groups0 = true := by decide +kernel
+
+theorem cover0 : Covers (List.range' 0 1) :=
+  (batch columns_checked frame0_checked match0).transport (by decide +kernel)
+
+def frame1 : Frame :=
+  ⟨![0,1,2,4,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62252,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨60522,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62236,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62250,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60521,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame1_checked : validFrame frame1 = true := by decide +kernel
+
+def groups1 : List Group :=
+  [⟨.column 4,[⟨1,5690,6,false,false,62252⟩]⟩]
+
+theorem match1 : passed cols frame1 groups1 = true := by decide +kernel
+
+theorem cover1 : Covers (List.range' 1 1) :=
+  (batch columns_checked frame1_checked match1).transport (by decide +kernel)
+
+def groups75 : List Group :=
+  [⟨.face 9,[⟨208,6250,6,false,false,60522⟩]⟩,
+   ⟨.face 10,[⟨209,6251,5,false,true,450⟩,⟨210,6252,5,true,true,66⟩,⟨211,6253,6,false,false,60522⟩]⟩,
+   ⟨.face 12,[⟨212,6254,5,false,true,462⟩,⟨213,6255,5,true,true,78⟩,⟨214,6256,6,false,false,60522⟩,⟨215,6257,6,true,true,60521⟩]⟩,
+   ⟨.face 13,[⟨216,6260,5,false,true,468⟩,⟨217,6261,6,false,false,60522⟩]⟩,
+   ⟨.face 14,[⟨218,6262,5,false,true,474⟩,⟨219,6263,5,true,true,90⟩,⟨220,6264,6,false,false,60522⟩,⟨221,6265,6,true,true,60521⟩]⟩,
+   ⟨.face 24,[⟨222,6268,6,false,false,60522⟩]⟩,
+   ⟨.face 36,[⟨223,6271,6,false,false,60522⟩]⟩,
+   ⟨.face 38,[⟨224,6274,5,false,true,426⟩,⟨225,6275,6,false,false,60522⟩]⟩,
+   ⟨.face 41,[⟨226,6278,6,false,false,60522⟩]⟩,
+   ⟨.face 56,[⟨227,6281,5,true,true,150⟩]⟩,
+   ⟨.face 58,[⟨228,6286,5,true,true,162⟩,⟨229,6287,6,false,false,60522⟩]⟩,
+   ⟨.face 60,[⟨230,6292,5,true,true,174⟩,⟨231,6293,6,false,false,60522⟩]⟩]
+
+theorem match75 : passed cols frame1 groups75 = true := by decide +kernel
+
+theorem cover75 : Covers (List.range' 208 24) :=
+  (batch columns_checked frame1_checked match75).transport (by decide +kernel)
+
+def frame2 : Frame :=
+  ⟨![0,1,2,4,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62253,![0,1,2,3,4,5]⟩,⟨60524,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62237,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62252,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60523,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame2_checked : validFrame frame2 = true := by decide +kernel
+
+def groups2 : List Group :=
+  [⟨.column 5,[⟨2,5693,6,false,false,62253⟩]⟩]
+
+theorem match2 : passed cols frame2 groups2 = true := by decide +kernel
+
+theorem cover2 : Covers (List.range' 2 1) :=
+  (batch columns_checked frame2_checked match2).transport (by decide +kernel)
+
+def frame3 : Frame :=
+  ⟨![0,1,2,4,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62251,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60526,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62249,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62253,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60525,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame3_checked : validFrame frame3 = true := by decide +kernel
+
+def groups3 : List Group :=
+  [⟨.column 0,[⟨3,5695,5,true,false,62887⟩]⟩]
+
+theorem match3 : passed cols frame3 groups3 = true := by decide +kernel
+
+theorem cover3 : Covers (List.range' 3 1) :=
+  (batch columns_checked frame3_checked match3).transport (by decide +kernel)
+
+def groups76 : List Group :=
+  [⟨.face 10,[⟨232,6296,3,false,false,16⟩]⟩,
+   ⟨.face 22,[⟨233,6301,6,true,true,60525⟩]⟩,
+   ⟨.face 33,[⟨234,6304,6,true,true,60525⟩]⟩,
+   ⟨.face 34,[⟨235,6305,3,false,false,208⟩,⟨236,6306,3,true,false,592⟩,⟨237,6307,6,true,true,60525⟩]⟩,
+   ⟨.face 36,[⟨238,6308,3,false,false,220⟩,⟨239,6309,6,true,true,60525⟩]⟩,
+   ⟨.face 37,[⟨240,6313,0,true,true,104608⟩,⟨241,6314,6,true,true,60525⟩]⟩,
+   ⟨.face 38,[⟨242,6315,3,false,false,232⟩,⟨243,6316,6,true,true,60525⟩]⟩,
+   ⟨.face 39,[⟨244,6319,3,false,false,238⟩]⟩,
+   ⟨.face 47,[⟨245,6322,3,false,false,238⟩]⟩,
+   ⟨.face 48,[⟨246,6325,3,false,false,292⟩]⟩,
+   ⟨.face 52,[⟨247,6330,3,false,false,316⟩,⟨248,6331,6,true,true,60525⟩]⟩,
+   ⟨.face 54,[⟨249,6336,3,false,false,328⟩,⟨250,6337,6,true,true,60525⟩]⟩,
+   ⟨.face 56,[⟨251,6340,6,true,true,60525⟩]⟩,
+   ⟨.face 58,[⟨252,6345,3,false,false,304⟩,⟨253,6346,6,true,true,60525⟩]⟩,
+   ⟨.face 60,[⟨254,6349,3,false,false,316⟩]⟩]
+
+theorem match76 : passed cols frame3 groups76 = true := by decide +kernel
+
+theorem cover76 : Covers (List.range' 232 23) :=
+  (batch columns_checked frame3_checked match76).transport (by decide +kernel)
+
+def frame70 : Frame :=
+  ⟨![0,1,2,3,4],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62235,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60502,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62236,![0,1,2,3,4,5]⟩,⟨62237,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨60501,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame70_checked : validFrame frame70 = true := by decide +kernel
+
+def groups70 : List Group :=
+  [⟨.face 1,[⟨94,5983,6,true,true,60501⟩]⟩,
+   ⟨.face 2,[⟨95,5984,5,false,false,18⟩,⟨96,5985,5,true,false,402⟩,⟨97,5986,6,true,true,60501⟩]⟩,
+   ⟨.face 4,[⟨98,5987,5,false,false,30⟩,⟨99,5988,5,true,false,414⟩,⟨100,5989,6,true,true,60501⟩]⟩,
+   ⟨.face 5,[⟨101,5996,0,true,true,99232⟩,⟨102,5997,5,false,false,36⟩,⟨103,5998,5,true,false,420⟩,⟨104,5999,6,true,true,60501⟩]⟩,
+   ⟨.face 6,[⟨105,6000,5,false,false,42⟩,⟨106,6001,5,true,false,426⟩,⟨107,6002,6,true,true,60501⟩]⟩,
+   ⟨.face 9,[⟨108,6007,6,true,true,60501⟩]⟩,
+   ⟨.face 10,[⟨109,6010,6,true,true,60501⟩]⟩,
+   ⟨.face 12,[⟨110,6013,6,true,true,60501⟩]⟩,
+   ⟨.face 14,[⟨111,6016,6,true,true,60501⟩]⟩,
+   ⟨.face 16,[⟨112,6023,4,false,false,99286⟩,⟨113,6024,5,false,false,102⟩,⟨114,6025,5,true,false,486⟩]⟩,
+   ⟨.face 18,[⟨115,6028,5,true,false,498⟩,⟨116,6029,6,true,true,60501⟩]⟩,
+   ⟨.face 20,[⟨117,6035,5,false,false,126⟩,⟨118,6036,6,true,true,60501⟩]⟩,
+   ⟨.face 21,[⟨119,6041,6,true,true,60501⟩]⟩,
+   ⟨.face 22,[⟨120,6048,4,true,false,99323⟩,⟨121,6049,5,false,false,138⟩,⟨122,6050,6,true,true,60501⟩]⟩,
+   ⟨.face 33,[⟨123,6053,6,true,true,60501⟩]⟩,
+   ⟨.face 37,[⟨124,6056,6,true,true,60501⟩]⟩,
+   ⟨.face 39,[⟨125,6059,5,false,false,48⟩]⟩,
+   ⟨.face 44,[⟨126,6062,5,false,false,78⟩,⟨127,6063,6,false,false,60502⟩]⟩,
+   ⟨.face 46,[⟨128,6066,5,false,false,90⟩]⟩,
+   ⟨.face 47,[⟨129,6071,5,false,false,96⟩,⟨130,6072,6,false,false,60502⟩]⟩,
+   ⟨.face 50,[⟨131,6075,6,true,true,60501⟩]⟩,
+   ⟨.face 52,[⟨132,6078,5,false,false,126⟩]⟩,
+   ⟨.face 54,[⟨133,6084,4,true,false,99515⟩,⟨134,6085,5,false,false,138⟩,⟨135,6086,6,true,true,60501⟩]⟩,
+   ⟨.face 56,[⟨136,6091,5,false,false,150⟩]⟩,
+   ⟨.face 60,[⟨137,6096,5,false,false,174⟩,⟨138,6097,6,false,false,60502⟩]⟩]
+
+theorem match70 : passed cols frame70 groups70 = true := by decide +kernel
+
+theorem cover70 : Covers (List.range' 94 45) :=
+  (batch columns_checked frame70_checked match70).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover0, ``cover1, ``cover75, ``cover2, ``cover3, ``cover76, ``cover70] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section SumStress1832
+-- Generated by generate.py. Indices are zero-based. Core positions are one-based.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumColumns1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame144 : Frame :=
+  ⟨![1,2,3,4,5],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62504,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61200,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62503,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61199,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame144_checked : validFrame frame144 = true := by decide +kernel
+
+def groups150 : List Group :=
+  [⟨.face 4,[⟨589,7335,0,true,true,25⟩,⟨590,7336,6,false,false,61200⟩]⟩,
+   ⟨.face 7,[⟨591,7339,0,true,true,37⟩]⟩,
+   ⟨.face 8,[⟨592,7340,0,false,true,433⟩,⟨593,7341,0,true,true,49⟩]⟩,
+   ⟨.face 12,[⟨594,7342,0,false,true,457⟩,⟨595,7343,0,true,true,73⟩,⟨596,7344,6,false,false,61200⟩]⟩,
+   ⟨.face 16,[⟨597,7347,6,false,false,61200⟩]⟩,
+   ⟨.face 25,[⟨598,7350,6,false,false,61200⟩]⟩,
+   ⟨.face 29,[⟨599,7355,6,false,false,61200⟩,⟨600,7356,6,true,true,61199⟩]⟩,
+   ⟨.face 32,[⟨601,7357,0,false,true,577⟩,⟨602,7358,0,true,true,193⟩,⟨603,7359,6,false,false,61200⟩]⟩,
+   ⟨.face 36,[⟨604,7360,0,false,true,601⟩,⟨605,7361,0,true,true,217⟩,⟨606,7362,6,false,false,61200⟩]⟩,
+   ⟨.face 38,[⟨607,7366,1,false,false,296478⟩,⟨608,7367,6,false,false,61200⟩]⟩,
+   ⟨.face 40,[⟨609,7368,0,false,true,625⟩,⟨610,7369,0,true,true,241⟩,⟨611,7370,6,false,false,61200⟩]⟩,
+   ⟨.face 44,[⟨612,7371,0,false,true,649⟩,⟨613,7372,0,true,true,265⟩,⟨614,7373,6,false,false,61200⟩,⟨615,7374,6,true,true,61199⟩]⟩,
+   ⟨.face 46,[⟨616,7379,1,false,false,296494⟩,⟨617,7380,6,false,false,61200⟩]⟩,
+   ⟨.face 47,[⟨618,7383,6,false,false,61200⟩]⟩,
+   ⟨.face 49,[⟨619,7388,6,false,false,61200⟩,⟨620,7389,6,true,true,61199⟩]⟩,
+   ⟨.face 53,[⟨621,7392,0,true,true,313⟩]⟩,
+   ⟨.face 56,[⟨622,7395,6,true,true,61199⟩]⟩,
+   ⟨.face 57,[⟨623,7400,0,true,true,337⟩,⟨624,7401,6,false,false,61200⟩]⟩,
+   ⟨.face 60,[⟨625,7405,0,true,true,361⟩,⟨626,7406,4,false,true,296577⟩]⟩]
+
+theorem match150 : passed cols frame144 groups150 = true := by decide +kernel
+
+theorem cover150 : Covers (List.range' 589 38) :=
+  (batch columns_checked frame144_checked match150).transport (by decide +kernel)
+
+def frame244 : Frame :=
+  ⟨![6,8,9,10,11],
+   fun i b => (if b then ![⟨62502,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62735,![1,2,3,4,5,0]⟩,⟨62089,![1,2,3,4,5,0]⟩,⟨62167,![1,2,3,4,5,0]⟩,⟨62203,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62232,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62090,![1,2,3,4,5,0]⟩,⟨62168,![1,2,3,4,5,0]⟩,⟨62204,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62231,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame244_checked : validFrame frame244 = true := by decide +kernel
+
+def groups254 : List Group :=
+  [⟨.face 31,[⟨936,8314,6,true,true,62231⟩]⟩]
+
+theorem match254 : passed cols frame244 groups254 = true := by decide +kernel
+
+theorem cover254 : Covers (List.range' 936 1) :=
+  (batch columns_checked frame244_checked match254).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover150, ``cover254] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section SumPacked1832_00
+-- Generated by generate.py. Indices are zero-based. Core positions are one-based.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumColumns1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame4 : Frame :=
+  ⟨![0,1,2,4,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60502,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60517,![0,1,2,3,5,4]⟩,⟨60519,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60521,![0,1,2,3,5,4]⟩,⟨60523,![0,1,2,3,5,4]⟩,⟨60525,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60501,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60518,![0,1,2,3,5,4]⟩,⟨60520,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60522,![0,1,2,3,5,4]⟩,⟨60524,![0,1,2,3,5,4]⟩,⟨60526,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame4_checked : validFrame frame4 = true := by decide +kernel
+
+def groups4 : List Group :=
+  [⟨.column 3,[⟨4,5700,3,false,false,60501⟩,⟨5,5701,6,true,true,60522⟩]⟩,
+   ⟨.column 4,[⟨6,5704,6,false,false,60523⟩]⟩,
+   ⟨.column 5,[⟨7,5709,5,true,true,60517⟩,⟨8,5710,6,false,false,60525⟩]⟩]
+
+theorem match4 : passed cols frame4 groups4 = true := by decide +kernel
+
+theorem cover4 : Covers (List.range' 4 5) :=
+  (batch columns_checked frame4_checked match4).transport (by decide +kernel)
+
+def frame5 : Frame :=
+  ⟨![0,1,2,5,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60504,![0,1,2,4,5,3]⟩,⟨60518,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60527,![0,1,2,3,5,4]⟩,⟨60529,![0,1,2,3,5,4]⟩,⟨60531,![0,1,2,3,5,4]⟩,⟨60533,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60503,![0,1,2,4,5,3]⟩,⟨60517,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60528,![0,1,2,3,5,4]⟩,⟨60530,![0,1,2,3,5,4]⟩,⟨60532,![0,1,2,3,5,4]⟩,⟨60534,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame5_checked : validFrame frame5 = true := by decide +kernel
+
+def groups5 : List Group :=
+  [⟨.column 3,[⟨9,5713,6,false,false,60529⟩]⟩,
+   ⟨.column 4,[⟨10,5714,6,true,true,60532⟩]⟩]
+
+theorem match5 : passed cols frame5 groups5 = true := by decide +kernel
+
+theorem cover5 : Covers (List.range' 9 2) :=
+  (batch columns_checked frame5_checked match5).transport (by decide +kernel)
+
+def frame6 : Frame :=
+  ⟨![0,1,2,9,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60512,![0,1,2,4,5,3]⟩,⟨60522,![0,1,2,4,5,3]⟩,⟨60530,![0,1,2,4,5,3]⟩,⟨60538,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60544,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60549,![0,1,2,3,5,4]⟩,⟨60551,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60511,![0,1,2,4,5,3]⟩,⟨60521,![0,1,2,4,5,3]⟩,⟨60529,![0,1,2,4,5,3]⟩,⟨60537,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60543,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60550,![0,1,2,3,5,4]⟩,⟨60552,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame6_checked : validFrame frame6 = true := by decide +kernel
+
+def groups6 : List Group :=
+  [⟨.column 4,[⟨11,5717,4,true,true,60522⟩]⟩]
+
+theorem match6 : passed cols frame6 groups6 = true := by decide +kernel
+
+theorem cover6 : Covers (List.range' 11 1) :=
+  (batch columns_checked frame6_checked match6).transport (by decide +kernel)
+
+def frame7 : Frame :=
+  ⟨![0,1,2,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62253,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62262,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60554,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62257,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62265,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60553,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame7_checked : validFrame frame7 = true := by decide +kernel
+
+def groups7 : List Group :=
+  [⟨.column 2,[⟨12,5720,6,true,true,62265⟩]⟩]
+
+theorem match7 : passed cols frame7 groups7 = true := by decide +kernel
+
+theorem cover7 : Covers (List.range' 12 1) :=
+  (batch columns_checked frame7_checked match7).transport (by decide +kernel)
+
+def groups82 : List Group :=
+  [⟨.face 16,[⟨300,6475,6,true,true,60553⟩]⟩,
+   ⟨.face 18,[⟨301,6478,6,true,true,60553⟩]⟩,
+   ⟨.face 22,[⟨302,6483,6,true,true,60553⟩]⟩,
+   ⟨.face 32,[⟨303,6486,6,true,true,60553⟩]⟩,
+   ⟨.face 34,[⟨304,6489,6,true,true,60553⟩]⟩,
+   ⟨.face 49,[⟨305,6492,6,true,true,60553⟩]⟩,
+   ⟨.face 50,[⟨306,6493,3,false,false,304⟩,⟨307,6494,6,true,true,60553⟩]⟩,
+   ⟨.face 51,[⟨308,6497,3,false,false,310⟩]⟩,
+   ⟨.face 52,[⟨309,6500,3,false,false,316⟩]⟩,
+   ⟨.face 54,[⟨310,6506,3,false,false,328⟩,⟨311,6507,6,true,true,60553⟩]⟩,
+   ⟨.face 57,[⟨312,6510,6,true,true,60553⟩]⟩,
+   ⟨.face 60,[⟨313,6514,3,false,false,316⟩]⟩]
+
+theorem match82 : passed cols frame7 groups82 = true := by decide +kernel
+
+theorem cover82 : Covers (List.range' 300 14) :=
+  (batch columns_checked frame7_checked match82).transport (by decide +kernel)
+
+def frame8 : Frame :=
+  ⟨![0,1,2,10,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60514,![0,1,2,4,5,3]⟩,⟨60524,![0,1,2,4,5,3]⟩,⟨60532,![0,1,2,4,5,3]⟩,⟨60540,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60546,![0,1,2,4,5,3]⟩,⟨60550,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60553,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60513,![0,1,2,4,5,3]⟩,⟨60523,![0,1,2,4,5,3]⟩,⟨60531,![0,1,2,4,5,3]⟩,⟨60539,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60545,![0,1,2,4,5,3]⟩,⟨60549,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60554,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame8_checked : validFrame frame8 = true := by decide +kernel
+
+def groups8 : List Group :=
+  [⟨.column 5,[⟨13,5725,6,false,false,60553⟩]⟩]
+
+theorem match8 : passed cols frame8 groups8 = true := by decide +kernel
+
+theorem cover8 : Covers (List.range' 13 1) :=
+  (batch columns_checked frame8_checked match8).transport (by decide +kernel)
+
+def frame9 : Frame :=
+  ⟨![0,1,2,11,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60516,![0,1,2,4,5,3]⟩,⟨60526,![0,1,2,4,5,3]⟩,⟨60534,![0,1,2,4,5,3]⟩,⟨60542,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60548,![0,1,2,4,5,3]⟩,⟨60552,![0,1,2,4,5,3]⟩,⟨60554,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60515,![0,1,2,4,5,3]⟩,⟨60525,![0,1,2,4,5,3]⟩,⟨60533,![0,1,2,4,5,3]⟩,⟨60541,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60547,![0,1,2,4,5,3]⟩,⟨60551,![0,1,2,4,5,3]⟩,⟨60553,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame9_checked : validFrame frame9 = true := by decide +kernel
+
+def groups9 : List Group :=
+  [⟨.column 0,[⟨14,5728,6,true,true,60541⟩]⟩,
+   ⟨.column 4,[⟨15,5731,4,false,false,60525⟩]⟩,
+   ⟨.column 5,[⟨16,5735,3,false,true,63197⟩]⟩]
+
+theorem match9 : passed cols frame9 groups9 = true := by decide +kernel
+
+theorem cover9 : Covers (List.range' 14 3) :=
+  (batch columns_checked frame9_checked match9).transport (by decide +kernel)
+
+def frame10 : Frame :=
+  ⟨![0,1,3,4,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60501,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨60555,![0,1,2,3,5,4]⟩,⟨60557,![0,1,2,3,5,4]⟩,⟨60559,![0,1,2,3,5,4]⟩,⟨60561,![0,1,2,3,5,4]⟩,⟨60565,![0,1,2,3,5,4]⟩,⟨60567,![0,1,2,3,5,4]⟩,⟨60569,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60502,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨60556,![0,1,2,3,5,4]⟩,⟨60558,![0,1,2,3,5,4]⟩,⟨60560,![0,1,2,3,5,4]⟩,⟨60562,![0,1,2,3,5,4]⟩,⟨60566,![0,1,2,3,5,4]⟩,⟨60568,![0,1,2,3,5,4]⟩,⟨60570,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame10_checked : validFrame frame10 = true := by decide +kernel
+
+def groups10 : List Group :=
+  [⟨.column 2,[⟨17,5736,2,true,true,60501⟩,⟨18,5737,6,true,true,60562⟩]⟩,
+   ⟨.column 4,[⟨19,5740,6,true,true,60568⟩]⟩]
+
+theorem match10 : passed cols frame10 groups10 = true := by decide +kernel
+
+theorem cover10 : Covers (List.range' 17 3) :=
+  (batch columns_checked frame10_checked match10).transport (by decide +kernel)
+
+def frame11 : Frame :=
+  ⟨![0,1,3,5,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60503,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60556,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60571,![0,1,2,3,5,4]⟩,⟨60573,![0,1,2,3,5,4]⟩,⟨60575,![0,1,2,3,5,4]⟩,⟨60579,![0,1,2,3,5,4]⟩,⟨60581,![0,1,2,3,5,4]⟩,⟨60583,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60504,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60555,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60572,![0,1,2,3,5,4]⟩,⟨60574,![0,1,2,3,5,4]⟩,⟨60576,![0,1,2,3,5,4]⟩,⟨60580,![0,1,2,3,5,4]⟩,⟨60582,![0,1,2,3,5,4]⟩,⟨60584,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame11_checked : validFrame frame11 = true := by decide +kernel
+
+def groups11 : List Group :=
+  [⟨.column 2,[⟨20,5743,6,true,true,60576⟩]⟩]
+
+theorem match11 : passed cols frame11 groups11 = true := by decide +kernel
+
+theorem cover11 : Covers (List.range' 20 1) :=
+  (batch columns_checked frame11_checked match11).transport (by decide +kernel)
+
+def frame12 : Frame :=
+  ⟨![0,1,3,8,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60507,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60562,![0,1,2,4,5,3]⟩,⟨60576,![0,1,2,4,5,3]⟩,⟨60590,![0,1,2,4,5,3]⟩,⟨60600,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60611,![0,1,2,3,5,4]⟩,⟨60613,![0,1,2,3,5,4]⟩,⟨60615,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60508,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60561,![0,1,2,4,5,3]⟩,⟨60575,![0,1,2,4,5,3]⟩,⟨60589,![0,1,2,4,5,3]⟩,⟨60599,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60612,![0,1,2,3,5,4]⟩,⟨60614,![0,1,2,3,5,4]⟩,⟨60616,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame12_checked : validFrame frame12 = true := by decide +kernel
+
+def groups12 : List Group :=
+  [⟨.column 4,[⟨21,5746,4,false,false,60561⟩,⟨22,5747,6,false,false,60613⟩]⟩]
+
+theorem match12 : passed cols frame12 groups12 = true := by decide +kernel
+
+theorem cover12 : Covers (List.range' 21 2) :=
+  (batch columns_checked frame12_checked match12).transport (by decide +kernel)
+
+def frame13 : Frame :=
+  ⟨![0,1,3,10,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60513,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60568,![0,1,2,4,5,3]⟩,⟨60582,![0,1,2,4,5,3]⟩,⟨60596,![0,1,2,4,5,3]⟩,⟨60606,![0,1,2,4,5,3]⟩,⟨60614,![0,1,2,4,5,3]⟩,⟨60620,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60623,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60514,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60567,![0,1,2,4,5,3]⟩,⟨60581,![0,1,2,4,5,3]⟩,⟨60595,![0,1,2,4,5,3]⟩,⟨60605,![0,1,2,4,5,3]⟩,⟨60613,![0,1,2,4,5,3]⟩,⟨60619,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60624,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame13_checked : validFrame frame13 = true := by decide +kernel
+
+def groups13 : List Group :=
+  [⟨.column 2,[⟨23,5750,2,true,true,60513⟩,⟨24,5751,6,true,true,60613⟩]⟩]
+
+theorem match13 : passed cols frame13 groups13 = true := by decide +kernel
+
+theorem cover13 : Covers (List.range' 23 2) :=
+  (batch columns_checked frame13_checked match13).transport (by decide +kernel)
+
+def frame14 : Frame :=
+  ⟨![0,1,4,5,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60517,![0,1,3,4,5,2]⟩,⟨60555,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨60625,![0,1,2,3,5,4]⟩,⟨60627,![0,1,2,3,5,4]⟩,⟨60629,![0,1,2,3,5,4]⟩,⟨60631,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60633,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60518,![0,1,3,4,5,2]⟩,⟨60556,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨60626,![0,1,2,3,5,4]⟩,⟨60628,![0,1,2,3,5,4]⟩,⟨60630,![0,1,2,3,5,4]⟩,⟨60632,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60634,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame14_checked : validFrame frame14 = true := by decide +kernel
+
+def groups14 : List Group :=
+  [⟨.column 2,[⟨25,5752,6,false,false,60629⟩]⟩,
+   ⟨.column 3,[⟨26,5755,6,true,true,60632⟩]⟩]
+
+theorem match14 : passed cols frame14 groups14 = true := by decide +kernel
+
+theorem cover14 : Covers (List.range' 25 2) :=
+  (batch columns_checked frame14_checked match14).transport (by decide +kernel)
+
+def frame15 : Frame :=
+  ⟨![0,1,4,11,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60525,![0,1,3,4,5,2]⟩,⟨60569,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60634,![0,1,2,4,5,3]⟩,⟨60644,![0,1,2,4,5,3]⟩,⟨60650,![0,1,2,4,5,3]⟩,⟨60656,![0,1,2,4,5,3]⟩,⟨60660,![0,1,2,4,5,3]⟩,⟨60662,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60526,![0,1,3,4,5,2]⟩,⟨60570,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60633,![0,1,2,4,5,3]⟩,⟨60643,![0,1,2,4,5,3]⟩,⟨60649,![0,1,2,4,5,3]⟩,⟨60655,![0,1,2,4,5,3]⟩,⟨60659,![0,1,2,4,5,3]⟩,⟨60661,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame15_checked : validFrame frame15 = true := by decide +kernel
+
+def groups15 : List Group :=
+  [⟨.column 4,[⟨27,5758,6,true,true,60661⟩]⟩,
+   ⟨.column 5,[⟨28,5762,3,true,false,64515⟩]⟩]
+
+theorem match15 : passed cols frame15 groups15 = true := by decide +kernel
+
+theorem cover15 : Covers (List.range' 27 2) :=
+  (batch columns_checked frame15_checked match15).transport (by decide +kernel)
+
+def frame16 : Frame :=
+  ⟨![0,1,5,11,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60533,![0,1,3,4,5,2]⟩,⟨60583,![0,1,3,4,5,2]⟩,⟨60633,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60670,![0,1,2,4,5,3]⟩,⟨60678,![0,1,2,4,5,3]⟩,⟨60684,![0,1,2,4,5,3]⟩,⟨60688,![0,1,2,4,5,3]⟩,⟨60690,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60534,![0,1,3,4,5,2]⟩,⟨60584,![0,1,3,4,5,2]⟩,⟨60634,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60669,![0,1,2,4,5,3]⟩,⟨60677,![0,1,2,4,5,3]⟩,⟨60683,![0,1,2,4,5,3]⟩,⟨60687,![0,1,2,4,5,3]⟩,⟨60689,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame16_checked : validFrame frame16 = true := by decide +kernel
+
+def groups16 : List Group :=
+  [⟨.column 0,[⟨29,5765,6,false,false,60670⟩]⟩]
+
+theorem match16 : passed cols frame16 groups16 = true := by decide +kernel
+
+theorem cover16 : Covers (List.range' 29 1) :=
+  (batch columns_checked frame16_checked match16).transport (by decide +kernel)
+
+def frame17 : Frame :=
+  ⟨![0,1,6,11,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60541,![0,1,3,4,5,2]⟩,⟨60597,![0,1,3,4,5,2]⟩,⟨60643,![0,1,3,4,5,2]⟩,⟨60669,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60698,![0,1,2,4,5,3]⟩,⟨60708,![0,1,2,4,5,3]⟩,⟨60712,![0,1,2,4,5,3]⟩,⟨60714,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60542,![0,1,3,4,5,2]⟩,⟨60598,![0,1,3,4,5,2]⟩,⟨60644,![0,1,3,4,5,2]⟩,⟨60670,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60697,![0,1,2,4,5,3]⟩,⟨60707,![0,1,2,4,5,3]⟩,⟨60711,![0,1,2,4,5,3]⟩,⟨60713,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame17_checked : validFrame frame17 = true := by decide +kernel
+
+def groups17 : List Group :=
+  [⟨.column 1,[⟨30,5768,6,true,true,60697⟩]⟩]
+
+theorem match17 : passed cols frame17 groups17 = true := by decide +kernel
+
+theorem cover17 : Covers (List.range' 30 1) :=
+  (batch columns_checked frame17_checked match17).transport (by decide +kernel)
+
+def frame18 : Frame :=
+  ⟨![0,1,7,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62334,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62347,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62350,![0,1,2,3,4,5]⟩,⟨60722,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62305,![0,1,3,4,5,2]⟩,⟨62321,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62342,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60721,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame18_checked : validFrame frame18 = true := by decide +kernel
+
+def groups18 : List Group :=
+  [⟨.column 2,[⟨31,5771,6,false,false,62347⟩]⟩]
+
+theorem match18 : passed cols frame18 groups18 = true := by decide +kernel
+
+theorem cover18 : Covers (List.range' 31 1) :=
+  (batch columns_checked frame18_checked match18).transport (by decide +kernel)
+
+def frame19 : Frame :=
+  ⟨![0,1,10,11,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨60553,![0,1,3,4,5,2]⟩,⟨60623,![0,1,3,4,5,2]⟩,⟨60661,![0,1,3,4,5,2]⟩,⟨60689,![0,1,3,4,5,2]⟩,⟨60713,![0,1,3,4,5,2]⟩,⟨60725,![0,1,3,4,5,2]⟩,⟨60731,![0,1,3,4,5,2]⟩,⟨60733,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨60554,![0,1,3,4,5,2]⟩,⟨60624,![0,1,3,4,5,2]⟩,⟨60662,![0,1,3,4,5,2]⟩,⟨60690,![0,1,3,4,5,2]⟩,⟨60714,![0,1,3,4,5,2]⟩,⟨60726,![0,1,3,4,5,2]⟩,⟨60732,![0,1,3,4,5,2]⟩,⟨60734,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame19_checked : validFrame frame19 = true := by decide +kernel
+
+def groups19 : List Group :=
+  [⟨.column 2,[⟨32,5774,2,true,true,60553⟩]⟩]
+
+theorem match19 : passed cols frame19 groups19 = true := by decide +kernel
+
+theorem cover19 : Covers (List.range' 32 1) :=
+  (batch columns_checked frame19_checked match19).transport (by decide +kernel)
+
+def frame20 : Frame :=
+  ⟨![0,2,3,4,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨60502,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60735,![0,1,2,3,5,4]⟩,⟨60737,![0,1,2,3,5,4]⟩,⟨60739,![0,1,2,3,5,4]⟩,⟨60741,![0,1,2,3,5,4]⟩,⟨60743,![0,1,2,3,5,4]⟩,⟨60745,![0,1,2,3,5,4]⟩,⟨60747,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨60501,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60736,![0,1,2,3,5,4]⟩,⟨60738,![0,1,2,3,5,4]⟩,⟨60740,![0,1,2,3,5,4]⟩,⟨60742,![0,1,2,3,5,4]⟩,⟨60744,![0,1,2,3,5,4]⟩,⟨60746,![0,1,2,3,5,4]⟩,⟨60748,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame20_checked : validFrame frame20 = true := by decide +kernel
+
+def groups20 : List Group :=
+  [⟨.column 0,[⟨33,5777,6,false,false,60737⟩]⟩,
+   ⟨.column 1,[⟨34,5778,1,false,false,60501⟩]⟩,
+   ⟨.column 5,[⟨35,5779,5,true,true,60735⟩]⟩]
+
+theorem match20 : passed cols frame20 groups20 = true := by decide +kernel
+
+theorem cover20 : Covers (List.range' 33 3) :=
+  (batch columns_checked frame20_checked match20).transport (by decide +kernel)
+
+def frame21 : Frame :=
+  ⟨![0,2,3,5,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨60504,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨60736,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60749,![0,1,2,3,5,4]⟩,⟨60751,![0,1,2,3,5,4]⟩,⟨60753,![0,1,2,3,5,4]⟩,⟨60755,![0,1,2,3,5,4]⟩,⟨60757,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨60503,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨60735,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60750,![0,1,2,3,5,4]⟩,⟨60752,![0,1,2,3,5,4]⟩,⟨60754,![0,1,2,3,5,4]⟩,⟨60756,![0,1,2,3,5,4]⟩,⟨60758,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame21_checked : validFrame frame21 = true := by decide +kernel
+
+def groups21 : List Group :=
+  [⟨.column 5,[⟨36,5782,6,true,true,60758⟩]⟩]
+
+theorem match21 : passed cols frame21 groups21 = true := by decide +kernel
+
+theorem cover21 : Covers (List.range' 36 1) :=
+  (batch columns_checked frame21_checked match21).transport (by decide +kernel)
+
+def frame22 : Frame :=
+  ⟨![0,2,3,6,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨60506,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨60738,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60759,![0,1,2,3,5,4]⟩,⟨60761,![0,1,2,3,5,4]⟩,⟨60763,![0,1,2,3,5,4]⟩,⟨60765,![0,1,2,3,5,4]⟩,⟨60767,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨60505,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨60737,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60760,![0,1,2,3,5,4]⟩,⟨60762,![0,1,2,3,5,4]⟩,⟨60764,![0,1,2,3,5,4]⟩,⟨60766,![0,1,2,3,5,4]⟩,⟨60768,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame22_checked : validFrame frame22 = true := by decide +kernel
+
+def groups22 : List Group :=
+  [⟨.column 5,[⟨37,5785,6,false,false,60767⟩]⟩]
+
+theorem match22 : passed cols frame22 groups22 = true := by decide +kernel
+
+theorem cover22 : Covers (List.range' 37 1) :=
+  (batch columns_checked frame22_checked match22).transport (by decide +kernel)
+
+def frame23 : Frame :=
+  ⟨![0,2,5,7,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60838,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62406,![0,1,2,3,4,5]⟩,⟨60837,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame23_checked : validFrame frame23 = true := by decide +kernel
+
+def groups23 : List Group :=
+  [⟨.column 5,[⟨38,5786,3,false,true,62249⟩]⟩]
+
+theorem match23 : passed cols frame23 groups23 = true := by decide +kernel
+
+theorem cover23 : Covers (List.range' 38 1) :=
+  (batch columns_checked frame23_checked match23).transport (by decide +kernel)
+
+def groups115 : List Group :=
+  [⟨.face 55,[⟨472,6960,3,true,true,334⟩]⟩]
+
+theorem match115 : passed cols frame23 groups115 = true := by decide +kernel
+
+theorem cover115 : Covers (List.range' 472 1) :=
+  (batch columns_checked frame23_checked match115).transport (by decide +kernel)
+
+def frame24 : Frame :=
+  ⟨![0,2,7,9,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60773,![0,1,3,4,5,2]⟩,⟨60815,![0,1,3,4,5,2]⟩,⟨60835,![0,1,3,4,5,2]⟩,⟨60855,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60874,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60879,![0,1,2,3,5,4]⟩,⟨60881,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60774,![0,1,3,4,5,2]⟩,⟨60816,![0,1,3,4,5,2]⟩,⟨60836,![0,1,3,4,5,2]⟩,⟨60856,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60873,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60880,![0,1,2,3,5,4]⟩,⟨60882,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame24_checked : validFrame frame24 = true := by decide +kernel
+
+def groups24 : List Group :=
+  [⟨.column 4,[⟨39,5789,4,false,false,60816⟩]⟩]
+
+theorem match24 : passed cols frame24 groups24 = true := by decide +kernel
+
+theorem cover24 : Covers (List.range' 39 1) :=
+  (batch columns_checked frame24_checked match24).transport (by decide +kernel)
+
+def frame25 : Frame :=
+  ⟨![0,3,7,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨62303,![0,2,3,4,5,1]⟩,⟨62381,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62444,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60987,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61024,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60988,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62464,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨61023,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame25_checked : validFrame frame25 = true := by decide +kernel
+
+def groups25 : List Group :=
+  [⟨.column 0,[⟨40,5792,6,false,false,60987⟩]⟩]
+
+theorem match25 : passed cols frame25 groups25 = true := by decide +kernel
+
+theorem cover25 : Covers (List.range' 40 1) :=
+  (batch columns_checked frame25_checked match25).transport (by decide +kernel)
+
+def groups130 : List Group :=
+  [⟨.face 20,[⟨510,7097,6,true,true,61023⟩]⟩,
+   ⟨.face 30,[⟨511,7102,5,false,false,186⟩,⟨512,7103,6,true,true,61023⟩]⟩,
+   ⟨.face 38,[⟨513,7106,6,true,true,61023⟩]⟩,
+   ⟨.face 46,[⟨514,7111,5,false,false,90⟩]⟩,
+   ⟨.face 48,[⟨515,7116,5,false,false,102⟩]⟩,
+   ⟨.face 50,[⟨516,7119,5,false,false,114⟩]⟩]
+
+theorem match130 : passed cols frame25 groups130 = true := by decide +kernel
+
+theorem cover130 : Covers (List.range' 510 7) :=
+  (batch columns_checked frame25_checked match130).transport (by decide +kernel)
+
+def frame26 : Frame :=
+  ⟨![0,3,7,8,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨60600,![0,2,3,4,5,1]⟩,⟨60770,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨60917,![0,1,3,4,5,2]⟩,⟨60957,![0,1,3,4,5,2]⟩,⟨60989,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61021,![0,1,2,3,5,4]⟩,⟨61023,![0,1,2,3,5,4]⟩,⟨61025,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨60599,![0,2,3,4,5,1]⟩,⟨60769,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨60918,![0,1,3,4,5,2]⟩,⟨60958,![0,1,3,4,5,2]⟩,⟨60990,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61022,![0,1,2,3,5,4]⟩,⟨61024,![0,1,2,3,5,4]⟩,⟨61026,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame26_checked : validFrame frame26 = true := by decide +kernel
+
+def groups26 : List Group :=
+  [⟨.column 4,[⟨41,5797,4,true,true,60917⟩]⟩]
+
+theorem match26 : passed cols frame26 groups26 = true := by decide +kernel
+
+theorem cover26 : Covers (List.range' 41 1) :=
+  (batch columns_checked frame26_checked match26).transport (by decide +kernel)
+
+def frame27 : Frame :=
+  ⟨![0,3,8,10,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨60614,![0,2,3,4,5,1]⟩,⟨60784,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨60935,![0,1,3,4,5,2]⟩,⟨60975,![0,1,3,4,5,2]⟩,⟨61007,![0,1,3,4,5,2]⟩,⟨61023,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61038,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61041,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨60613,![0,2,3,4,5,1]⟩,⟨60783,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨60936,![0,1,3,4,5,2]⟩,⟨60976,![0,1,3,4,5,2]⟩,⟨61008,![0,1,3,4,5,2]⟩,⟨61024,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61037,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61042,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame27_checked : validFrame frame27 = true := by decide +kernel
+
+def groups27 : List Group :=
+  [⟨.column 1,[⟨42,5800,1,true,true,60614⟩]⟩]
+
+theorem match27 : passed cols frame27 groups27 = true := by decide +kernel
+
+theorem cover27 : Covers (List.range' 42 1) :=
+  (batch columns_checked frame27_checked match27).transport (by decide +kernel)
+
+def frame28 : Frame :=
+  ⟨![0,3,8,11,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨60616,![0,2,3,4,5,1]⟩,⟨60786,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨60937,![0,1,3,4,5,2]⟩,⟨60977,![0,1,3,4,5,2]⟩,⟨61009,![0,1,3,4,5,2]⟩,⟨61025,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61040,![0,1,2,4,5,3]⟩,⟨61042,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨60615,![0,2,3,4,5,1]⟩,⟨60785,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨60938,![0,1,3,4,5,2]⟩,⟨60978,![0,1,3,4,5,2]⟩,⟨61010,![0,1,3,4,5,2]⟩,⟨61026,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61039,![0,1,2,4,5,3]⟩,⟨61041,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame28_checked : validFrame frame28 = true := by decide +kernel
+
+def groups28 : List Group :=
+  [⟨.column 1,[⟨43,5803,1,false,false,60615⟩]⟩]
+
+theorem match28 : passed cols frame28 groups28 = true := by decide +kernel
+
+theorem cover28 : Covers (List.range' 43 1) :=
+  (batch columns_checked frame28_checked match28).transport (by decide +kernel)
+
+def frame29 : Frame :=
+  ⟨![0,4,5,7,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62471,![0,1,2,3,4,5]⟩,⟨61056,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61055,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame29_checked : validFrame frame29 = true := by decide +kernel
+
+def groups29 : List Group :=
+  [⟨.column 5,[⟨44,5804,3,true,false,62249⟩]⟩]
+
+theorem match29 : passed cols frame29 groups29 = true := by decide +kernel
+
+theorem cover29 : Covers (List.range' 44 1) :=
+  (batch columns_checked frame29_checked match29).transport (by decide +kernel)
+
+def groups134 : List Group :=
+  [⟨.face 55,[⟨527,7150,3,false,false,334⟩]⟩]
+
+theorem match134 : passed cols frame29 groups134 = true := by decide +kernel
+
+theorem cover134 : Covers (List.range' 527 1) :=
+  (batch columns_checked frame29_checked match134).transport (by decide +kernel)
+
+def frame30 : Frame :=
+  ⟨![0,6,7,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60988,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61163,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61168,![0,1,2,3,4,5]⟩,⟨61170,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60987,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61164,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61167,![0,1,2,3,4,5]⟩,⟨61169,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame30_checked : validFrame frame30 = true := by decide +kernel
+
+def groups30 : List Group :=
+  [⟨.column 5,[⟨45,5807,6,true,true,61167⟩]⟩]
+
+theorem match30 : passed cols frame30 groups30 = true := by decide +kernel
+
+theorem cover30 : Covers (List.range' 45 1) :=
+  (batch columns_checked frame30_checked match30).transport (by decide +kernel)
+
+def frame31 : Frame :=
+  ⟨![0,8,10,11,12],
+   fun i b => (if b then ![⟨0,id⟩,⟨60732,![0,2,3,4,5,1]⟩,⟨60890,![0,2,3,4,5,1]⟩,⟨61042,![0,2,3,4,5,1]⟩,⟨61118,![0,2,3,4,5,1]⟩,⟨61160,![0,2,3,4,5,1]⟩,⟨61186,![0,2,3,4,5,1]⟩,⟨61194,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61197,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨0,id⟩,⟨60731,![0,2,3,4,5,1]⟩,⟨60889,![0,2,3,4,5,1]⟩,⟨61041,![0,2,3,4,5,1]⟩,⟨61117,![0,2,3,4,5,1]⟩,⟨61159,![0,2,3,4,5,1]⟩,⟨61185,![0,2,3,4,5,1]⟩,⟨61193,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61198,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame31_checked : validFrame frame31 = true := by decide +kernel
+
+def groups31 : List Group :=
+  [⟨.column 1,[⟨46,5810,1,false,false,60731⟩]⟩]
+
+theorem match31 : passed cols frame31 groups31 = true := by decide +kernel
+
+theorem cover31 : Covers (List.range' 46 1) :=
+  (batch columns_checked frame31_checked match31).transport (by decide +kernel)
+
+def frame32 : Frame :=
+  ⟨![1,2,3,4,12],
+   fun i b => (if b then ![⟨60501,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61199,![0,1,2,3,5,4]⟩,⟨61201,![0,1,2,3,5,4]⟩,⟨61203,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61205,![0,1,2,3,5,4]⟩,⟨61207,![0,1,2,3,5,4]⟩,⟨61209,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60502,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61200,![0,1,2,3,5,4]⟩,⟨61202,![0,1,2,3,5,4]⟩,⟨61204,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61206,![0,1,2,3,5,4]⟩,⟨61208,![0,1,2,3,5,4]⟩,⟨61210,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame32_checked : validFrame frame32 = true := by decide +kernel
+
+def groups32 : List Group :=
+  [⟨.column 5,[⟨47,5811,6,true,true,61210⟩]⟩]
+
+theorem match32 : passed cols frame32 groups32 = true := by decide +kernel
+
+theorem cover32 : Covers (List.range' 47 1) :=
+  (batch columns_checked frame32_checked match32).transport (by decide +kernel)
+
+def frame33 : Frame :=
+  ⟨![1,2,3,5,12],
+   fun i b => (if b then ![⟨60503,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61200,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61211,![0,1,2,3,5,4]⟩,⟨61213,![0,1,2,3,5,4]⟩,⟨61215,![0,1,2,3,5,4]⟩,⟨61217,![0,1,2,3,5,4]⟩,⟨61219,![0,1,2,3,5,4]⟩,⟨61221,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60504,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61199,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61212,![0,1,2,3,5,4]⟩,⟨61214,![0,1,2,3,5,4]⟩,⟨61216,![0,1,2,3,5,4]⟩,⟨61218,![0,1,2,3,5,4]⟩,⟨61220,![0,1,2,3,5,4]⟩,⟨61222,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame33_checked : validFrame frame33 = true := by decide +kernel
+
+def groups33 : List Group :=
+  [⟨.column 4,[⟨48,5814,4,true,true,61200⟩]⟩]
+
+theorem match33 : passed cols frame33 groups33 = true := by decide +kernel
+
+theorem cover33 : Covers (List.range' 48 1) :=
+  (batch columns_checked frame33_checked match33).transport (by decide +kernel)
+
+def frame34 : Frame :=
+  ⟨![1,2,3,6,12],
+   fun i b => (if b then ![⟨60505,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61202,![0,1,2,4,5,3]⟩,⟨61212,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61223,![0,1,2,3,5,4]⟩,⟨61225,![0,1,2,3,5,4]⟩,⟨61229,![0,1,2,3,5,4]⟩,⟨61231,![0,1,2,3,5,4]⟩,⟨61233,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60506,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61201,![0,1,2,4,5,3]⟩,⟨61211,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61224,![0,1,2,3,5,4]⟩,⟨61226,![0,1,2,3,5,4]⟩,⟨61230,![0,1,2,3,5,4]⟩,⟨61232,![0,1,2,3,5,4]⟩,⟨61234,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame34_checked : validFrame frame34 = true := by decide +kernel
+
+def groups34 : List Group :=
+  [⟨.column 4,[⟨49,5819,4,false,false,61201⟩]⟩]
+
+theorem match34 : passed cols frame34 groups34 = true := by decide +kernel
+
+theorem cover34 : Covers (List.range' 49 1) :=
+  (batch columns_checked frame34_checked match34).transport (by decide +kernel)
+
+def frame35 : Frame :=
+  ⟨![1,2,3,10,12],
+   fun i b => (if b then ![⟨60513,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61208,![0,1,2,4,5,3]⟩,⟨61220,![0,1,2,4,5,3]⟩,⟨61232,![0,1,2,4,5,3]⟩,⟨61242,![0,1,2,4,5,3]⟩,⟨61248,![0,1,2,4,5,3]⟩,⟨61254,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61257,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60514,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61207,![0,1,2,4,5,3]⟩,⟨61219,![0,1,2,4,5,3]⟩,⟨61231,![0,1,2,4,5,3]⟩,⟨61241,![0,1,2,4,5,3]⟩,⟨61247,![0,1,2,4,5,3]⟩,⟨61253,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61258,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame35_checked : validFrame frame35 = true := by decide +kernel
+
+def groups35 : List Group :=
+  [⟨.column 2,[⟨50,5822,6,true,true,61247⟩]⟩]
+
+theorem match35 : passed cols frame35 groups35 = true := by decide +kernel
+
+theorem cover35 : Covers (List.range' 50 1) :=
+  (batch columns_checked frame35_checked match35).transport (by decide +kernel)
+
+def frame36 : Frame :=
+  ⟨![1,2,3,11,12],
+   fun i b => (if b then ![⟨60515,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61210,![0,1,2,4,5,3]⟩,⟨61222,![0,1,2,4,5,3]⟩,⟨61234,![0,1,2,4,5,3]⟩,⟨61244,![0,1,2,4,5,3]⟩,⟨61250,![0,1,2,4,5,3]⟩,⟨61256,![0,1,2,4,5,3]⟩,⟨61258,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60516,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61209,![0,1,2,4,5,3]⟩,⟨61221,![0,1,2,4,5,3]⟩,⟨61233,![0,1,2,4,5,3]⟩,⟨61243,![0,1,2,4,5,3]⟩,⟨61249,![0,1,2,4,5,3]⟩,⟨61255,![0,1,2,4,5,3]⟩,⟨61257,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame36_checked : validFrame frame36 = true := by decide +kernel
+
+def groups36 : List Group :=
+  [⟨.column 4,[⟨51,5827,4,true,true,61210⟩]⟩]
+
+theorem match36 : passed cols frame36 groups36 = true := by decide +kernel
+
+theorem cover36 : Covers (List.range' 51 1) :=
+  (batch columns_checked frame36_checked match36).transport (by decide +kernel)
+
+def frame37 : Frame :=
+  ⟨![1,2,4,5,12],
+   fun i b => (if b then ![⟨60517,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61199,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61259,![0,1,2,3,5,4]⟩,⟨61261,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61263,![0,1,2,3,5,4]⟩,⟨61265,![0,1,2,3,5,4]⟩,⟨61267,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60518,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61200,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61260,![0,1,2,3,5,4]⟩,⟨61262,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61264,![0,1,2,3,5,4]⟩,⟨61266,![0,1,2,3,5,4]⟩,⟨61268,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame37_checked : validFrame frame37 = true := by decide +kernel
+
+def groups37 : List Group :=
+  [⟨.column 0,[⟨52,5828,6,false,false,61259⟩]⟩]
+
+theorem match37 : passed cols frame37 groups37 = true := by decide +kernel
+
+theorem cover37 : Covers (List.range' 52 1) :=
+  (batch columns_checked frame37_checked match37).transport (by decide +kernel)
+
+def frame38 : Frame :=
+  ⟨![1,2,4,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62548,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61286,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62550,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61285,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame38_checked : validFrame frame38 = true := by decide +kernel
+
+def groups38 : List Group :=
+  [⟨.column 4,[⟨53,5829,0,false,false,62504⟩]⟩]
+
+theorem match38 : passed cols frame38 groups38 = true := by decide +kernel
+
+theorem cover38 : Covers (List.range' 53 1) :=
+  (batch columns_checked frame38_checked match38).transport (by decide +kernel)
+
+def groups166 : List Group :=
+  [⟨.face 0,[⟨697,7597,0,false,false,1⟩]⟩]
+
+theorem match166 : passed cols frame38 groups166 = true := by decide +kernel
+
+theorem cover166 : Covers (List.range' 697 1) :=
+  (batch columns_checked frame38_checked match166).transport (by decide +kernel)
+
+def frame39 : Frame :=
+  ⟨![1,2,4,9,12],
+   fun i b => (if b then ![⟨60521,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61205,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61264,![0,1,2,4,5,3]⟩,⟨61272,![0,1,2,4,5,3]⟩,⟨61278,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61283,![0,1,2,3,5,4]⟩,⟨61285,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60522,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61206,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61263,![0,1,2,4,5,3]⟩,⟨61271,![0,1,2,4,5,3]⟩,⟨61277,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61284,![0,1,2,3,5,4]⟩,⟨61286,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame39_checked : validFrame frame39 = true := by decide +kernel
+
+def groups39 : List Group :=
+  [⟨.column 0,[⟨54,5832,0,false,false,60522⟩]⟩]
+
+theorem match39 : passed cols frame39 groups39 = true := by decide +kernel
+
+theorem cover39 : Covers (List.range' 54 1) :=
+  (batch columns_checked frame39_checked match39).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover4, ``cover5, ``cover6, ``cover7, ``cover82, ``cover8, ``cover9, ``cover10, ``cover11, ``cover12, ``cover13, ``cover14, ``cover15, ``cover16, ``cover17, ``cover18, ``cover19, ``cover20, ``cover21, ``cover22, ``cover23, ``cover115, ``cover24, ``cover25, ``cover130, ``cover26, ``cover27, ``cover28, ``cover29, ``cover134, ``cover30, ``cover31, ``cover32, ``cover33, ``cover34, ``cover35, ``cover36, ``cover37, ``cover38, ``cover166, ``cover39] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame40 : Frame :=
+  ⟨![1,2,5,9,12],
+   fun i b => (if b then ![⟨60529,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61217,![0,1,3,4,5,2]⟩,⟨61263,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61292,![0,1,2,4,5,3]⟩,⟨61300,![0,1,2,4,5,3]⟩,⟨61306,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61311,![0,1,2,3,5,4]⟩,⟨61313,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60530,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61218,![0,1,3,4,5,2]⟩,⟨61264,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61291,![0,1,2,4,5,3]⟩,⟨61299,![0,1,2,4,5,3]⟩,⟨61305,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61312,![0,1,2,3,5,4]⟩,⟨61314,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame40_checked : validFrame frame40 = true := by decide +kernel
+
+def groups40 : List Group :=
+  [⟨.column 4,[⟨55,5835,4,false,false,61264⟩]⟩]
+
+theorem match40 : passed cols frame40 groups40 = true := by decide +kernel
+
+theorem cover40 : Covers (List.range' 55 1) :=
+  (batch columns_checked frame40_checked match40).transport (by decide +kernel)
+
+def frame41 : Frame :=
+  ⟨![1,2,5,11,12],
+   fun i b => (if b then ![⟨60533,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61221,![0,1,3,4,5,2]⟩,⟨61267,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61296,![0,1,2,4,5,3]⟩,⟨61304,![0,1,2,4,5,3]⟩,⟨61310,![0,1,2,4,5,3]⟩,⟨61314,![0,1,2,4,5,3]⟩,⟨61316,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60534,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61222,![0,1,3,4,5,2]⟩,⟨61268,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61295,![0,1,2,4,5,3]⟩,⟨61303,![0,1,2,4,5,3]⟩,⟨61309,![0,1,2,4,5,3]⟩,⟨61313,![0,1,2,4,5,3]⟩,⟨61315,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame41_checked : validFrame frame41 = true := by decide +kernel
+
+def groups41 : List Group :=
+  [⟨.column 0,[⟨56,5836,6,true,true,61295⟩]⟩]
+
+theorem match41 : passed cols frame41 groups41 = true := by decide +kernel
+
+theorem cover41 : Covers (List.range' 56 1) :=
+  (batch columns_checked frame41_checked match41).transport (by decide +kernel)
+
+def frame42 : Frame :=
+  ⟨![1,2,6,11,12],
+   fun i b => (if b then ![⟨60541,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61233,![0,1,3,4,5,2]⟩,⟨61275,![0,1,3,4,5,2]⟩,⟨61295,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61324,![0,1,2,4,5,3]⟩,⟨61330,![0,1,2,4,5,3]⟩,⟨61334,![0,1,2,4,5,3]⟩,⟨61336,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60542,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61234,![0,1,3,4,5,2]⟩,⟨61276,![0,1,3,4,5,2]⟩,⟨61296,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61323,![0,1,2,4,5,3]⟩,⟨61329,![0,1,2,4,5,3]⟩,⟨61333,![0,1,2,4,5,3]⟩,⟨61335,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame42_checked : validFrame frame42 = true := by decide +kernel
+
+def groups42 : List Group :=
+  [⟨.column 4,[⟨57,5841,4,false,false,61276⟩]⟩,
+   ⟨.column 5,[⟨58,5845,3,false,true,76249⟩]⟩]
+
+theorem match42 : passed cols frame42 groups42 = true := by decide +kernel
+
+theorem cover42 : Covers (List.range' 57 2) :=
+  (batch columns_checked frame42_checked match42).transport (by decide +kernel)
+
+def frame43 : Frame :=
+  ⟨![1,2,9,11,12],
+   fun i b => (if b then ![⟨60551,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61255,![0,1,3,4,5,2]⟩,⟨61285,![0,1,3,4,5,2]⟩,⟨61313,![0,1,3,4,5,2]⟩,⟨61333,![0,1,3,4,5,2]⟩,⟨61345,![0,1,3,4,5,2]⟩,⟨61351,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61356,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60552,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61256,![0,1,3,4,5,2]⟩,⟨61286,![0,1,3,4,5,2]⟩,⟨61314,![0,1,3,4,5,2]⟩,⟨61334,![0,1,3,4,5,2]⟩,⟨61346,![0,1,3,4,5,2]⟩,⟨61352,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61355,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame43_checked : validFrame frame43 = true := by decide +kernel
+
+def groups43 : List Group :=
+  [⟨.column 4,[⟨59,5850,4,true,true,61285⟩]⟩]
+
+theorem match43 : passed cols frame43 groups43 = true := by decide +kernel
+
+theorem cover43 : Covers (List.range' 59 1) :=
+  (batch columns_checked frame43_checked match43).transport (by decide +kernel)
+
+def frame44 : Frame :=
+  ⟨![1,3,5,8,12],
+   fun i b => (if b then ![⟨60575,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61216,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61361,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61412,![0,1,2,4,5,3]⟩,⟨61428,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61437,![0,1,2,3,5,4]⟩,⟨61439,![0,1,2,3,5,4]⟩,⟨61441,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60576,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61215,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61362,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61411,![0,1,2,4,5,3]⟩,⟨61427,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61438,![0,1,2,3,5,4]⟩,⟨61440,![0,1,2,3,5,4]⟩,⟨61442,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame44_checked : validFrame frame44 = true := by decide +kernel
+
+def groups44 : List Group :=
+  [⟨.column 4,[⟨60,5853,4,true,true,61361⟩]⟩]
+
+theorem match44 : passed cols frame44 groups44 = true := by decide +kernel
+
+theorem cover44 : Covers (List.range' 60 1) :=
+  (batch columns_checked frame44_checked match44).transport (by decide +kernel)
+
+def frame45 : Frame :=
+  ⟨![1,3,6,8,10],
+   fun i b => (if b then ![⟨60587,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61452,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62616,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨61468,![0,1,2,3,4,5]⟩]
+        else ![⟨60588,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62528,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62592,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61451,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61467,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame45_checked : validFrame frame45 = true := by decide +kernel
+
+def groups45 : List Group :=
+  [⟨.column 1,[⟨61,5858,6,true,true,61451⟩]⟩]
+
+theorem match45 : passed cols frame45 groups45 = true := by decide +kernel
+
+theorem cover45 : Covers (List.range' 61 1) :=
+  (batch columns_checked frame45_checked match45).transport (by decide +kernel)
+
+def groups184 : List Group :=
+  [⟨.face 37,[⟨748,7743,6,false,false,61468⟩]⟩,
+   ⟨.face 49,[⟨749,7746,6,false,false,61468⟩]⟩,
+   ⟨.face 55,[⟨750,7748,1,true,false,370243⟩]⟩,
+   ⟨.face 63,[⟨751,7753,5,true,true,192⟩]⟩]
+
+theorem match184 : passed cols frame45 groups184 = true := by decide +kernel
+
+theorem cover184 : Covers (List.range' 748 4) :=
+  (batch columns_checked frame45_checked match184).transport (by decide +kernel)
+
+def frame46 : Frame :=
+  ⟨![1,4,6,7,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62544,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62632,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61546,![0,1,2,3,4,5]⟩]
+        else ![⟨62315,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62590,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62618,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62634,![0,1,2,3,5,4]⟩,⟨62635,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61545,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame46_checked : validFrame frame46 = true := by decide +kernel
+
+def groups46 : List Group :=
+  [⟨.column 2,[⟨62,5859,6,false,false,62632⟩]⟩]
+
+theorem match46 : passed cols frame46 groups46 = true := by decide +kernel
+
+theorem cover46 : Covers (List.range' 62 1) :=
+  (batch columns_checked frame46_checked match46).transport (by decide +kernel)
+
+def frame47 : Frame :=
+  ⟨![1,5,6,11,12],
+   fun i b => (if b then ![⟨60669,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61296,![0,2,3,4,5,1]⟩,⟨61424,![0,2,3,4,5,1]⟩,⟨61518,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61588,![0,1,2,4,5,3]⟩,⟨61594,![0,1,2,4,5,3]⟩,⟨61600,![0,1,2,4,5,3]⟩,⟨61602,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60670,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61295,![0,2,3,4,5,1]⟩,⟨61423,![0,2,3,4,5,1]⟩,⟨61517,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61587,![0,1,2,4,5,3]⟩,⟨61593,![0,1,2,4,5,3]⟩,⟨61599,![0,1,2,4,5,3]⟩,⟨61601,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame47_checked : validFrame frame47 = true := by decide +kernel
+
+def groups47 : List Group :=
+  [⟨.column 1,[⟨63,5864,6,false,false,61588⟩]⟩]
+
+theorem match47 : passed cols frame47 groups47 = true := by decide +kernel
+
+theorem cover47 : Covers (List.range' 63 1) :=
+  (batch columns_checked frame47_checked match47).transport (by decide +kernel)
+
+def frame48 : Frame :=
+  ⟨![1,5,8,9,12],
+   fun i b => (if b then ![⟨60679,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61306,![0,2,3,4,5,1]⟩,⟨61438,![0,2,3,4,5,1]⟩,⟨61528,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61589,![0,1,3,4,5,2]⟩,⟨61605,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61619,![0,1,2,3,5,4]⟩,⟨61621,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60680,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61305,![0,2,3,4,5,1]⟩,⟨61437,![0,2,3,4,5,1]⟩,⟨61527,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61590,![0,1,3,4,5,2]⟩,⟨61606,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61620,![0,1,2,3,5,4]⟩,⟨61622,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame48_checked : validFrame frame48 = true := by decide +kernel
+
+def groups48 : List Group :=
+  [⟨.column 4,[⟨64,5867,4,true,true,61528⟩]⟩]
+
+theorem match48 : passed cols frame48 groups48 = true := by decide +kernel
+
+theorem cover48 : Covers (List.range' 64 1) :=
+  (batch columns_checked frame48_checked match48).transport (by decide +kernel)
+
+def frame49 : Frame :=
+  ⟨![1,6,7,8,11],
+   fun i b => (if b then ![⟨62341,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62613,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62644,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62653,![0,1,2,3,5,4]⟩,⟨61631,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61636,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62564,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62632,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61632,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61635,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame49_checked : validFrame frame49 = true := by decide +kernel
+
+def groups49 : List Group :=
+  [⟨.column 4,[⟨65,5872,6,true,true,61632⟩]⟩]
+
+theorem match49 : passed cols frame49 groups49 = true := by decide +kernel
+
+theorem cover49 : Covers (List.range' 65 1) :=
+  (batch columns_checked frame49_checked match49).transport (by decide +kernel)
+
+def frame50 : Frame :=
+  ⟨![1,6,7,11,12],
+   fun i b => (if b then ![⟨60697,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61324,![0,2,3,4,5,1]⟩,⟨61462,![0,2,3,4,5,1]⟩,⟨61546,![0,2,3,4,5,1]⟩,⟨61588,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61636,![0,1,2,4,5,3]⟩,⟨61640,![0,1,2,4,5,3]⟩,⟨61642,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60698,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61323,![0,2,3,4,5,1]⟩,⟨61461,![0,2,3,4,5,1]⟩,⟨61545,![0,2,3,4,5,1]⟩,⟨61587,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61635,![0,1,2,4,5,3]⟩,⟨61639,![0,1,2,4,5,3]⟩,⟨61641,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame50_checked : validFrame frame50 = true := by decide +kernel
+
+def groups50 : List Group :=
+  [⟨.column 4,[⟨66,5877,6,false,false,61642⟩]⟩]
+
+theorem match50 : passed cols frame50 groups50 = true := by decide +kernel
+
+theorem cover50 : Covers (List.range' 66 1) :=
+  (batch columns_checked frame50_checked match50).transport (by decide +kernel)
+
+def frame51 : Frame :=
+  ⟨![1,6,8,10,11],
+   fun i b => (if b then ![⟨60703,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62649,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61631,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61648,![0,1,2,3,4,5]⟩]
+        else ![⟨60704,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62570,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62637,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61632,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61647,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame51_checked : validFrame frame51 = true := by decide +kernel
+
+def groups51 : List Group :=
+  [⟨.column 1,[⟨67,5882,6,true,true,61632⟩]⟩]
+
+theorem match51 : passed cols frame51 groups51 = true := by decide +kernel
+
+theorem cover51 : Covers (List.range' 67 1) :=
+  (batch columns_checked frame51_checked match51).transport (by decide +kernel)
+
+def groups202 : List Group :=
+  [⟨.face 49,[⟨826,7906,6,false,false,61648⟩]⟩]
+
+theorem match202 : passed cols frame51 groups202 = true := by decide +kernel
+
+theorem cover202 : Covers (List.range' 826 1) :=
+  (batch columns_checked frame51_checked match202).transport (by decide +kernel)
+
+def frame52 : Frame :=
+  ⟨![2,3,4,5,7],
+   fun i b => (if b then ![⟨1,id⟩,⟨62503,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62657,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62658,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61666,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61665,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame52_checked : validFrame frame52 = true := by decide +kernel
+
+def groups52 : List Group :=
+  [⟨.column 4,[⟨68,5885,0,true,true,62504⟩]⟩]
+
+theorem match52 : passed cols frame52 groups52 = true := by decide +kernel
+
+theorem cover52 : Covers (List.range' 68 1) :=
+  (batch columns_checked frame52_checked match52).transport (by decide +kernel)
+
+def groups204 : List Group :=
+  [⟨.face 10,[⟨828,7909,0,false,true,445⟩,⟨829,7910,6,false,false,61666⟩]⟩,
+   ⟨.face 34,[⟨830,7911,0,false,true,589⟩,⟨831,7912,6,false,false,61666⟩]⟩,
+   ⟨.face 42,[⟨832,7913,0,false,true,637⟩,⟨833,7914,6,false,false,61666⟩]⟩,
+   ⟨.face 46,[⟨834,7917,6,false,false,61666⟩]⟩,
+   ⟨.face 63,[⟨835,7922,0,true,true,373⟩]⟩]
+
+theorem match204 : passed cols frame52 groups204 = true := by decide +kernel
+
+theorem cover204 : Covers (List.range' 828 8) :=
+  (batch columns_checked frame52_checked match204).transport (by decide +kernel)
+
+def frame53 : Frame :=
+  ⟨![2,3,4,10,12],
+   fun i b => (if b then ![⟨60745,![1,2,3,4,5,0]⟩,⟨61207,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61670,![0,1,2,4,5,3]⟩,⟨61678,![0,1,2,4,5,3]⟩,⟨61686,![0,1,2,4,5,3]⟩,⟨61692,![0,1,2,4,5,3]⟩,⟨61696,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61697,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60746,![1,2,3,4,5,0]⟩,⟨61208,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61669,![0,1,2,4,5,3]⟩,⟨61677,![0,1,2,4,5,3]⟩,⟨61685,![0,1,2,4,5,3]⟩,⟨61691,![0,1,2,4,5,3]⟩,⟨61695,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61698,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame53_checked : validFrame frame53 = true := by decide +kernel
+
+def groups53 : List Group :=
+  [⟨.column 0,[⟨69,5888,0,true,true,60745⟩]⟩,
+   ⟨.column 1,[⟨70,5891,6,true,true,61685⟩]⟩,
+   ⟨.column 2,[⟨71,5894,6,true,true,61691⟩]⟩,
+   ⟨.column 4,[⟨72,5900,5,true,true,84096⟩]⟩]
+
+theorem match53 : passed cols frame53 groups53 = true := by decide +kernel
+
+theorem cover53 : Covers (List.range' 69 4) :=
+  (batch columns_checked frame53_checked match53).transport (by decide +kernel)
+
+def frame54 : Frame :=
+  ⟨![2,3,4,11,12],
+   fun i b => (if b then ![⟨60747,![1,2,3,4,5,0]⟩,⟨61209,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61680,![0,1,2,4,5,3]⟩,⟨61688,![0,1,2,4,5,3]⟩,⟨61694,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61698,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60748,![1,2,3,4,5,0]⟩,⟨61210,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61679,![0,1,2,4,5,3]⟩,⟨61687,![0,1,2,4,5,3]⟩,⟨61693,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61697,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame54_checked : validFrame frame54 = true := by decide +kernel
+
+def groups54 : List Group :=
+  [⟨.column 0,[⟨73,5901,0,true,true,60747⟩]⟩]
+
+theorem match54 : passed cols frame54 groups54 = true := by decide +kernel
+
+theorem cover54 : Covers (List.range' 73 1) :=
+  (batch columns_checked frame54_checked match54).transport (by decide +kernel)
+
+def frame55 : Frame :=
+  ⟨![2,3,5,11,12],
+   fun i b => (if b then ![⟨60757,![1,2,3,4,5,0]⟩,⟨61221,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61708,![0,1,2,4,5,3]⟩,⟨61716,![0,1,2,4,5,3]⟩,⟨61722,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61726,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60758,![1,2,3,4,5,0]⟩,⟨61222,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61707,![0,1,2,4,5,3]⟩,⟨61715,![0,1,2,4,5,3]⟩,⟨61721,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61725,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame55_checked : validFrame frame55 = true := by decide +kernel
+
+def groups55 : List Group :=
+  [⟨.column 0,[⟨74,5902,6,true,true,61707⟩]⟩]
+
+theorem match55 : passed cols frame55 groups55 = true := by decide +kernel
+
+theorem cover55 : Covers (List.range' 74 1) :=
+  (batch columns_checked frame55_checked match55).transport (by decide +kernel)
+
+def frame56 : Frame :=
+  ⟨![2,3,6,11,12],
+   fun i b => (if b then ![⟨60767,![1,2,3,4,5,0]⟩,⟨61233,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61679,![0,1,3,4,5,2]⟩,⟨61707,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61740,![0,1,2,4,5,3]⟩,⟨61748,![0,1,2,4,5,3]⟩,⟨61754,![0,1,2,4,5,3]⟩,⟨61756,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60768,![1,2,3,4,5,0]⟩,⟨61234,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61680,![0,1,3,4,5,2]⟩,⟨61708,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61739,![0,1,2,4,5,3]⟩,⟨61747,![0,1,2,4,5,3]⟩,⟨61753,![0,1,2,4,5,3]⟩,⟨61755,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame56_checked : validFrame frame56 = true := by decide +kernel
+
+def groups56 : List Group :=
+  [⟨.column 4,[⟨75,5909,4,false,false,61680⟩]⟩]
+
+theorem match56 : passed cols frame56 groups56 = true := by decide +kernel
+
+theorem cover56 : Covers (List.range' 75 1) :=
+  (batch columns_checked frame56_checked match56).transport (by decide +kernel)
+
+def frame57 : Frame :=
+  ⟨![2,3,7,10,12],
+   fun i b => (if b then ![⟨60775,![1,2,3,4,5,0]⟩,⟨61241,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61685,![0,1,3,4,5,2]⟩,⟨61713,![0,1,3,4,5,2]⟩,⟨61737,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61762,![0,1,2,4,5,3]⟩,⟨61768,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61771,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60776,![1,2,3,4,5,0]⟩,⟨61242,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61686,![0,1,3,4,5,2]⟩,⟨61714,![0,1,3,4,5,2]⟩,⟨61738,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61761,![0,1,2,4,5,3]⟩,⟨61767,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61772,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame57_checked : validFrame frame57 = true := by decide +kernel
+
+def groups57 : List Group :=
+  [⟨.column 5,[⟨76,5912,5,false,false,61714⟩]⟩]
+
+theorem match57 : passed cols frame57 groups57 = true := by decide +kernel
+
+theorem cover57 : Covers (List.range' 76 1) :=
+  (batch columns_checked frame57_checked match57).transport (by decide +kernel)
+
+def frame58 : Frame :=
+  ⟨![2,3,8,10,12],
+   fun i b => (if b then ![⟨60783,![1,2,3,4,5,0]⟩,⟨61247,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61691,![0,1,3,4,5,2]⟩,⟨61719,![0,1,3,4,5,2]⟩,⟨61745,![0,1,3,4,5,2]⟩,⟨61761,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61776,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61779,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60784,![1,2,3,4,5,0]⟩,⟨61248,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61692,![0,1,3,4,5,2]⟩,⟨61720,![0,1,3,4,5,2]⟩,⟨61746,![0,1,3,4,5,2]⟩,⟨61762,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61775,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61780,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame58_checked : validFrame frame58 = true := by decide +kernel
+
+def groups58 : List Group :=
+  [⟨.column 4,[⟨77,5921,0,false,false,85510⟩,⟨78,5922,5,false,false,85518⟩]⟩]
+
+theorem match58 : passed cols frame58 groups58 = true := by decide +kernel
+
+theorem cover58 : Covers (List.range' 77 2) :=
+  (batch columns_checked frame58_checked match58).transport (by decide +kernel)
+
+def frame59 : Frame :=
+  ⟨![2,3,8,11,12],
+   fun i b => (if b then ![⟨60785,![1,2,3,4,5,0]⟩,⟨61249,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61693,![0,1,3,4,5,2]⟩,⟨61721,![0,1,3,4,5,2]⟩,⟨61747,![0,1,3,4,5,2]⟩,⟨61763,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61778,![0,1,2,4,5,3]⟩,⟨61780,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60786,![1,2,3,4,5,0]⟩,⟨61250,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61694,![0,1,3,4,5,2]⟩,⟨61722,![0,1,3,4,5,2]⟩,⟨61748,![0,1,3,4,5,2]⟩,⟨61764,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61777,![0,1,2,4,5,3]⟩,⟨61779,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame59_checked : validFrame frame59 = true := by decide +kernel
+
+def groups59 : List Group :=
+  [⟨.column 1,[⟨79,5925,6,true,true,61764⟩]⟩]
+
+theorem match59 : passed cols frame59 groups59 = true := by decide +kernel
+
+theorem cover59 : Covers (List.range' 79 1) :=
+  (batch columns_checked frame59_checked match59).transport (by decide +kernel)
+
+def frame60 : Frame :=
+  ⟨![2,3,10,11,12],
+   fun i b => (if b then ![⟨60793,![1,2,3,4,5,0]⟩,⟨61257,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61697,![0,1,3,4,5,2]⟩,⟨61725,![0,1,3,4,5,2]⟩,⟨61755,![0,1,3,4,5,2]⟩,⟨61771,![0,1,3,4,5,2]⟩,⟨61779,![0,1,3,4,5,2]⟩,⟨61781,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60794,![1,2,3,4,5,0]⟩,⟨61258,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61698,![0,1,3,4,5,2]⟩,⟨61726,![0,1,3,4,5,2]⟩,⟨61756,![0,1,3,4,5,2]⟩,⟨61772,![0,1,3,4,5,2]⟩,⟨61780,![0,1,3,4,5,2]⟩,⟨61782,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame60_checked : validFrame frame60 = true := by decide +kernel
+
+def groups60 : List Group :=
+  [⟨.column 0,[⟨80,5928,0,true,true,60793⟩]⟩]
+
+theorem match60 : passed cols frame60 groups60 = true := by decide +kernel
+
+theorem cover60 : Covers (List.range' 80 1) :=
+  (batch columns_checked frame60_checked match60).transport (by decide +kernel)
+
+def frame61 : Frame :=
+  ⟨![2,4,9,10,11],
+   fun i b => (if b then ![⟨62402,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62714,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61850,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62550,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62718,![0,1,3,4,5,2]⟩,⟨62719,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61849,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame61_checked : validFrame frame61 = true := by decide +kernel
+
+def groups61 : List Group :=
+  [⟨.column 2,[⟨81,5930,1,false,false,86550⟩]⟩]
+
+theorem match61 : passed cols frame61 groups61 = true := by decide +kernel
+
+theorem cover61 : Covers (List.range' 81 1) :=
+  (batch columns_checked frame61_checked match61).transport (by decide +kernel)
+
+def frame62 : Frame :=
+  ⟨![2,4,10,11,12],
+   fun i b => (if b then ![⟨60831,![1,2,3,4,5,0]⟩,⟨61287,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61698,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61809,![0,1,3,4,5,2]⟩,⟨61829,![0,1,3,4,5,2]⟩,⟨61841,![0,1,3,4,5,2]⟩,⟨61847,![0,1,3,4,5,2]⟩,⟨61849,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60832,![1,2,3,4,5,0]⟩,⟨61288,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61697,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61810,![0,1,3,4,5,2]⟩,⟨61830,![0,1,3,4,5,2]⟩,⟨61842,![0,1,3,4,5,2]⟩,⟨61848,![0,1,3,4,5,2]⟩,⟨61850,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame62_checked : validFrame frame62 = true := by decide +kernel
+
+def groups62 : List Group :=
+  [⟨.column 2,[⟨82,5933,6,false,false,61847⟩]⟩]
+
+theorem match62 : passed cols frame62 groups62 = true := by decide +kernel
+
+theorem cover62 : Covers (List.range' 82 1) :=
+  (batch columns_checked frame62_checked match62).transport (by decide +kernel)
+
+def frame63 : Frame :=
+  ⟨![2,8,9,10,12],
+   fun i b => (if b then ![⟨60885,![1,2,3,4,5,0]⟩,⟨61349,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61776,![0,2,3,4,5,1]⟩,⟨61844,![0,2,3,4,5,1]⟩,⟨61884,![0,2,3,4,5,1]⟩,⟨61906,![0,2,3,4,5,1]⟩,⟨61914,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61921,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60886,![1,2,3,4,5,0]⟩,⟨61350,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61775,![0,2,3,4,5,1]⟩,⟨61843,![0,2,3,4,5,1]⟩,⟨61883,![0,2,3,4,5,1]⟩,⟨61905,![0,2,3,4,5,1]⟩,⟨61913,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61922,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame63_checked : validFrame frame63 = true := by decide +kernel
+
+def groups63 : List Group :=
+  [⟨.column 2,[⟨83,5937,4,true,false,88703⟩]⟩,
+   ⟨.column 4,[⟨84,5945,4,true,true,61844⟩,⟨85,5946,5,true,true,88724⟩]⟩]
+
+theorem match63 : passed cols frame63 groups63 = true := by decide +kernel
+
+theorem cover63 : Covers (List.range' 83 3) :=
+  (batch columns_checked frame63_checked match63).transport (by decide +kernel)
+
+def frame64 : Frame :=
+  ⟨![2,8,10,11,12],
+   fun i b => (if b then ![⟨60889,![1,2,3,4,5,0]⟩,⟨61353,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61780,![0,2,3,4,5,1]⟩,⟨61848,![0,2,3,4,5,1]⟩,⟨61888,![0,2,3,4,5,1]⟩,⟨61910,![0,2,3,4,5,1]⟩,⟨61918,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61921,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60890,![1,2,3,4,5,0]⟩,⟨61354,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61779,![0,2,3,4,5,1]⟩,⟨61847,![0,2,3,4,5,1]⟩,⟨61887,![0,2,3,4,5,1]⟩,⟨61909,![0,2,3,4,5,1]⟩,⟨61917,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61922,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame64_checked : validFrame frame64 = true := by decide +kernel
+
+def groups64 : List Group :=
+  [⟨.column 0,[⟨86,5949,6,true,true,61909⟩]⟩,
+   ⟨.column 4,[⟨87,5958,0,true,true,88804⟩,⟨88,5959,5,true,true,88812⟩]⟩]
+
+theorem match64 : passed cols frame64 groups64 = true := by decide +kernel
+
+theorem cover64 : Covers (List.range' 86 3) :=
+  (batch columns_checked frame64_checked match64).transport (by decide +kernel)
+
+def frame65 : Frame :=
+  ⟨![3,5,8,10,12],
+   fun i b => (if b then ![⟨60975,![1,2,3,4,5,0]⟩,⟨61439,![1,2,3,4,5,0]⟩,⟨61719,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61946,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62035,![0,1,3,4,5,2]⟩,⟨62051,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62066,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62069,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨60976,![1,2,3,4,5,0]⟩,⟨61440,![1,2,3,4,5,0]⟩,⟨61720,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61945,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62036,![0,1,3,4,5,2]⟩,⟨62052,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62065,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62070,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame65_checked : validFrame frame65 = true := by decide +kernel
+
+def groups65 : List Group :=
+  [⟨.column 0,[⟨89,5962,0,false,false,60976⟩]⟩]
+
+theorem match65 : passed cols frame65 groups65 = true := by decide +kernel
+
+theorem cover65 : Covers (List.range' 89 1) :=
+  (batch columns_checked frame65_checked match65).transport (by decide +kernel)
+
+def frame66 : Frame :=
+  ⟨![3,5,8,11,12],
+   fun i b => (if b then ![⟨60977,![1,2,3,4,5,0]⟩,⟨61441,![1,2,3,4,5,0]⟩,⟨61721,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61948,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62037,![0,1,3,4,5,2]⟩,⟨62053,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62068,![0,1,2,4,5,3]⟩,⟨62070,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨60978,![1,2,3,4,5,0]⟩,⟨61442,![1,2,3,4,5,0]⟩,⟨61722,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61947,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62038,![0,1,3,4,5,2]⟩,⟨62054,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62067,![0,1,2,4,5,3]⟩,⟨62069,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame66_checked : validFrame frame66 = true := by decide +kernel
+
+def groups66 : List Group :=
+  [⟨.column 1,[⟨90,5967,6,false,false,62053⟩]⟩]
+
+theorem match66 : passed cols frame66 groups66 = true := by decide +kernel
+
+theorem cover66 : Covers (List.range' 90 1) :=
+  (batch columns_checked frame66_checked match66).transport (by decide +kernel)
+
+def frame67 : Frame :=
+  ⟨![3,7,8,11,12],
+   fun i b => (if b then ![⟨61025,![1,2,3,4,5,0]⟩,⟨61489,![1,2,3,4,5,0]⟩,⟨61763,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61994,![0,2,3,4,5,1]⟩,⟨62054,![0,2,3,4,5,1]⟩,⟨62080,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62104,![0,1,2,4,5,3]⟩,⟨62106,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩]
+        else ![⟨61026,![1,2,3,4,5,0]⟩,⟨61490,![1,2,3,4,5,0]⟩,⟨61764,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61993,![0,2,3,4,5,1]⟩,⟨62053,![0,2,3,4,5,1]⟩,⟨62079,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62103,![0,1,2,4,5,3]⟩,⟨62105,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame67_checked : validFrame frame67 = true := by decide +kernel
+
+def groups67 : List Group :=
+  [⟨.column 0,[⟨91,5972,0,false,false,61026⟩]⟩]
+
+theorem match67 : passed cols frame67 groups67 = true := by decide +kernel
+
+theorem cover67 : Covers (List.range' 91 1) :=
+  (batch columns_checked frame67_checked match67).transport (by decide +kernel)
+
+def frame68 : Frame :=
+  ⟨![5,6,9,10,11],
+   fun i b => (if b then ![⟨62497,![1,2,3,4,5,0]⟩,⟨61595,![1,2,3,4,5,0]⟩,⟨62727,![1,2,3,4,5,0]⟩,⟨62039,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62195,![0,1,3,4,5,2]⟩,⟨62203,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62212,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨61596,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62040,![1,2,3,4,5,0]⟩,⟨62765,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62196,![0,1,3,4,5,2]⟩,⟨62204,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62211,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame68_checked : validFrame frame68 = true := by decide +kernel
+
+def groups68 : List Group :=
+  [⟨.column 2,[⟨92,5977,6,true,true,62204⟩]⟩]
+
+theorem match68 : passed cols frame68 groups68 = true := by decide +kernel
+
+theorem cover68 : Covers (List.range' 92 1) :=
+  (batch columns_checked frame68_checked match68).transport (by decide +kernel)
+
+def frame69 : Frame :=
+  ⟨![5,8,9,10,12],
+   fun i b => (if b then ![⟨61155,![1,2,3,4,5,0]⟩,⟨61619,![1,2,3,4,5,0]⟩,⟨61883,![1,2,3,4,5,0]⟩,⟨62065,![1,2,3,4,5,0]⟩,⟨62147,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62206,![0,2,3,4,5,1]⟩,⟨62214,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62221,![0,1,2,3,5,4]⟩,⟨0,id⟩]
+        else ![⟨61156,![1,2,3,4,5,0]⟩,⟨61620,![1,2,3,4,5,0]⟩,⟨61884,![1,2,3,4,5,0]⟩,⟨62066,![1,2,3,4,5,0]⟩,⟨62148,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62205,![0,2,3,4,5,1]⟩,⟨62213,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62222,![0,1,2,3,5,4]⟩,⟨0,id⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame69_checked : validFrame frame69 = true := by decide +kernel
+
+def groups69 : List Group :=
+  [⟨.column 0,[⟨93,5980,0,false,false,61156⟩]⟩]
+
+theorem match69 : passed cols frame69 groups69 = true := by decide +kernel
+
+theorem cover69 : Covers (List.range' 93 1) :=
+  (batch columns_checked frame69_checked match69).transport (by decide +kernel)
+
+def frame71 : Frame :=
+  ⟨![0,1,2,3,5],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60504,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62238,![0,1,2,3,4,5]⟩,⟨62239,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62240,![0,1,2,3,4,5]⟩,⟨60503,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame71_checked : validFrame frame71 = true := by decide +kernel
+
+def groups71 : List Group :=
+  [⟨.face 1,[⟨139,6098,4,true,true,11⟩]⟩,
+   ⟨.face 2,[⟨140,6099,4,true,true,17⟩]⟩,
+   ⟨.face 3,[⟨141,6100,4,true,true,23⟩]⟩,
+   ⟨.face 4,[⟨142,6103,4,true,true,29⟩]⟩,
+   ⟨.face 33,[⟨143,6106,4,true,true,203⟩]⟩,
+   ⟨.face 43,[⟨144,6111,6,false,false,60504⟩]⟩,
+   ⟨.face 48,[⟨145,6114,6,false,false,60504⟩]⟩,
+   ⟨.face 56,[⟨146,6119,6,false,false,60504⟩]⟩]
+
+theorem match71 : passed cols frame71 groups71 = true := by decide +kernel
+
+theorem cover71 : Covers (List.range' 139 8) :=
+  (batch columns_checked frame71_checked match71).transport (by decide +kernel)
+
+def frame72 : Frame :=
+  ⟨![0,1,2,3,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62237,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62243,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60514,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62246,![0,1,2,3,5,4]⟩,⟨62248,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨60513,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame72_checked : validFrame frame72 = true := by decide +kernel
+
+def groups72 : List Group :=
+  [⟨.face 0,[⟨147,6122,5,false,false,6⟩]⟩,
+   ⟨.face 17,[⟨148,6125,6,true,true,60513⟩]⟩,
+   ⟨.face 18,[⟨149,6126,5,false,false,114⟩,⟨150,6127,5,true,false,498⟩,⟨151,6128,6,false,false,60514⟩,⟨152,6129,6,true,true,60513⟩]⟩,
+   ⟨.face 20,[⟨153,6132,6,true,true,60513⟩]⟩,
+   ⟨.face 22,[⟨154,6136,6,true,true,60513⟩]⟩,
+   ⟨.face 24,[⟨155,6139,6,true,true,60513⟩]⟩,
+   ⟨.face 51,[⟨156,6142,5,false,false,120⟩]⟩,
+   ⟨.face 52,[⟨157,6147,5,false,false,126⟩,⟨158,6148,6,true,true,60513⟩]⟩,
+   ⟨.face 54,[⟨159,6153,5,false,false,138⟩,⟨160,6154,6,true,true,60513⟩]⟩,
+   ⟨.face 56,[⟨161,6157,5,false,false,150⟩,⟨162,6158,6,false,false,60514⟩]⟩,
+   ⟨.face 60,[⟨163,6163,5,false,false,174⟩]⟩]
+
+theorem match72 : passed cols frame72 groups72 = true := by decide +kernel
+
+theorem cover72 : Covers (List.range' 147 17) :=
+  (batch columns_checked frame72_checked match72).transport (by decide +kernel)
+
+def frame73 : Frame :=
+  ⟨![0,1,2,3,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62240,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60509,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨60516,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62244,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62247,![0,1,2,3,5,4]⟩,⟨60510,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60515,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame73_checked : validFrame frame73 = true := by decide +kernel
+
+def groups73 : List Group :=
+  [⟨.face 33,[⟨164,6166,6,false,false,60516⟩]⟩,
+   ⟨.face 34,[⟨165,6167,4,false,true,593⟩,⟨166,6168,4,true,true,209⟩,⟨167,6169,6,false,false,60516⟩]⟩,
+   ⟨.face 35,[⟨168,6172,6,false,false,60516⟩]⟩,
+   ⟨.face 49,[⟨169,6175,6,false,false,60516⟩]⟩,
+   ⟨.face 52,[⟨170,6178,6,false,false,60516⟩]⟩,
+   ⟨.face 54,[⟨171,6181,6,false,false,60516⟩]⟩]
+
+theorem match73 : passed cols frame73 groups73 = true := by decide +kernel
+
+theorem cover73 : Covers (List.range' 164 8) :=
+  (batch columns_checked frame73_checked match73).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover40, ``cover41, ``cover42, ``cover43, ``cover44, ``cover45, ``cover184, ``cover46, ``cover47, ``cover48, ``cover49, ``cover50, ``cover51, ``cover202, ``cover52, ``cover204, ``cover53, ``cover54, ``cover55, ``cover56, ``cover57, ``cover58, ``cover59, ``cover60, ``cover61, ``cover62, ``cover63, ``cover64, ``cover65, ``cover66, ``cover67, ``cover68, ``cover69, ``cover71, ``cover72, ``cover73] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame74 : Frame :=
+  ⟨![0,1,2,4,5],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62249,![0,1,2,3,4,5]⟩,⟨60518,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60517,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame74_checked : validFrame frame74 = true := by decide +kernel
+
+def groups74 : List Group :=
+  [⟨.face 1,[⟨172,6182,3,false,false,10⟩]⟩,
+   ⟨.face 2,[⟨173,6183,3,false,false,16⟩]⟩,
+   ⟨.face 3,[⟨174,6184,3,false,false,22⟩]⟩,
+   ⟨.face 4,[⟨175,6185,3,false,false,28⟩]⟩,
+   ⟨.face 5,[⟨176,6186,3,false,false,34⟩]⟩,
+   ⟨.face 6,[⟨177,6187,3,false,false,40⟩,⟨178,6188,3,true,false,424⟩,⟨179,6189,6,true,true,60517⟩]⟩,
+   ⟨.face 7,[⟨180,6190,3,false,false,46⟩,⟨181,6191,3,true,false,430⟩]⟩,
+   ⟨.face 16,[⟨182,6192,3,false,false,100⟩]⟩,
+   ⟨.face 17,[⟨183,6193,3,false,false,106⟩]⟩,
+   ⟨.face 18,[⟨184,6194,3,false,false,112⟩]⟩,
+   ⟨.face 19,[⟨185,6195,3,false,false,118⟩]⟩,
+   ⟨.face 20,[⟨186,6196,3,false,false,124⟩,⟨187,6197,6,true,true,60517⟩]⟩,
+   ⟨.face 21,[⟨188,6198,3,false,false,130⟩,⟨189,6199,6,true,true,60517⟩]⟩,
+   ⟨.face 22,[⟨190,6200,3,false,false,136⟩,⟨191,6201,3,true,false,520⟩]⟩,
+   ⟨.face 23,[⟨192,6202,3,false,false,142⟩]⟩,
+   ⟨.face 37,[⟨193,6205,3,false,false,226⟩]⟩,
+   ⟨.face 38,[⟨194,6208,3,false,false,232⟩]⟩,
+   ⟨.face 42,[⟨195,6211,3,false,false,208⟩]⟩,
+   ⟨.face 46,[⟨196,6214,3,false,false,232⟩]⟩,
+   ⟨.face 48,[⟨197,6219,3,false,false,292⟩,⟨198,6220,6,true,true,60517⟩]⟩,
+   ⟨.face 49,[⟨199,6223,3,false,false,298⟩]⟩,
+   ⟨.face 52,[⟨200,6228,3,false,false,316⟩,⟨201,6229,6,true,true,60517⟩]⟩,
+   ⟨.face 53,[⟨202,6232,3,false,false,322⟩]⟩,
+   ⟨.face 54,[⟨203,6235,3,false,false,328⟩]⟩,
+   ⟨.face 55,[⟨204,6238,3,false,false,334⟩]⟩,
+   ⟨.face 56,[⟨205,6241,3,false,false,292⟩]⟩,
+   ⟨.face 58,[⟨206,6244,3,false,false,304⟩]⟩,
+   ⟨.face 60,[⟨207,6247,3,false,false,316⟩]⟩]
+
+theorem match74 : passed cols frame74 groups74 = true := by decide +kernel
+
+theorem cover74 : Covers (List.range' 172 36) :=
+  (batch columns_checked frame74_checked match74).transport (by decide +kernel)
+
+def frame75 : Frame :=
+  ⟨![0,1,2,5,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62254,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨62256,![0,1,2,3,4,5]⟩,⟨60530,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62239,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60529,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame75_checked : validFrame frame75 = true := by decide +kernel
+
+def groups77 : List Group :=
+  [⟨.face 9,[⟨255,6350,4,false,false,59⟩,⟨256,6351,6,true,true,60529⟩]⟩,
+   ⟨.face 10,[⟨257,6352,4,false,false,65⟩,⟨258,6353,6,true,true,60529⟩]⟩,
+   ⟨.face 11,[⟨259,6354,4,false,false,71⟩,⟨260,6355,6,true,true,60529⟩]⟩,
+   ⟨.face 15,[⟨261,6358,6,true,true,60529⟩]⟩,
+   ⟨.face 30,[⟨262,6361,6,true,true,60529⟩]⟩,
+   ⟨.face 40,[⟨263,6364,6,true,true,60529⟩]⟩,
+   ⟨.face 41,[⟨264,6367,6,true,true,60529⟩]⟩,
+   ⟨.face 42,[⟨265,6370,6,true,true,60529⟩]⟩,
+   ⟨.face 43,[⟨266,6373,6,true,true,60529⟩]⟩,
+   ⟨.face 56,[⟨267,6378,4,false,false,245⟩,⟨268,6379,6,true,true,60529⟩]⟩,
+   ⟨.face 57,[⟨269,6382,6,true,true,60529⟩]⟩]
+
+theorem match77 : passed cols frame75 groups77 = true := by decide +kernel
+
+theorem cover77 : Covers (List.range' 255 15) :=
+  (batch columns_checked frame75_checked match77).transport (by decide +kernel)
+
+def frame76 : Frame :=
+  ⟨![0,1,2,5,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60532,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62257,![0,1,2,3,4,5]⟩,⟨60531,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame76_checked : validFrame frame76 = true := by decide +kernel
+
+def groups78 : List Group :=
+  [⟨.face 55,[⟨270,6385,3,true,true,334⟩]⟩]
+
+theorem match78 : passed cols frame76 groups78 = true := by decide +kernel
+
+theorem cover78 : Covers (List.range' 270 1) :=
+  (batch columns_checked frame76_checked match78).transport (by decide +kernel)
+
+def frame77 : Frame :=
+  ⟨![0,1,2,5,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62249,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62257,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60534,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62240,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62255,![0,1,2,3,5,4]⟩,⟨62256,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60533,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame77_checked : validFrame frame77 = true := by decide +kernel
+
+def groups79 : List Group :=
+  [⟨.face 33,[⟨271,6389,4,true,true,105956⟩]⟩,
+   ⟨.face 34,[⟨272,6393,4,true,true,105964⟩]⟩,
+   ⟨.face 48,[⟨273,6397,4,true,true,106108⟩]⟩,
+   ⟨.face 49,[⟨274,6401,4,true,true,106116⟩]⟩,
+   ⟨.face 50,[⟨275,6405,4,true,true,106124⟩]⟩,
+   ⟨.face 57,[⟨276,6409,4,true,true,106196⟩]⟩]
+
+theorem match79 : passed cols frame77 groups79 = true := by decide +kernel
+
+theorem cover79 : Covers (List.range' 271 6) :=
+  (batch columns_checked frame77_checked match79).transport (by decide +kernel)
+
+def frame78 : Frame :=
+  ⟨![0,1,2,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62248,![0,1,2,4,5,3]⟩,⟨62252,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62260,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60550,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62263,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60549,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame78_checked : validFrame frame78 = true := by decide +kernel
+
+def groups80 : List Group :=
+  [⟨.face 10,[⟨277,6412,5,false,false,66⟩]⟩,
+   ⟨.face 25,[⟨278,6415,6,true,true,60549⟩]⟩,
+   ⟨.face 26,[⟨279,6416,5,false,false,162⟩,⟨280,6417,6,true,true,60549⟩]⟩,
+   ⟨.face 30,[⟨281,6422,5,false,false,186⟩,⟨282,6423,6,true,true,60549⟩]⟩,
+   ⟨.face 50,[⟨283,6426,6,true,true,60549⟩]⟩,
+   ⟨.face 57,[⟨284,6429,6,true,true,60549⟩]⟩,
+   ⟨.face 60,[⟨285,6434,5,false,false,174⟩,⟨286,6435,6,true,true,60549⟩]⟩]
+
+theorem match80 : passed cols frame78 groups80 = true := by decide +kernel
+
+theorem cover80 : Covers (List.range' 277 10) :=
+  (batch columns_checked frame78_checked match80).transport (by decide +kernel)
+
+def frame79 : Frame :=
+  ⟨![0,1,2,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60510,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨62256,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60552,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60509,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62261,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62264,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60551,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame79_checked : validFrame frame79 = true := by decide +kernel
+
+def groups81 : List Group :=
+  [⟨.face 8,[⟨287,6438,4,true,true,53⟩]⟩,
+   ⟨.face 10,[⟨288,6441,4,true,true,65⟩]⟩,
+   ⟨.face 24,[⟨289,6444,6,false,false,60552⟩]⟩,
+   ⟨.face 41,[⟨290,6447,6,false,false,60552⟩]⟩,
+   ⟨.face 42,[⟨291,6448,4,true,true,257⟩,⟨292,6449,6,false,false,60552⟩]⟩,
+   ⟨.face 43,[⟨293,6452,6,false,false,60552⟩]⟩,
+   ⟨.face 45,[⟨294,6457,6,false,false,60552⟩]⟩,
+   ⟨.face 46,[⟨295,6460,6,false,false,60552⟩]⟩,
+   ⟨.face 57,[⟨296,6463,6,false,false,60552⟩]⟩,
+   ⟨.face 60,[⟨297,6468,4,true,true,269⟩,⟨298,6469,6,false,false,60552⟩]⟩,
+   ⟨.face 62,[⟨299,6472,6,false,false,60552⟩]⟩]
+
+theorem match81 : passed cols frame79 groups81 = true := by decide +kernel
+
+theorem cover81 : Covers (List.range' 287 13) :=
+  (batch columns_checked frame79_checked match81).transport (by decide +kernel)
+
+def frame80 : Frame :=
+  ⟨![0,1,3,4,5],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60556,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62266,![0,1,2,3,4,5]⟩,⟨62267,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62268,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62269,![0,1,2,3,4,5]⟩,⟨60555,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame80_checked : validFrame frame80 = true := by decide +kernel
+
+def groups83 : List Group :=
+  [⟨.face 16,[⟨314,6515,2,true,true,99⟩]⟩,
+   ⟨.face 28,[⟨315,6518,6,false,false,60556⟩]⟩,
+   ⟨.face 35,[⟨316,6525,6,false,false,60556⟩]⟩,
+   ⟨.face 48,[⟨317,6528,2,true,true,291⟩]⟩]
+
+theorem match83 : passed cols frame80 groups83 = true := by decide +kernel
+
+theorem cover83 : Covers (List.range' 314 4) :=
+  (batch columns_checked frame80_checked match83).transport (by decide +kernel)
+
+def frame81 : Frame :=
+  ⟨![0,1,3,4,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62269,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60563,![0,1,2,3,5,4]⟩,⟨62281,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60570,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62274,![0,1,2,3,5,4]⟩,⟨62277,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60564,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60569,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame81_checked : validFrame frame81 = true := by decide +kernel
+
+def groups84 : List Group :=
+  [⟨.face 33,[⟨318,6531,6,false,false,60570⟩]⟩,
+   ⟨.face 34,[⟨319,6534,6,false,false,60570⟩]⟩,
+   ⟨.face 35,[⟨320,6539,6,false,false,60570⟩]⟩,
+   ⟨.face 52,[⟨321,6542,2,true,true,291⟩]⟩]
+
+theorem match84 : passed cols frame81 groups84 = true := by decide +kernel
+
+theorem cover84 : Covers (List.range' 318 4) :=
+  (batch columns_checked frame81_checked match84).transport (by decide +kernel)
+
+def frame82 : Frame :=
+  ⟨![0,1,3,5,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62238,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60576,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62282,![0,1,2,3,5,4]⟩,⟨62286,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62290,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62291,![0,1,2,3,4,5]⟩,⟨60575,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame82_checked : validFrame frame82 = true := by decide +kernel
+
+def groups85 : List Group :=
+  [⟨.face 5,[⟨322,6545,6,false,false,60576⟩]⟩,
+   ⟨.face 6,[⟨323,6548,6,false,false,60576⟩]⟩,
+   ⟨.face 36,[⟨324,6551,6,false,false,60576⟩]⟩,
+   ⟨.face 37,[⟨325,6556,6,false,false,60576⟩]⟩]
+
+theorem match85 : passed cols frame82 groups85 = true := by decide +kernel
+
+theorem cover85 : Covers (List.range' 322 4) :=
+  (batch columns_checked frame82_checked match85).transport (by decide +kernel)
+
+def frame83 : Frame :=
+  ⟨![0,1,3,7,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62286,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62302,![0,1,2,3,4,5]⟩,⟨62303,![0,1,2,3,4,5]⟩,⟨62304,![0,1,2,3,4,5]⟩,⟨60600,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62294,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60599,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame83_checked : validFrame frame83 = true := by decide +kernel
+
+def groups86 : List Group :=
+  [⟨.face 46,[⟨326,6561,6,true,true,60599⟩]⟩,
+   ⟨.face 56,[⟨327,6568,6,true,true,60599⟩]⟩,
+   ⟨.face 60,[⟨328,6575,6,true,true,60599⟩]⟩]
+
+theorem match86 : passed cols frame83 groups86 = true := by decide +kernel
+
+theorem cover86 : Covers (List.range' 326 3) :=
+  (batch columns_checked frame83_checked match86).transport (by decide +kernel)
+
+def frame84 : Frame :=
+  ⟨![0,1,3,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60588,![0,1,2,4,5,3]⟩,⟨62303,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62307,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨60614,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62246,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62279,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60587,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60613,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame84_checked : validFrame frame84 = true := by decide +kernel
+
+def groups87 : List Group :=
+  [⟨.face 0,[⟨329,6580,5,true,true,6⟩,⟨330,6581,6,true,true,60613⟩]⟩,
+   ⟨.face 2,[⟨331,6588,5,true,true,18⟩]⟩,
+   ⟨.face 6,[⟨332,6593,5,true,true,42⟩]⟩,
+   ⟨.face 16,[⟨333,6596,5,true,true,102⟩,⟨334,6597,6,true,true,60613⟩]⟩,
+   ⟨.face 21,[⟨335,6599,0,false,false,128758⟩]⟩,
+   ⟨.face 22,[⟨336,6602,5,true,true,138⟩,⟨337,6603,6,true,true,60613⟩]⟩,
+   ⟨.face 28,[⟨338,6606,6,false,false,60614⟩]⟩,
+   ⟨.face 60,[⟨339,6609,6,true,true,60613⟩]⟩]
+
+theorem match87 : passed cols frame84 groups87 = true := by decide +kernel
+
+theorem cover87 : Covers (List.range' 329 11) :=
+  (batch columns_checked frame84_checked match87).transport (by decide +kernel)
+
+def frame85 : Frame :=
+  ⟨![0,1,3,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62299,![0,1,2,4,5,3]⟩,⟨62304,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60609,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60616,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62247,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨1,id⟩,⟨62291,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60610,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨60615,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame85_checked : validFrame frame85 = true := by decide +kernel
+
+def groups88 : List Group :=
+  [⟨.face 22,[⟨340,6614,6,true,true,60615⟩]⟩,
+   ⟨.face 37,[⟨341,6617,6,true,true,60615⟩]⟩,
+   ⟨.face 54,[⟨342,6620,6,true,true,60615⟩]⟩]
+
+theorem match88 : passed cols frame85 groups88 = true := by decide +kernel
+
+theorem cover88 : Covers (List.range' 340 3) :=
+  (batch columns_checked frame85_checked match88).transport (by decide +kernel)
+
+def frame86 : Frame :=
+  ⟨![0,1,3,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62293,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60618,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60624,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62281,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62301,![0,1,2,4,5,3]⟩,⟨62306,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60617,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60623,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame86_checked : validFrame frame86 = true := by decide +kernel
+
+def groups89 : List Group :=
+  [⟨.face 36,[⟨343,6623,2,true,true,195⟩]⟩,
+   ⟨.face 49,[⟨344,6626,6,false,false,60624⟩]⟩,
+   ⟨.face 50,[⟨345,6631,2,true,true,303⟩,⟨346,6632,6,false,false,60624⟩]⟩,
+   ⟨.face 51,[⟨347,6637,6,false,false,60624⟩]⟩,
+   ⟨.face 54,[⟨348,6640,6,false,false,60624⟩]⟩]
+
+theorem match89 : passed cols frame86 groups89 = true := by decide +kernel
+
+theorem cover89 : Covers (List.range' 343 6) :=
+  (batch columns_checked frame86_checked match89).transport (by decide +kernel)
+
+def frame87 : Frame :=
+  ⟨![0,1,4,5,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62312,![0,1,2,3,4,5]⟩,⟨60630,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60629,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame87_checked : validFrame frame87 = true := by decide +kernel
+
+def groups90 : List Group :=
+  [⟨.face 55,[⟨349,6643,3,false,false,334⟩]⟩]
+
+theorem match90 : passed cols frame87 groups90 = true := by decide +kernel
+
+theorem cover90 : Covers (List.range' 349 1) :=
+  (batch columns_checked frame87_checked match90).transport (by decide +kernel)
+
+def frame88 : Frame :=
+  ⟨![0,1,4,5,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62268,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60632,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62308,![0,1,2,3,5,4]⟩,⟨62310,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62313,![0,1,2,3,4,5]⟩,⟨60631,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame88_checked : validFrame frame88 = true := by decide +kernel
+
+def groups91 : List Group :=
+  [⟨.face 9,[⟨350,6646,6,false,false,60632⟩]⟩,
+   ⟨.face 10,[⟨351,6649,6,false,false,60632⟩]⟩,
+   ⟨.face 11,[⟨352,6654,6,false,false,60632⟩]⟩,
+   ⟨.face 13,[⟨353,6657,6,false,false,60632⟩]⟩,
+   ⟨.face 24,[⟨354,6658,2,true,true,147⟩]⟩,
+   ⟨.face 26,[⟨355,6661,6,false,false,60632⟩]⟩,
+   ⟨.face 27,[⟨356,6666,6,false,false,60632⟩]⟩,
+   ⟨.face 29,[⟨357,6669,2,true,true,153⟩]⟩,
+   ⟨.face 42,[⟨358,6674,6,false,false,60632⟩]⟩,
+   ⟨.face 56,[⟨359,6677,6,false,false,60632⟩]⟩,
+   ⟨.face 60,[⟨360,6682,2,true,true,339⟩,⟨361,6683,6,false,false,60632⟩]⟩]
+
+theorem match91 : passed cols frame88 groups91 = true := by decide +kernel
+
+theorem cover91 : Covers (List.range' 350 12) :=
+  (batch columns_checked frame88_checked match91).transport (by decide +kernel)
+
+def frame89 : Frame :=
+  ⟨![0,1,4,5,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62269,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62309,![0,1,2,3,5,4]⟩,⟨62311,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62313,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60634,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62249,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62312,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60633,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame89_checked : validFrame frame89 = true := by decide +kernel
+
+def groups92 : List Group :=
+  [⟨.face 52,[⟨362,6687,2,false,false,134278⟩]⟩]
+
+theorem match92 : passed cols frame89 groups92 = true := by decide +kernel
+
+theorem cover92 : Covers (List.range' 362 1) :=
+  (batch columns_checked frame89_checked match92).transport (by decide +kernel)
+
+def frame90 : Frame :=
+  ⟨![0,1,4,8,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62278,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62316,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60652,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62324,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨60651,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame90_checked : validFrame frame90 = true := by decide +kernel
+
+def groups93 : List Group :=
+  [⟨.face 8,[⟨363,6688,5,false,false,54⟩,⟨364,6689,5,true,false,438⟩,⟨365,6690,6,true,true,60651⟩]⟩,
+   ⟨.face 10,[⟨366,6691,5,true,false,450⟩,⟨367,6692,6,true,true,60651⟩]⟩,
+   ⟨.face 13,[⟨368,6695,6,true,true,60651⟩]⟩,
+   ⟨.face 14,[⟨369,6696,5,false,false,90⟩,⟨370,6697,5,true,false,474⟩,⟨371,6698,6,true,true,60651⟩]⟩,
+   ⟨.face 28,[⟨372,6701,6,true,true,60651⟩]⟩,
+   ⟨.face 56,[⟨373,6704,6,true,true,60651⟩]⟩]
+
+theorem match93 : passed cols frame90 groups93 = true := by decide +kernel
+
+theorem cover93 : Covers (List.range' 363 11) :=
+  (batch columns_checked frame90_checked match93).transport (by decide +kernel)
+
+def frame91 : Frame :=
+  ⟨![0,1,4,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62312,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62325,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60656,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62317,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60655,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame91_checked : validFrame frame91 = true := by decide +kernel
+
+def groups94 : List Group :=
+  [⟨.face 32,[⟨374,6705,6,false,false,60656⟩]⟩,
+   ⟨.face 33,[⟨375,6708,6,false,false,60656⟩]⟩,
+   ⟨.face 34,[⟨376,6709,6,false,false,60656⟩]⟩,
+   ⟨.face 38,[⟨377,6710,3,false,true,616⟩,⟨378,6711,6,false,false,60656⟩]⟩]
+
+theorem match94 : passed cols frame91 groups94 = true := by decide +kernel
+
+theorem cover94 : Covers (List.range' 374 5) :=
+  (batch columns_checked frame91_checked match94).transport (by decide +kernel)
+
+def frame92 : Frame :=
+  ⟨![0,1,4,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60563,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62319,![0,1,2,4,5,3]⟩,⟨62322,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60660,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60564,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62313,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62326,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60659,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame92_checked : validFrame frame92 = true := by decide +kernel
+
+def groups95 : List Group :=
+  [⟨.face 28,[⟨379,6716,2,false,false,147⟩]⟩,
+   ⟨.face 41,[⟨380,6719,6,true,true,60659⟩]⟩,
+   ⟨.face 42,[⟨381,6722,6,true,true,60659⟩]⟩,
+   ⟨.face 60,[⟨382,6727,2,false,false,339⟩,⟨383,6728,6,true,true,60659⟩]⟩]
+
+theorem match95 : passed cols frame92 groups95 = true := by decide +kernel
+
+theorem cover95 : Covers (List.range' 379 5) :=
+  (batch columns_checked frame92_checked match95).transport (by decide +kernel)
+
+def frame93 : Frame :=
+  ⟨![0,1,5,8,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62254,![0,1,3,4,5,2]⟩,⟨62290,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60680,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62327,![0,1,2,4,5,3]⟩,⟨62332,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62337,![0,1,2,3,4,5]⟩,⟨60679,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame93_checked : validFrame frame93 = true := by decide +kernel
+
+def groups96 : List Group :=
+  [⟨.face 14,[⟨384,6731,6,false,false,60680⟩]⟩,
+   ⟨.face 29,[⟨385,6734,4,true,true,83⟩]⟩,
+   ⟨.face 44,[⟨386,6737,6,false,false,60680⟩]⟩,
+   ⟨.face 45,[⟨387,6742,6,false,false,60680⟩]⟩]
+
+theorem match96 : passed cols frame93 groups96 = true := by decide +kernel
+
+theorem cover96 : Covers (List.range' 384 4) :=
+  (batch columns_checked frame93_checked match96).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover74, ``cover77, ``cover78, ``cover79, ``cover80, ``cover81, ``cover83, ``cover84, ``cover85, ``cover86, ``cover87, ``cover88, ``cover89, ``cover90, ``cover91, ``cover92, ``cover93, ``cover94, ``cover95, ``cover96] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame94 : Frame :=
+  ⟨![0,1,5,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62338,![0,1,2,3,4,5]⟩,⟨60682,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60681,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame94_checked : validFrame frame94 = true := by decide +kernel
+
+def groups97 : List Group :=
+  [⟨.face 55,[⟨388,6745,3,false,false,334⟩]⟩]
+
+theorem match97 : passed cols frame94 groups97 = true := by decide +kernel
+
+theorem cover97 : Covers (List.range' 388 1) :=
+  (batch columns_checked frame94_checked match97).transport (by decide +kernel)
+
+def frame95 : Frame :=
+  ⟨![0,1,5,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62292,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60686,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62329,![0,1,2,4,5,3]⟩,⟨62334,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62339,![0,1,2,3,4,5]⟩,⟨60685,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame95_checked : validFrame frame95 = true := by decide +kernel
+
+def groups98 : List Group :=
+  [⟨.face 10,[⟨389,6748,6,false,false,60686⟩]⟩,
+   ⟨.face 11,[⟨390,6753,6,false,false,60686⟩]⟩,
+   ⟨.face 26,[⟨391,6756,2,false,true,543⟩,⟨392,6757,6,false,false,60686⟩]⟩,
+   ⟨.face 27,[⟨393,6762,6,false,false,60686⟩]⟩,
+   ⟨.face 29,[⟨394,6765,6,false,false,60686⟩]⟩]
+
+theorem match98 : passed cols frame95 groups98 = true := by decide +kernel
+
+theorem cover98 : Covers (List.range' 389 6) :=
+  (batch columns_checked frame95_checked match98).transport (by decide +kernel)
+
+def frame96 : Frame :=
+  ⟨![0,1,8,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62263,![0,1,3,4,5,2]⟩,⟨62307,![0,1,3,4,5,2]⟩,⟨62324,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60699,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60728,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60700,![0,1,3,4,5,2]⟩,⟨62347,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60727,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame96_checked : validFrame frame96 = true := by decide +kernel
+
+def groups99 : List Group :=
+  [⟨.face 14,[⟨395,6770,5,false,false,90⟩]⟩,
+   ⟨.face 30,[⟨396,6775,5,false,false,186⟩,⟨397,6776,6,true,true,60727⟩]⟩,
+   ⟨.face 44,[⟨398,6779,6,true,true,60727⟩]⟩,
+   ⟨.face 52,[⟨399,6782,6,true,true,60727⟩]⟩,
+   ⟨.face 56,[⟨400,6785,6,true,true,60727⟩]⟩]
+
+theorem match99 : passed cols frame96 groups99 = true := by decide +kernel
+
+theorem cover99 : Covers (List.range' 395 6) :=
+  (batch columns_checked frame96_checked match99).transport (by decide +kernel)
+
+def frame97 : Frame :=
+  ⟨![0,1,8,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62264,![0,1,3,4,5,2]⟩,⟨60609,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨62337,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60730,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60610,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62345,![0,1,3,4,5,2]⟩,⟨62348,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60729,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame97_checked : validFrame frame97 = true := by decide +kernel
+
+def groups100 : List Group :=
+  [⟨.face 12,[⟨401,6788,4,true,true,77⟩]⟩,
+   ⟨.face 40,[⟨402,6791,4,true,true,245⟩]⟩,
+   ⟨.face 45,[⟨403,6794,6,false,false,60730⟩]⟩,
+   ⟨.face 56,[⟨404,6797,4,true,true,245⟩]⟩,
+   ⟨.face 61,[⟨405,6800,4,true,true,275⟩]⟩,
+   ⟨.face 62,[⟨406,6803,6,false,false,60730⟩]⟩]
+
+theorem match100 : passed cols frame97 groups100 = true := by decide +kernel
+
+theorem cover100 : Covers (List.range' 401 6) :=
+  (batch columns_checked frame97_checked match100).transport (by decide +kernel)
+
+def frame98 : Frame :=
+  ⟨![0,1,8,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62265,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62325,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨60703,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60732,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62338,![0,1,3,4,5,2]⟩,⟨60704,![0,1,3,4,5,2]⟩,⟨62349,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60731,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame98_checked : validFrame frame98 = true := by decide +kernel
+
+def groups101 : List Group :=
+  [⟨.face 36,[⟨407,6806,6,true,true,60731⟩]⟩,
+   ⟨.face 48,[⟨408,6809,6,true,true,60731⟩]⟩,
+   ⟨.face 53,[⟨409,6813,0,true,true,163032⟩,⟨410,6814,3,false,false,322⟩]⟩,
+   ⟨.face 56,[⟨411,6817,6,true,true,60731⟩]⟩,
+   ⟨.face 62,[⟨412,6820,3,false,false,328⟩]⟩,
+   ⟨.face 63,[⟨413,6824,0,false,false,163086⟩]⟩]
+
+theorem match101 : passed cols frame98 groups101 = true := by decide +kernel
+
+theorem cover101 : Covers (List.range' 407 7) :=
+  (batch columns_checked frame98_checked match101).transport (by decide +kernel)
+
+def frame99 : Frame :=
+  ⟨![0,1,9,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60617,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62339,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60734,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60618,![0,1,3,4,5,2]⟩,⟨62326,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62346,![0,1,3,4,5,2]⟩,⟨62350,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60733,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame99_checked : validFrame frame99 = true := by decide +kernel
+
+def groups102 : List Group :=
+  [⟨.face 44,[⟨414,6827,6,false,false,60734⟩]⟩,
+   ⟨.face 57,[⟨415,6830,6,false,false,60734⟩]⟩,
+   ⟨.face 58,[⟨416,6833,6,false,false,60734⟩]⟩,
+   ⟨.face 60,[⟨417,6834,2,true,true,339⟩]⟩,
+   ⟨.face 61,[⟨418,6837,6,false,false,60734⟩]⟩]
+
+theorem match102 : passed cols frame99 groups102 = true := by decide +kernel
+
+theorem cover102 : Covers (List.range' 414 5) :=
+  (batch columns_checked frame99_checked match102).transport (by decide +kernel)
+
+def frame100 : Frame :=
+  ⟨![0,2,3,4,5],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60736,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62351,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62352,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨60735,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame100_checked : validFrame frame100 = true := by decide +kernel
+
+def groups103 : List Group :=
+  [⟨.face 1,[⟨419,6838,1,true,false,392⟩,⟨420,6839,6,true,true,60735⟩]⟩,
+   ⟨.face 8,[⟨421,6840,1,true,false,434⟩,⟨422,6841,6,true,true,60735⟩]⟩,
+   ⟨.face 9,[⟨423,6842,1,true,false,440⟩,⟨424,6843,6,true,true,60735⟩]⟩,
+   ⟨.face 32,[⟨425,6844,1,true,false,578⟩,⟨426,6845,6,true,true,60735⟩]⟩,
+   ⟨.face 33,[⟨427,6846,1,true,false,584⟩,⟨428,6847,6,true,true,60735⟩]⟩,
+   ⟨.face 36,[⟨429,6850,6,true,true,60735⟩]⟩,
+   ⟨.face 40,[⟨430,6851,1,true,false,626⟩,⟨431,6852,6,true,true,60735⟩]⟩,
+   ⟨.face 41,[⟨432,6853,1,true,false,632⟩,⟨433,6854,6,true,true,60735⟩]⟩,
+   ⟨.face 44,[⟨434,6857,6,true,true,60735⟩]⟩,
+   ⟨.face 45,[⟨435,6860,6,true,true,60735⟩]⟩,
+   ⟨.face 46,[⟨436,6863,6,true,true,60735⟩]⟩,
+   ⟨.face 63,[⟨437,6868,1,false,false,368⟩]⟩]
+
+theorem match103 : passed cols frame100 groups103 = true := by decide +kernel
+
+theorem cover103 : Covers (List.range' 419 19) :=
+  (batch columns_checked frame100_checked match103).transport (by decide +kernel)
+
+def frame101 : Frame :=
+  ⟨![0,2,3,4,7],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62356,![0,1,2,3,4,5]⟩,⟨62357,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨60740,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62353,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60739,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame101_checked : validFrame frame101 = true := by decide +kernel
+
+def groups104 : List Group :=
+  [⟨.face 0,[⟨438,6869,5,true,true,6⟩]⟩,
+   ⟨.face 4,[⟨439,6870,6,false,false,60740⟩]⟩,
+   ⟨.face 6,[⟨440,6871,6,false,false,60740⟩]⟩,
+   ⟨.face 22,[⟨441,6874,6,false,false,60740⟩]⟩]
+
+theorem match104 : passed cols frame101 groups104 = true := by decide +kernel
+
+theorem cover104 : Covers (List.range' 438 4) :=
+  (batch columns_checked frame101_checked match104).transport (by decide +kernel)
+
+def frame102 : Frame :=
+  ⟨![0,2,3,4,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62352,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62361,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62362,![0,1,2,3,4,5]⟩,⟨60746,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62237,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62355,![0,1,2,3,5,4]⟩,⟨62357,![0,1,2,3,5,4]⟩,⟨62359,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60745,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame102_checked : validFrame frame102 = true := by decide +kernel
+
+def groups105 : List Group :=
+  [⟨.face 22,[⟨442,6882,1,false,false,166330⟩,⟨443,6883,6,false,false,60746⟩]⟩]
+
+theorem match105 : passed cols frame102 groups105 = true := by decide +kernel
+
+theorem cover105 : Covers (List.range' 442 2) :=
+  (batch columns_checked frame102_checked match105).transport (by decide +kernel)
+
+def frame103 : Frame :=
+  ⟨![0,2,3,5,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62367,![0,1,2,3,5,4]⟩,⟨62369,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62370,![0,1,2,3,4,5]⟩,⟨60756,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62352,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60755,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame103_checked : validFrame frame103 = true := by decide +kernel
+
+def groups106 : List Group :=
+  [⟨.face 17,[⟨444,6884,1,false,true,488⟩,⟨445,6885,6,false,false,60756⟩]⟩,
+   ⟨.face 49,[⟨446,6888,6,false,false,60756⟩]⟩,
+   ⟨.face 63,[⟨447,6895,1,true,true,368⟩]⟩]
+
+theorem match106 : passed cols frame103 groups106 = true := by decide +kernel
+
+theorem cover106 : Covers (List.range' 444 4) :=
+  (batch columns_checked frame103_checked match106).transport (by decide +kernel)
+
+def frame104 : Frame :=
+  ⟨![0,2,3,7,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62357,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62373,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60776,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62381,![0,1,2,3,5,4]⟩,⟨62383,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨60775,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame104_checked : validFrame frame104 = true := by decide +kernel
+
+def groups107 : List Group :=
+  [⟨.face 0,[⟨448,6898,5,false,false,6⟩]⟩,
+   ⟨.face 16,[⟨449,6899,5,false,false,102⟩,⟨450,6900,6,true,true,60775⟩]⟩,
+   ⟨.face 22,[⟨451,6903,6,true,true,60775⟩]⟩,
+   ⟨.face 56,[⟨452,6906,5,false,false,150⟩]⟩]
+
+theorem match107 : passed cols frame104 groups107 = true := by decide +kernel
+
+theorem cover107 : Covers (List.range' 448 5) :=
+  (batch columns_checked frame104_checked match107).transport (by decide +kernel)
+
+def frame105 : Frame :=
+  ⟨![0,2,3,7,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62365,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60771,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨60778,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62374,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62382,![0,1,2,3,5,4]⟩,⟨60772,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60777,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame105_checked : validFrame frame105 = true := by decide +kernel
+
+def groups108 : List Group :=
+  [⟨.face 32,[⟨453,6907,4,false,true,581⟩,⟨454,6908,4,true,true,197⟩,⟨455,6909,6,false,false,60778⟩]⟩,
+   ⟨.face 35,[⟨456,6912,6,false,false,60778⟩]⟩,
+   ⟨.face 37,[⟨457,6917,6,false,false,60778⟩]⟩]
+
+theorem match108 : passed cols frame105 groups108 = true := by decide +kernel
+
+theorem cover108 : Covers (List.range' 453 5) :=
+  (batch columns_checked frame105_checked match108).transport (by decide +kernel)
+
+def frame106 : Frame :=
+  ⟨![0,2,3,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨62246,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62359,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62376,![0,1,2,4,5,3]⟩,⟨62381,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60784,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62367,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62384,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62385,![0,1,2,3,4,5]⟩,⟨60783,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame106_checked : validFrame frame106 = true := by decide +kernel
+
+def groups109 : List Group :=
+  [⟨.face 22,[⟨458,6922,6,true,true,60783⟩]⟩,
+   ⟨.face 48,[⟨459,6927,6,false,false,60784⟩]⟩]
+
+theorem match109 : passed cols frame106 groups109 = true := by decide +kernel
+
+theorem cover109 : Covers (List.range' 458 2) :=
+  (batch columns_checked frame106_checked match109).transport (by decide +kernel)
+
+def frame107 : Frame :=
+  ⟨![0,2,3,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62247,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62360,![0,1,2,4,5,3]⟩,⟨62368,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62382,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60779,![0,1,2,3,5,4]⟩,⟨62385,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60786,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62377,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60780,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60785,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame107_checked : validFrame frame107 = true := by decide +kernel
+
+def groups110 : List Group :=
+  [⟨.face 34,[⟨460,6932,6,true,true,60785⟩]⟩,
+   ⟨.face 54,[⟨461,6937,6,true,true,60785⟩]⟩]
+
+theorem match110 : passed cols frame107 groups110 = true := by decide +kernel
+
+theorem cover110 : Covers (List.range' 460 2) :=
+  (batch columns_checked frame107_checked match110).transport (by decide +kernel)
+
+def frame108 : Frame :=
+  ⟨![0,2,3,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62362,![0,1,2,4,5,3]⟩,⟨62370,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60788,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60794,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62379,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨62385,![0,1,2,4,5,3]⟩,⟨60787,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60793,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame108_checked : validFrame frame108 = true := by decide +kernel
+
+def groups111 : List Group :=
+  [⟨.face 22,[⟨462,6942,1,false,false,122⟩]⟩,
+   ⟨.face 54,[⟨463,6945,1,false,false,314⟩]⟩]
+
+theorem match111 : passed cols frame108 groups111 = true := by decide +kernel
+
+theorem cover111 : Covers (List.range' 462 2) :=
+  (batch columns_checked frame108_checked match111).transport (by decide +kernel)
+
+def frame109 : Frame :=
+  ⟨![0,2,4,7,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62397,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨60816,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62356,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62391,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60815,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame109_checked : validFrame frame109 = true := by decide +kernel
+
+def groups112 : List Group :=
+  [⟨.face 14,[⟨464,6946,5,true,true,90⟩]⟩]
+
+theorem match112 : passed cols frame109 groups112 = true := by decide +kernel
+
+theorem cover112 : Covers (List.range' 464 1) :=
+  (batch columns_checked frame109_checked match112).transport (by decide +kernel)
+
+def frame110 : Frame :=
+  ⟨![0,2,4,7,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62392,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60820,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62386,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62398,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60819,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame110_checked : validFrame frame110 = true := by decide +kernel
+
+def groups113 : List Group :=
+  [⟨.face 36,[⟨465,6947,6,true,true,60819⟩]⟩,
+   ⟨.face 38,[⟨466,6948,6,true,true,60819⟩]⟩]
+
+theorem match113 : passed cols frame110 groups113 = true := by decide +kernel
+
+theorem cover113 : Covers (List.range' 465 2) :=
+  (batch columns_checked frame110_checked match113).transport (by decide +kernel)
+
+def frame111 : Frame :=
+  ⟨![0,2,5,7,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62403,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨62405,![0,1,2,3,4,5]⟩,⟨60836,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62364,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60835,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame111_checked : validFrame frame111 = true := by decide +kernel
+
+def groups114 : List Group :=
+  [⟨.face 8,[⟨467,6949,4,false,false,53⟩]⟩,
+   ⟨.face 11,[⟨468,6950,4,false,false,71⟩,⟨469,6951,6,true,true,60835⟩]⟩,
+   ⟨.face 13,[⟨470,6954,6,true,true,60835⟩]⟩,
+   ⟨.face 43,[⟨471,6957,6,true,true,60835⟩]⟩]
+
+theorem match114 : passed cols frame111 groups114 = true := by decide +kernel
+
+theorem cover114 : Covers (List.range' 467 5) :=
+  (batch columns_checked frame111_checked match114).transport (by decide +kernel)
+
+def frame112 : Frame :=
+  ⟨![0,2,5,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62369,![0,1,3,4,5,2]⟩,⟨62389,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60848,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62407,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62410,![0,1,2,3,4,5]⟩,⟨60847,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame112_checked : validFrame frame112 = true := by decide +kernel
+
+def groups116 : List Group :=
+  [⟨.face 25,[⟨473,6961,1,true,false,536⟩,⟨474,6962,6,true,true,60847⟩]⟩,
+   ⟨.face 29,[⟨475,6965,6,true,true,60847⟩]⟩,
+   ⟨.face 63,[⟨476,6970,1,false,false,368⟩]⟩]
+
+theorem match116 : passed cols frame112 groups116 = true := by decide +kernel
+
+theorem cover116 : Covers (List.range' 473 4) :=
+  (batch columns_checked frame112_checked match116).transport (by decide +kernel)
+
+def frame113 : Frame :=
+  ⟨![0,2,5,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62390,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60852,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62257,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62370,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62406,![0,1,2,4,5,3]⟩,⟨62409,![0,1,2,4,5,3]⟩,⟨62410,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60851,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame113_checked : validFrame frame113 = true := by decide +kernel
+
+def groups117 : List Group :=
+  [⟨.face 48,[⟨477,6975,6,true,true,60851⟩]⟩,
+   ⟨.face 59,[⟨478,6979,1,false,false,194142⟩]⟩]
+
+theorem match117 : passed cols frame113 groups117 = true := by decide +kernel
+
+theorem cover117 : Covers (List.range' 477 2) :=
+  (batch columns_checked frame113_checked match117).transport (by decide +kernel)
+
+def frame114 : Frame :=
+  ⟨![0,2,7,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60771,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62414,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62421,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60882,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60772,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨62405,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60881,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame114_checked : validFrame frame114 = true := by decide +kernel
+
+def groups118 : List Group :=
+  [⟨.face 40,[⟨479,6980,6,true,true,60881⟩]⟩,
+   ⟨.face 43,[⟨480,6983,6,true,true,60881⟩]⟩]
+
+theorem match118 : passed cols frame114 groups118 = true := by decide +kernel
+
+theorem cover118 : Covers (List.range' 479 2) :=
+  (batch columns_checked frame114_checked match118).transport (by decide +kernel)
+
+def frame115 : Frame :=
+  ⟨![0,2,8,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62407,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62423,![0,1,2,3,4,5]⟩,⟨60886,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62263,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62384,![0,1,3,4,5,2]⟩,⟨62399,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62416,![0,1,3,4,5,2]⟩,⟨62420,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60885,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame115_checked : validFrame frame115 = true := by decide +kernel
+
+def groups119 : List Group :=
+  [⟨.face 30,[⟨481,6988,6,false,false,60886⟩]⟩]
+
+theorem match119 : passed cols frame115 groups119 = true := by decide +kernel
+
+theorem cover119 : Covers (List.range' 481 1) :=
+  (batch columns_checked frame115_checked match119).transport (by decide +kernel)
+
+def frame116 : Frame :=
+  ⟨![0,2,8,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62385,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62409,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62423,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60890,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62265,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62401,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62418,![0,1,3,4,5,2]⟩,⟨62422,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60889,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame116_checked : validFrame frame116 = true := by decide +kernel
+
+def groups120 : List Group :=
+  [⟨.face 54,[⟨482,6993,6,false,false,60890⟩]⟩]
+
+theorem match120 : passed cols frame116 groups120 = true := by decide +kernel
+
+theorem cover120 : Covers (List.range' 482 1) :=
+  (batch columns_checked frame116_checked match120).transport (by decide +kernel)
+
+def frame117 : Frame :=
+  ⟨![0,2,9,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60787,![0,1,3,4,5,2]⟩,⟨62402,![0,1,3,4,5,2]⟩,⟨62410,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60892,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60788,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62419,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨62423,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60891,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame117_checked : validFrame frame117 = true := by decide +kernel
+
+def groups121 : List Group :=
+  [⟨.face 63,[⟨483,6998,1,false,false,368⟩]⟩]
+
+theorem match121 : passed cols frame117 groups121 = true := by decide +kernel
+
+theorem cover121 : Covers (List.range' 483 1) :=
+  (batch columns_checked frame117_checked match121).transport (by decide +kernel)
+
+def frame118 : Frame :=
+  ⟨![0,3,4,5,7],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62424,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨62427,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62429,![0,1,2,3,4,5]⟩,⟨60896,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62267,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62428,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨60895,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame118_checked : validFrame frame118 = true := by decide +kernel
+
+def groups122 : List Group :=
+  [⟨.face 3,[⟨484,7001,6,true,true,60895⟩]⟩,
+   ⟨.face 22,[⟨485,7004,2,false,false,111⟩]⟩,
+   ⟨.face 34,[⟨486,7007,6,true,true,60895⟩]⟩,
+   ⟨.face 35,[⟨487,7012,6,true,true,60895⟩]⟩]
+
+theorem match122 : passed cols frame118 groups122 = true := by decide +kernel
+
+theorem cover122 : Covers (List.range' 484 4) :=
+  (batch columns_checked frame118_checked match122).transport (by decide +kernel)
+
+def frame119 : Frame :=
+  ⟨![0,3,4,5,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62425,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨62430,![0,1,2,3,4,5]⟩,⟨62431,![0,1,2,3,4,5]⟩,⟨62432,![0,1,2,3,4,5]⟩,⟨60898,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62351,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60897,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame119_checked : validFrame frame119 = true := by decide +kernel
+
+def groups123 : List Group :=
+  [⟨.face 63,[⟨488,7021,1,true,true,368⟩]⟩]
+
+theorem match123 : passed cols frame119 groups123 = true := by decide +kernel
+
+theorem cover123 : Covers (List.range' 488 1) :=
+  (batch columns_checked frame119_checked match123).transport (by decide +kernel)
+
+def frame120 : Frame :=
+  ⟨![0,3,4,7,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62435,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60918,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62443,![0,1,2,3,4,5]⟩,⟨62444,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨60917,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame120_checked : validFrame frame120 = true := by decide +kernel
+
+def groups124 : List Group :=
+  [⟨.face 0,[⟨489,7022,6,true,true,60917⟩]⟩,
+   ⟨.face 2,[⟨490,7023,6,true,true,60917⟩]⟩,
+   ⟨.face 46,[⟨491,7026,5,false,false,90⟩]⟩,
+   ⟨.face 56,[⟨492,7031,5,false,false,150⟩]⟩,
+   ⟨.face 60,[⟨493,7036,5,false,false,174⟩]⟩]
+
+theorem match124 : passed cols frame120 groups124 = true := by decide +kernel
+
+theorem cover124 : Covers (List.range' 489 5) :=
+  (batch columns_checked frame120_checked match124).transport (by decide +kernel)
+
+def frame121 : Frame :=
+  ⟨![0,3,4,7,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62277,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62429,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60919,![0,1,2,3,5,4]⟩,⟨62446,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60926,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62437,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60920,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60925,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame121_checked : validFrame frame121 = true := by decide +kernel
+
+def groups125 : List Group :=
+  [⟨.face 35,[⟨494,7039,6,false,false,60926⟩]⟩,
+   ⟨.face 54,[⟨495,7042,2,true,true,303⟩]⟩]
+
+theorem match125 : passed cols frame121 groups125 = true := by decide +kernel
+
+theorem cover125 : Covers (List.range' 494 2) :=
+  (batch columns_checked frame121_checked match125).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover97, ``cover98, ``cover99, ``cover100, ``cover101, ``cover102, ``cover103, ``cover104, ``cover105, ``cover106, ``cover107, ``cover108, ``cover109, ``cover110, ``cover111, ``cover112, ``cover113, ``cover114, ``cover116, ``cover117, ``cover118, ``cover119, ``cover120, ``cover121, ``cover122, ``cover123, ``cover124, ``cover125] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section SumPacked1832_01
+-- Generated by generate.py. Indices are zero-based. Core positions are one-based.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumColumns1832
+
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame122 : Frame :=
+  ⟨![0,3,5,7,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨62286,![0,2,3,4,5,1]⟩,⟨62363,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨60958,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62447,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62456,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62457,![0,1,2,3,4,5]⟩,⟨60957,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame122_checked : validFrame frame122 = true := by decide +kernel
+
+def groups126 : List Group :=
+  [⟨.face 3,[⟨496,7047,6,false,false,60958⟩]⟩,
+   ⟨.face 4,[⟨497,7050,4,true,true,29⟩]⟩,
+   ⟨.face 7,[⟨498,7053,4,false,true,431⟩,⟨499,7054,6,false,false,60958⟩]⟩,
+   ⟨.face 14,[⟨500,7057,6,false,false,60958⟩]⟩,
+   ⟨.face 15,[⟨501,7062,6,false,false,60958⟩]⟩,
+   ⟨.face 38,[⟨502,7065,6,false,false,60958⟩]⟩,
+   ⟨.face 54,[⟨503,7068,4,true,true,233⟩]⟩,
+   ⟨.face 55,[⟨504,7073,6,false,false,60958⟩]⟩]
+
+theorem match126 : passed cols frame122 groups126 = true := by decide +kernel
+
+theorem cover126 : Covers (List.range' 496 9) :=
+  (batch columns_checked frame122_checked match126).transport (by decide +kernel)
+
+def frame123 : Frame :=
+  ⟨![0,3,5,7,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62428,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62449,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨60959,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60966,![0,1,2,3,4,5]⟩,⟨60968,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62288,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨60960,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60965,![0,1,2,3,4,5]⟩,⟨60967,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame123_checked : validFrame frame123 = true := by decide +kernel
+
+def groups127 : List Group :=
+  [⟨.face 6,[⟨505,7076,6,true,true,60967⟩]⟩,
+   ⟨.face 19,[⟨506,7079,6,true,true,60967⟩]⟩]
+
+theorem match127 : passed cols frame123 groups127 = true := by decide +kernel
+
+theorem cover127 : Covers (List.range' 505 2) :=
+  (batch columns_checked frame123_checked match127).transport (by decide +kernel)
+
+def frame124 : Frame :=
+  ⟨![0,3,5,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62452,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨0,id⟩,⟨62458,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62459,![0,1,2,3,4,5]⟩,⟨60976,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62367,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62431,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60975,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame124_checked : validFrame frame124 = true := by decide +kernel
+
+def groups128 : List Group :=
+  [⟨.face 54,[⟨507,7082,6,false,false,60976⟩]⟩,
+   ⟨.face 63,[⟨508,7089,1,true,true,368⟩]⟩]
+
+theorem match128 : passed cols frame124 groups128 = true := by decide +kernel
+
+theorem cover128 : Covers (List.range' 507 2) :=
+  (batch columns_checked frame124_checked match128).transport (by decide +kernel)
+
+def frame125 : Frame :=
+  ⟨![0,3,5,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62368,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60971,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨60978,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62291,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62432,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62453,![0,1,2,4,5,3]⟩,⟨62457,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨60972,![0,1,2,3,5,4]⟩,⟨62459,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨60977,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame125_checked : validFrame frame125 = true := by decide +kernel
+
+def groups129 : List Group :=
+  [⟨.face 54,[⟨509,7094,6,false,false,60978⟩]⟩]
+
+theorem match129 : passed cols frame125 groups129 = true := by decide +kernel
+
+theorem cover129 : Covers (List.range' 509 1) :=
+  (batch columns_checked frame125_checked match129).transport (by decide +kernel)
+
+def frame126 : Frame :=
+  ⟨![0,3,7,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62304,![0,2,3,4,5,1]⟩,⟨62382,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨1,id⟩,⟨62457,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61019,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨61026,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62461,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61020,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61025,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame126_checked : validFrame frame126 = true := by decide +kernel
+
+def groups131 : List Group :=
+  [⟨.face 6,[⟨517,7122,4,true,true,41⟩]⟩,
+   ⟨.face 36,[⟨518,7125,6,false,false,61026⟩]⟩,
+   ⟨.face 50,[⟨519,7128,4,true,true,209⟩]⟩,
+   ⟨.face 52,[⟨520,7131,4,true,true,221⟩]⟩,
+   ⟨.face 55,[⟨521,7134,6,false,false,61026⟩]⟩]
+
+theorem match131 : passed cols frame126 groups131 = true := by decide +kernel
+
+theorem cover131 : Covers (List.range' 517 5) :=
+  (batch columns_checked frame126_checked match131).transport (by decide +kernel)
+
+def frame127 : Frame :=
+  ⟨![0,3,7,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62446,![0,1,3,4,5,2]⟩,⟨60965,![0,1,3,4,5,2]⟩,⟨60997,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61028,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61034,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62306,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60966,![0,1,3,4,5,2]⟩,⟨60998,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨1,id⟩,⟨61027,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61033,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame127_checked : validFrame frame127 = true := by decide +kernel
+
+def groups132 : List Group :=
+  [⟨.face 38,[⟨522,7137,6,true,true,61033⟩]⟩]
+
+theorem match132 : passed cols frame127 groups132 = true := by decide +kernel
+
+theorem cover132 : Covers (List.range' 522 1) :=
+  (batch columns_checked frame127_checked match132).transport (by decide +kernel)
+
+def frame128 : Frame :=
+  ⟨![0,3,8,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60933,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62463,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨0,id⟩,⟨61036,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61042,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62385,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨60934,![0,1,3,4,5,2]⟩,⟨62459,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61035,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61041,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame128_checked : validFrame frame128 = true := by decide +kernel
+
+def groups133 : List Group :=
+  [⟨.face 22,[⟨523,7140,1,true,true,122⟩]⟩,
+   ⟨.face 48,[⟨524,7143,6,false,false,61042⟩]⟩,
+   ⟨.face 50,[⟨525,7146,1,false,true,674⟩,⟨526,7147,6,false,false,61042⟩]⟩]
+
+theorem match133 : passed cols frame128 groups133 = true := by decide +kernel
+
+theorem cover133 : Covers (List.range' 523 4) :=
+  (batch columns_checked frame128_checked match133).transport (by decide +kernel)
+
+def frame129 : Frame :=
+  ⟨![0,4,5,7,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨62310,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨62427,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62472,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61058,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62465,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62473,![0,1,2,3,4,5]⟩,⟨61057,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame129_checked : validFrame frame129 = true := by decide +kernel
+
+def groups135 : List Group :=
+  [⟨.face 11,[⟨528,7153,6,false,false,61058⟩]⟩,
+   ⟨.face 30,[⟨529,7156,2,true,true,159⟩]⟩,
+   ⟨.face 42,[⟨530,7159,6,false,false,61058⟩]⟩]
+
+theorem match135 : passed cols frame129 groups135 = true := by decide +kernel
+
+theorem cover135 : Covers (List.range' 528 3) :=
+  (batch columns_checked frame129_checked match135).transport (by decide +kernel)
+
+def frame130 : Frame :=
+  ⟨![0,4,5,7,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62429,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62466,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62473,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61062,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62311,![0,2,3,4,5,1]⟩,⟨62386,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62471,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62474,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61061,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame130_checked : validFrame frame130 = true := by decide +kernel
+
+def groups136 : List Group :=
+  [⟨.face 42,[⟨531,7164,6,true,true,61061⟩]⟩,
+   ⟨.face 54,[⟨532,7170,2,false,false,253178⟩]⟩]
+
+theorem match136 : passed cols frame130 groups136 = true := by decide +kernel
+
+theorem cover136 : Covers (List.range' 531 2) :=
+  (batch columns_checked frame130_checked match136).transport (by decide +kernel)
+
+def frame131 : Frame :=
+  ⟨![0,4,5,8,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62387,![0,2,3,4,5,1]⟩,⟨62430,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61064,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62467,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62475,![0,1,2,3,4,5]⟩,⟨62476,![0,1,2,3,4,5]⟩,⟨61063,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame131_checked : validFrame frame131 = true := by decide +kernel
+
+def groups137 : List Group :=
+  [⟨.face 44,[⟨533,7175,5,true,false,253727⟩,⟨534,7176,6,true,true,61063⟩]⟩,
+   ⟨.face 46,[⟨535,7180,5,true,false,253739⟩,⟨536,7181,6,true,true,61063⟩]⟩,
+   ⟨.face 63,[⟨537,7188,1,false,false,368⟩]⟩]
+
+theorem match137 : passed cols frame131 groups137 = true := by decide +kernel
+
+theorem cover137 : Covers (List.range' 533 5) :=
+  (batch columns_checked frame131_checked match137).transport (by decide +kernel)
+
+def frame132 : Frame :=
+  ⟨![0,4,5,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62312,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62432,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62468,![0,1,2,4,5,3]⟩,⟨62471,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62476,![0,1,2,3,5,4]⟩,⟨62477,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61068,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62388,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61067,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame132_checked : validFrame frame132 = true := by decide +kernel
+
+def groups138 : List Group :=
+  [⟨.face 36,[⟨538,7193,6,false,false,61068⟩]⟩,
+   ⟨.face 46,[⟨539,7198,6,false,false,61068⟩]⟩,
+   ⟨.face 63,[⟨540,7206,1,true,true,255244⟩]⟩]
+
+theorem match138 : passed cols frame132 groups138 = true := by decide +kernel
+
+theorem cover138 : Covers (List.range' 538 3) :=
+  (batch columns_checked frame132_checked match138).transport (by decide +kernel)
+
+def frame133 : Frame :=
+  ⟨![0,4,7,8,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62486,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61100,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62443,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62479,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61099,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame133_checked : validFrame frame133 = true := by decide +kernel
+
+def groups139 : List Group :=
+  [⟨.face 8,[⟨541,7207,6,false,false,61100⟩]⟩,
+   ⟨.face 10,[⟨542,7208,5,false,true,450⟩,⟨543,7209,6,false,false,61100⟩]⟩,
+   ⟨.face 12,[⟨544,7210,6,false,false,61100⟩]⟩,
+   ⟨.face 13,[⟨545,7213,6,false,false,61100⟩]⟩]
+
+theorem match139 : passed cols frame133 groups139 = true := by decide +kernel
+
+theorem cover139 : Covers (List.range' 541 5) :=
+  (batch columns_checked frame133_checked match139).transport (by decide +kernel)
+
+def frame134 : Frame :=
+  ⟨![0,4,7,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62480,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61104,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62471,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62487,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61103,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame134_checked : validFrame frame134 = true := by decide +kernel
+
+def groups140 : List Group :=
+  [⟨.face 0,[⟨546,7216,6,true,true,61103⟩]⟩,
+   ⟨.face 2,[⟨547,7219,6,true,true,61103⟩]⟩,
+   ⟨.face 6,[⟨548,7222,6,true,true,61103⟩]⟩,
+   ⟨.face 32,[⟨549,7223,3,false,false,196⟩,⟨550,7224,6,true,true,61103⟩]⟩,
+   ⟨.face 33,[⟨551,7227,6,true,true,61103⟩]⟩,
+   ⟨.face 34,[⟨552,7228,6,true,true,61103⟩]⟩,
+   ⟨.face 36,[⟨553,7229,6,true,true,61103⟩]⟩,
+   ⟨.face 37,[⟨554,7232,6,true,true,61103⟩]⟩,
+   ⟨.face 42,[⟨555,7233,6,true,true,61103⟩]⟩,
+   ⟨.face 52,[⟨556,7236,6,true,true,61103⟩]⟩,
+   ⟨.face 56,[⟨557,7239,3,false,false,292⟩]⟩,
+   ⟨.face 60,[⟨558,7242,6,true,true,61103⟩]⟩,
+   ⟨.face 62,[⟨559,7245,6,true,true,61103⟩]⟩]
+
+theorem match140 : passed cols frame134 groups140 = true := by decide +kernel
+
+theorem cover140 : Covers (List.range' 546 14) :=
+  (batch columns_checked frame134_checked match140).transport (by decide +kernel)
+
+def frame135 : Frame :=
+  ⟨![0,5,7,8,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62489,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62498,![0,1,2,3,4,5]⟩,⟨61142,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62332,![0,2,3,4,5,1]⟩,⟨62403,![0,2,3,4,5,1]⟩,⟨62456,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61141,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame135_checked : validFrame frame135 = true := by decide +kernel
+
+def groups141 : List Group :=
+  [⟨.face 12,[⟨560,7248,4,false,false,77⟩]⟩,
+   ⟨.face 15,[⟨561,7251,6,true,true,61141⟩]⟩,
+   ⟨.face 24,[⟨562,7256,4,false,false,53⟩]⟩,
+   ⟨.face 26,[⟨563,7259,4,false,false,65⟩]⟩,
+   ⟨.face 44,[⟨564,7264,6,true,true,61141⟩]⟩,
+   ⟨.face 46,[⟨565,7267,6,true,true,61141⟩]⟩,
+   ⟨.face 60,[⟨566,7272,4,false,false,269⟩]⟩,
+   ⟨.face 62,[⟨567,7275,4,false,false,281⟩]⟩]
+
+theorem match141 : passed cols frame135 groups141 = true := by decide +kernel
+
+theorem cover141 : Covers (List.range' 560 8) :=
+  (batch columns_checked frame135_checked match141).transport (by decide +kernel)
+
+def frame136 : Frame :=
+  ⟨![0,5,7,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61144,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62499,![0,1,2,3,4,5]⟩,⟨61143,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame136_checked : validFrame frame136 = true := by decide +kernel
+
+def groups142 : List Group :=
+  [⟨.face 0,[⟨568,7276,3,true,true,4⟩]⟩,
+   ⟨.face 2,[⟨569,7277,3,true,true,16⟩]⟩,
+   ⟨.face 5,[⟨570,7278,3,true,true,34⟩]⟩,
+   ⟨.face 21,[⟨571,7279,3,true,true,130⟩,⟨572,7280,6,false,false,61144⟩]⟩,
+   ⟨.face 55,[⟨573,7283,3,true,true,334⟩]⟩]
+
+theorem match142 : passed cols frame136 groups142 = true := by decide +kernel
+
+theorem cover142 : Covers (List.range' 568 6) :=
+  (batch columns_checked frame136_checked match142).transport (by decide +kernel)
+
+def frame137 : Frame :=
+  ⟨![0,5,7,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨60960,![0,2,3,4,5,1]⟩,⟨62472,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62491,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61148,![0,1,2,3,4,5]⟩,⟨61150,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62334,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨60959,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61147,![0,1,2,3,4,5]⟩,⟨61149,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame137_checked : validFrame frame137 = true := by decide +kernel
+
+def groups143 : List Group :=
+  [⟨.face 27,[⟨574,7286,6,true,true,61149⟩]⟩]
+
+theorem match143 : passed cols frame137 groups143 = true := by decide +kernel
+
+theorem cover143 : Covers (List.range' 574 1) :=
+  (batch columns_checked frame137_checked match143).transport (by decide +kernel)
+
+def frame138 : Frame :=
+  ⟨![0,5,8,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62494,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62500,![0,1,2,3,4,5]⟩,⟨61156,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62407,![0,2,3,4,5,1]⟩,⟨62458,![0,2,3,4,5,1]⟩,⟨62475,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61155,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame138_checked : validFrame frame138 = true := by decide +kernel
+
+def groups144 : List Group :=
+  [⟨.face 63,[⟨575,7291,1,true,true,368⟩]⟩]
+
+theorem match144 : passed cols frame138 groups144 = true := by decide +kernel
+
+theorem cover144 : Covers (List.range' 575 1) :=
+  (batch columns_checked frame138_checked match144).transport (by decide +kernel)
+
+def frame139 : Frame :=
+  ⟨![0,5,8,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62338,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62459,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62496,![0,1,3,4,5,2]⟩,⟨62499,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62500,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61160,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62409,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62477,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61159,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame139_checked : validFrame frame139 = true := by decide +kernel
+
+def groups145 : List Group :=
+  [⟨.face 52,[⟨576,7297,1,false,true,283665⟩,⟨577,7298,6,false,false,61160⟩]⟩,
+   ⟨.face 63,[⟨578,7306,1,true,true,283792⟩,⟨579,7307,6,true,true,61159⟩]⟩]
+
+theorem match145 : passed cols frame139 groups145 = true := by decide +kernel
+
+theorem cover145 : Covers (List.range' 576 4) :=
+  (batch columns_checked frame139_checked match145).transport (by decide +kernel)
+
+def frame140 : Frame :=
+  ⟨![0,7,8,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨62347,![0,2,3,4,5,1]⟩,⟨62420,![0,2,3,4,5,1]⟩,⟨62464,![0,2,3,4,5,1]⟩,⟨62486,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61164,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61190,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61163,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61189,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame140_checked : validFrame frame140 = true := by decide +kernel
+
+def groups146 : List Group :=
+  [⟨.face 28,[⟨580,7310,6,true,true,61189⟩]⟩,
+   ⟨.face 46,[⟨581,7313,5,false,false,90⟩]⟩]
+
+theorem match146 : passed cols frame140 groups146 = true := by decide +kernel
+
+theorem cover146 : Covers (List.range' 580 2) :=
+  (batch columns_checked frame140_checked match146).transport (by decide +kernel)
+
+def frame141 : Frame :=
+  ⟨![0,7,8,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62348,![0,2,3,4,5,1]⟩,⟨62421,![0,2,3,4,5,1]⟩,⟨61020,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨62498,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61192,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61019,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62501,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61191,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame141_checked : validFrame frame141 = true := by decide +kernel
+
+def groups147 : List Group :=
+  [⟨.face 44,[⟨582,7316,6,false,false,61192⟩]⟩]
+
+theorem match147 : passed cols frame141 groups147 = true := by decide +kernel
+
+theorem cover147 : Covers (List.range' 582 1) :=
+  (batch columns_checked frame141_checked match147).transport (by decide +kernel)
+
+def frame142 : Frame :=
+  ⟨![0,7,8,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62349,![0,2,3,4,5,1]⟩,⟨62422,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62487,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61168,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61194,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62499,![0,2,3,4,5,1]⟩,⟨61167,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61193,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame142_checked : validFrame frame142 = true := by decide +kernel
+
+def groups148 : List Group :=
+  [⟨.face 22,[⟨583,7319,6,true,true,61193⟩]⟩,
+   ⟨.face 38,[⟨584,7324,3,false,false,232⟩,⟨585,7325,6,true,true,61193⟩]⟩,
+   ⟨.face 50,[⟨586,7328,6,true,true,61193⟩]⟩,
+   ⟨.face 60,[⟨587,7331,6,true,true,61193⟩]⟩]
+
+theorem match148 : passed cols frame142 groups148 = true := by decide +kernel
+
+theorem cover148 : Covers (List.range' 583 5) :=
+  (batch columns_checked frame142_checked match148).transport (by decide +kernel)
+
+def frame143 : Frame :=
+  ⟨![0,8,9,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62423,![0,2,3,4,5,1]⟩,⟨61036,![0,2,3,4,5,1]⟩,⟨61112,![0,2,3,4,5,1]⟩,⟨62500,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61198,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61035,![0,2,3,4,5,1]⟩,⟨61111,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62502,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61197,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame143_checked : validFrame frame143 = true := by decide +kernel
+
+def groups149 : List Group :=
+  [⟨.face 63,[⟨588,7334,1,false,false,368⟩]⟩]
+
+theorem match149 : passed cols frame143 groups149 = true := by decide +kernel
+
+theorem cover149 : Covers (List.range' 588 1) :=
+  (batch columns_checked frame143_checked match149).transport (by decide +kernel)
+
+def frame145 : Frame :=
+  ⟨![1,2,3,4,6],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62505,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61202,![0,1,2,3,4,5]⟩]
+        else ![⟨62235,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62506,![0,1,2,3,4,5]⟩,⟨62507,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61201,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame145_checked : validFrame frame145 = true := by decide +kernel
+
+def groups151 : List Group :=
+  [⟨.face 0,[⟨627,7408,0,false,false,296598⟩]⟩,
+   ⟨.face 4,[⟨628,7411,5,false,false,30⟩]⟩,
+   ⟨.face 5,[⟨629,7412,6,true,true,61201⟩]⟩,
+   ⟨.face 9,[⟨630,7415,6,true,true,61201⟩]⟩,
+   ⟨.face 17,[⟨631,7418,6,true,true,61201⟩]⟩,
+   ⟨.face 36,[⟨632,7421,5,false,false,30⟩]⟩,
+   ⟨.face 45,[⟨633,7424,5,false,false,84⟩]⟩,
+   ⟨.face 47,[⟨634,7429,5,false,false,96⟩]⟩,
+   ⟨.face 49,[⟨635,7432,5,false,false,108⟩]⟩,
+   ⟨.face 53,[⟨636,7437,5,false,false,132⟩,⟨637,7438,6,true,true,61201⟩]⟩,
+   ⟨.face 57,[⟨638,7443,5,false,false,156⟩]⟩]
+
+theorem match151 : passed cols frame145 groups151 = true := by decide +kernel
+
+theorem cover151 : Covers (List.range' 627 12) :=
+  (batch columns_checked frame145_checked match151).transport (by decide +kernel)
+
+def frame146 : Frame :=
+  ⟨![1,2,3,4,10],
+   fun i b => (if b then ![⟨62237,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62507,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61208,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62504,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62509,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62511,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62512,![0,1,2,3,4,5]⟩,⟨61207,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame146_checked : validFrame frame146 = true := by decide +kernel
+
+def groups152 : List Group :=
+  [⟨.face 20,[⟨639,7447,0,true,true,298496⟩]⟩]
+
+theorem match152 : passed cols frame146 groups152 = true := by decide +kernel
+
+theorem cover152 : Covers (List.range' 639 1) :=
+  (batch columns_checked frame146_checked match152).transport (by decide +kernel)
+
+def frame147 : Frame :=
+  ⟨![1,2,3,4,11],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62512,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61210,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62510,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61209,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame147_checked : validFrame frame147 = true := by decide +kernel
+
+def groups153 : List Group :=
+  [⟨.face 0,[⟨640,7448,0,true,true,1⟩,⟨641,7449,6,false,false,61210⟩]⟩,
+   ⟨.face 4,[⟨642,7450,0,false,true,409⟩,⟨643,7451,6,false,false,61210⟩]⟩,
+   ⟨.face 8,[⟨644,7452,6,false,false,61210⟩]⟩,
+   ⟨.face 20,[⟨645,7455,6,false,false,61210⟩]⟩,
+   ⟨.face 21,[⟨646,7458,0,true,true,121⟩]⟩,
+   ⟨.face 36,[⟨647,7459,0,false,true,601⟩,⟨648,7460,6,false,false,61210⟩]⟩,
+   ⟨.face 40,[⟨649,7461,0,false,true,625⟩,⟨650,7462,0,true,true,241⟩,⟨651,7463,6,false,false,61210⟩]⟩,
+   ⟨.face 44,[⟨652,7464,0,false,true,649⟩,⟨653,7465,6,false,false,61210⟩]⟩]
+
+theorem match153 : passed cols frame147 groups153 = true := by decide +kernel
+
+theorem cover153 : Covers (List.range' 640 14) :=
+  (batch columns_checked frame147_checked match153).transport (by decide +kernel)
+
+def frame148 : Frame :=
+  ⟨![1,2,3,5,6],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61212,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62513,![0,1,2,3,4,5]⟩,⟨62514,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62515,![0,1,2,3,4,5]⟩,⟨61211,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame148_checked : validFrame frame148 = true := by decide +kernel
+
+def groups154 : List Group :=
+  [⟨.face 43,[⟨654,7470,6,false,false,61212⟩]⟩]
+
+theorem match154 : passed cols frame148 groups154 = true := by decide +kernel
+
+theorem cover154 : Covers (List.range' 654 1) :=
+  (batch columns_checked frame148_checked match154).transport (by decide +kernel)
+
+def frame149 : Frame :=
+  ⟨![1,2,3,5,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62504,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62518,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61220,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62520,![0,1,2,3,5,4]⟩,⟨62521,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62522,![0,1,2,3,4,5]⟩,⟨61219,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame149_checked : validFrame frame149 = true := by decide +kernel
+
+def groups155 : List Group :=
+  [⟨.face 20,[⟨655,7473,6,true,true,61219⟩]⟩,
+   ⟨.face 53,[⟨656,7478,0,false,false,313⟩]⟩]
+
+theorem match155 : passed cols frame149 groups155 = true := by decide +kernel
+
+theorem cover155 : Covers (List.range' 655 2) :=
+  (batch columns_checked frame149_checked match155).transport (by decide +kernel)
+
+def frame150 : Frame :=
+  ⟨![1,2,3,5,11],
+   fun i b => (if b then ![⟨62240,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62515,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62522,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61222,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62519,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61221,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame150_checked : validFrame frame150 = true := by decide +kernel
+
+def groups156 : List Group :=
+  [⟨.face 21,[⟨657,7483,6,true,true,61221⟩]⟩]
+
+theorem match156 : passed cols frame150 groups156 = true := by decide +kernel
+
+theorem cover156 : Covers (List.range' 657 1) :=
+  (batch columns_checked frame150_checked match156).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover126, ``cover127, ``cover128, ``cover129, ``cover131, ``cover132, ``cover133, ``cover135, ``cover136, ``cover137, ``cover138, ``cover139, ``cover140, ``cover141, ``cover142, ``cover143, ``cover144, ``cover145, ``cover146, ``cover147, ``cover148, ``cover149, ``cover151, ``cover152, ``cover153, ``cover154, ``cover155, ``cover156] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame151 : Frame :=
+  ⟨![1,2,3,6,10],
+   fun i b => (if b then ![⟨62243,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62528,![0,1,2,3,5,4]⟩,⟨62530,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨61232,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62507,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62525,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61231,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame151_checked : validFrame frame151 = true := by decide +kernel
+
+def groups157 : List Group :=
+  [⟨.face 33,[⟨658,7486,6,false,false,61232⟩]⟩,
+   ⟨.face 53,[⟨659,7489,6,false,false,61232⟩]⟩]
+
+theorem match157 : passed cols frame151 groups157 = true := by decide +kernel
+
+theorem cover157 : Covers (List.range' 658 2) :=
+  (batch columns_checked frame151_checked match157).transport (by decide +kernel)
+
+def frame152 : Frame :=
+  ⟨![1,2,3,6,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62526,![0,1,2,3,5,4]⟩,⟨62529,![0,1,2,3,5,4]⟩,⟨61227,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61234,![0,1,2,3,4,5]⟩]
+        else ![⟨62244,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62515,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61228,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨61233,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame152_checked : validFrame frame152 = true := by decide +kernel
+
+def groups158 : List Group :=
+  [⟨.face 32,[⟨660,7492,4,false,false,197⟩]⟩,
+   ⟨.face 35,[⟨661,7495,6,true,true,61233⟩]⟩,
+   ⟨.face 37,[⟨662,7498,6,true,true,61233⟩]⟩]
+
+theorem match158 : passed cols frame152 groups158 = true := by decide +kernel
+
+theorem cover158 : Covers (List.range' 660 3) :=
+  (batch columns_checked frame152_checked match158).transport (by decide +kernel)
+
+def frame153 : Frame :=
+  ⟨![1,2,3,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62520,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62532,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62536,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62537,![0,1,2,3,4,5]⟩,⟨61248,![0,1,2,3,4,5]⟩]
+        else ![⟨62246,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62528,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61247,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame153_checked : validFrame frame153 = true := by decide +kernel
+
+def groups159 : List Group :=
+  [⟨.face 48,[⟨663,7503,6,true,true,61247⟩]⟩,
+   ⟨.face 52,[⟨664,7508,6,true,true,61247⟩]⟩]
+
+theorem match159 : passed cols frame153 groups159 = true := by decide +kernel
+
+theorem cover159 : Covers (List.range' 663 2) :=
+  (batch columns_checked frame153_checked match159).transport (by decide +kernel)
+
+def frame154 : Frame :=
+  ⟨![1,2,3,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62533,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61250,![0,1,2,3,4,5]⟩]
+        else ![⟨62247,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62529,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62537,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61249,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame154_checked : validFrame frame154 = true := by decide +kernel
+
+def groups160 : List Group :=
+  [⟨.face 44,[⟨665,7511,6,false,false,61250⟩]⟩]
+
+theorem match160 : passed cols frame154 groups160 = true := by decide +kernel
+
+theorem cover160 : Covers (List.range' 665 1) :=
+  (batch columns_checked frame154_checked match160).transport (by decide +kernel)
+
+def frame155 : Frame :=
+  ⟨![1,2,3,10,11],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62537,![0,1,2,4,5,3]⟩,⟨61252,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61258,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62512,![0,1,2,4,5,3]⟩,⟨62522,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62535,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61251,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61257,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame155_checked : validFrame frame155 = true := by decide +kernel
+
+def groups161 : List Group :=
+  [⟨.face 17,[⟨666,7514,6,false,false,61258⟩]⟩,
+   ⟨.face 21,[⟨667,7519,0,true,true,121⟩]⟩,
+   ⟨.face 50,[⟨668,7522,0,false,true,685⟩,⟨669,7523,6,false,false,61258⟩]⟩,
+   ⟨.face 51,[⟨670,7526,6,false,false,61258⟩]⟩]
+
+theorem match161 : passed cols frame155 groups161 = true := by decide +kernel
+
+theorem cover161 : Covers (List.range' 666 5) :=
+  (batch columns_checked frame155_checked match161).transport (by decide +kernel)
+
+def frame156 : Frame :=
+  ⟨![1,2,4,5,6],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62538,![0,1,2,3,4,5]⟩,⟨61260,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61259,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame156_checked : validFrame frame156 = true := by decide +kernel
+
+def groups162 : List Group :=
+  [⟨.face 55,[⟨671,7529,3,false,false,334⟩]⟩]
+
+theorem match162 : passed cols frame156 groups162 = true := by decide +kernel
+
+theorem cover162 : Covers (List.range' 671 1) :=
+  (batch columns_checked frame156_checked match162).transport (by decide +kernel)
+
+def frame157 : Frame :=
+  ⟨![1,2,4,5,9],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62541,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61264,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62539,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61263,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame157_checked : validFrame frame157 = true := by decide +kernel
+
+def groups163 : List Group :=
+  [⟨.face 4,[⟨672,7530,0,true,true,25⟩]⟩,
+   ⟨.face 49,[⟨673,7533,0,true,true,289⟩]⟩,
+   ⟨.face 60,[⟨674,7536,6,true,true,61263⟩]⟩]
+
+theorem match163 : passed cols frame157 groups163 = true := by decide +kernel
+
+theorem cover163 : Covers (List.range' 672 3) :=
+  (batch columns_checked frame157_checked match163).transport (by decide +kernel)
+
+def frame158 : Frame :=
+  ⟨![1,2,4,6,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62506,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62543,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61272,![0,1,2,3,4,5]⟩]
+        else ![⟨62250,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62545,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61271,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame158_checked : validFrame frame158 = true := by decide +kernel
+
+def groups164 : List Group :=
+  [⟨.face 8,[⟨675,7539,5,false,false,54⟩]⟩,
+   ⟨.face 12,[⟨676,7542,5,false,false,78⟩]⟩,
+   ⟨.face 13,[⟨677,7543,5,false,false,84⟩,⟨678,7544,5,true,false,468⟩,⟨679,7545,6,true,true,61271⟩]⟩,
+   ⟨.face 25,[⟨680,7550,5,false,false,156⟩,⟨681,7551,6,true,true,61271⟩]⟩,
+   ⟨.face 29,[⟨682,7554,6,true,true,61271⟩]⟩,
+   ⟨.face 37,[⟨683,7557,6,true,true,61271⟩]⟩,
+   ⟨.face 44,[⟨684,7560,5,false,false,78⟩]⟩,
+   ⟨.face 47,[⟨685,7563,5,false,false,96⟩]⟩,
+   ⟨.face 56,[⟨686,7568,5,false,false,150⟩]⟩]
+
+theorem match164 : passed cols frame158 groups164 = true := by decide +kernel
+
+theorem cover164 : Covers (List.range' 675 12) :=
+  (batch columns_checked frame158_checked match164).transport (by decide +kernel)
+
+def frame159 : Frame :=
+  ⟨![1,2,4,6,11],
+   fun i b => (if b then ![⟨62251,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62538,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62546,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61276,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62544,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61275,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame159_checked : validFrame frame159 = true := by decide +kernel
+
+def groups165 : List Group :=
+  [⟨.face 32,[⟨687,7571,3,true,true,196⟩]⟩,
+   ⟨.face 36,[⟨688,7574,3,true,true,220⟩]⟩,
+   ⟨.face 37,[⟨689,7575,3,true,true,226⟩,⟨690,7576,6,false,false,61276⟩]⟩,
+   ⟨.face 44,[⟨691,7579,3,true,true,220⟩]⟩,
+   ⟨.face 47,[⟨692,7582,3,true,true,238⟩]⟩,
+   ⟨.face 49,[⟨693,7585,3,true,true,298⟩]⟩,
+   ⟨.face 55,[⟨694,7590,3,true,true,334⟩]⟩,
+   ⟨.face 57,[⟨695,7595,3,true,true,298⟩,⟨696,7596,6,false,false,61276⟩]⟩]
+
+theorem match165 : passed cols frame159 groups165 = true := by decide +kernel
+
+theorem cover165 : Covers (List.range' 687 10) :=
+  (batch columns_checked frame159_checked match165).transport (by decide +kernel)
+
+def frame160 : Frame :=
+  ⟨![1,2,4,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62512,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62542,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62549,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62550,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61288,![0,1,2,3,4,5]⟩]
+        else ![⟨62253,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62546,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61287,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame160_checked : validFrame frame160 = true := by decide +kernel
+
+def groups167 : List Group :=
+  [⟨.face 52,[⟨698,7601,0,false,false,319646⟩]⟩]
+
+theorem match167 : passed cols frame160 groups167 = true := by decide +kernel
+
+theorem cover167 : Covers (List.range' 698 1) :=
+  (batch columns_checked frame160_checked match167).transport (by decide +kernel)
+
+def frame161 : Frame :=
+  ⟨![1,2,5,6,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62514,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61292,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62551,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨62553,![0,1,2,3,4,5]⟩,⟨61291,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame161_checked : validFrame frame161 = true := by decide +kernel
+
+def groups168 : List Group :=
+  [⟨.face 8,[⟨699,7602,4,true,true,53⟩,⟨700,7603,6,false,false,61292⟩]⟩,
+   ⟨.face 10,[⟨701,7604,4,true,true,65⟩,⟨702,7605,6,false,false,61292⟩]⟩,
+   ⟨.face 11,[⟨703,7606,6,false,false,61292⟩]⟩,
+   ⟨.face 13,[⟨704,7609,6,false,false,61292⟩]⟩,
+   ⟨.face 28,[⟨705,7612,6,false,false,61292⟩]⟩,
+   ⟨.face 31,[⟨706,7615,6,false,false,61292⟩]⟩,
+   ⟨.face 43,[⟨707,7618,6,false,false,61292⟩]⟩,
+   ⟨.face 44,[⟨708,7623,6,false,false,61292⟩]⟩]
+
+theorem match168 : passed cols frame161 groups168 = true := by decide +kernel
+
+theorem cover168 : Covers (List.range' 699 10) :=
+  (batch columns_checked frame161_checked match168).transport (by decide +kernel)
+
+def frame162 : Frame :=
+  ⟨![1,2,5,9,10],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62560,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62562,![0,1,2,3,4,5]⟩,⟨61312,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62521,![0,1,3,4,5,2]⟩,⟨62541,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62557,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61311,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame162_checked : validFrame frame162 = true := by decide +kernel
+
+def groups169 : List Group :=
+  [⟨.face 28,[⟨709,7626,6,false,false,61312⟩]⟩,
+   ⟨.face 29,[⟨710,7629,6,false,false,61312⟩]⟩,
+   ⟨.face 57,[⟨711,7632,0,true,true,337⟩]⟩]
+
+theorem match169 : passed cols frame162 groups169 = true := by decide +kernel
+
+theorem cover169 : Covers (List.range' 709 3) :=
+  (batch columns_checked frame162_checked match169).transport (by decide +kernel)
+
+def frame163 : Frame :=
+  ⟨![1,2,5,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62558,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61314,![0,1,2,3,4,5]⟩]
+        else ![⟨62256,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62553,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62562,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61313,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame163_checked : validFrame frame163 = true := by decide +kernel
+
+def groups170 : List Group :=
+  [⟨.face 32,[⟨712,7635,6,false,false,61314⟩]⟩]
+
+theorem match170 : passed cols frame163 groups170 = true := by decide +kernel
+
+theorem cover170 : Covers (List.range' 712 1) :=
+  (batch columns_checked frame163_checked match170).transport (by decide +kernel)
+
+def frame164 : Frame :=
+  ⟨![1,2,6,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62530,![0,1,3,4,5,2]⟩,⟨62545,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62565,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61332,![0,1,2,3,4,5]⟩]
+        else ![⟨62260,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62568,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61331,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame164_checked : validFrame frame164 = true := by decide +kernel
+
+def groups171 : List Group :=
+  [⟨.face 29,[⟨713,7638,6,false,false,61332⟩]⟩,
+   ⟨.face 60,[⟨714,7643,5,false,false,174⟩]⟩,
+   ⟨.face 61,[⟨715,7646,6,true,true,61331⟩]⟩]
+
+theorem match171 : passed cols frame164 groups171 = true := by decide +kernel
+
+theorem cover171 : Covers (List.range' 713 3) :=
+  (batch columns_checked frame164_checked match171).transport (by decide +kernel)
+
+def frame165 : Frame :=
+  ⟨![1,2,6,9,11],
+   fun i b => (if b then ![⟨62261,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61227,![0,1,3,4,5,2]⟩,⟨1,id⟩,⟨62553,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61334,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61228,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62566,![0,1,2,4,5,3]⟩,⟨62569,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61333,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame165_checked : validFrame frame165 = true := by decide +kernel
+
+def groups172 : List Group :=
+  [⟨.face 43,[⟨716,7649,6,false,false,61334⟩]⟩,
+   ⟨.face 45,[⟨717,7652,6,false,false,61334⟩]⟩,
+   ⟨.face 61,[⟨718,7655,4,true,true,275⟩]⟩]
+
+theorem match172 : passed cols frame165 groups172 = true := by decide +kernel
+
+theorem cover172 : Covers (List.range' 716 3) :=
+  (batch columns_checked frame165_checked match172).transport (by decide +kernel)
+
+def frame166 : Frame :=
+  ⟨![1,2,6,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62546,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62567,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61336,![0,1,2,3,4,5]⟩]
+        else ![⟨62262,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62554,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62570,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61335,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame166_checked : validFrame frame166 = true := by decide +kernel
+
+def groups173 : List Group :=
+  [⟨.face 41,[⟨719,7658,3,false,false,202⟩]⟩,
+   ⟨.face 48,[⟨720,7661,6,true,true,61335⟩]⟩,
+   ⟨.face 53,[⟨721,7664,6,true,true,61335⟩]⟩,
+   ⟨.face 61,[⟨722,7667,6,true,true,61335⟩]⟩]
+
+theorem match173 : passed cols frame166 groups173 = true := by decide +kernel
+
+theorem cover173 : Covers (List.range' 719 4) :=
+  (batch columns_checked frame166_checked match173).transport (by decide +kernel)
+
+def frame167 : Frame :=
+  ⟨![1,2,8,9,10],
+   fun i b => (if b then ![⟨62263,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62536,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62568,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61350,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62560,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62571,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62575,![0,1,2,3,4,5]⟩,⟨61349,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame167_checked : validFrame frame167 = true := by decide +kernel
+
+def groups174 : List Group :=
+  [⟨.face 57,[⟨723,7672,6,false,false,61350⟩]⟩,
+   ⟨.face 61,[⟨724,7677,6,false,false,61350⟩]⟩]
+
+theorem match174 : passed cols frame167 groups174 = true := by decide +kernel
+
+theorem cover174 : Covers (List.range' 723 2) :=
+  (batch columns_checked frame167_checked match174).transport (by decide +kernel)
+
+def frame168 : Frame :=
+  ⟨![1,3,4,5,6],
+   fun i b => (if b then ![⟨62266,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62578,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61358,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62576,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62577,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62579,![0,1,2,3,4,5]⟩,⟨61357,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame168_checked : validFrame frame168 = true := by decide +kernel
+
+def groups175 : List Group :=
+  [⟨.face 3,[⟨725,7680,6,false,false,61358⟩]⟩,
+   ⟨.face 17,[⟨726,7683,6,false,false,61358⟩]⟩,
+   ⟨.face 21,[⟨727,7686,2,true,true,105⟩]⟩,
+   ⟨.face 35,[⟨728,7691,6,false,false,61358⟩]⟩,
+   ⟨.face 37,[⟨729,7694,6,false,false,61358⟩]⟩]
+
+theorem match175 : passed cols frame168 groups175 = true := by decide +kernel
+
+theorem cover175 : Covers (List.range' 725 5) :=
+  (batch columns_checked frame168_checked match175).transport (by decide +kernel)
+
+def frame169 : Frame :=
+  ⟨![1,3,4,5,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62580,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61362,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62584,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61361,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame169_checked : validFrame frame169 = true := by decide +kernel
+
+def groups176 : List Group :=
+  [⟨.face 32,[⟨730,7695,6,true,true,61361⟩]⟩]
+
+theorem match176 : passed cols frame169 groups176 = true := by decide +kernel
+
+theorem cover176 : Covers (List.range' 730 1) :=
+  (batch columns_checked frame169_checked match176).transport (by decide +kernel)
+
+def frame170 : Frame :=
+  ⟨![1,3,4,6,8],
+   fun i b => (if b then ![⟨62271,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62591,![0,1,2,3,4,5]⟩,⟨62592,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61372,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62587,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61371,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame170_checked : validFrame frame170 = true := by decide +kernel
+
+def groups177 : List Group :=
+  [⟨.face 1,[⟨731,7696,6,false,false,61372⟩]⟩,
+   ⟨.face 9,[⟨732,7699,6,false,false,61372⟩]⟩,
+   ⟨.face 23,[⟨733,7704,5,true,true,144⟩]⟩]
+
+theorem match177 : passed cols frame170 groups177 = true := by decide +kernel
+
+theorem cover177 : Covers (List.range' 731 3) :=
+  (batch columns_checked frame170_checked match177).transport (by decide +kernel)
+
+def frame171 : Frame :=
+  ⟨![1,3,4,6,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62590,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61373,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61380,![0,1,2,3,4,5]⟩]
+        else ![⟨62274,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62579,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61374,![0,1,2,3,5,4]⟩,⟨62594,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61379,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame171_checked : validFrame frame171 = true := by decide +kernel
+
+def groups178 : List Group :=
+  [⟨.face 32,[⟨734,7707,2,false,false,195⟩]⟩,
+   ⟨.face 35,[⟨735,7710,6,true,true,61379⟩]⟩,
+   ⟨.face 53,[⟨736,7713,2,false,false,297⟩]⟩]
+
+theorem match178 : passed cols frame171 groups178 = true := by decide +kernel
+
+theorem cover178 : Covers (List.range' 734 3) :=
+  (batch columns_checked frame171_checked match178).transport (by decide +kernel)
+
+def frame172 : Frame :=
+  ⟨![1,3,4,8,11],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62599,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61400,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62597,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61399,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame172_checked : validFrame frame172 = true := by decide +kernel
+
+def groups179 : List Group :=
+  [⟨.face 32,[⟨737,7714,0,false,true,577⟩]⟩,
+   ⟨.face 44,[⟨738,7715,6,false,false,61400⟩]⟩]
+
+theorem match179 : passed cols frame172 groups179 = true := by decide +kernel
+
+theorem cover179 : Covers (List.range' 737 2) :=
+  (batch columns_checked frame172_checked match179).transport (by decide +kernel)
+
+def frame173 : Frame :=
+  ⟨![1,3,5,6,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62600,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62604,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62605,![0,1,2,3,4,5]⟩,⟨61412,![0,1,2,3,4,5]⟩]
+        else ![⟨62282,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62513,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61411,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame173_checked : validFrame frame173 = true := by decide +kernel
+
+def groups180 : List Group :=
+  [⟨.face 23,[⟨739,7718,6,true,true,61411⟩]⟩,
+   ⟨.face 37,[⟨740,7721,6,true,true,61411⟩]⟩,
+   ⟨.face 53,[⟨741,7724,6,true,true,61411⟩]⟩]
+
+theorem match180 : passed cols frame173 groups180 = true := by decide +kernel
+
+theorem cover180 : Covers (List.range' 739 3) :=
+  (batch columns_checked frame173_checked match180).transport (by decide +kernel)
+
+def frame174 : Frame :=
+  ⟨![1,3,5,6,10],
+   fun i b => (if b then ![⟨62284,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61413,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61420,![0,1,2,3,4,5]⟩,⟨61422,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62578,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62602,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61414,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61419,![0,1,2,3,4,5]⟩,⟨61421,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame174_checked : validFrame frame174 = true := by decide +kernel
+
+def groups181 : List Group :=
+  [⟨.face 5,[⟨742,7727,6,false,false,61422⟩]⟩,
+   ⟨.face 19,[⟨743,7730,6,false,false,61422⟩]⟩]
+
+theorem match181 : passed cols frame174 groups181 = true := by decide +kernel
+
+theorem cover181 : Covers (List.range' 742 2) :=
+  (batch columns_checked frame174_checked match181).transport (by decide +kernel)
+
+def frame175 : Frame :=
+  ⟨![1,3,5,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62520,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62584,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61426,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61440,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61425,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62610,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62611,![0,1,2,3,4,5]⟩,⟨61439,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame175_checked : validFrame frame175 = true := by decide +kernel
+
+def groups182 : List Group :=
+  [⟨.face 17,[⟨744,7733,0,true,false,481⟩,⟨745,7734,6,true,true,61439⟩]⟩,
+   ⟨.face 28,[⟨746,7737,6,true,true,61439⟩]⟩]
+
+theorem match182 : passed cols frame175 groups182 = true := by decide +kernel
+
+theorem cover182 : Covers (List.range' 744 3) :=
+  (batch columns_checked frame175_checked match182).transport (by decide +kernel)
+
+def frame176 : Frame :=
+  ⟨![1,3,5,8,11],
+   fun i b => (if b then ![⟨62291,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62605,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62611,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61442,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62607,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61441,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame176_checked : validFrame frame176 = true := by decide +kernel
+
+def groups183 : List Group :=
+  [⟨.face 44,[⟨747,7740,6,true,true,61441⟩]⟩]
+
+theorem match183 : passed cols frame176 groups183 = true := by decide +kernel
+
+theorem cover183 : Covers (List.range' 747 1) :=
+  (batch columns_checked frame176_checked match183).transport (by decide +kernel)
+
+def frame177 : Frame :=
+  ⟨![1,3,6,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62613,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61463,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61470,![0,1,2,3,4,5]⟩]
+        else ![⟨62299,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62529,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨1,id⟩,⟨62605,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61464,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨61469,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame177_checked : validFrame frame177 = true := by decide +kernel
+
+def groups185 : List Group :=
+  [⟨.face 36,[⟨752,7756,4,false,false,221⟩]⟩,
+   ⟨.face 55,[⟨753,7759,6,true,true,61469⟩]⟩]
+
+theorem match185 : passed cols frame177 groups185 = true := by decide +kernel
+
+theorem cover185 : Covers (List.range' 752 2) :=
+  (batch columns_checked frame177_checked match185).transport (by decide +kernel)
+
+def frame178 : Frame :=
+  ⟨![1,3,6,10,11],
+   fun i b => (if b then ![⟨62301,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61419,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61472,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61478,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62594,![0,1,3,4,5,2]⟩,⟨61420,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62615,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨61471,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61477,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame178_checked : validFrame frame178 = true := by decide +kernel
+
+def groups186 : List Group :=
+  [⟨.face 33,[⟨754,7762,2,true,true,201⟩]⟩,
+   ⟨.face 37,[⟨755,7767,2,true,true,201⟩,⟨756,7768,6,false,false,61478⟩]⟩,
+   ⟨.face 51,[⟨757,7771,6,false,false,61478⟩]⟩,
+   ⟨.face 55,[⟨758,7774,6,false,false,61478⟩]⟩]
+
+theorem match186 : passed cols frame178 groups186 = true := by decide +kernel
+
+theorem cover186 : Covers (List.range' 754 5) :=
+  (batch columns_checked frame178_checked match186).transport (by decide +kernel)
+
+def frame179 : Frame :=
+  ⟨![1,3,8,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62537,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62599,![0,1,3,4,5,2]⟩,⟨62611,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61485,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61500,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61506,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61486,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨61499,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61505,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame179_checked : validFrame frame179 = true := by decide +kernel
+
+def groups187 : List Group :=
+  [⟨.face 21,[⟨759,7777,6,true,true,61505⟩]⟩,
+   ⟨.face 36,[⟨760,7780,6,true,true,61505⟩]⟩,
+   ⟨.face 49,[⟨761,7783,0,true,false,673⟩,⟨762,7784,6,true,true,61505⟩]⟩]
+
+theorem match187 : passed cols frame179 groups187 = true := by decide +kernel
+
+theorem cover187 : Covers (List.range' 759 4) :=
+  (batch columns_checked frame179_checked match187).transport (by decide +kernel)
+
+def frame180 : Frame :=
+  ⟨![1,4,5,6,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61512,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62619,![0,1,2,3,4,5]⟩,⟨61511,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame180_checked : validFrame frame180 = true := by decide +kernel
+
+def groups188 : List Group :=
+  [⟨.face 0,[⟨763,7785,3,true,true,4⟩]⟩,
+   ⟨.face 1,[⟨764,7786,6,false,false,61512⟩]⟩]
+
+theorem match188 : passed cols frame180 groups188 = true := by decide +kernel
+
+theorem cover188 : Covers (List.range' 763 2) :=
+  (batch columns_checked frame180_checked match188).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover157, ``cover158, ``cover159, ``cover160, ``cover161, ``cover162, ``cover163, ``cover164, ``cover165, ``cover167, ``cover168, ``cover169, ``cover170, ``cover171, ``cover172, ``cover173, ``cover174, ``cover175, ``cover176, ``cover177, ``cover178, ``cover179, ``cover180, ``cover181, ``cover182, ``cover183, ``cover185, ``cover186, ``cover187, ``cover188] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame181 : Frame :=
+  ⟨![1,4,5,6,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62617,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62621,![0,1,2,3,4,5]⟩,⟨61514,![0,1,2,3,4,5]⟩]
+        else ![⟨62308,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨62577,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62620,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61513,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame181_checked : validFrame frame181 = true := by decide +kernel
+
+def groups189 : List Group :=
+  [⟨.face 11,[⟨765,7789,2,true,false,453⟩,⟨766,7790,6,true,true,61513⟩]⟩,
+   ⟨.face 29,[⟨767,7793,2,false,false,153⟩]⟩,
+   ⟨.face 45,[⟨768,7796,6,true,true,61513⟩]⟩]
+
+theorem match189 : passed cols frame181 groups189 = true := by decide +kernel
+
+theorem cover189 : Covers (List.range' 765 4) :=
+  (batch columns_checked frame181_checked match189).transport (by decide +kernel)
+
+def frame182 : Frame :=
+  ⟨![1,4,5,8,9],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62628,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61528,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62623,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61527,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame182_checked : validFrame frame182 = true := by decide +kernel
+
+def groups190 : List Group :=
+  [⟨.face 8,[⟨769,7797,0,false,true,433⟩,⟨770,7798,6,false,false,61528⟩]⟩,
+   ⟨.face 40,[⟨771,7799,6,false,false,61528⟩]⟩,
+   ⟨.face 44,[⟨772,7800,0,true,true,265⟩,⟨773,7801,6,false,false,61528⟩]⟩,
+   ⟨.face 57,[⟨774,7804,0,true,true,337⟩]⟩,
+   ⟨.face 60,[⟨775,7807,6,false,false,61528⟩]⟩]
+
+theorem match190 : passed cols frame182 groups190 = true := by decide +kernel
+
+theorem cover190 : Covers (List.range' 769 7) :=
+  (batch columns_checked frame182_checked match190).transport (by decide +kernel)
+
+def frame183 : Frame :=
+  ⟨![1,4,6,8,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62591,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62631,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61548,![0,1,2,3,4,5]⟩]
+        else ![⟨62316,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62636,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61547,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame183_checked : validFrame frame183 = true := by decide +kernel
+
+def groups191 : List Group :=
+  [⟨.face 9,[⟨776,7808,6,true,true,61547⟩]⟩]
+
+theorem match191 : passed cols frame183 groups191 = true := by decide +kernel
+
+theorem cover191 : Covers (List.range' 776 1) :=
+  (batch columns_checked frame183_checked match191).transport (by decide +kernel)
+
+def frame184 : Frame :=
+  ⟨![1,4,6,8,11],
+   fun i b => (if b then ![⟨62317,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62619,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62637,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61552,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62632,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61551,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame184_checked : validFrame frame184 = true := by decide +kernel
+
+def groups192 : List Group :=
+  [⟨.face 1,[⟨777,7811,6,false,false,61552⟩]⟩,
+   ⟨.face 33,[⟨778,7812,6,false,false,61552⟩]⟩]
+
+theorem match192 : passed cols frame184 groups192 = true := by decide +kernel
+
+theorem cover192 : Covers (List.range' 777 2) :=
+  (batch columns_checked frame184_checked match192).transport (by decide +kernel)
+
+def frame185 : Frame :=
+  ⟨![1,4,6,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61374,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62634,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61556,![0,1,2,3,4,5]⟩]
+        else ![⟨62319,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨61373,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62621,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62638,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61555,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame185_checked : validFrame frame185 = true := by decide +kernel
+
+def groups193 : List Group :=
+  [⟨.face 29,[⟨779,7817,2,false,false,153⟩]⟩,
+   ⟨.face 60,[⟨780,7822,2,false,false,339⟩]⟩]
+
+theorem match193 : passed cols frame185 groups193 = true := by decide +kernel
+
+theorem cover193 : Covers (List.range' 779 2) :=
+  (batch columns_checked frame185_checked match193).transport (by decide +kernel)
+
+def frame186 : Frame :=
+  ⟨![1,4,8,9,11],
+   fun i b => (if b then ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62642,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61576,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62640,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61575,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame186_checked : validFrame frame186 = true := by decide +kernel
+
+def groups194 : List Group :=
+  [⟨.face 0,[⟨781,7823,0,false,true,385⟩,⟨782,7824,0,true,true,1⟩,⟨783,7825,6,false,false,61576⟩]⟩,
+   ⟨.face 4,[⟨784,7826,0,false,true,409⟩,⟨785,7827,6,false,false,61576⟩]⟩,
+   ⟨.face 8,[⟨786,7828,6,false,false,61576⟩]⟩,
+   ⟨.face 12,[⟨787,7829,0,false,true,457⟩,⟨788,7830,6,false,false,61576⟩]⟩,
+   ⟨.face 17,[⟨789,7833,0,true,true,97⟩]⟩,
+   ⟨.face 25,[⟨790,7836,0,true,true,145⟩]⟩,
+   ⟨.face 29,[⟨791,7839,0,true,true,169⟩]⟩,
+   ⟨.face 32,[⟨792,7840,0,false,true,577⟩,⟨793,7841,0,true,true,193⟩,⟨794,7842,6,false,false,61576⟩]⟩,
+   ⟨.face 36,[⟨795,7843,0,false,true,601⟩,⟨796,7844,0,true,true,217⟩,⟨797,7845,6,false,false,61576⟩]⟩,
+   ⟨.face 39,[⟨798,7848,6,false,false,61576⟩]⟩,
+   ⟨.face 40,[⟨799,7849,0,false,true,625⟩,⟨800,7850,0,true,true,241⟩,⟨801,7851,6,false,false,61576⟩]⟩,
+   ⟨.face 60,[⟨802,7854,0,true,true,361⟩]⟩]
+
+theorem match194 : passed cols frame186 groups194 = true := by decide +kernel
+
+theorem cover194 : Covers (List.range' 781 22) :=
+  (batch columns_checked frame186_checked match194).transport (by decide +kernel)
+
+def frame187 : Frame :=
+  ⟨![1,5,6,8,9],
+   fun i b => (if b then ![⟨62327,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62551,![0,2,3,4,5,1]⟩,⟨62604,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61590,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62643,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62648,![0,1,2,3,4,5]⟩,⟨61589,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame187_checked : validFrame frame187 = true := by decide +kernel
+
+def groups195 : List Group :=
+  [⟨.face 9,[⟨803,7857,4,true,true,59⟩]⟩,
+   ⟨.face 12,[⟨804,7860,4,true,true,77⟩]⟩,
+   ⟨.face 28,[⟨805,7863,6,false,false,61590⟩]⟩,
+   ⟨.face 31,[⟨806,7866,6,false,false,61590⟩]⟩,
+   ⟨.face 45,[⟨807,7869,6,false,false,61590⟩]⟩,
+   ⟨.face 61,[⟨808,7872,6,false,false,61590⟩]⟩]
+
+theorem match195 : passed cols frame187 groups195 = true := by decide +kernel
+
+theorem cover195 : Covers (List.range' 803 6) :=
+  (batch columns_checked frame187_checked match195).transport (by decide +kernel)
+
+def frame188 : Frame :=
+  ⟨![1,5,6,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62649,![0,1,2,3,4,5]⟩,⟨61592,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61591,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame188_checked : validFrame frame188 = true := by decide +kernel
+
+def groups196 : List Group :=
+  [⟨.face 0,[⟨809,7873,3,false,false,4⟩]⟩,
+   ⟨.face 1,[⟨810,7874,3,false,false,10⟩,⟨811,7875,6,true,true,61591⟩]⟩,
+   ⟨.face 2,[⟨812,7876,3,false,false,16⟩,⟨813,7877,6,true,true,61591⟩]⟩,
+   ⟨.face 4,[⟨814,7878,3,false,false,28⟩]⟩,
+   ⟨.face 5,[⟨815,7879,3,false,false,34⟩]⟩,
+   ⟨.face 6,[⟨816,7880,3,false,false,40⟩]⟩,
+   ⟨.face 22,[⟨817,7881,3,false,false,136⟩]⟩,
+   ⟨.face 23,[⟨818,7882,3,false,false,142⟩]⟩]
+
+theorem match196 : passed cols frame188 groups196 = true := by decide +kernel
+
+theorem cover196 : Covers (List.range' 809 10) :=
+  (batch columns_checked frame188_checked match196).transport (by decide +kernel)
+
+def frame189 : Frame :=
+  ⟨![1,5,6,9,10],
+   fun i b => (if b then ![⟨62329,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨61414,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61596,![0,1,2,3,4,5]⟩,⟨61598,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61413,![0,2,3,4,5,1]⟩,⟨62620,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62645,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61595,![0,1,2,3,4,5]⟩,⟨61597,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame189_checked : validFrame frame189 = true := by decide +kernel
+
+def groups197 : List Group :=
+  [⟨.face 24,[⟨819,7884,0,true,true,407288⟩]⟩,
+   ⟨.face 27,[⟨820,7887,6,false,false,61598⟩]⟩]
+
+theorem match197 : passed cols frame189 groups197 = true := by decide +kernel
+
+theorem cover197 : Covers (List.range' 819 2) :=
+  (batch columns_checked frame189_checked match197).transport (by decide +kernel)
+
+def frame190 : Frame :=
+  ⟨![1,5,8,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62560,![0,2,3,4,5,1]⟩,⟨62610,![0,2,3,4,5,1]⟩,⟨62628,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61603,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61620,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61604,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62652,![0,1,2,3,4,5]⟩,⟨61619,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame190_checked : validFrame frame190 = true := by decide +kernel
+
+def groups198 : List Group :=
+  [⟨.face 25,[⟨821,7890,0,true,false,529⟩]⟩,
+   ⟨.face 60,[⟨822,7893,6,true,true,61619⟩]⟩]
+
+theorem match198 : passed cols frame190 groups198 = true := by decide +kernel
+
+theorem cover198 : Covers (List.range' 821 2) :=
+  (batch columns_checked frame190_checked match198).transport (by decide +kernel)
+
+def frame191 : Frame :=
+  ⟨![1,6,7,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62567,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62635,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61632,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61642,![0,1,2,3,4,5]⟩]
+        else ![⟨62344,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62615,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62647,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61631,![0,1,2,4,5,3]⟩,⟨62654,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61641,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame191_checked : validFrame frame191 = true := by decide +kernel
+
+def groups199 : List Group :=
+  [⟨.face 53,[⟨823,7897,2,true,true,422060⟩]⟩]
+
+theorem match199 : passed cols frame191 groups199 = true := by decide +kernel
+
+theorem cover199 : Covers (List.range' 823 1) :=
+  (batch columns_checked frame191_checked match199).transport (by decide +kernel)
+
+def frame192 : Frame :=
+  ⟨![1,6,8,9,10],
+   fun i b => (if b then ![⟨60699,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61627,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61644,![0,1,2,3,4,5]⟩]
+        else ![⟨60700,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62568,![0,2,3,4,5,1]⟩,⟨62616,![0,2,3,4,5,1]⟩,⟨62636,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61628,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61643,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame192_checked : validFrame frame192 = true := by decide +kernel
+
+def groups200 : List Group :=
+  [⟨.face 25,[⟨824,7900,6,false,false,61644⟩]⟩]
+
+theorem match200 : passed cols frame192 groups200 = true := by decide +kernel
+
+theorem cover200 : Covers (List.range' 824 1) :=
+  (batch columns_checked frame192_checked match200).transport (by decide +kernel)
+
+def frame193 : Frame :=
+  ⟨![1,6,8,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61464,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62653,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61646,![0,1,2,3,4,5]⟩]
+        else ![⟨62345,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62569,![0,2,3,4,5,1]⟩,⟨61463,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨62648,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61645,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame193_checked : validFrame frame193 = true := by decide +kernel
+
+def groups201 : List Group :=
+  [⟨.face 44,[⟨825,7903,4,false,false,269⟩]⟩]
+
+theorem match201 : passed cols frame193 groups201 = true := by decide +kernel
+
+theorem cover201 : Covers (List.range' 825 1) :=
+  (batch columns_checked frame193_checked match201).transport (by decide +kernel)
+
+def frame194 : Frame :=
+  ⟨![1,6,9,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61472,![0,2,3,4,5,1]⟩,⟨62638,![0,2,3,4,5,1]⟩,⟨61596,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62654,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61650,![0,1,2,3,4,5]⟩]
+        else ![⟨62346,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨61471,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨61595,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61649,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame194_checked : validFrame frame194 = true := by decide +kernel
+
+def groups203 : List Group :=
+  [⟨.face 56,[⟨827,7908,0,false,false,424694⟩]⟩]
+
+theorem match203 : passed cols frame194 groups203 = true := by decide +kernel
+
+theorem cover203 : Covers (List.range' 827 1) :=
+  (batch columns_checked frame194_checked match203).transport (by decide +kernel)
+
+def frame195 : Frame :=
+  ⟨![2,3,4,5,8],
+   fun i b => (if b then ![⟨62351,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62655,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62659,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61668,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62657,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61667,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame195_checked : validFrame frame195 = true := by decide +kernel
+
+def groups205 : List Group :=
+  [⟨.face 12,[⟨836,7925,6,true,true,61667⟩]⟩,
+   ⟨.face 32,[⟨837,7928,6,true,true,61667⟩]⟩,
+   ⟨.face 46,[⟨838,7932,1,false,false,429930⟩]⟩]
+
+theorem match205 : passed cols frame195 groups205 = true := by decide +kernel
+
+theorem cover205 : Covers (List.range' 836 3) :=
+  (batch columns_checked frame195_checked match205).transport (by decide +kernel)
+
+def frame196 : Frame :=
+  ⟨![2,3,4,5,10],
+   fun i b => (if b then ![⟨62352,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62656,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61670,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62504,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62658,![0,1,2,3,5,4]⟩,⟨62659,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61669,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame196_checked : validFrame frame196 = true := by decide +kernel
+
+def groups206 : List Group :=
+  [⟨.face 51,[⟨839,7938,1,true,false,430611⟩,⟨840,7939,6,true,true,61669⟩]⟩,
+   ⟨.face 56,[⟨841,7945,1,false,false,430666⟩,⟨842,7946,6,false,false,61670⟩]⟩]
+
+theorem match206 : passed cols frame196 groups206 = true := by decide +kernel
+
+theorem cover206 : Covers (List.range' 839 4) :=
+  (batch columns_checked frame196_checked match206).transport (by decide +kernel)
+
+def frame197 : Frame :=
+  ⟨![2,3,4,6,7],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61672,![0,1,2,3,4,5]⟩]
+        else ![⟨62353,![1,2,3,4,5,0]⟩,⟨62505,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62660,![0,1,2,3,4,5]⟩,⟨62661,![0,1,2,3,4,5]⟩,⟨62662,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61671,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame197_checked : validFrame frame197 = true := by decide +kernel
+
+def groups207 : List Group :=
+  [⟨.face 63,[⟨843,7953,5,false,false,192⟩]⟩]
+
+theorem match207 : passed cols frame197 groups207 = true := by decide +kernel
+
+theorem cover207 : Covers (List.range' 843 1) :=
+  (batch columns_checked frame197_checked match207).transport (by decide +kernel)
+
+def frame198 : Frame :=
+  ⟨![2,3,4,6,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨62507,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62662,![0,1,2,3,5,4]⟩,⟨62664,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61678,![0,1,2,3,4,5]⟩]
+        else ![⟨62355,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62656,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62666,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62667,![0,1,2,3,4,5]⟩,⟨61677,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame198_checked : validFrame frame198 = true := by decide +kernel
+
+def groups208 : List Group :=
+  [⟨.face 51,[⟨844,7958,6,false,false,61678⟩]⟩]
+
+theorem match208 : passed cols frame198 groups208 = true := by decide +kernel
+
+theorem cover208 : Covers (List.range' 844 1) :=
+  (batch columns_checked frame198_checked match208).transport (by decide +kernel)
+
+def frame199 : Frame :=
+  ⟨![2,3,4,7,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62658,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62671,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62672,![0,1,2,3,4,5]⟩,⟨61686,![0,1,2,3,4,5]⟩]
+        else ![⟨62357,![1,2,3,4,5,0]⟩,⟨62509,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62662,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62669,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61685,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame199_checked : validFrame frame199 = true := by decide +kernel
+
+def groups209 : List Group :=
+  [⟨.face 2,[⟨845,7963,6,false,false,61686⟩]⟩,
+   ⟨.face 22,[⟨846,7969,0,false,false,435390⟩]⟩]
+
+theorem match209 : passed cols frame199 groups209 = true := by decide +kernel
+
+theorem cover209 : Covers (List.range' 845 2) :=
+  (batch columns_checked frame199_checked match209).transport (by decide +kernel)
+
+def frame200 : Frame :=
+  ⟨![2,3,4,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62659,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62669,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨62673,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62674,![0,1,2,3,4,5]⟩,⟨61692,![0,1,2,3,4,5]⟩]
+        else ![⟨62359,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62664,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61691,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame200_checked : validFrame frame200 = true := by decide +kernel
+
+def groups210 : List Group :=
+  [⟨.face 48,[⟨847,7974,6,true,true,61691⟩]⟩,
+   ⟨.face 52,[⟨848,7979,6,true,true,61691⟩]⟩]
+
+theorem match210 : passed cols frame200 groups210 = true := by decide +kernel
+
+theorem cover210 : Covers (List.range' 847 2) :=
+  (batch columns_checked frame200_checked match210).transport (by decide +kernel)
+
+def frame201 : Frame :=
+  ⟨![2,3,5,7,10],
+   fun i b => (if b then ![⟨1,id⟩,⟨62518,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62684,![0,1,2,3,5,4]⟩,⟨62686,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62687,![0,1,2,3,4,5]⟩,⟨61714,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62658,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61713,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame201_checked : validFrame frame201 = true := by decide +kernel
+
+def groups211 : List Group :=
+  [⟨.face 63,[⟨849,7986,0,true,true,373⟩]⟩]
+
+theorem match211 : passed cols frame201 groups211 = true := by decide +kernel
+
+theorem cover211 : Covers (List.range' 849 1) :=
+  (batch columns_checked frame201_checked match211).transport (by decide +kernel)
+
+def frame202 : Frame :=
+  ⟨![2,3,5,8,10],
+   fun i b => (if b then ![⟨62367,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62679,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62688,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62689,![0,1,2,3,4,5]⟩,⟨61720,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62520,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62659,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62684,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61719,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame202_checked : validFrame frame202 = true := by decide +kernel
+
+def groups212 : List Group :=
+  [⟨.face 21,[⟨850,7991,6,true,true,61719⟩]⟩,
+   ⟨.face 23,[⟨851,7996,6,true,true,61719⟩]⟩,
+   ⟨.face 51,[⟨852,8003,6,true,true,61719⟩]⟩]
+
+theorem match212 : passed cols frame202 groups212 = true := by decide +kernel
+
+theorem cover212 : Covers (List.range' 850 3) :=
+  (batch columns_checked frame202_checked match212).transport (by decide +kernel)
+
+def frame203 : Frame :=
+  ⟨![2,3,5,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62685,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61722,![0,1,2,3,4,5]⟩]
+        else ![⟨62368,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62680,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62689,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61721,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame203_checked : validFrame frame203 = true := by decide +kernel
+
+def groups213 : List Group :=
+  [⟨.face 44,[⟨853,8006,6,false,false,61722⟩]⟩]
+
+theorem match213 : passed cols frame203 groups213 = true := by decide +kernel
+
+theorem cover213 : Covers (List.range' 853 1) :=
+  (batch columns_checked frame203_checked match213).transport (by decide +kernel)
+
+def frame204 : Frame :=
+  ⟨![2,3,5,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62522,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62687,![0,1,2,4,5,3]⟩,⟨62689,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61726,![0,1,2,3,4,5]⟩]
+        else ![⟨62370,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62682,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61725,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame204_checked : validFrame frame204 = true := by decide +kernel
+
+def groups214 : List Group :=
+  [⟨.face 0,[⟨854,8011,6,true,true,61725⟩]⟩,
+   ⟨.face 60,[⟨855,8018,6,true,true,61725⟩]⟩]
+
+theorem match214 : passed cols frame204 groups214 = true := by decide +kernel
+
+theorem cover214 : Covers (List.range' 854 2) :=
+  (batch columns_checked frame204_checked match214).transport (by decide +kernel)
+
+def frame205 : Frame :=
+  ⟨![2,3,6,7,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62662,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61738,![0,1,2,3,4,5]⟩]
+        else ![⟨62373,![1,2,3,4,5,0]⟩,⟨62525,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62690,![0,1,2,3,5,4]⟩,⟨62691,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨61737,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame205_checked : validFrame frame205 = true := by decide +kernel
+
+def groups215 : List Group :=
+  [⟨.face 63,[⟨856,8023,5,false,false,192⟩]⟩]
+
+theorem match215 : passed cols frame205 groups215 = true := by decide +kernel
+
+theorem cover215 : Covers (List.range' 856 1) :=
+  (batch columns_checked frame205_checked match215).transport (by decide +kernel)
+
+def frame206 : Frame :=
+  ⟨![2,3,6,7,11],
+   fun i b => (if b then ![⟨62374,![1,2,3,4,5,0]⟩,⟨62526,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62677,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨61729,![0,1,2,3,5,4]⟩,⟨61733,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨61740,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61730,![0,1,2,3,5,4]⟩,⟨61734,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61739,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame206_checked : validFrame frame206 = true := by decide +kernel
+
+def groups216 : List Group :=
+  [⟨.face 55,[⟨857,8026,6,false,false,61740⟩]⟩]
+
+theorem match216 : passed cols frame206 groups216 = true := by decide +kernel
+
+theorem cover216 : Covers (List.range' 857 1) :=
+  (batch columns_checked frame206_checked match216).transport (by decide +kernel)
+
+def frame207 : Frame :=
+  ⟨![2,3,6,10,11],
+   fun i b => (if b then ![⟨62379,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62667,![0,1,3,4,5,2]⟩,⟨62682,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61750,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61756,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62693,![0,1,2,4,5,3]⟩,⟨61749,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61755,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame207_checked : validFrame frame207 = true := by decide +kernel
+
+def groups217 : List Group :=
+  [⟨.face 21,[⟨858,8031,1,false,false,128⟩]⟩,
+   ⟨.face 50,[⟨859,8034,1,true,false,674⟩,⟨860,8035,6,true,true,61755⟩]⟩,
+   ⟨.face 55,[⟨861,8038,6,true,true,61755⟩]⟩]
+
+theorem match217 : passed cols frame207 groups217 = true := by decide +kernel
+
+theorem cover217 : Covers (List.range' 858 4) :=
+  (batch columns_checked frame207_checked match217).transport (by decide +kernel)
+
+def frame208 : Frame :=
+  ⟨![2,3,7,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62684,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62694,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62695,![0,1,2,3,4,5]⟩,⟨61762,![0,1,2,3,4,5]⟩]
+        else ![⟨62381,![1,2,3,4,5,0]⟩,⟨62532,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62669,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62690,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61761,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame208_checked : validFrame frame208 = true := by decide +kernel
+
+def groups218 : List Group :=
+  [⟨.face 22,[⟨862,8043,6,false,false,61762⟩]⟩,
+   ⟨.face 50,[⟨863,8047,0,true,false,457583⟩]⟩]
+
+theorem match218 : passed cols frame208 groups218 = true := by decide +kernel
+
+theorem cover218 : Covers (List.range' 862 2) :=
+  (batch columns_checked frame208_checked match218).transport (by decide +kernel)
+
+def frame209 : Frame :=
+  ⟨![2,3,7,10,11],
+   fun i b => (if b then ![⟨1,id⟩,⟨62535,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62695,![0,1,2,4,5,3]⟩,⟨61766,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61772,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62672,![0,1,3,4,5,2]⟩,⟨62687,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61765,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61771,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame209_checked : validFrame frame209 = true := by decide +kernel
+
+def groups219 : List Group :=
+  [⟨.face 22,[⟨864,8052,0,true,true,133⟩,⟨865,8053,6,true,true,61771⟩]⟩,
+   ⟨.face 53,[⟨866,8058,0,true,true,313⟩]⟩]
+
+theorem match219 : passed cols frame209 groups219 = true := by decide +kernel
+
+theorem cover219 : Covers (List.range' 864 3) :=
+  (batch columns_checked frame209_checked match219).transport (by decide +kernel)
+
+def frame210 : Frame :=
+  ⟨![2,4,6,7,9],
+   fun i b => (if b then ![⟨62391,![1,2,3,4,5,0]⟩,⟨62543,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62707,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62709,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61814,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62661,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61813,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame210_checked : validFrame frame210 = true := by decide +kernel
+
+def groups220 : List Group :=
+  [⟨.face 63,[⟨867,8063,5,true,true,192⟩]⟩]
+
+theorem match220 : passed cols frame210 groups220 = true := by decide +kernel
+
+theorem cover220 : Covers (List.range' 867 1) :=
+  (batch columns_checked frame210_checked match220).transport (by decide +kernel)
+
+def frame211 : Frame :=
+  ⟨![2,4,6,7,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61818,![0,1,2,3,4,5]⟩]
+        else ![⟨62392,![1,2,3,4,5,0]⟩,⟨62544,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62696,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62708,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨62710,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61817,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame211_checked : validFrame frame211 = true := by decide +kernel
+
+def groups221 : List Group :=
+  [⟨.face 63,[⟨868,8068,3,false,false,334⟩]⟩]
+
+theorem match221 : passed cols frame211 groups221 = true := by decide +kernel
+
+theorem cover221 : Covers (List.range' 868 1) :=
+  (batch columns_checked frame211_checked match221).transport (by decide +kernel)
+
+def frame212 : Frame :=
+  ⟨![2,4,8,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62705,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨62715,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62719,![0,1,2,3,4,5]⟩,⟨61844,![0,1,2,3,4,5]⟩]
+        else ![⟨62399,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62673,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62711,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61843,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame212_checked : validFrame frame212 = true := by decide +kernel
+
+def groups222 : List Group :=
+  [⟨.face 57,[⟨869,8072,5,true,true,480468⟩]⟩,
+   ⟨.face 61,[⟨870,8076,5,true,true,480508⟩]⟩]
+
+theorem match222 : passed cols frame212 groups222 = true := by decide +kernel
+
+theorem cover222 : Covers (List.range' 869 2) :=
+  (batch columns_checked frame212_checked match222).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover189, ``cover190, ``cover191, ``cover192, ``cover193, ``cover194, ``cover195, ``cover196, ``cover197, ``cover198, ``cover199, ``cover200, ``cover201, ``cover203, ``cover205, ``cover206, ``cover207, ``cover208, ``cover209, ``cover210, ``cover211, ``cover212, ``cover213, ``cover214, ``cover215, ``cover216, ``cover217, ``cover218, ``cover219, ``cover220, ``cover221, ``cover222] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+def frame213 : Frame :=
+  ⟨![2,5,7,9,10],
+   fun i b => (if b then ![⟨1,id⟩,⟨62557,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62728,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62731,![0,1,2,3,4,5]⟩,⟨61878,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62686,![0,2,3,4,5,1]⟩,⟨62703,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61877,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame213_checked : validFrame frame213 = true := by decide +kernel
+
+def groups223 : List Group :=
+  [⟨.face 63,[⟨871,8081,0,true,true,373⟩]⟩]
+
+theorem match223 : passed cols frame213 groups223 = true := by decide +kernel
+
+theorem cover223 : Covers (List.range' 871 1) :=
+  (batch columns_checked frame213_checked match223).transport (by decide +kernel)
+
+def frame214 : Frame :=
+  ⟨![2,5,8,9,10],
+   fun i b => (if b then ![⟨62407,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62724,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62732,![0,1,2,3,4,5]⟩,⟨61884,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62560,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62688,![0,2,3,4,5,1]⟩,⟨62705,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62728,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61883,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame214_checked : validFrame frame214 = true := by decide +kernel
+
+def groups224 : List Group :=
+  [⟨.face 31,[⟨872,8086,6,true,true,61883⟩]⟩]
+
+theorem match224 : passed cols frame214 groups224 = true := by decide +kernel
+
+theorem cover224 : Covers (List.range' 872 1) :=
+  (batch columns_checked frame214_checked match224).transport (by decide +kernel)
+
+def frame215 : Frame :=
+  ⟨![2,5,8,10,11],
+   fun i b => (if b then ![⟨62409,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62689,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62726,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨62732,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61888,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨62561,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62706,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62730,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61887,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame215_checked : validFrame frame215 = true := by decide +kernel
+
+def groups225 : List Group :=
+  [⟨.face 55,[⟨873,8093,6,true,true,61887⟩]⟩]
+
+theorem match225 : passed cols frame215 groups225 = true := by decide +kernel
+
+theorem cover225 : Covers (List.range' 873 1) :=
+  (batch columns_checked frame215_checked match225).transport (by decide +kernel)
+
+def frame216 : Frame :=
+  ⟨![2,6,7,8,11],
+   fun i b => (if b then ![⟨62412,![1,2,3,4,5,0]⟩,⟨62564,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61730,![0,2,3,4,5,1]⟩,⟨62708,![0,2,3,4,5,1]⟩,⟨62721,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61891,![0,1,2,3,5,4]⟩,⟨62734,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61898,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61729,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61892,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61897,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame216_checked : validFrame frame216 = true := by decide +kernel
+
+def groups226 : List Group :=
+  [⟨.face 39,[⟨874,8097,3,false,false,496878⟩]⟩]
+
+theorem match226 : passed cols frame216 groups226 = true := by decide +kernel
+
+theorem cover226 : Covers (List.range' 874 1) :=
+  (batch columns_checked frame216_checked match226).transport (by decide +kernel)
+
+def frame217 : Frame :=
+  ⟨![2,6,7,9,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62691,![0,2,3,4,5,1]⟩,⟨62709,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61900,![0,1,2,3,4,5]⟩]
+        else ![⟨62413,![1,2,3,4,5,0]⟩,⟨62565,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62733,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61899,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame217_checked : validFrame frame217 = true := by decide +kernel
+
+def groups227 : List Group :=
+  [⟨.face 63,[⟨875,8100,5,false,false,192⟩]⟩]
+
+theorem match227 : passed cols frame217 groups227 = true := by decide +kernel
+
+theorem cover227 : Covers (List.range' 875 1) :=
+  (batch columns_checked frame217_checked match227).transport (by decide +kernel)
+
+def frame218 : Frame :=
+  ⟨![2,6,7,9,11],
+   fun i b => (if b then ![⟨62414,![1,2,3,4,5,0]⟩,⟨62566,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61734,![0,2,3,4,5,1]⟩,⟨1,id⟩,⟨62722,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨61892,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61902,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61733,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61891,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61901,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame218_checked : validFrame frame218 = true := by decide +kernel
+
+def groups228 : List Group :=
+  [⟨.face 11,[⟨876,8103,4,true,true,71⟩]⟩,
+   ⟨.face 40,[⟨877,8108,4,true,true,245⟩]⟩,
+   ⟨.face 41,[⟨878,8111,4,true,true,251⟩]⟩,
+   ⟨.face 42,[⟨879,8114,4,true,true,257⟩]⟩]
+
+theorem match228 : passed cols frame218 groups228 = true := by decide +kernel
+
+theorem cover228 : Covers (List.range' 876 4) :=
+  (batch columns_checked frame218_checked match228).transport (by decide +kernel)
+
+def frame219 : Frame :=
+  ⟨![2,6,7,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62710,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61904,![0,1,2,3,4,5]⟩]
+        else ![⟨62415,![1,2,3,4,5,0]⟩,⟨62567,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62723,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62734,![0,1,2,4,5,3]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61903,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame219_checked : validFrame frame219 = true := by decide +kernel
+
+def groups229 : List Group :=
+  [⟨.face 49,[⟨880,8117,6,true,true,61903⟩]⟩,
+   ⟨.face 50,[⟨881,8120,6,true,true,61903⟩]⟩,
+   ⟨.face 63,[⟨882,8123,3,false,false,334⟩]⟩]
+
+theorem match229 : passed cols frame219 groups229 = true := by decide +kernel
+
+theorem cover229 : Covers (List.range' 880 3) :=
+  (batch columns_checked frame219_checked match229).transport (by decide +kernel)
+
+def frame220 : Frame :=
+  ⟨![2,6,8,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨62570,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62713,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62734,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61910,![0,1,2,3,4,5]⟩]
+        else ![⟨62418,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62693,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨62726,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62735,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨61909,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame220_checked : validFrame frame220 = true := by decide +kernel
+
+def groups230 : List Group :=
+  [⟨.face 55,[⟨883,8127,3,false,false,501698⟩]⟩]
+
+theorem match230 : passed cols frame220 groups230 = true := by decide +kernel
+
+theorem cover230 : Covers (List.range' 883 1) :=
+  (batch columns_checked frame220_checked match230).transport (by decide +kernel)
+
+def frame221 : Frame :=
+  ⟨![2,6,9,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61750,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62735,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61912,![0,1,2,3,4,5]⟩]
+        else ![⟨62419,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61749,![0,2,3,4,5,1]⟩,⟨62714,![0,2,3,4,5,1]⟩,⟨62727,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61911,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame221_checked : validFrame frame221 = true := by decide +kernel
+
+def groups231 : List Group :=
+  [⟨.face 63,[⟨884,8130,1,true,true,368⟩]⟩]
+
+theorem match231 : passed cols frame221 groups231 = true := by decide +kernel
+
+theorem cover231 : Covers (List.range' 884 1) :=
+  (batch columns_checked frame221_checked match231).transport (by decide +kernel)
+
+def frame222 : Frame :=
+  ⟨![2,7,9,10,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61766,![0,2,3,4,5,1]⟩,⟨62718,![0,2,3,4,5,1]⟩,⟨62731,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61920,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨62574,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61765,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62736,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61919,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame222_checked : validFrame frame222 = true := by decide +kernel
+
+def groups232 : List Group :=
+  [⟨.face 63,[⟨885,8133,0,false,false,373⟩]⟩]
+
+theorem match232 : passed cols frame222 groups232 = true := by decide +kernel
+
+theorem cover232 : Covers (List.range' 885 1) :=
+  (batch columns_checked frame222_checked match232).transport (by decide +kernel)
+
+def frame223 : Frame :=
+  ⟨![3,4,5,6,7],
+   fun i b => (if b then ![⟨62424,![1,2,3,4,5,0]⟩,⟨62576,![1,2,3,4,5,0]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62738,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨61924,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62737,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62739,![0,1,2,3,4,5]⟩,⟨61923,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame223_checked : validFrame frame223 = true := by decide +kernel
+
+def groups233 : List Group :=
+  [⟨.face 23,[⟨886,8136,2,true,true,117⟩]⟩,
+   ⟨.face 35,[⟨887,8139,6,false,false,61924⟩]⟩]
+
+theorem match233 : passed cols frame223 groups233 = true := by decide +kernel
+
+theorem cover233 : Covers (List.range' 886 2) :=
+  (batch columns_checked frame223_checked match233).transport (by decide +kernel)
+
+def frame224 : Frame :=
+  ⟨![3,4,5,7,8],
+   fun i b => (if b then ![⟨1,id⟩,⟨62580,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62744,![0,1,2,3,4,5]⟩,⟨62745,![0,1,2,3,4,5]⟩,⟨62746,![0,1,2,3,4,5]⟩,⟨61936,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62657,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61935,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame224_checked : validFrame frame224 = true := by decide +kernel
+
+def groups234 : List Group :=
+  [⟨.face 63,[⟨888,8146,0,true,true,373⟩]⟩]
+
+theorem match234 : passed cols frame224 groups234 = true := by decide +kernel
+
+theorem cover234 : Covers (List.range' 888 1) :=
+  (batch columns_checked frame224_checked match234).transport (by decide +kernel)
+
+def frame225 : Frame :=
+  ⟨![3,4,6,7,8],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62660,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61954,![0,1,2,3,4,5]⟩]
+        else ![⟨62435,![1,2,3,4,5,0]⟩,⟨62587,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62751,![0,1,2,3,4,5]⟩,⟨62752,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨61953,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame225_checked : validFrame frame225 = true := by decide +kernel
+
+def groups235 : List Group :=
+  [⟨.face 5,[⟨889,8149,6,true,true,61953⟩]⟩,
+   ⟨.face 63,[⟨890,8154,5,false,false,192⟩]⟩]
+
+theorem match235 : passed cols frame225 groups235 = true := by decide +kernel
+
+theorem cover235 : Covers (List.range' 889 2) :=
+  (batch columns_checked frame225_checked match235).transport (by decide +kernel)
+
+def frame226 : Frame :=
+  ⟨![3,4,6,7,11],
+   fun i b => (if b then ![⟨62437,![1,2,3,4,5,0]⟩,⟨62590,![1,2,3,4,5,0]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62739,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨61955,![0,1,2,3,5,4]⟩,⟨62754,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61962,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61956,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨61961,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame226_checked : validFrame frame226 = true := by decide +kernel
+
+def groups236 : List Group :=
+  [⟨.face 2,[⟨891,8159,2,true,true,15⟩]⟩,
+   ⟨.face 3,[⟨892,8162,2,true,true,21⟩]⟩,
+   ⟨.face 34,[⟨893,8165,2,true,true,207⟩]⟩,
+   ⟨.face 51,[⟨894,8168,6,false,false,61962⟩]⟩,
+   ⟨.face 55,[⟨895,8171,6,false,false,61962⟩]⟩]
+
+theorem match236 : passed cols frame226 groups236 = true := by decide +kernel
+
+theorem cover236 : Covers (List.range' 891 5) :=
+  (batch columns_checked frame226_checked match236).transport (by decide +kernel)
+
+def frame227 : Frame :=
+  ⟨![3,4,6,8,11],
+   fun i b => (if b then ![⟨62440,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62665,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62741,![0,1,3,4,5,2]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61965,![0,1,2,3,5,4]⟩,⟨61969,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61974,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61966,![0,1,2,3,5,4]⟩,⟨61970,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨61973,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame227_checked : validFrame frame227 = true := by decide +kernel
+
+def groups237 : List Group :=
+  [⟨.face 7,[⟨896,8174,6,true,true,61973⟩]⟩]
+
+theorem match237 : passed cols frame227 groups237 = true := by decide +kernel
+
+theorem cover237 : Covers (List.range' 896 1) :=
+  (batch columns_checked frame227_checked match237).transport (by decide +kernel)
+
+def frame228 : Frame :=
+  ⟨![3,5,6,7,8],
+   fun i b => (if b then ![⟨62447,![1,2,3,4,5,0]⟩,⟨62600,![1,2,3,4,5,0]⟩,⟨62675,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62014,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62755,![0,1,2,3,4,5]⟩,⟨0,id⟩,⟨62756,![0,1,2,3,4,5]⟩,⟨62013,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame228_checked : validFrame frame228 = true := by decide +kernel
+
+def groups238 : List Group :=
+  [⟨.face 4,[⟨897,8179,4,true,true,29⟩]⟩,
+   ⟨.face 5,[⟨898,8182,6,false,false,62014⟩]⟩,
+   ⟨.face 6,[⟨899,8185,4,true,true,41⟩]⟩,
+   ⟨.face 21,[⟨900,8188,4,true,true,35⟩]⟩,
+   ⟨.face 39,[⟨901,8191,6,false,false,62014⟩]⟩]
+
+theorem match238 : passed cols frame228 groups238 = true := by decide +kernel
+
+theorem cover238 : Covers (List.range' 897 5) :=
+  (batch columns_checked frame228_checked match238).transport (by decide +kernel)
+
+def frame229 : Frame :=
+  ⟨![3,5,7,8,10],
+   fun i b => (if b then ![⟨0,id⟩,⟨61425,![1,2,3,4,5,0]⟩,⟨62684,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62745,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62052,![0,1,2,3,4,5]⟩]
+        else ![⟨1,id⟩,⟨61426,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62757,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62758,![0,1,2,3,4,5]⟩,⟨62051,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame229_checked : validFrame frame229 = true := by decide +kernel
+
+def groups239 : List Group :=
+  [⟨.face 54,[⟨902,8194,0,true,false,709⟩]⟩,
+   ⟨.face 63,[⟨903,8199,0,false,false,373⟩]⟩]
+
+theorem match239 : passed cols frame229 groups239 = true := by decide +kernel
+
+theorem cover239 : Covers (List.range' 902 2) :=
+  (batch columns_checked frame229_checked match239).transport (by decide +kernel)
+
+def frame230 : Frame :=
+  ⟨![3,6,7,8,10],
+   fun i b => (if b then ![⟨60987,![1,2,3,4,5,0]⟩,⟨61451,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62759,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨1,id⟩,⟨62078,![0,1,2,3,4,5]⟩]
+        else ![⟨60988,![1,2,3,4,5,0]⟩,⟨61452,![1,2,3,4,5,0]⟩,⟨62690,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62752,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62077,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame230_checked : validFrame frame230 = true := by decide +kernel
+
+def groups240 : List Group :=
+  [⟨.face 22,[⟨904,8203,0,false,false,548226⟩,⟨905,8204,6,false,false,62078⟩]⟩,
+   ⟨.face 63,[⟨906,8207,5,true,true,192⟩]⟩]
+
+theorem match240 : passed cols frame230 groups240 = true := by decide +kernel
+
+theorem cover240 : Covers (List.range' 904 3) :=
+  (batch columns_checked frame230_checked match240).transport (by decide +kernel)
+
+def frame231 : Frame :=
+  ⟨![3,6,7,8,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨61729,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62073,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨0,id⟩,⟨62080,![0,1,2,3,4,5]⟩]
+        else ![⟨62461,![1,2,3,4,5,0]⟩,⟨62613,![1,2,3,4,5,0]⟩,⟨61730,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨62756,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62074,![0,1,2,3,5,4]⟩,⟨1,id⟩,⟨0,id⟩,⟨62079,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame231_checked : validFrame frame231 = true := by decide +kernel
+
+def groups241 : List Group :=
+  [⟨.face 6,[⟨907,8212,4,false,false,41⟩]⟩,
+   ⟨.face 7,[⟨908,8215,4,false,false,47⟩]⟩,
+   ⟨.face 37,[⟨909,8218,6,true,true,62079⟩]⟩,
+   ⟨.face 38,[⟨910,8221,6,true,true,62079⟩]⟩,
+   ⟨.face 54,[⟨911,8224,4,false,false,233⟩]⟩]
+
+theorem match241 : passed cols frame231 groups241 = true := by decide +kernel
+
+theorem cover241 : Covers (List.range' 907 5) :=
+  (batch columns_checked frame231_checked match241).transport (by decide +kernel)
+
+def frame232 : Frame :=
+  ⟨![3,6,7,10,11],
+   fun i b => (if b then ![⟨60997,![1,2,3,4,5,0]⟩,⟨62615,![1,2,3,4,5,0]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62022,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62082,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62088,![0,1,2,3,4,5]⟩]
+        else ![⟨60998,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62754,![0,2,3,4,5,1]⟩,⟨62021,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62081,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62087,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame232_checked : validFrame frame232 = true := by decide +kernel
+
+def groups242 : List Group :=
+  [⟨.face 49,[⟨912,8227,2,true,true,297⟩]⟩]
+
+theorem match242 : passed cols frame232 groups242 = true := by decide +kernel
+
+theorem cover242 : Covers (List.range' 912 1) :=
+  (batch columns_checked frame232_checked match242).transport (by decide +kernel)
+
+def frame233 : Frame :=
+  ⟨![3,7,8,10,11],
+   fun i b => (if b then ![⟨1,id⟩,⟨61485,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨61990,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62100,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62106,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨61486,![1,2,3,4,5,0]⟩,⟨62695,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨61989,![0,2,3,4,5,1]⟩,⟨62758,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62099,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62105,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame233_checked : validFrame frame233 = true := by decide +kernel
+
+def groups243 : List Group :=
+  [⟨.face 22,[⟨913,8230,0,true,true,133⟩]⟩,
+   ⟨.face 50,[⟨914,8233,6,false,false,62106⟩]⟩]
+
+theorem match243 : passed cols frame233 groups243 = true := by decide +kernel
+
+theorem cover243 : Covers (List.range' 913 2) :=
+  (batch columns_checked frame233_checked match243).transport (by decide +kernel)
+
+def frame234 : Frame :=
+  ⟨![4,5,7,8,9],
+   fun i b => (if b then ![⟨1,id⟩,⟨62623,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62766,![0,1,2,3,4,5]⟩,⟨62767,![0,1,2,3,4,5]⟩,⟨62136,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62701,![1,2,3,4,5,0]⟩,⟨62744,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62135,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame234_checked : validFrame frame234 = true := by decide +kernel
+
+def groups244 : List Group :=
+  [⟨.face 63,[⟨915,8238,0,true,true,373⟩]⟩]
+
+theorem match244 : passed cols frame234 groups244 = true := by decide +kernel
+
+theorem cover244 : Covers (List.range' 915 1) :=
+  (batch columns_checked frame234_checked match244).transport (by decide +kernel)
+
+def frame235 : Frame :=
+  ⟨![4,6,7,8,9],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨62707,![1,2,3,4,5,0]⟩,⟨62751,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62156,![0,1,2,3,4,5]⟩]
+        else ![⟨62479,![1,2,3,4,5,0]⟩,⟨62631,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62771,![0,1,2,3,4,5]⟩,⟨1,id⟩,⟨62155,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame235_checked : validFrame frame235 = true := by decide +kernel
+
+def groups245 : List Group :=
+  [⟨.face 63,[⟨916,8241,5,false,false,192⟩]⟩]
+
+theorem match245 : passed cols frame235 groups245 = true := by decide +kernel
+
+theorem cover245 : Covers (List.range' 916 1) :=
+  (batch columns_checked frame235_checked match245).transport (by decide +kernel)
+
+def frame236 : Frame :=
+  ⟨![4,6,7,8,11],
+   fun i b => (if b then ![⟨62480,![1,2,3,4,5,0]⟩,⟨62632,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62760,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨62772,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62160,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨62708,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62159,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame236_checked : validFrame frame236 = true := by decide +kernel
+
+def groups246 : List Group :=
+  [⟨.face 36,[⟨917,8246,6,false,false,62160⟩]⟩,
+   ⟨.face 37,[⟨918,8249,6,false,false,62160⟩]⟩,
+   ⟨.face 38,[⟨919,8252,6,false,false,62160⟩]⟩,
+   ⟨.face 45,[⟨920,8255,6,false,false,62160⟩]⟩,
+   ⟨.face 63,[⟨921,8258,3,true,true,334⟩]⟩]
+
+theorem match246 : passed cols frame236 groups246 = true := by decide +kernel
+
+theorem cover246 : Covers (List.range' 917 5) :=
+  (batch columns_checked frame236_checked match246).transport (by decide +kernel)
+
+def frame237 : Frame :=
+  ⟨![4,6,7,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨61955,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62164,![0,1,2,3,4,5]⟩]
+        else ![⟨62481,![1,2,3,4,5,0]⟩,⟨62634,![1,2,3,4,5,0]⟩,⟨1,id⟩,⟨61956,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62762,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62773,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62163,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame237_checked : validFrame frame237 = true := by decide +kernel
+
+def groups247 : List Group :=
+  [⟨.face 63,[⟨922,8261,2,false,false,357⟩]⟩]
+
+theorem match247 : passed cols frame237 groups247 = true := by decide +kernel
+
+theorem cover247 : Covers (List.range' 922 1) :=
+  (batch columns_checked frame237_checked match247).transport (by decide +kernel)
+
+def frame238 : Frame :=
+  ⟨![4,6,8,9,11],
+   fun i b => (if b then ![⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨61965,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62167,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62172,![0,1,2,3,4,5]⟩]
+        else ![⟨62483,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62712,![1,2,3,4,5,0]⟩,⟨61966,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62764,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62168,![0,1,2,3,5,4]⟩,⟨0,id⟩,⟨62171,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame238_checked : validFrame frame238 = true := by decide +kernel
+
+def groups248 : List Group :=
+  [⟨.face 15,[⟨923,8264,6,false,false,62172⟩]⟩]
+
+theorem match248 : passed cols frame238 groups248 = true := by decide +kernel
+
+theorem cover248 : Covers (List.range' 923 1) :=
+  (batch columns_checked frame238_checked match248).transport (by decide +kernel)
+
+def frame239 : Frame :=
+  ⟨![5,6,7,8,9],
+   fun i b => (if b then ![⟨62489,![1,2,3,4,5,0]⟩,⟨62643,![1,2,3,4,5,0]⟩,⟨62720,![1,2,3,4,5,0]⟩,⟨62755,![1,2,3,4,5,0]⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62190,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62774,![0,1,2,3,4,5]⟩,⟨62189,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame239_checked : validFrame frame239 = true := by decide +kernel
+
+def groups249 : List Group :=
+  [⟨.face 12,[⟨924,8269,4,true,true,77⟩]⟩,
+   ⟨.face 13,[⟨925,8272,6,false,false,62190⟩]⟩,
+   ⟨.face 14,[⟨926,8275,4,true,true,89⟩]⟩,
+   ⟨.face 62,[⟨927,8280,4,true,true,281⟩]⟩]
+
+theorem match249 : passed cols frame239 groups249 = true := by decide +kernel
+
+theorem cover249 : Covers (List.range' 924 4) :=
+  (batch columns_checked frame239_checked match249).transport (by decide +kernel)
+
+def frame240 : Frame :=
+  ⟨![5,7,8,9,10],
+   fun i b => (if b then ![⟨1,id⟩,⟨61603,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62776,![0,1,2,3,4,5]⟩,⟨62214,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨61604,![1,2,3,4,5,0]⟩,⟨62728,![1,2,3,4,5,0]⟩,⟨62757,![1,2,3,4,5,0]⟩,⟨62766,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62213,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame240_checked : validFrame frame240 = true := by decide +kernel
+
+def groups250 : List Group :=
+  [⟨.face 63,[⟨928,8283,0,true,true,373⟩]⟩]
+
+theorem match250 : passed cols frame240 groups250 = true := by decide +kernel
+
+theorem cover250 : Covers (List.range' 928 1) :=
+  (batch columns_checked frame240_checked match250).transport (by decide +kernel)
+
+def frame241 : Frame :=
+  ⟨![5,7,8,10,11],
+   fun i b => (if b then ![⟨62499,![1,2,3,4,5,0]⟩,⟨61607,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62758,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨62775,![0,2,3,4,5,1]⟩,⟨0,id⟩,⟨0,id⟩,⟨62776,![0,1,2,4,5,3]⟩,⟨0,id⟩,⟨0,id⟩,⟨62218,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨61608,![1,2,3,4,5,0]⟩,⟨62730,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62768,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62217,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame241_checked : validFrame frame241 = true := by decide +kernel
+
+def groups251 : List Group :=
+  [⟨.face 54,[⟨929,8287,0,false,true,594217⟩]⟩,
+   ⟨.face 63,[⟨930,8292,6,true,true,62217⟩]⟩]
+
+theorem match251 : passed cols frame241 groups251 = true := by decide +kernel
+
+theorem cover251 : Covers (List.range' 929 2) :=
+  (batch columns_checked frame241_checked match251).transport (by decide +kernel)
+
+def frame242 : Frame :=
+  ⟨![6,7,8,9,11],
+   fun i b => (if b then ![⟨62501,![1,2,3,4,5,0]⟩,⟨62653,![1,2,3,4,5,0]⟩,⟨61891,![1,2,3,4,5,0]⟩,⟨62073,![1,2,3,4,5,0]⟩,⟨1,id⟩,⟨62774,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62226,![0,1,2,3,4,5]⟩]
+        else ![⟨0,id⟩,⟨0,id⟩,⟨61892,![1,2,3,4,5,0]⟩,⟨62074,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62225,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame242_checked : validFrame frame242 = true := by decide +kernel
+
+def groups252 : List Group :=
+  [⟨.face 44,[⟨931,8297,6,false,false,62226⟩]⟩,
+   ⟨.face 45,[⟨932,8300,6,false,false,62226⟩]⟩,
+   ⟨.face 46,[⟨933,8303,6,false,false,62226⟩]⟩]
+
+theorem match252 : passed cols frame242 groups252 = true := by decide +kernel
+
+theorem cover252 : Covers (List.range' 931 3) :=
+  (batch columns_checked frame242_checked match252).transport (by decide +kernel)
+
+def frame243 : Frame :=
+  ⟨![6,7,8,10,11],
+   fun i b => (if b then ![⟨61167,![1,2,3,4,5,0]⟩,⟨61631,![1,2,3,4,5,0]⟩,⟨62734,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨62772,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62228,![0,1,2,3,4,5]⟩]
+        else ![⟨61168,![1,2,3,4,5,0]⟩,⟨61632,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨62775,![1,2,3,4,5,0]⟩,⟨0,id⟩,⟨0,id⟩,⟨0,id⟩,⟨1,id⟩,⟨0,id⟩,⟨0,id⟩,⟨62227,![0,1,2,3,4,5]⟩] : Fin 13 → MinorLinks.Link) i⟩
+
+theorem frame243_checked : validFrame frame243 = true := by decide +kernel
+
+def groups253 : List Group :=
+  [⟨.face 38,[⟨934,8308,6,true,true,62227⟩]⟩,
+   ⟨.face 61,[⟨935,8311,6,true,true,62227⟩]⟩]
+
+theorem match253 : passed cols frame243 groups253 = true := by decide +kernel
+
+theorem cover253 : Covers (List.range' 934 2) :=
+  (batch columns_checked frame243_checked match253).transport (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``cover223, ``cover224, ``cover225, ``cover226, ``cover227, ``cover228, ``cover229, ``cover230, ``cover231, ``cover232, ``cover233, ``cover234, ``cover235, ``cover236, ``cover237, ``cover238, ``cover239, ``cover240, ``cover241, ``cover242, ``cover243, ``cover244, ``cover245, ``cover246, ``cover247, ``cover248, ``cover249, ``cover250, ``cover251, ``cover252, ``cover253] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section SumComplete1832
+-- Generated by generate.py. Indices are zero-based. Core positions are one-based.
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumOrder1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumPilot1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumStress1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumPacked1832_00
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumPacked1832_01
+
+namespace Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+noncomputable section
+
+set_option maxRecDepth 65000
+set_option maxHeartbeats 10000000
+
+theorem packet0_covered : Covers packet0 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover0 (Covers.append cover1 cover2)) (Covers.append cover3 (Covers.append cover4 cover5))) (Covers.append (Covers.append cover6 (Covers.append cover7 cover8)) (Covers.append cover9 (Covers.append cover10 cover11)))) (Covers.append (Covers.append (Covers.append cover12 (Covers.append cover13 cover14)) (Covers.append cover15 (Covers.append cover16 cover17))) (Covers.append (Covers.append cover18 (Covers.append cover19 cover20)) (Covers.append cover21 (Covers.append cover22 cover23)))))
+
+theorem packet1_covered : Covers packet1 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover24 (Covers.append cover25 cover26)) (Covers.append cover27 (Covers.append cover28 cover29))) (Covers.append (Covers.append cover30 (Covers.append cover31 cover32)) (Covers.append cover33 (Covers.append cover34 cover35)))) (Covers.append (Covers.append (Covers.append cover36 (Covers.append cover37 cover38)) (Covers.append cover39 (Covers.append cover40 cover41))) (Covers.append (Covers.append cover42 (Covers.append cover43 cover44)) (Covers.append cover45 (Covers.append cover46 cover47)))))
+
+theorem packet2_covered : Covers packet2 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover48 (Covers.append cover49 cover50)) (Covers.append cover51 (Covers.append cover52 cover53))) (Covers.append (Covers.append cover54 (Covers.append cover55 cover56)) (Covers.append cover57 (Covers.append cover58 cover59)))) (Covers.append (Covers.append (Covers.append cover60 (Covers.append cover61 cover62)) (Covers.append cover63 (Covers.append cover64 cover65))) (Covers.append (Covers.append cover66 (Covers.append cover67 cover68)) (Covers.append cover69 (Covers.append cover70 cover71)))))
+
+theorem packet3_covered : Covers packet3 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover72 (Covers.append cover73 cover74)) (Covers.append cover75 (Covers.append cover76 cover77))) (Covers.append (Covers.append cover78 (Covers.append cover79 cover80)) (Covers.append cover81 (Covers.append cover82 cover83)))) (Covers.append (Covers.append (Covers.append cover84 (Covers.append cover85 cover86)) (Covers.append cover87 (Covers.append cover88 cover89))) (Covers.append (Covers.append cover90 (Covers.append cover91 cover92)) (Covers.append cover93 (Covers.append cover94 cover95)))))
+
+theorem packet4_covered : Covers packet4 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover96 (Covers.append cover97 cover98)) (Covers.append cover99 (Covers.append cover100 cover101))) (Covers.append (Covers.append cover102 (Covers.append cover103 cover104)) (Covers.append cover105 (Covers.append cover106 cover107)))) (Covers.append (Covers.append (Covers.append cover108 (Covers.append cover109 cover110)) (Covers.append cover111 (Covers.append cover112 cover113))) (Covers.append (Covers.append cover114 (Covers.append cover115 cover116)) (Covers.append cover117 (Covers.append cover118 cover119)))))
+
+theorem packet5_covered : Covers packet5 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover120 (Covers.append cover121 cover122)) (Covers.append cover123 (Covers.append cover124 cover125))) (Covers.append (Covers.append cover126 (Covers.append cover127 cover128)) (Covers.append cover129 (Covers.append cover130 cover131)))) (Covers.append (Covers.append (Covers.append cover132 (Covers.append cover133 cover134)) (Covers.append cover135 (Covers.append cover136 cover137))) (Covers.append (Covers.append cover138 (Covers.append cover139 cover140)) (Covers.append cover141 (Covers.append cover142 cover143)))))
+
+theorem packet6_covered : Covers packet6 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover144 (Covers.append cover145 cover146)) (Covers.append cover147 (Covers.append cover148 cover149))) (Covers.append (Covers.append cover150 (Covers.append cover151 cover152)) (Covers.append cover153 (Covers.append cover154 cover155)))) (Covers.append (Covers.append (Covers.append cover156 (Covers.append cover157 cover158)) (Covers.append cover159 (Covers.append cover160 cover161))) (Covers.append (Covers.append cover162 (Covers.append cover163 cover164)) (Covers.append cover165 (Covers.append cover166 cover167)))))
+
+theorem packet7_covered : Covers packet7 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover168 (Covers.append cover169 cover170)) (Covers.append cover171 (Covers.append cover172 cover173))) (Covers.append (Covers.append cover174 (Covers.append cover175 cover176)) (Covers.append cover177 (Covers.append cover178 cover179)))) (Covers.append (Covers.append (Covers.append cover180 (Covers.append cover181 cover182)) (Covers.append cover183 (Covers.append cover184 cover185))) (Covers.append (Covers.append cover186 (Covers.append cover187 cover188)) (Covers.append cover189 (Covers.append cover190 cover191)))))
+
+theorem packet8_covered : Covers packet8 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover192 (Covers.append cover193 cover194)) (Covers.append cover195 (Covers.append cover196 cover197))) (Covers.append (Covers.append cover198 (Covers.append cover199 cover200)) (Covers.append cover201 (Covers.append cover202 cover203)))) (Covers.append (Covers.append (Covers.append cover204 (Covers.append cover205 cover206)) (Covers.append cover207 (Covers.append cover208 cover209))) (Covers.append (Covers.append cover210 (Covers.append cover211 cover212)) (Covers.append cover213 (Covers.append cover214 cover215)))))
+
+theorem packet9_covered : Covers packet9 :=
+  (Covers.append (Covers.append (Covers.append (Covers.append cover216 (Covers.append cover217 cover218)) (Covers.append cover219 (Covers.append cover220 cover221))) (Covers.append (Covers.append cover222 (Covers.append cover223 cover224)) (Covers.append cover225 (Covers.append cover226 cover227)))) (Covers.append (Covers.append (Covers.append cover228 (Covers.append cover229 cover230)) (Covers.append cover231 (Covers.append cover232 cover233))) (Covers.append (Covers.append cover234 (Covers.append cover235 cover236)) (Covers.append cover237 (Covers.append cover238 cover239)))))
+
+theorem packet10_covered : Covers packet10 :=
+  (Covers.append (Covers.append (Covers.append cover240 (Covers.append cover241 cover242)) (Covers.append (Covers.append cover243 cover244) (Covers.append cover245 cover246))) (Covers.append (Covers.append (Covers.append cover247 cover248) (Covers.append cover249 cover250)) (Covers.append (Covers.append cover251 cover252) (Covers.append cover253 cover254))))
+
+theorem ordered_covered : Covers ordered :=
+  (Covers.append (Covers.append (Covers.append packet0_covered packet1_covered) (Covers.append packet2_covered (Covers.append packet3_covered packet4_covered))) (Covers.append (Covers.append packet5_covered (Covers.append packet6_covered packet7_covered)) (Covers.append packet8_covered (Covers.append packet9_covered packet10_covered))))
+
+theorem complete : Covers (List.range 937) :=
+  ordered_covered.transport partition
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_cmd do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``ordered_covered, ``complete] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.SumBatch1832
+
+-- cert35 section MultiArith1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.LastThreeArithmetic
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.WallGroups1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.SumComplete1832
+
+/-! Interpret the four determinant blocks of the point 1832 multi-face portfolio core.
+The graph and later auxiliary variables remain separate obligations.
+The product suffix here ends at the last incidence row. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+open Maths.Counterexample TraceBlocks LastThree.Masks
+open MinorDictionary1832 (key table)
+noncomputable section
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem walls_equal : walls = WallGroup1832.rows.map WallClauses.Row.clause := by
+  decide +kernel
+
+theorem wall_block {B : Interaction} {r : State} {v : Nat → Prop}
+    (diag : ∀ i, B i i < 0) (fit : WallOptional.Fits key B)
+    (bound : MinorLinks.Binds table v B r) (active : WallClauses.Active v B r) :
+    All v walls := by
+  rw [walls_equal]
+  intro c hc
+  obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hc
+  exact WallGroup1832.rows_sound diag fit bound active w hw
+
+theorem products_equal : columns ++ incidence = ProductTrace1832.suffix := by decide +kernel
+
+theorem arithmetic_sound : Core.Arithmetic key table
+    (cramer ++ (walls ++ (columns ++ incidence))) := by
+  intro B r a w diag fit pp _ e
+  let base := Core.primary B r a w
+  have low : Trace414.Low base B r := Core.primary_low
+  have active : WallClauses.Active base B r := Core.primary_allowed e
+  obtain ⟨prod,bound⟩ := MinorProducts1832.bindings base B r
+  have low' : Trace414.Low (MinorProducts1832.truth base B r) B r := by
+    intro n lo hi
+    exact (MinorProducts1832.lower base B r n (by omega)).trans (low n lo hi)
+  refine ⟨MinorProducts1832.truth base B r,MinorProducts1832.lower base B r,bound,
+    Core.all_append (cramer_sound bound low')
+      (Core.all_append (wall_block diag fit bound (MinorProducts1832.active active)) ?_)⟩
+  rw [products_equal]
+  exact ProductTrace1832.sound prod
+    (SumBatch1832.all SumBatch1832.complete diag fit pp low)
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``walls_equal,``wall_block,``products_equal,``arithmetic_sound] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext,``Classical.choice,``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+
+-- cert35 section MultiEnd1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiArith1832
+
+/-! Supply the simultaneous arithmetic interpretation. -/
+namespace Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+open TraceBlocks (Clauses All join)
+open LastThree.Masks
+noncomputable section
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem required : WallInput.Required (0x723d12164,0x23802000) :=
+  required_of_arithmetic arithmetic_sound
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``required] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end
+end Maths.SixSpeciesClassification.Hybrid.MultiTrace1832
+
+-- cert35 section Point1832Section
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.Portfolio1832Keys
+-- cert35 dependency Maths.SixSpeciesClassification.Hybrid.MultiEnd1832
+
+/-! Qualitative permanence for all 21 signed applications of point 1832.
+No hypothesis about any other classification case is required. -/
+namespace Maths.SixSpeciesClassification.Hybrid.Coverage.Point1832Section
+open Maths.Counterexample CondensedFacetTransport
+open Points (Key)
+open Portfolio1832Keys
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem resolved : Extra.Resolves keys :=
+  resolved_of_required MultiTrace1832.required
+
+theorem end_to_end (A : Interaction)
+    (member : ∃ k ∈ keys, ∃ σ, Realizes k.1 k.2 (relabel σ A)) :
+    Maths.LotkaVolterra.QualitativelyPermanent A := by
+  obtain ⟨k,hk,σ,h⟩ := member
+  exact (HKS.common_relabel_iff σ A).mp (resolved k hk _ h)
+
+theorem twenty_one :
+    keys.length = 21 ∧ keys.Nodup ∧
+    (∀ k ∈ keys, ∃ B : Interaction, Realizes k.1 k.2 B) ∧
+    (∀ (B : Interaction) (k : Key), k ∈ keys → ∀ l ∈ keys,
+      (∃ σ, Realizes k.1 k.2 (relabel σ B)) →
+      (∃ τ, Realizes l.1 l.2 (relabel τ B)) → k = l) ∧
+    ∀ A : Interaction, (∃ k ∈ keys, ∃ σ, Realizes k.1 k.2 (relabel σ A)) →
+      Maths.LotkaVolterra.QualitativelyPermanent A :=
+  ⟨checked.1,checked.2,distinct_orbits.2.2.1,orbit_unique,end_to_end⟩
+
+theorem cohort_resolved : Extra.Resolves cohort :=
+  fun k hk => resolved k (cohort_in k hk)
+
+theorem cohort_end_to_end (A : Interaction)
+    (member : ∃ k ∈ cohort, ∃ σ, Realizes k.1 k.2 (relabel σ A)) :
+    Maths.LotkaVolterra.QualitativelyPermanent A := by
+  obtain ⟨k,hk,h⟩ := member
+  exact end_to_end A ⟨k,cohort_in k hk,h⟩
+
+theorem host_end_to_end (A : Interaction)
+    (member : ∃ σ, Realizes host.1 host.2 (relabel σ A)) :
+    Maths.LotkaVolterra.QualitativelyPermanent A :=
+  cohort_end_to_end A ⟨host,host_in,member⟩
+
+open Lean Elab Command in
+run_cmd do
+  for decl in #[``resolved, ``end_to_end, ``twenty_one, ``cohort_resolved, ``cohort_end_to_end, ``host_end_to_end] do
+    let axs ← Lean.collectAxioms decl
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+    logInfo s!"AUDIT {decl}: [{String.intercalate ", " (axs.toList.map toString)}]"
+
+end Maths.SixSpeciesClassification.Hybrid.Coverage.Point1832Section
