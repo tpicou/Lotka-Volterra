@@ -1,0 +1,27 @@
+'Maths.LotkaVolterraRelayReduction.NonnegativeLift.inherit_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.NonnegativeLift.target_persists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.ProfileDomination.weighted_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.ProfileDomination.separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.NonnegativeLift.preserves_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.Catalogue.seven_end_to_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.Catalogue.SupportTable.test_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.Catalogue.SupportTable.totals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'table_and_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.LotkaVolterraRelayReduction.Catalogue.N1_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.LotkaVolterraRelayReduction.Catalogue.printed_origin' depends on axioms: [propext, Classical.choice, Quot.sound]

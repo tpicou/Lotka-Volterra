@@ -1,0 +1,2 @@
+[Maths.LotkaVolterraSurvivingWeights.Audit]
+Fifth paper axiom audit passed for 69 modules, 2699 declarations and 1689 theorems.

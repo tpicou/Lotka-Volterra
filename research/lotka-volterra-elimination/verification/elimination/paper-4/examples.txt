@@ -1,0 +1,11 @@
+$ python -B research/lotka-volterra-species-elimination/catalogue_weights.py
+ 2088412  feasible 43  negative 19  min lift      -1339  min weighted invasion 1
+ 6289001  feasible 46  negative 22  min lift       -793  min weighted invasion 1
+ 8306138  feasible 37  negative  0  min lift   3918/241  min weighted invasion 1
+10460748  feasible 39  negative  0  min lift 10673/1025  min weighted invasion 1
+10723052  feasible 46  negative 22  min lift        -64  min weighted invasion 1
+      N1  feasible 46  negative 22  min lift      -1339  min weighted invasion 1
+      N2  feasible 37  negative  0  min lift  9977/1025  min weighted invasion 1
+
+$ python -B research/lotka-volterra-species-elimination/support_table.py
+Table 1 proposals match all seven catalogue inputs

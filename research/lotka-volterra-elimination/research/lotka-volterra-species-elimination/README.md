@@ -1,6 +1,6 @@
 # When species elimination preserves persistence in Lotka–Volterra systems
 
-**The face theorem.** Eliminate a common target resident using the scalar Schur complement at the original speed. If every reduced boundary equilibrium missing a retained target has nonnegative reconstructed abundance for the eliminated species, the original persistence weights certify the retained targets. A zero lift is allowed. With the remaining loss, endpoint and ambient stability certificates, the corresponding ordered cycle has an open basin of strictly positive initial conditions in each dimension. [Face theorem](../../Maths/LotkaVolterraRelayReduction/NonnegativeLift.lean) · [Cycle theorem](../../Maths/LotkaVolterraRelayReduction/LiftCycle.lean)
+**The face theorem.** Eliminate a common target resident using the scalar Schur complement at the original speed. If every reduced boundary equilibrium missing a retained target has nonnegative reconstructed abundance for the eliminated species, the original persistence weights certify the retained targets. A zero lift is allowed. With the remaining loss, endpoint and ambient stability certificates, the corresponding ordered cycle has an open basin of strictly positive initial conditions in each dimension. [Paper](paper.pdf) · [Editable source](paper.typ) · [Face theorem](../../Maths/LotkaVolterraRelayReduction/NonnegativeLift.lean) · [Cycle theorem](../../Maths/LotkaVolterraRelayReduction/LiftCycle.lean)
 
 **The seven-model theorem.** Each of the seven six-to-five-species deletions has five connecting faces. On every relevant reduced equilibrium the stored weights from the corresponding source face, restricted to retained species, give a weighted invasion rate of at least one. Each model attains equality. Three models satisfy the nonnegative-lift condition. The other four have 85 negative lifts between them, and still pass the original-weight test. The reduced cycles and their positive open basins are proved using those weights. The 490 support tests concern these seven realizations. They give no sign-pattern guarantee for arbitrary coefficients. [Lean theorem and equality witnesses](../../Maths/LotkaVolterraRelayReduction/CatalogueWeights.lean) · [Lift verdicts](../../Maths/LotkaVolterraRelayReduction/CatalogueLifts.lean) · [Exact checker](catalogue_weights.py)
 
@@ -17,6 +17,8 @@ The [reader file](ReadFour.lean) joins the cycle conclusions, weight margin, lif
 | Table 1 | [SupportTable](../../Maths/LotkaVolterraRelayReduction/SupportTable.lean) proves `exact_entry` for all real states. [CatalogueSupports](../../Maths/LotkaVolterraRelayReduction/CatalogueSupports.lean) proves `all_rows` and `totals`, including the 294 feasible pairs and 85 negative heights. |
 
 ## Replay
+
+The [verification record](../../verification/elimination/) contains the clean build, [reader transcript](../../verification/elimination/paper-4/statements.txt), [kernel replay](../../verification/elimination/paper-4/kernel.txt) and [catalogue check](../../verification/elimination/paper-4/examples.txt).
 
 Use a fresh checkout for this target with Elan and Python 3.10 or later. Run these commands in the standalone project at `research/lotka-volterra-elimination`. The package treats compiler warnings as errors. The large classification archives are unnecessary.
 

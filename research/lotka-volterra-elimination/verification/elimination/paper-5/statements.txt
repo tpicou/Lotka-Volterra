@@ -1,0 +1,38 @@
+'face_as_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'line_as_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model.found_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model.found_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model.impossible_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model.zeroPivot_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.SchurWeights.Blocks.survives_iff_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.SchurWeights.Blocks.survives_iff_LP_infeasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model.found_persistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Examples.all_five_searches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Examples.printed_scores' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Examples.rescue_persistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model.original_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.LotkaVolterraRelayReduction.JansenPermanence.jansen_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
