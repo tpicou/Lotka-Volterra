@@ -1,93 +1,155 @@
 #let title = "Which persistence weights survive species elimination?"
-#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 9))
-#set page(paper: "us-letter", margin: (x: 1.00in, top: 0.77in, bottom: 0.77in), numbering: "1", number-align: center)
-#set text(font: "Libertinus Serif", size: 12pt, lang: "en")
-#set par(justify: true, leading: 0.67em, spacing: 0.78em)
+#let displaytitle = [Which persistence weights survive\ species elimination?]
+#let short = [Persistence weights after species elimination]
+#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 17))
+#set page(paper: "us-letter", margin: (x: 1.02in, top: 0.88in, bottom: 0.88in),
+  header: context if counter(page).get().first() > 1 [
+    #set text(size: 9pt, fill: rgb("#425966"))
+    #smallcaps[Theodore J Picou] #h(1fr) #short
+    #v(2pt)
+    #line(length: 100%, stroke: 0.45pt + rgb("#96a6ad"))
+  ], footer: context align(center, text(size:10pt, counter(page).display())))
+#set text(font: "Libertinus Serif", size: 11.8pt, lang: "en")
+#set par(justify: true, leading: 0.61em, spacing: 0.72em)
 #set heading(numbering: "1.")
 #show heading.where(level: 1): set text(size: 15pt)
 #show heading: set block(above: 0.8em, below: 0.38em)
-#show math.equation.where(block: true): set block(above: 0.42em, below: 0.42em)
-#show link: set text(fill: rgb("#234e63"))
-#let result(label, body) = block(inset: (left: 10pt, y: 1.5pt), stroke: (left: 1.1pt + rgb("#426374")), [*#label* #body])
-#let repo = "https://github.com/tpicou/Lotka-Volterra/tree/main/"
-#let proofs = "https://github.com/tpicou/Lotka-Volterra/blob/main/Maths/LotkaVolterraSurvivingWeights/"
-#align(center)[#text(size: 21pt, weight: "semibold")[Which persistence weights survive\ species elimination?]\
-#v(2pt)
+#show math.equation.where(block: true): set block(above: 0.4em, below: 0.4em)
+#show link: set text(fill: rgb("#174e68"))
+#let result(label, body) = block(inset: (left: 10pt, y: 2pt), stroke: (left: 1.15pt + rgb("#426374")), [*#label* #body])
+#let files = "https://github.com/tpicou/Lotka-Volterra/blob/f752ed0e08d5e8eb73233a323932081915c2b56b/"
+#let iv = files + "Maths/LotkaVolterraRelayReduction/"
+#let vproof = files + "Maths/LotkaVolterraSurvivingWeights/"
+#let check(file, label) = link(file + ".lean")[#text(size:10pt)[#label]]
+#let ref(doi) = link("https://doi.org/" + doi)[doi:#doi]
+#let byline = [#align(center)[#text(size: 21pt, weight: "semibold")[#displaytitle]\
+#v(3pt)
 Theodore J Picou\
-#text(size: 10.5pt)[Research draft · December 2026]]
-#v(4pt)
+#text(size: 10.5pt)[17 December 2026]]
+#v(6pt)]
+#let disclosure = [*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project. Codex assisted with this revision and the additional Lean checks.]
+#byline
 
-*Abstract.* Given rational Lotka–Volterra coefficients and a target set, we decide for each scalar Schur deletion whether one persistence weighting certifies the targets before deletion and the retained targets afterwards. A successful search produces rational weights. Failure at a nonzero pivot excludes every real weighting with this property. The proof covers singular and unbounded families of boundary equilibria. With every species targeted and none deleted, the weight condition is Wolfgang Jansen’s criterion for permanence under global existence and uniform ultimate boundedness. On a face of a six-species catalogue model, the search replaces an unsuccessful source weighting by small integer weights. The decision procedure, dynamical implication and examples are verified in Lean.
+*Abstract.* A positive weighted sum of invasion rates can certify persistence of selected species. Eliminating one species may invalidate a particular sum even when a different choice works in both models. Given rational Lotka–Volterra coefficients and the targets, we decide each scalar deletion. A successful search returns rational weights. At a nonzero pivot a negative verdict rules out every real common weighting. The procedure covers singular and unbounded equilibrium sets. For a prescribed weighting and an invertible block deletion we give an equivalent finite family of linear feasibility tests. We prove the trajectory consequence under a common eventual bound and construct a bounded flow in a catalogue example. Lean checks the decisions, dynamical implications and examples.
 
-= A decision theorem from the original coefficients
+= A shared certificate
 
-Let $dot(x)_i=x_i g_i (x)$, where $g(x)=r+A x$, and let $U$ be the target species. We call $w$ a _persistence weighting_ for $U$ when $w_i>0$ on $U$, $w_i=0$ elsewhere, and
-$ w^top g(x)>0 quad "at every" x>=0 "with" x_i g_i (x)=0 "for all" i "and" x_k=0 "for some" k in U. $
-Thus a missing target calls for positive weighted invasion. Other species can be present or absent. At a candidate $p$ with $A_(p p) != 0$, eliminate $x_p$ by solving $g_p=0$ at the given coefficients. For retained species $i,j$ the new coefficients are
+A successful persistence test supplies weights on the species one wants to protect. If a model is simplified, can the same weights still be used? The distinction matters even on a single face. In §5 two valid choices in the original model give opposite verdicts at the reduced origin.
+
+Write $dot(x)_i=x_i g_i(x)$ with $g(x)=r+A x$ on the nonnegative orthant. An equilibrium satisfies $x_i g_i(x)=0$ for each $i$. A _weighting_ for a target set $U$ has $w_i>0$ on $U$ and $w_i=0$ elsewhere. It certifies $U$ if
+$ w^top g(x)>0 quad "at every equilibrium missing a member of" U. $
+A missing species has abundance zero. Nontarget species still enter the equations. For $U=emptyset$ the test is vacuous and the weighting is zero.
+
+At a pivot $p$ with $A_(p p) != 0$, solve $g_p=0$ and substitute into the other rates. For retained indices $i,j$ this gives
 $ overline(r)_i=r_i-A_(i p) r_p/A_(p p), quad overline(A)_(i j)=A_(i j)-A_(i p) A_(p j)/A_(p p). $
-A _common weighting_ certifies $U$ in the source and, after dropping its $p$-coordinate, certifies $U without {p}$ in this reduced system.
+A _common weighting_ certifies $U$ before deletion and, by restriction, $U without {p}$ afterwards. We keep the given time scale. No relation between projected and reduced orbits is assumed.
 
-#result("Theorem 1 (surviving weights).", [For every finite rational model $(r,A)$ and target set $U$, a terminating algorithm decides every candidate $p$. It reports a zero pivot exactly when $A_(p p)=0$. At every other pivot it returns a rational common weighting if and only if a real common weighting exists. Otherwise it reports infeasibility.])
+#result("Theorem 1 (decision).", [For every finite rational model and target set, a terminating algorithm reports a zero pivot exactly when $A_(p p)=0$. Otherwise it returns a rational common weighting if one exists over the reals, and reports infeasibility if none exists.])
 
-No boundary equilibria or candidate weights are required as input. Algebraic elimination here takes place at original speed. A persistence conclusion for trajectories also uses the boundedness hypothesis in §3. #link(proofs + "SchurWeightSynthesis.lean")[Lean statement and search.]
-
-#pagebreak()
-= Turning boundary equilibria into finite inequalities
-
-*Step 1. Cover the boundary.* For each subset $T$ of species missing at least one target, impose $x>=0$, $x_j=0$ for $j in.not T$, and $g_i (x)=0$ for $i in T$. Every solution is a physical equilibrium missing a target. Conversely, every such equilibrium occurs by choosing its positive support. Allowing zero coordinates within $T$ makes each piece a closed polyhedron and keeps singular resident systems in the calculation.
-
-*Step 2. Distinguish points from unbounded directions.* Homogenize each piece by introducing $t>=0$ and $X>=0$. The defining equations become
-$ X_j=0 quad (j in.not T), quad (t r+A X)_i=0 quad (i in T). $
-Compute rational generators $(t_l,X_l)$ of this cone. If none has positive height $t_l$, the original slice $t=1$ is empty and contributes no constraints. Otherwise the exact test on this piece is
-$ w^top (t_l r+A X_l)>0 quad (t_l>0), quad w^top A X_l >= 0 quad (t_l=0). $
-Indeed, a positive-height generator scales to a physical equilibrium. A zero-height generator can be added in any nonnegative multiple to a point of height one, so a negative score on that direction would eventually violate strict invasion. Conversely every point of height one has a conic representation containing a positive-height term. The strict and weak inequalities together give positive score on the point. This is why testing isolated equilibria alone can miss an obstruction. #link(proofs + "RationalBoundarySlice.lean")[Slice lemma.]
-
-*Step 3. Find one weight vector.* Form these inequalities for the source and reduction, inserting a zero coefficient in position $p$ in every reduced row. Append the target signs. Work in the nonnegative orthant and temporarily make all strict rows weak. For the resulting rational cone compute a finite generating list $G$. If some real solution was strictly positive on a required row, that row is positive on at least one generator. All other generators have nonnegative score there. Consequently $sum_(v in G) v$ satisfies _every_ strict row whenever a real solution exists. Checking this rational sum either constructs a witness or proves infeasibility. The executable first tries small integer vectors to simplify the answer. The cone calculation makes its conclusion independent of that preliminary search. $square$
-
-The generator construction uses rational double description [2]. On adding a half-space, retain the generators on the allowed side and take boundary intersections of pairs on opposite sides. Lean proves feasibility and the separating-linear-form property needed in both cone calculations. Enumerating supports and redundant generators can be expensive as dimension grows. #link(proofs + "RationalConeSearch.lean")[Cone update.] #link(proofs + "RationalWeightSolver.lean")[Completeness over the reals.]
+Each pivot is a separate decision. A negative answer leaves open the possibility of different weights in the two systems or persistence by other means. The algorithm needs neither a list of equilibria nor an initial weighting. #check(vproof+"SchurWeightSynthesis")[Decision theorem.]
 
 #pagebreak()
-= From a common weighting to permanence
+= Proof of the decision theorem
 
-*What changes at deletion?* Write $K$ for retained species and $E$ for an eliminated block with invertible $A_(E E)$. The eliminated rates vanish on the graph
-$ z=h(x)=-A_(E E)^(-1) (r_E+A_(E K)x). $
-Every physical reduced equilibrium $x$ lifts uniquely to $(x,h(x))$ on this graph. There the retained rates coincide with the reduced rates. If $x$ misses a retained target and $h(x)>=0$, the lift is a physical source equilibrium, so the source certificate already supplies a positive score. The eliminated species contribute zero to that score.
+*Boundary pieces.* For each subset $T$ missing at least one target impose $x>=0$, $x_j=0$ for $j in.not T$ and $g_i(x)=0$ for $i in T$. Every solution is a relevant equilibrium. Taking $T$ to be the positive support gives the converse. We allow additional zeros within $T$ to keep the pieces closed. Homogenize a piece as
+$ t>=0, quad X>=0, quad X_j=0 thin (j in.not T), quad (t r+A X)_i=0 thin (i in T). $
+Its slice at $t=1$ is the piece. Each equation can be imposed by two weak inequalities.
 
-It follows that a given source weighting survives exactly when its retained weights give positive score at every relevant equilibrium lift with at least one negative eliminated coordinate. This characterization holds for an arbitrary invertible block. The executable in Theorem 1 searches for the weighting and tests each _single_ deletion. It can check all reduced boundary pieces directly because the pieces with nonnegative lifts impose only inequalities already satisfied by a source certificate. The fourth paper gives the sufficient case where every relevant lift is nonnegative [3]. #link(proofs + "SchurWeights.lean")[Block characterization.]
+*Finite test lists.* We use the double-description construction [3]. Starting with the coordinate vectors in the nonnegative orthant, process one inequality $a(x)>=0$ at a time. Retain all old vectors on the allowed side and, for every pair with $a(p)>0>a(q)$, add $-a(q)p+a(p)q$. These vectors remain feasible and rational.
 
-*Dynamical implication.* Suppose a successful deletion leaves at least one target. Fix a common eventual upper bound $B>=0$ for the reduced trajectories under consideration. There is $d>0$ such that every global nonnegative trajectory starting positive on the retained targets and eventually bounded above by $B$ in all coordinates eventually satisfies $x_i (t)>=d$ on each retained target. The entry time may depend on the trajectory. The proof uses the positive boundary score on a compact invariant set containing the bounded tails. For LV rates, integration of an affine per-capita rate gives that same rate at the mean state. The resident balance equations turn the relevant boundary means into equilibria, where the certificate applies. #link(proofs + "JansenPermanence.lean")[Trajectory theorem.]
+Here is the precise property needed. Every real linear form $f$ nonnegative on the list is nonnegative throughout the cone. This holds initially. For the update, nonnegativity on each added vector gives
+$ f(q)/a(q) <= f(p)/a(p) quad (a(q)<0<a(p)). $
+Choose $lambda$ as the maximum of zero and all left ratios. It lies below every right ratio since each $p$ was retained. Then $f-lambda a$ is nonnegative on the old list, including its zero-score vectors. Apply the induction hypothesis and use $lambda a(x)>=0$ on the new cone. This proof also handles an empty side. #check(vproof+"RationalConeSearch")[Cone update.]
 
-#result("Corollary 2 (Jansen, no deletion).", [Take every species as a target and delete none. Suppose nonnegative LV trajectories exist globally from every nonnegative initial state and have one uniform ultimate upper bound. If a positive vector $w$ satisfies $w^top (r+A x)>0$ at every nonnegative boundary equilibrium, one compact subset of the positive orthant eventually contains every positive trajectory. For rational coefficients the original-model search decides the weight hypothesis and returns suitable rational weights whenever it holds.])
+*Points and directions.* If no listed vector has positive height, apply the property to $-t$ to see that the slice is empty. Otherwise impose on each listed $(t,X)$
+$ w^top (t r + A X)>0 quad (t>0),quad quad w^top A X>=0 quad (t=0). $
+A positive-height vector scales to a point. A zero-height vector can be added in any nonnegative multiple to that point, so a negative score there would eventually violate the test. Conversely take the positive minimum $delta$ of score divided by height on the positive-height list. Score minus $delta t$ is nonnegative on the entire list, hence throughout the cone. This proves strict positivity on the slice even if it is unbounded. #check(vproof+"RationalBoundarySlice")[Slice lemma.]
 
-_Proof._ The empty block leaves $r,A$ unchanged and has no negative lift. Only the original boundary inequalities remain. Apply the dynamical implication to all species to obtain the absorbing rectangle $[d,B]^n$. This is Jansen’s LV criterion [1]. The real-coefficient Lean theorem also accepts nonnegative weights. Boundary equilibria are bounded constant trajectories, hence form a compact set. A sufficiently small common positive increment to all weights preserves every strict score. The algorithm decides the algebraic weight condition. Global existence and boundedness remain hypotheses. $square$
+*One rational answer.* Combine both systems' rows, inserting zero at $p$ in reduced rows. Add target signs, with $-w_i>=0$ off target, and work in the nonnegative orthant. Relax all strict rows to weak ones and form the list again. For each strict row, a real solution forces a positive score somewhere on the list by applying the property to the negated row. Every other score on that row is nonnegative. The sum of the list therefore solves all strict rows at once whenever a real solution exists. Check the sum. A preliminary search on ${0,1,2}^n$ only simplifies the output. $square$ #check(vproof+"RationalWeightSolver")[Solver.]
 
 #pagebreak()
-= A catalogue weighting that can be replaced
+= A given weighting and a block of species
 
-Consider the first connecting face of catalogue model 2088412. Its species order is $(1,2,4,6,3)$, with the first four targeted. In these coordinates the input is
+The decision theorem searches for weights. A different question asks which inequalities can invalidate weights already in hand. This question has a direct answer for real coefficients and a whole block of eliminated species.
+
+Partition the indices into retained $K$ and eliminated $E$, with abundances $(x,z)$. Assume $A_(E E)$ invertible. Write $S=U inter K$ and $w=(u,v)$. The equations $g_E=0$ determine the unique height
+$ z=h(x)=-A_(E E)^(-1)(r_E+A_(E K)x). $
+The retained rates there equal the reduced rates $overline(g)(x)=g_K(x,h(x))$. Call $(x,z)$ a _signed lift_ when $x>=0$ misses a target in $S$, $g_E(x,z)=0$, and $x_i g_i(x,z)=0$ for $i in K$. The sign of $z$ is unrestricted.
+
+#result("Theorem 2 (negative lifts).", [Suppose $w$ certifies $U$ in the source. Its restriction certifies $S$ exactly when $u^top g_K(x,z)>0$ at every signed lift with at least one negative eliminated coordinate.])
+
+_Proof._ The signed lifts are in bijection with the relevant reduced equilibria. At any such lift with $z>=0$, the source equilibrium misses a retained target. Its certificate supplies the desired strict inequality since the eliminated rates vanish, even where some eliminated abundances are zero. Precisely the stated tests remain. $square$ #check(vproof+"SchurWeights")[Block identities and equivalence.]
+
+#result("Theorem 3 (finite linear test).", [For fixed source weights as in Theorem 2, survival is equivalent to infeasibility of every system below. Index them by a subset $T subset.eq K$ missing a target and an index $a in E$.])
+
+For variables $c,X,Z$ let $G=c r+A (X,Z)^top$, where the last factor denotes the stacked column of retained and eliminated abundances. Test
+$ c>=1, quad X_i>=1, G_i=0 thin (i in T), quad X_i=0 thin (i in K without T), $
+$ Z_a<=-1, quad G_E=0, quad u^top G_K<=0. $
+
+_Proof._ A feasible system gives the counterexample $(X/c,Z/c)$ in Theorem 2. Conversely choose the positive retained support of a counterexample and a negative eliminated coordinate. Scale by $c>=1$ large enough to make every positive abundance on that finite support and the magnitude of the chosen negative coordinate at least one. All remaining constraints are homogeneous. The empty support is included. $square$ #check(vproof+"SchurWeightLP")[Both directions.]
+
+Theorem 3 uses the original blocks and fixed weights. It never inverts a resident principal minor. If the weights were variables too, the last inequality would be bilinear. Theorem 1 avoids this by computing the state lists first. If the block is empty, no index $a$ is available and the test is vacuous, as it must be for a source certificate.
+
+#pagebreak()
+= From a certificate to persistence
+
+#result("Theorem 4 (bounded tails).", [Fix a nonempty target set $S$ in a real model with a certificate for $S$ and fix $B>=0$. There exists $d>0$ such that every global nonnegative trajectory starting positive on $S$ and eventually bounded above by $B$ in all coordinates eventually satisfies $x_i(t)>=d$ for every $i in S$. Entry times may differ. In particular this holds after a successful deletion with retained targets.])
+
+_Proof._ *A common compact domain.* Multiply each component of the field by a smooth cutoff equal to one up to abundance $B$ in its own coordinate and zero at $B+1$. The box $[0,B+1]^n$ is invariant by tangency at its faces. The points whose forward orbits always stay at or below $B$ form a closed, forward invariant subset $K$ of the box. The two fields coincide on $K$. By uniqueness every tail in the theorem agrees, after translating time, with an orbit in $K$. If there are no such tails the claim is vacuous.
+
+*Boundary measures.* Put $P(x)=product_(i in S) x_i^(w_i)$ and $f=w^top g$. Let $mu$ be an invariant probability on the part of $K$ where $P=0$. Exact supports are invariant because each coordinate satisfies a scalar multiplicative equation. Condition $mu$ on each support $T$ of positive mass. Each such support misses a target. On that conditional measure the mean of $g_i$ vanishes for $i in T$. Indeed, integrate the change of $log(x_i+epsilon)$ over a unit interval. Invariance gives zero for the mean of $x_i g_i/(x_i+epsilon)$. Bounded convergence as $epsilon$ decreases to zero gives the assertion without assuming integrability of $log x_i$.
+
+Since $g$ is affine, the conditional mean state has zero resident rates, positive resident abundances and zero other abundances. It is an equilibrium to which the certificate applies. Summing the positive conditional scores with their masses gives $integral f dif mu>0$. Conditioning matters because an unconditioned mean can mix supports. #check(iv+"SelectivePersistence")[Support calculation.]
+
+*Repulsion.* If there were arbitrarily long boundary segments with nonpositive average of $f$, a weak limit of their empirical probabilities would be invariant, supported on the boundary and have nonpositive mean. Thus for some fixed $T>0$ the integral over time $T$ is positive everywhere on the boundary. Compactness and continuity give a uniform positive gap where $P<=eta$ for some $eta>0$. An empty boundary gives a lower bound directly.
+
+Along a positive-target orbit $(log P)'=f$. At multiples of $T$ the product grows by a fixed factor greater than one while below $eta$. From above $eta$ it can fall by at most a factor $exp(T max_K abs(f))$ in one step. The same estimate covers intermediate times. Thus $P$ eventually has a common positive lower bound. Boundedness of the other factors and positivity of the weights give the coordinate bounds. $square$ #check(vproof+"JansenPermanence")[Trajectory proof.]
+
+#pagebreak()
+= An unsuccessful weighting and its replacement
+
+Consider the #link(iv+"Catalogue/Sample2088412.lean")[first connecting face of model 2088412] from the seven-model study [5]. The species order is $(1,2,4,6,3)$, with the first four targeted. In these coordinates
 $ A=mat(-1,0,16,0,0; 8,-1,0,16,32; -32,0,-1,0,0; 0,-1,0,-1,16; 0,-16,0,0,-1), quad
   r=vec(-1339,-1678,1693,797,174). $
-Deleting species 1 gives the following per-capita rates at the reduced origin, in species order $(2,4,6,3)$.
-$ overline(r)=(-12390,44541,797,174). $
-The stored face weighting is $w_0=(1,513/8,16,327415/3188,0)$. Raising only the weight on species 2 by $1/10000$ preserves the source inequality. Scale the resulting vector by $10000$ and its reduced origin score is $-2390$. The table shows why the choice of weights matters.
+Eliminate species 1. At the reduced origin, in order $(2,4,6,3)$, the rates are $(-12390,44541,797,174)$. The pivot height there is $-1339$. The stored vector is $w_0=(1,513/8,16,327415/3188,0)$. Increasing its second component by $1/10000$ preserves source eligibility. After scaling this perturbed vector by $10000$, its reduced score is $10000-12390=-2390$.
 
-#align(center)[#table(columns: (auto,auto,auto), align: (left,center,right), stroke: none, inset: (x: 8pt, y: 3pt),
-  table.hline(), [*Source weighting*], [*Source certificate*], [*Reduced origin score*], table.hline(stroke: .45pt),
+#align(center)[#table(columns: (auto,auto,auto), align: (left,center,right), stroke: none, inset: (x: 8pt, y: 4pt),
+  table.hline(), [*Source vector*], [*Source test*], [*Reduced origin score*], table.hline(stroke: .45pt),
   [Stored $w_0$],[passes],[$1$],
   [Perturbed $10000 w_0+e_2$],[passes],[$-2390$],
-  [Synthesized $(1,1,1,2,0)$],[passes],[$33745$], table.hline())]
+  [Computed $(1,1,1,2,0)$],[passes],[$33745$], table.hline())]
+#text(size:10.4pt)[Table 1. Here $e_2$ denotes the unit vector on species 2. Scores use the displayed scalings. A single nonpositive score suffices for rejection.]
 
-Here $e_2$ denotes the unit weight on original species 2. The synthesized restriction is $(1,1,2,0)$. Lean proves that it passes at _every_ relevant reduced equilibrium. Indeed, the same source vector works separately for all five scalar deletions on this face. These certificates concern the specified face. A proof for the whole cycle also requires its other connections and attraction hypotheses. #link(proofs + "SchurSynthesisExamples.lean")[Catalogue and control proofs.]
+#result("Proposition 5 (a computed certificate in a flow).", [The algorithm returns $(1,1,1,2,0)$ separately for all five pivots on this face. After deletion of species 1 the retained targets persist uniformly from all starts positive on those targets in the box with lower corner zero and upper corner
+$ C=(14928841/171,5006/57,3598,175). $])
 
-*An infeasible deletion.* In coordinates $(u,v,z)$ take per-capita rates $(0,1+z,-u-z)$ and target $v$. The source weighting $(0,1,0)$ works because $1+z>0$ throughout the orthant. Eliminate $z$. On the boundary line $v=0$, the target’s reduced rate is $1-u$. Every point on this line with $u>=0$ is an equilibrium. At $u=1$ every admissible weight gives zero. The algorithm returns infeasible, although the origin alone would pass.
+_Proof._ Exact evaluation of the five decisions and Theorem 1 certify the common weighting. For the stated deletion the restricted vector is $(1,1,2,0)$. The rational upper-face checks
+$ overline(r)_i + overline(A)_(i i) C_i + sum_(j != i) max(0,overline(A)_(i j)) C_j <= 0 $
+give an invariant box, hence a global flow there. Apply the compact-domain argument of Theorem 4 with the computed weights. The formal proof constructs the flow using the cap inequalities alone. $square$ #check(vproof+"SchurSynthesisExamples")[Search and persistence.] #check(vproof+"CatalogueWeightCounterexample")[Perturbation.]
 
-*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
+*An unbounded control.* Take rates $(0,1+z,-u-z)$ in coordinates $(u,v,z)$, targeting $v$. The source weight $(0,1,0)$ works. Deleting $z$ gives target rate $1-u$ on the equilibrium line $v=0$, $u>=0$. Already $u=1$ rules out any positive target weight, although the origin passes. Deleting $u$ instead gives a zero pivot.
 
-#v(2pt)
-#text(size: 10pt)[
-*References and replay*\
-[1] W. Jansen (1987). A permanence theorem for replicator and Lotka–Volterra systems. _Journal of Mathematical Biology_ 25, 411–422. #link("https://doi.org/10.1007/BF00277165")[doi:10.1007/BF00277165].\
-[2] K. Fukuda and A. Prodon (1996). Double description method revisited. _Lecture Notes in Computer Science_ 1120, 91–111. #link("https://doi.org/10.1007/3-540-61576-8_77")[doi:10.1007/3-540-61576-8_77].\
-[3] T. J. Picou (2026). _When species elimination preserves persistence in Lotka–Volterra systems_. #link(repo + "research/lotka-volterra-species-elimination/")[Paper IV, coefficients and certificates].\
-#link(repo + "research/lotka-volterra-surviving-weights/")[Paper V, Lean sources, executable examples and clean replay instructions.]
+#pagebreak()
+= No deletion, scope and reproduction
+
+#result("Corollary 6 (Jansen).", [Suppose the nonempty system has global trajectories from every nonnegative start and one eventual upper bound for all nonnegative trajectories. If a nonnegative vector has strictly positive score at every boundary equilibrium, one compact subset of the positive orthant eventually contains every positive trajectory. For rational coefficients, the original-model search decides the positive-weight condition.])
+
+_Proof._ With no eliminated coordinates the reduced system is the original one. Each boundary equilibrium is a constant trajectory, so the boundary equilibrium set is compact. The score divided by $1+abs(sum_i g_i)$ has a positive minimum there. Adding that minimum to each weight preserves strict positivity and makes all weights positive. Theorem 4 with every species targeted gives an absorbing rectangle. The construction of Theorem 1 on just the original pieces decides the weight condition. $square$ #check(vproof+"PermanenceContract")[Common definition.] #check(vproof+"SchurSynthesisExamples")[Search to permanence.]
+
+*Relation to prior work.* Jansen [1] and Hofbauer [2, Theorem 4] give the classical boundary test. Hofbauer, Hutson and Jansen [6, §2] already discuss linear programming and lines of equilibria. We use double description [3] to couple two systems by one weighting. The zero-height inequalities in §2 account for unbounded directions even without dissipativity. Invasion graphs [4] use signs under additional hypotheses. A negative weight-search verdict leaves permanence undecided.
+
+*Computational scope.* For a system with $n$ coordinates there are up to $2^n$ support subsets. Pairing every positive and negative vector at a cut may introduce many redundant vectors. Termination gives no practical guarantee for a large model. The executable searches single deletions. Theorems 2 and 3 concern prescribed weights with an arbitrary invertible eliminated block.
+
+*Verification.* The #link(files+"research/lotka-volterra-surviving-weights/README.md")[replay instructions] identify the pinned Lean environment, axiom audit and full project dependency replay. The #link(files+"research/lotka-volterra-surviving-weights/replay.lean")[examples] exercise the decision procedure. Proposition 5 concerns one face. An attracting cycle requires additional dynamical checks [5].
+
+#text(size:10.4pt)[#disclosure]
+
+#heading(numbering:none)[References]
+#text(size:10.1pt)[
+[1] W. Jansen. A permanence theorem for replicator and Lotka–Volterra systems. _J. Math. Biol._ 25, 411–422 (1987). #ref("10.1007/BF00277165").\
+[2] J. Hofbauer. #link("https://homepage.univie.ac.at/Josef.Hofbauer/89aam_pers.pdf")[A unified approach to persistence]. _Acta Appl. Math._ 14, 11–22 (1989).\
+[3] K. Fukuda and A. Prodon. Double description method revisited. _LNCS_ 1120, 91–111 (1996). #ref("10.1007/3-540-61576-8_77").\
+[4] J. Hofbauer and S. J. Schreiber. Permanence via invasion graphs. _J. Math. Biol._ 85, 54 (2022). #ref("10.1007/s00285-022-01815-2").\
+[5] T. J. Picou. #link(files+"research/lotka-volterra-species-elimination/README.md")[When species elimination preserves persistence in Lotka–Volterra systems]. Companion paper and data (2026).\
+[6] J. Hofbauer, V. Hutson and W. Jansen. #link("https://homepage.univie.ac.at/Josef.Hofbauer/87jmb_HHJ.pdf")[Coexistence for systems governed by difference equations of Lotka–Volterra type]. _J. Math. Biol._ 25, 553–570 (1987).
 ]

@@ -1,0 +1,294 @@
+[Maths.Counterexample.Certificate]
+Maths\Counterexample\Certificate.lean:2:0: warning:
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+Maths\Counterexample\Certificate.lean:264:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Maths\Counterexample\Certificate.lean:272:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[Maths.Counterexample.Connections]
+Maths\Counterexample\Connections.lean:188:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Maths\Counterexample\Connections.lean:188:56: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Maths\Counterexample\Connections.lean:262:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Maths\Counterexample\Connections.lean:286:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Maths\Counterexample\Connections.lean:313:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[Maths.Counterexample.EasyFaces]
+Maths\Counterexample\EasyFaces.lean:91:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[Maths.Counterexample.Exit]
+Maths\Counterexample\Exit.lean:43:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[Maths.Counterexample.Trajectories]
+Maths\Counterexample\Trajectories.lean:39:34: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [growth]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Maths\Counterexample\Trajectories.lean:50:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[Maths.LotkaVolterra.ForwardSolutions]
+Maths\LotkaVolterra\ForwardSolutions.lean:38:45: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+[Maths.LotkaVolterraRelayReduction.CertifiedAttractor]
+Maths\LotkaVolterraRelayReduction\CertifiedAttractor.lean:48:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CertifiedAttractor.0.Maths.LotkaVolterraRelayReduction.CertifiedCycle.Geometry.open_allowed`:
+  [NeZero k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedAttractor.lean:98:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+[Maths.LotkaVolterraRelayReduction.CertifiedBasin]
+Maths\LotkaVolterraRelayReduction\CertifiedBasin.lean:20:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CertifiedBasin.0.Maths.LotkaVolterraRelayReduction.CertifiedCycle.Geometry.positive`:
+  [NeZero k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+[Maths.LotkaVolterraRelayReduction.CertifiedConnection]
+Maths\LotkaVolterraRelayReduction\CertifiedConnection.lean:11:51: warning: Variable name `zero` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _zero
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Maths\LotkaVolterraRelayReduction\CertifiedConnection.lean:61:0: warning: automatically included section variable(s) unused in theorem `Maths.LotkaVolterraRelayReduction.CertifiedFace.evolution_deriv`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedConnection.lean:313:17: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Maths\LotkaVolterraRelayReduction\CertifiedConnection.lean:321:28: warning: This simp argument is unused:
+  Real.dist_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, pr, abs_of_pos hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+[Maths.LotkaVolterraRelayReduction.CertifiedCycle]
+Maths\LotkaVolterraRelayReduction\CertifiedCycle.lean:75:50: warning: `if_true` has been deprecated: Use `ite_true` instead
+Maths\LotkaVolterraRelayReduction\CertifiedCycle.lean:75:58: warning: `if_false` has been deprecated: Use `ite_false` instead
+Maths\LotkaVolterraRelayReduction\CertifiedCycle.lean:75:50: warning: `if_true` has been deprecated: Use `ite_true` instead
+Maths\LotkaVolterraRelayReduction\CertifiedCycle.lean:75:58: warning: `if_false` has been deprecated: Use `ite_false` instead
+Maths\LotkaVolterraRelayReduction\CertifiedCycle.lean:89:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+
+[Maths.LotkaVolterraRelayReduction.CertifiedFace]
+Maths\LotkaVolterraRelayReduction\CertifiedFace.lean:52:0: warning: automatically included section variable(s) unused in theorem `Maths.LotkaVolterraRelayReduction.CertifiedFace.Input.weighted`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedFace.lean:169:0: warning: automatically included section variable(s) unused in theorem `Maths.LotkaVolterraRelayReduction.CertifiedFace.Input.coordinate_pos`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedFace.lean:204:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[Maths.LotkaVolterraRelayReduction.CertifiedHistory]
+Maths\LotkaVolterraRelayReduction\CertifiedHistory.lean:13:0: warning: automatically included section variable(s) unused in theorem `Maths.LotkaVolterraRelayReduction.CertifiedFace.guard_open`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedHistory.lean:58:35: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Maths\LotkaVolterraRelayReduction\CertifiedHistory.lean:58:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+
+[Maths.LotkaVolterraRelayReduction.CertifiedSink]
+Maths\LotkaVolterraRelayReduction\CertifiedSink.lean:33:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CertifiedSink.0.Maths.LotkaVolterraRelayReduction.CertifiedFace.Sink.quadratic_expand`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedSink.lean:45:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CertifiedSink.0.Maths.LotkaVolterraRelayReduction.CertifiedFace.Sink.gram_nonneg`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+[Maths.LotkaVolterraRelayReduction.CertifiedUniqueness]
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:25:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CertifiedUniqueness.0.Maths.LotkaVolterraRelayReduction.CertifiedFace.Branch.growth_cont`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:28:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CertifiedUniqueness.0.Maths.LotkaVolterraRelayReduction.CertifiedFace.Branch.growth_sub`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:74:33: warning: This simp argument is unused:
+  term
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secant, metricWeight, zero_add, Input.field, rz, mul_zero, zero_mul, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:74:38: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secant, metricWeight, term, Input.field, rz, mul_zero, zero_mul, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:79:57: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:79:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:83:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CertifiedUniqueness.0.Maths.LotkaVolterraRelayReduction.CertifiedFace.Branch.form_perturbation`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:250:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Maths\LotkaVolterraRelayReduction\CertifiedUniqueness.lean:251:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[Maths.LotkaVolterraRelayReduction.CharacteristicAttraction]
+Maths\LotkaVolterraRelayReduction\CharacteristicAttraction.lean:20:8: warning: automatically included section variable(s) unused in theorem `_private.Maths.LotkaVolterraRelayReduction.CharacteristicAttraction.0.Maths.LotkaVolterraRelayReduction.CharacteristicAttraction.budget`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+[Maths.LotkaVolterraRelayReduction.FacetDynamics]
+Maths\LotkaVolterraRelayReduction\FacetDynamics.lean:48:0: warning: automatically included section variable(s) unused in theorem `Maths.LotkaVolterraRelayReduction.CertifiedCycle.Geometry.inj`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\LotkaVolterraRelayReduction\FacetDynamics.lean:78:0: warning: automatically included section variable(s) unused in theorem `Maths.LotkaVolterraRelayReduction.CertifiedCycle.Geometry.continuous_restrict`:
+  [NeZero k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+[Maths.LotkaVolterraSurvivingWeights.Audit]
+Fifth paper axiom audit passed for 69 modules, 2699 declarations and 1689 theorems.
+
+[Maths.SixSpeciesClassification.BoundaryRepulsion]
+Maths\SixSpeciesClassification\BoundaryRepulsion.lean:121:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.BoundaryRepulsion.orbit_integral_lower`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\BoundaryRepulsion.lean:193:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.BoundaryRepulsion.zero_preserved`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\BoundaryRepulsion.lean:206:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.BoundaryRepulsion.zeroFlow_continuous`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\BoundaryRepulsion.lean:214:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.BoundaryRepulsion.zeroFlow_add`:
+  [MetricSpace X]
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MetricSpace X] [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\BoundaryRepulsion.lean:237:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Maths\SixSpeciesClassification\BoundaryRepulsion.lean:271:28: warning: `continuous_finset_prod` has been deprecated: Use `continuous_finsetProd` instead
+Maths\SixSpeciesClassification\BoundaryRepulsion.lean:295:28: warning: `continuous_finset_prod` has been deprecated: Use `continuous_finsetProd` instead
+
+[Maths.SixSpeciesClassification.RealMonomialPersistence]
+Maths\SixSpeciesClassification\RealMonomialPersistence.lean:18:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.RealMonomialPersistence.continuous_value`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\RealMonomialPersistence.lean:23:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.RealMonomialPersistence.value_nonnegative`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\RealMonomialPersistence.lean:27:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.RealMonomialPersistence.value_positive`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\RealMonomialPersistence.lean:31:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.RealMonomialPersistence.value_eq_zero_iff`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Maths\SixSpeciesClassification\RealMonomialPersistence.lean:40:0: warning: automatically included section variable(s) unused in theorem `Maths.SixSpeciesClassification.RealMonomialPersistence.evolution`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

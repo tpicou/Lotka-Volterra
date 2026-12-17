@@ -18,6 +18,8 @@ The [reader file](ReadFour.lean) joins the cycle conclusions, weight margin, lif
 
 ## Replay
 
+The [verification record](../../verification/elimination/) contains the clean build, [reader transcript](../../verification/elimination/paper-4/statements.txt), [kernel replay](../../verification/elimination/paper-4/kernel.txt) and [catalogue check](../../verification/elimination/paper-4/examples.txt).
+
 Use a fresh checkout for this target with Elan and Python 3.10 or later. Run from the root. The large classification archives are unnecessary.
 
 ~~~sh

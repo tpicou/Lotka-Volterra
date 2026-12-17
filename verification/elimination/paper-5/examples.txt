@@ -1,0 +1,6 @@
+2088412, first connecting face, delete species 1: [1, 1, 1, 2, 0]
+2088412, first connecting face, delete species 2: [1, 1, 1, 2, 0]
+2088412, first connecting face, delete species 4: [1, 1, 1, 2, 0]
+2088412, first connecting face, delete species 6: [1, 1, 1, 2, 0]
+2088412, first connecting face, delete species 3: [1, 1, 1, 2, 0]
+Singular-support control: no common weights

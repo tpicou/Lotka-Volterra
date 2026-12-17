@@ -32,6 +32,8 @@ For every size cutoff $k$, there is a strongly connected sign pattern with negat
 
 ## Species elimination at original speed
 
+The [verification record for papers 4 and 5](verification/elimination/) gives the proof revision, separate kernel replays, reader checks and a comparison of the printed tables against the Lean data.
+
 A species common to the cycle nodes can be eliminated by Schur substitution while retaining the original persistence weights whenever every relevant reduced boundary equilibrium lifts with nonnegative abundance for that species. With the other cycle certificates this preserves the ordered attracting cycle and a nonempty open basin of positive initial states. In the seven six-to-five-species models, three meet this lift condition. Direct Lean certificates establish the original-weight inequality in all seven, including four whose reduced origin has a negative lift. [Paper and replay](research/lotka-volterra-species-elimination/) · [General theorem](Maths/LotkaVolterraRelayReduction/NonnegativeLift.lean)
 
 ## Which persistence weights survive species elimination?
