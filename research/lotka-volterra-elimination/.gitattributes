@@ -1,0 +1,14 @@
+# The certificates authenticate exact bytes, including original line endings.
+research/** -text
+Maths/**/*.lean -text
+scripts/** -text
+lean-toolchain -text
+lakefile.lean -text
+Maths.lean -text
+verification/** -text
+lake-manifest.json -text
+*.pdf binary
+
+# Several imported proof files use pinned CRLF line endings.
+* whitespace=blank-at-eol,space-before-tab,cr-at-eol
+LICENSE-CC-BY-4.0.txt whitespace=-blank-at-eof
