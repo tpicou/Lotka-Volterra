@@ -1,5 +1,6 @@
 import Maths.LotkaVolterraSurvivingWeights.SchurWeightSynthesis
 import Maths.LotkaVolterraSurvivingWeights.CatalogueWeightCounterexample
+import Maths.LotkaVolterraSurvivingWeights.PermanenceContract
 
 /-! A failed catalogue weighting is rescued from the original coefficients.
 A separate singular-support control has no real common weight. -/
@@ -57,4 +58,70 @@ theorem zero_pivot : lineModel.search target 0 = .zeroPivot := by decide +kernel
 theorem outside_small_grid :
     solve ([⟨![1,0],true⟩,⟨![-3,1],true⟩] : List (Cut 2)) = some ![1,4] := by decide +kernel
 
+/-! An actual invariant box for the deletion, constructed independently of
+the catalogue's reduced persistence weights. -/
+open Filter RelayChain.BoxFlow
+
+theorem printed_scores :
+    dot (source1.weight ∘ (0 : Fin 5).succAbove) (face.reduce 0).r = 1 ∧
+    dot (alteredWeight ∘ (0 : Fin 5).succAbove) (face.reduce 0).r = -2390 ∧
+    dot (chosen ∘ (0 : Fin 5).succAbove) (face.reduce 0).r = 33745 := by
+  decide +kernel
+
+/-- All the data, including the order of the retained targets, refer to the
+same four-dimensional system used for the executable search. -/
+theorem printed_reduction :
+    (face.reduce 0).A = reduced1.A ∧ (face.reduce 0).r = reduced1.r ∧
+    Model.retained source1.target 0 = reduced1.target ∧
+    reduced1.target = {0,1,2} ∧ reduced1.cap = ![14928841/171,5006/57,3598,175] := by
+  decide +kernel
+
+/-- From the computed weight to selective persistence. Only the inward cap
+check is taken from the reduced packet. No trajectory is supplied. -/
+theorem rescue_persistence :
+    face.search source1.target 0 = .found chosen ∧
+    Nonempty (RelayChain.BoxFlow.Model reduced1.field reduced1.upper) ∧
+    ∀ M : RelayChain.BoxFlow.Model reduced1.field reduced1.upper,
+      ∃ d > (0 : ℝ), ∀ z : Box reduced1.upper, (∀ i ∈ reduced1.target, 0 < z.val i) →
+        ∀ᶠ t : ℝ in atTop, ∀ i ∈ reduced1.target, d ≤ (M.flow t z).val i := by
+  refine ⟨catalogue_rescue, reduced1.model_of_caps (by decide +kernel), ?_⟩
+  intro M
+  let w := cast chosen ∘ (0 : Fin 5).succAbove
+  have sg : Signs reduced1.target w := by
+    rw [← printed_reduction.2.2.1]
+    have h := catalogue_common.1
+    constructor
+    · intro i hi
+      exact h.1 _ (Finset.mem_filter.mp hi).2
+    · intro i hi
+      exact h.2 _ (fun hp => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hp⟩))
+  have cert : Certificate (Maths.SixSpeciesClassification.ResidentMeanBridge.affineGrowth
+      (fun i j => (reduced1.A i j : ℝ)) (cast reduced1.r)) reduced1.target w := by
+    rw [← printed_reduction.1, ← printed_reduction.2.1, ← printed_reduction.2.2.1]
+    exact catalogue_common.2.2
+  exact SelectivePersistence.box_persistence _ _ _ reduced1.target (by decide +kernel)
+    (fun i => w i) (fun i => sg.1 _ i.property)
+    (JansenPermanence.faceWeights_of_certificate _ _ _ _ sg.2 cert) M
+
 end Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Examples
+
+namespace Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model
+open RationalConeSearch Filter
+
+/-- With no deletion, the executable search directly supplies the premise
+of the ecological permanence theorem for every nonnegative initial state. -/
+theorem original_common {n : ℕ} [Nonempty (Fin n)] (M : Model n) {q : Vec n}
+    (out : M.original Finset.univ = some q)
+    (global : ∀ y : Space n, (∀ i, 0 ≤ y i) → ∃ x,
+      JansenPermanence.Trajectory (fun i j => (M.A i j : ℝ)) (cast M.r) x ∧ x 0 = y)
+    (B : ℝ) (hB : 0 ≤ B) (bounded : ∀ x, JansenPermanence.Trajectory
+      (fun i j => (M.A i j : ℝ)) (cast M.r) x → (∀ i, 0 ≤ x 0 i) →
+      ∀ᶠ t : ℝ in atTop, ∀ i, x t i ≤ B) :
+    Maths.LotkaVolterra.Permanent (fun i j => (M.A i j : ℝ)) (cast M.r) := by
+  obtain ⟨sg,cert⟩ := M.original_sound _ out
+  apply JansenPermanence.jansen_common _ _ (cast q)
+    (fun i => (sg.1 i (Finset.mem_univ _)).le) _ global B hB bounded
+  rintro x hn ⟨i,hi⟩ eq
+  exact cert x hn ⟨i,Finset.mem_univ _,hi⟩ eq
+
+end Maths.LotkaVolterraRelayReduction.BoundaryWeightSearch.Model

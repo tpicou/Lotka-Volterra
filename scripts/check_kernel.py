@@ -20,7 +20,7 @@ def checked_modules(expected, output):
 
 def main():
     modules = reachable_sources(load_sources())
-    if len(modules) != 753 or 'Maths' not in modules:
+    if len(modules) != 756 or 'Maths' not in modules:
         raise SystemExit('Unexpected default closure, review the module list')
     # Lean 4.34.1 selects module prefixes. Requesting Maths already selects
     # every descendant. Require an exact list even after a successful exit.

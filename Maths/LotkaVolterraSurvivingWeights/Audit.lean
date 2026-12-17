@@ -1,4 +1,5 @@
 import Maths.LotkaVolterraSurvivingWeights.SchurSynthesisExamples
+import Maths.LotkaVolterraSurvivingWeights.PermanenceContract
 import Lean.Util.CollectAxioms
 
 /-! Audit the transitive project imports of the fifth paper, including private declarations. -/
@@ -18,7 +19,10 @@ run_cmd do
           unless allowed.contains ax do throwError "Unexpected axiom {ax} in {n} ({m})"
         decls := decls + 1
         if info.isTheorem then proofs := proofs + 1
-  for m in [`Maths.LotkaVolterraSurvivingWeights.SchurWeights,
+  for m in [`Maths.LotkaVolterra.Permanence,
+            `Maths.LotkaVolterra.ForwardSolutions,
+            `Maths.LotkaVolterraSurvivingWeights.PermanenceContract,
+            `Maths.LotkaVolterraSurvivingWeights.SchurWeights,
             `Maths.LotkaVolterraSurvivingWeights.SchurWeightLP,
             `Maths.LotkaVolterraSurvivingWeights.JansenPermanence,
             `Maths.LotkaVolterraSurvivingWeights.CatalogueWeightCounterexample,

@@ -1,4 +1,5 @@
-import Maths.LotkaVolterraRelayReduction.CatalogueWeights
+import Maths.LotkaVolterraRelayReduction.CatalogueSupports
+import Maths.LotkaVolterraRelayReduction.ProfileDomination
 import Lean.Util.CollectAxioms
 
 /-! Audit the transitive project imports of the fourth paper, including private declarations. -/
@@ -18,7 +19,12 @@ run_cmd do
           unless allowed.contains ax do throwError "Unexpected axiom {ax} in {n} ({m})"
         decls := decls + 1
         if info.isTheorem then proofs := proofs + 1
-  for m in [`Maths.LotkaVolterraRelayReduction.CatalogueWeights,
+  for m in [`Maths.LotkaVolterra.Permanence,
+            `Maths.LotkaVolterraRelayReduction.CycleNonpermanence,
+            `Maths.LotkaVolterraRelayReduction.ProfileDomination,
+            `Maths.LotkaVolterraRelayReduction.CatalogueSupports,
+            `Maths.LotkaVolterraRelayReduction.SupportTable,
+            `Maths.LotkaVolterraRelayReduction.CatalogueWeights,
             `Maths.LotkaVolterraRelayReduction.LiftCycle,
             `Maths.LotkaVolterraRelayReduction.CertifiedBasin,
             `Maths.SixSpeciesClassification.InvariantPhysicalMeans,

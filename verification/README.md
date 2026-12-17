@@ -37,8 +37,8 @@ python verification/replay.py plan --project . --revision REV
 ~~~
 
 The default release check is separate. Run `bash scripts/check.sh` followed by `python scripts/check_kernel.py` with the pinned toolchain and dependencies available to Lake.
-That path builds the ordinary Maths root (753 modules) and runs the default audit and its negative controls. It does not need the ZIPs. It can also require considerable memory.
-Use a fresh default build directory. Lean 4.34.1 selects module prefixes, so the default replay requests Maths once with one Lean worker and verifies the complete list of 753 replay reports. Extra objects under that prefix fail the check. The classification runner keeps its objects in a separate directory.
+That path builds the ordinary Maths root (756 modules, including three new Paper IV modules) and runs the default audit and its negative controls. It does not need the ZIPs. It can also require considerable memory.
+Use a fresh default build directory. Lean 4.34.1 selects module prefixes, so the default replay requests Maths once with one Lean worker and verifies all 756 replay reports. Extra objects under that prefix fail the check. The classification runner keeps its objects in a separate directory.
 The two roots share 431 modules. The source scan checks the union of the roots and Maths/Audit.lean. The hosted workflow performs source and script checks only.
 
 ## Classification build
