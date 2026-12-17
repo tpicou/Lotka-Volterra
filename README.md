@@ -32,13 +32,19 @@ For every size cutoff $k$, there is a strongly connected sign pattern with negat
 
 ## Species elimination at original speed
 
-The [verification record for papers 4 and 5](verification/elimination/) gives the proof revision, separate kernel replays, reader checks and a comparison of the printed tables against the Lean data.
+The [17 December 2026 manuscripts](https://github.com/tpicou/Lotka-Volterra/tree/lv-elimination-v1) share one question. When a species is eliminated, can the original invasion weights still certify persistence of the retained targets? The [verification record](verification/elimination/) covers both clean builds, the separate kernel replays and checks of the printed tables against the Lean data.
 
-A species common to the cycle nodes can be eliminated by Schur substitution while retaining the original persistence weights whenever every relevant reduced boundary equilibrium lifts with nonnegative abundance for that species. With the other cycle certificates this preserves the ordered attracting cycle and a nonempty open basin of positive initial states. In the seven six-to-five-species models, three meet this lift condition. Direct Lean certificates establish the original-weight inequality in all seven, including four whose reduced origin has a negative lift. [Paper and replay](research/lotka-volterra-species-elimination/) · [General theorem](Maths/LotkaVolterraRelayReduction/NonnegativeLift.lean)
+### When species elimination preserves persistence in Lotka–Volterra systems
 
-## Which persistence weights survive species elimination?
+**Paper 4** examines seven six-to-five-species reductions. Three satisfy the nonnegative-lift condition. The other four account for all 85 negative lifts among 294 feasible face and support pairs. All seven retain the original weights with an attained minimum invasion score of one. Separate checks of the connections and their stability establish attracting boundary cycles before and after deletion. The selected species persist on their respective faces even as whole-system permanence fails.
 
-For each candidate with a nonzero diagonal coefficient, the test finds rational weights that certify the selected species before deletion and the retained targets afterwards, or proves that no real weights can do both. With no deletion and every species targeted, the same boundary inequalities give Jansen’s permanence criterion under global existence and uniform ultimate boundedness. On the first connecting face of catalogue model 2088412, a valid source weighting fails after deleting species 1. The search finds the replacement (1, 1, 1, 2, 0) from the coefficients alone. [Paper and replay](research/lotka-volterra-surviving-weights/) · [Catalogue proof](Maths/LotkaVolterraSurvivingWeights/SchurSynthesisExamples.lean)
+[Paper 4 (PDF)](research/lotka-volterra-species-elimination/paper.pdf) · [Proof map and reproduction](research/lotka-volterra-species-elimination/) · [Lean statements](research/lotka-volterra-species-elimination/ReadFour.lean) · [63-module replay](verification/elimination/paper-4/kernel.txt)
+
+### Which persistence weights survive species elimination?
+
+**Paper 5** decides whether one weighting works on both sides of a scalar deletion with rational coefficients. At a nonzero pivot the search returns rational weights or rules out every real common weighting. A separate linear test handles prescribed weights for an invertible block. In model 2088412, deleting species 1 defeats a valid source weighting. The search finds (1, 1, 1, 2, 0), and Lean proves persistence of the retained targets on an explicit invariant box.
+
+[Paper 5 (PDF)](research/lotka-volterra-surviving-weights/paper.pdf) · [Proof map and reproduction](research/lotka-volterra-surviving-weights/) · [Lean statements](research/lotka-volterra-surviving-weights/ReadFive.lean) · [71-module replay](verification/elimination/paper-5/kernel.txt)
 
 ## How this work was produced
 
@@ -62,4 +68,4 @@ Cite the paper corresponding to the result you use.
 - **Species elimination.** Theodore J Picou. *When species elimination preserves persistence in Lotka–Volterra systems*. Research draft, December 2026.
 - **Surviving weights.** Theodore J Picou. *Which persistence weights survive species elimination?* Research draft, December 2026.
 
-For results reproduced with the Lean proofs or checkers, cite the exact commit. The [six-species release](https://github.com/tpicou/Lotka-Volterra/releases/tag/six-species-v1) pairs the classification with the [input manifest](verification/archives.tsv).
+For results reproduced with the Lean proofs or checkers, cite the exact commit. The [six-species release](https://github.com/tpicou/Lotka-Volterra/releases/tag/six-species-v1) pairs the classification with the [input manifest](verification/archives.tsv). Papers 4 and 5 cite [proof revision f752ed0e](https://github.com/tpicou/Lotka-Volterra/commit/f752ed0e08d5e8eb73233a323932081915c2b56b).

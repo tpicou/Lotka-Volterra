@@ -6,10 +6,12 @@ On 17 December 2026 both paper targets compiled from empty, separate project obj
 
 | Paper | Kernel replay | Modules with audited declarations | Declarations | Theorems | Reader reports | Compiler warnings |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [5. Surviving weights](paper-5/) | 71 | 69 | 2,699 | 1,689 | 14 | 58 |
-| [4. Species elimination](paper-4/) | 63 | 61 | 2,466 | 1,528 | 11 | 57 |
+| [5. Surviving weights](paper-5/) | 71 | 69 | 2,699 | 1,689 | 14 | 57 |
+| [4. Species elimination](paper-4/) | 63 | 61 | 2,466 | 1,528 | 11 | 56 |
 
 The audit and the import root contribute no mathematical declarations. The audit inspects project constants by originating module, including private proofs, and allows only `propext`, `Classical.choice` and `Quot.sound`. The reader files check the statements listed in the proof maps. The warnings all occur in sources unchanged from the previous public revision. The compiler records include these warnings.
+
+The original tagged summary counted a follow-up hint as one extra warning in each build. The current checker counts only Lean diagnostic headers and compares the result with each module's build record. The raw logs and proof sources are unchanged. Across both runs, 55 distinct diagnostics include seven deprecation warnings. The rest are linter suggestions about tactics, variables and style.
 
 ## Reproduce the mathematical checks
 

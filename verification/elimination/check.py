@@ -1,5 +1,6 @@
 """Compare the release records with the checkout. Use --pdf to inspect both rendered tables."""
 import argparse
+from collections import Counter
 import csv
 import hashlib
 from pathlib import Path
@@ -21,6 +22,12 @@ def require(ok, label):
 
 def field(s, name):
     return re.search(r"^def " + name + r" .*:= !\[([^\]]+)\]", s, re.M)[1].split(",")
+
+
+def warning_counts(log):
+    # Count Lean diagnostic headers, never follow-up hints ending in "warning:".
+    paths = re.findall(r"^(.+)\.lean:\d+:\d+: warning:", log, re.M)
+    return Counter(p.replace("\\", ".").replace("/", ".") for p in paths)
 
 
 def table(paper, folder):
@@ -76,10 +83,14 @@ def main():
             rows = list(csv.DictReader(f, delimiter="\t"))
         modules = closure("Maths.LotkaVolterra" + group)
         require(len(rows) == count + 1 and {r["module"] for r in rows} == modules | {reader}, group)
+        warnings = warning_counts((logs / "compiler.txt").read_text("utf8"))
+        require(set(warnings) <= modules, f"Unexpected warning source for paper {paper}")
         for r in rows:
             name = r["module"]
+            require(int(r["warnings"]) == warnings[name], f"Incorrect warning count for {name}")
             path = src if name == reader else Path(*name.split(".")).with_suffix(".lean")
             require(r["status"] == "0" and hashlib.sha256(path.read_bytes()).hexdigest() == r["source_sha256"], path)
+        print(f"Paper {paper} matched {warnings.total()} compiler warnings")
         if args.pdf:
             table(paper, folder)
 
