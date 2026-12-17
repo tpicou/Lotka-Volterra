@@ -117,6 +117,7 @@ theorem continuous_orbit_integral (F : ℝ → X → X)
   have hc := continuous_parametric_integral_of_continuous (μ := volume) h (isCompact_Icc (a := (0:ℝ)) (b := T))
   simpa only [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hT] using hc
 
+omit [CompactSpace X] in
 /-- A bounded per-capita growth law bounds every short loss uniformly. -/
 theorem orbit_integral_lower (F : ℝ → X → X)
     (hpath : ∀ x, Continuous fun t => F t x) (g : X →ᵇ ℝ)
@@ -189,6 +190,7 @@ theorem exists_positive_block [MeasurableSpace X] [BorelSpace X]
   simpa only [BoundedContinuousFunction.coe_neg, Pi.neg_apply, intervalIntegral.integral_neg,
     neg_lt_neg_iff] using hx
 
+omit [CompactSpace X] in
 /-- A multiplicative evolution preserves its zero set at every forward time. -/
 theorem zero_preserved (F : ℝ → X → X) (V : X → ℝ) (g : X →ᵇ ℝ)
     (evolve : ∀ t ≥ 0, ∀ x, V (F t x) = V x * Real.exp (∫ s in (0:ℝ)..t, g (F s x))) :
@@ -203,6 +205,7 @@ def zeroFlow (F : ℝ → X → X) (V : X → ℝ)
     ℝ → {x // V x = 0} → {x // V x = 0} :=
   fun t x => ⟨F (max t 0) x.val, keep _ (le_max_right _ _) _ x.property⟩
 
+omit [CompactSpace X] in
 theorem zeroFlow_continuous (F : ℝ → X → X) (V : X → ℝ)
     (keep : ∀ t ≥ 0, ∀ x, V x = 0 → V (F t x) = 0)
     (hF : Continuous (Function.uncurry F)) :
@@ -211,6 +214,7 @@ theorem zeroFlow_continuous (F : ℝ → X → X) (V : X → ℝ)
   exact hF.comp ((continuous_fst.max continuous_const).prodMk
     (continuous_subtype_val.comp continuous_snd))
 
+omit [MetricSpace X] [CompactSpace X] in
 theorem zeroFlow_add (F : ℝ → X → X) (V : X → ℝ)
     (keep : ∀ t ≥ 0, ∀ x, V x = 0 → V (F t x) = 0)
     (hadd : ∀ s ≥ 0, ∀ t ≥ 0, ∀ x, F s (F t x) = F (t+s) x) :
@@ -234,7 +238,7 @@ theorem flow_persistence_of_boundary_means [MeasurableSpace X] [BorelSpace X]
       (∀ t ≥ 0, MeasurePreserving (zeroFlow F V (zero_preserved F V g evolve) t) μ μ) →
       0 < ∫ x, g x.val ∂(μ : Measure {x // V x = 0})) :
     ∃ δ > (0:ℝ), ∀ x, 0 < V x → ∀ᶠ t : ℝ in atTop, δ ≤ V (F t x) := by
-  letI : CompactSpace {x // V x = 0} := isCompact_iff_compactSpace.mp (isClosed_eq hV continuous_const).isCompact
+  let : CompactSpace {x // V x = 0} := isCompact_iff_compactSpace.mp (isClosed_eq hV continuous_const).isCompact
   let G := zeroFlow F V (zero_preserved F V g evolve)
   have hG : Continuous (Function.uncurry G) := zeroFlow_continuous F V _ hF
   let k : {x // V x = 0} →ᵇ ℝ := g.compContinuous ⟨Subtype.val, continuous_subtype_val⟩
@@ -268,7 +272,7 @@ theorem monomial_persistence_of_boundary_block {ι : Type*} [Fintype ι]
       ∀ᶠ t : ℝ in atTop, δ ≤ ∏ i, v i (F t x) ^ q i := by
   let V := fun x => ∏ i, v i x ^ q i
   let G : X →ᵇ ℝ := ∑ i, (q i:ℝ) • g i
-  have hV : Continuous V := continuous_finset_prod _ (fun i _ => (v i).continuous.pow (q i))
+  have hV : Continuous V := continuous_finsetProd _ (fun i _ => (v i).continuous.pow (q i))
   have hG (x : X) : G x = ∑ i, (q i:ℝ)*g i x := by simp [G]
   have evolve (t : ℝ) (ht : 0 ≤ t) (x : X) :
       V (F t x) = V x * Real.exp (∫ s in (0:ℝ)..t, G (F s x)) := by
@@ -292,7 +296,7 @@ theorem coordinates_of_monomial {ι : Type*} [Fintype ι] [Nonempty ι]
     ∃ δ > (0:ℝ), ∀ x, η ≤ (∏ i, v i x ^ q i) → ∀ i, δ ≤ v i x := by
   classical
   let V := fun x => ∏ i, v i x ^ q i
-  have hV : Continuous V := continuous_finset_prod _ (fun i _ => (v i).continuous.pow (q i))
+  have hV : Continuous V := continuous_finsetProd _ (fun i _ => (v i).continuous.pow (q i))
   have hc : IsCompact {x | η ≤ V x} := (isClosed_le continuous_const hV).isCompact
   have hpos (i : ι) (x : X) (hx : η ≤ V x) : 0 < v i x := by
     apply lt_of_le_of_ne (hn i x)

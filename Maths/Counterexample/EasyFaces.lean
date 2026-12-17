@@ -88,8 +88,9 @@ private theorem entropy_convergence {x : ℝ → State} (hx : ForwardSolution x)
   let D := fun t => (x t i-z i)^2 / 2000
   let slope := fun y : State => (2 * (y i-z i) * field y i) / 2000
   have hD (t : ℝ) (ht : 0 ≤ t) : HasDerivAt D (slope (x t)) t := by
-    convert (((hx t ht i).sub_const (z i)).pow 2).div_const 2000 using 1 <;>
-      first | rfl | dsimp [slope]; ring
+    convert (((hx t ht i).sub_const (z i)).pow 2).div_const 2000 using 1
+    dsimp [slope]
+    ring
   have hsc : Continuous slope := by
     dsimp [slope]
     exact ((continuous_const.mul ((continuous_apply i).sub continuous_const)).mul

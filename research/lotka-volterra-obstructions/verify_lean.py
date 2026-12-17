@@ -108,7 +108,7 @@ def main():
             dest = Path(tmp, *name.split(".")).with_suffix(".olean")
             dest.parent.mkdir(parents=True, exist_ok=True)
             print(f"Compiling {name}", flush=True)
-            run([lean, "-DautoImplicit=false", "-o", str(dest), str(source.relative_to(ROOT))], env=env)
+            run([lean, "-DautoImplicit=false", "-DwarningAsError=true", "-o", str(dest), str(source.relative_to(ROOT))], env=env)
 
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             done = set()

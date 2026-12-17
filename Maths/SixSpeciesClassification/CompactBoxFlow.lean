@@ -55,7 +55,7 @@ private def clamp (U x : State) : State := fun i => max 0 (min (U i) (x i))
 
 private theorem clamp_mem {U : State} (hU : 0 ≤ U) (x : State) :
     clamp U x ∈ Icc 0 U :=
-  ⟨fun i => le_max_left .., fun i => max_le (hU i) (min_le_left ..)⟩
+  ⟨fun _i => le_max_left .., fun i => max_le (hU i) (min_le_left ..)⟩
 
 private theorem clamp_eq {x U : State} (h : x ∈ Icc 0 U) : clamp U x = x := by
   funext i

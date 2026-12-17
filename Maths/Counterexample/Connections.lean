@@ -185,7 +185,7 @@ theorem dissipation_tendsto_zero
   intro ε hε
   let δ := ε/(2*M)
   have hδ : 0 < δ := div_pos hε (by positivity)
-  have hδeq : M*δ = ε/2 := by dsimp [δ]; field_simp <;> ring
+  have hδeq : M*δ = ε/2 := by dsimp [δ]; field_simp
   obtain ⟨_, ⟨T, hT, rfl⟩, hlow⟩ := exists_lt_of_csInf_lt hS
     (show sInf S < sInf S + (ε/2)*δ by nlinarith)
   refine ⟨T, fun t ht => ?_⟩
@@ -259,7 +259,8 @@ theorem hardEnergy_dissipates (z : State) (h3 : z 2 = 0) :
   have hId : hardEnergyRate z = -dissipation weights12356 (hardDeviation z) +
       6*(z 1-1/4)*z 3 := by
     norm_num [hardEnergyRate, dissipation, weights12356, hardDeviation,
-      growth, witnessA, Fin.sum_univ_succ, h3] <;> ring
+      growth, witnessA, Fin.sum_univ_succ, h3]
+    ring
   linarith
 
 theorem continuous_field_component (i : Fin 6) :
@@ -283,7 +284,7 @@ theorem hard_face_converges {x : ℝ → State} (hx : ForwardSolution x)
     constructor
     · intro i
       by_cases hi : i = 2
-      · simpa [hi, (hf t ht).1]
+      · simp [hi, (hf t ht).1]
       · exact ((hf t ht).2 i hi).le
     · intro i
       change x t i ≤ max B C
@@ -310,8 +311,9 @@ theorem hard_face_converges {x : ℝ → State} (hx : ForwardSolution x)
   let D := fun t => (x t i-a)^2/2000
   let slope := fun z : State => (2*(z i-a)*field z i)/2000
   have hD (t : ℝ) (ht : 0 ≤ t) : HasDerivAt D (slope (x t)) t := by
-    convert (((hx t ht i).sub_const a).pow 2).div_const 2000 using 1 <;>
-      first | rfl | dsimp [slope]; ring
+    convert (((hx t ht i).sub_const a).pow 2).div_const 2000 using 1
+    dsimp [slope]
+    ring
   have hsc : Continuous slope := by
     dsimp [slope]
     exact (((continuous_const.mul ((continuous_apply i).sub continuous_const)).mul (continuous_field_component i)).div_const _)

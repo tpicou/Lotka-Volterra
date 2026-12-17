@@ -14,7 +14,7 @@ theorem det_submatrix_pos {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
     0 < (A.submatrix e e).det := by
   induction n with
   | zero =>
-    letI : IsEmpty ι := ⟨fun i => Fin.elim0 (e i)⟩
+    let : IsEmpty ι := ⟨fun i => Fin.elim0 (e i)⟩
     simp
   | succ n ih =>
     by_cases hs : Function.Surjective e

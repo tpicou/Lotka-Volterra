@@ -86,10 +86,12 @@ def TermKind.nonpos : TermKind → Bool
 
 theorem TermKind.le_of_nonneg (k : TermKind) (z : ℝ)
     (h : k.Holds z) (hk : k.nonneg = true) : 0 ≤ z := by
-  cases k <;> simp_all [TermKind.Holds,TermKind.nonneg] <;> linarith
+  cases k <;> simp_all [TermKind.Holds,TermKind.nonneg]
+  linarith
 theorem TermKind.le_of_nonpos (k : TermKind) (z : ℝ)
     (h : k.Holds z) (hk : k.nonpos = true) : z ≤ 0 := by
-  cases k <;> simp_all [TermKind.Holds,TermKind.nonpos] <;> linarith
+  cases k <;> simp_all [TermKind.Holds,TermKind.nonpos]
+  linarith
 
 def inputKind (s p m : Nat) (j : Fin 6) : InputKind :=
   if ProfileACanonical.present s j then .resident
@@ -187,13 +189,13 @@ theorem pairKind_sound (B : Interaction) (r : State) (row : Fin 192) (s t : Nat)
     rw [hz]
     cases hsg : numeratorSigns row j <;>
       simp [hsg,HasSign,TermKind.Holds] at hsign ⊢
-    all_goals first | exact mul_neg_of_neg_of_pos hsign hp | solve | simp_all | nlinarith
+    all_goals first | exact mul_neg_of_neg_of_pos hsign hp | solve | simp_all
   · have hz := formalFace_absent B r (maskFace s) j (by simpa [maskFace] using hjS)
     have hp := ht j (by simpa [maskFace] using hjT)
     rw [hz]
     cases hsg : numeratorSigns row j <;>
       simp [hsg,HasSign,TermKind.Holds] at hsign ⊢
-    all_goals first | exact mul_neg_of_neg_of_pos hsign hp | solve | simp_all | nlinarith
+    all_goals first | exact mul_neg_of_neg_of_pos hsign hp | solve | simp_all
   · rw [formalFace_absent B r (maskFace s) j (by simpa [maskFace] using hjS),
       formalFace_absent B r (maskFace t) j (by simpa [maskFace] using hjT)]
     simp [TermKind.Holds]

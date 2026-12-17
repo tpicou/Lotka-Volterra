@@ -69,7 +69,7 @@ terminal and fixed-face comparisons, excludes positive saturated masses.
 This is the source-six extension of the old four-comparison arithmetic. -/
 theorem compensated_product_exclusion (p : Parameters) (hp : Positive p)
     (GA UA EB GB GC VC GD ID z : ℝ)
-    (hGA : 0 < GA) (hUA : 0 < UA) (hEB : 0 < EB) (hGB : 0 < GB)
+    (hGA : 0 < GA) (hUA : 0 < UA) (hEB : 0 < EB) (_hGB : 0 < GB)
     (hGC : 0 < GC) (hVC : 0 < VC) (hGD : 0 < GD) (hID : 0 < ID)
     (hz : 0 ≤ z) (hpopulation : p.j*UA < p.k*GA)
     (h1 : p.Q*EB < p.f*p.i*(p.P*GA+p.j*z))

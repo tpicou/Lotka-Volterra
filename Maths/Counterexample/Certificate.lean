@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -261,7 +261,8 @@ theorem drift_12346 (x : State) (h5 : x 4 = 0) (h3 : 0 ≤ x 2) :
       -((∑ i, (x - cycleNode 2) i ^ 2) / 2000) := by
   apply drift_le_of_saturation
   · rw [cycle_invasion_rates]
-    norm_num [Fin.sum_univ_succ, weights12346, cycleRates, cycleNode] <;> linarith
+    norm_num [Fin.sum_univ_succ, weights12346, cycleRates, cycleNode]
+    linarith
   · exact vl_12346 _ (by norm_num [Pi.sub_apply, cycleNode, h5])
 
 theorem drift_12356 (x : State) (h4 : x 3 = 0) (h2 : 0 ≤ x 1) (h5 : 0 ≤ x 4) :
@@ -269,7 +270,8 @@ theorem drift_12356 (x : State) (h4 : x 3 = 0) (h2 : 0 ≤ x 1) (h5 : 0 ≤ x 4)
       -((∑ i, (x - cycleNode 0) i ^ 2) / 2000) := by
   apply drift_le_of_saturation
   · rw [cycle_invasion_rates]
-    norm_num [Fin.sum_univ_succ, weights12356, cycleRates, cycleNode] <;> linarith
+    norm_num [Fin.sum_univ_succ, weights12356, cycleRates, cycleNode]
+    linarith
   · exact vl_12356 _ (by norm_num [Pi.sub_apply, cycleNode, h4])
 
 /-! Graph certificates. A motif zero is a wildcard. An embedding must preserve

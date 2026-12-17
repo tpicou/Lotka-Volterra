@@ -87,7 +87,7 @@ population difference; face60_differences supplies it for the added face. -/
 structure Terminal where
   (X W C1 delta diff VC : ℝ)
 
-def Terminal.Valid (a e j v k m K g h GD : ℝ) (t : Terminal) : Prop :=
+def Terminal.Valid (_a e j v k m K g h GD : ℝ) (t : Terminal) : Prop :=
   0 < t.X ∧ 0 < t.W ∧ 0 ≤ t.C1 ∧ t.C1 < 1 ∧
   K*t.delta=g*t.C1+h*t.W ∧
   GD=t.X+e*t.diff+v*t.delta ∧

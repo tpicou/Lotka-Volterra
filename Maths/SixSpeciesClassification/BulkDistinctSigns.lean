@@ -90,7 +90,7 @@ theorem compensated_source_F {z : Parameters} (hz : Positives z)
   linarith only [hclear,hbad]
 
 theorem compensated_source_E {z : Parameters} (hz : Positives z)
-    (hA : 0<z.A2n) (hE2 : 0<z.E2n) (hE3 : 0<z.E3n) :
+    (hA : 0<z.A2n) (_hE2 : 0<z.E2n) (hE3 : 0<z.E3n) :
     (z.e+z.b)*z.E3n*z.Q < z.g*(z.A0n*z.E2n) := by
   have hq := E3n_forces_q hz hE3
   have hQ := Q_pos hz; have hP := P_pos hz

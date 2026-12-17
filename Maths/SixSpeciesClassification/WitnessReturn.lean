@@ -52,7 +52,7 @@ private theorem integral_add (z : Orthant) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 �
   congr 1
   calc
     (∫ u in s..(s+t), g u) = ∫ u in (0:ℝ)..t, g (u+s) := by
-      simpa [add_comm t s] using (intervalIntegral.integral_comp_add_right g (a := 0) (b := t) s).symm
+      simp [add_comm t s]
     _ = _ := by
       apply intervalIntegral.integral_congr
       intro u hu

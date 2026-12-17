@@ -6,9 +6,10 @@ mass physical27 anchor forces an actual physical57 negative-growth1 anchor.
 No active point or saturated row is deleted. -/
 namespace Maths.SixSpeciesClassification.ProfileACollapseMixture
 open ProfileAExclusion ProfileAMatrix ProfileARowCollapse SaturatedCompensation
-variable {I : Type*} [Fintype I] [DecidableEq I]
+-- Keep the original instance arguments explicit for callers of the published lemmas.
 
-theorem weighted_L_nonpos (p : Parameters) (hp : Positive p)
+theorem weighted_L_nonpos {I : Type*} [Fintype I] [DecidableEq I]
+    (p : Parameters) (hp : Positive p)
     (w : I → ℝ) (x : I → State)
     (hs : ∀ i, ∑ s, w s*growth p (x s) i ≤ 0) :
     ∑ s, w s*L p (x s) ≤ 0 := by
@@ -32,7 +33,8 @@ theorem weighted_L_nonpos (p : Parameters) (hp : Positive p)
       (mul_nonpos_of_nonneg_of_nonpos hP.le (hs 4))))
     (mul_nonpos_of_nonneg_of_nonpos (mul_pos hp.a hp.d).le (hs 3))
 
-theorem exists_negative57 (p : Parameters) (hp : Positive p)
+theorem exists_negative57 {I : Type*} [Fintype I] [DecidableEq I]
+    (p : Parameters) (hp : Positive p)
     (w : I → ℝ) (x : I → State) (hw : ∀ s, 0 ≤ w s)
     (hn : ∀ s, 0 < w s → ∀ i, 0 ≤ x s i)
     (hstationary : ∀ s, 0 < w s → ∀ i, x s i*growth p (x s) i=0)

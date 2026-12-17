@@ -9,15 +9,17 @@ the supplied nonnegative weights and row sum; they do not replace a saturated
 mixture by a merely sign-compensated subfamily. -/
 namespace Maths.SixSpeciesClassification.SaturatedCompensation
 
-variable {K : Type*} [Fintype K] [DecidableEq K]
+-- Keep the original instance arguments explicit for callers of the published lemmas.
 
-theorem exists_positive_weight_of_sum_pos (w : K → ℝ)
+theorem exists_positive_weight_of_sum_pos {K : Type*} [Fintype K] [DecidableEq K]
+    (w : K → ℝ)
     (htotal : 0 < ∑ s, w s) : ∃ s, 0 < w s := by
   by_contra! h
   have hnonpos : ∑ s, w s ≤ 0 := Finset.sum_nonpos (fun s _ => h s)
   linarith
 
-theorem exists_negative_of_positive_weighted_rate (w f : K → ℝ)
+theorem exists_negative_of_positive_weighted_rate {K : Type*} [Fintype K] [DecidableEq K]
+    (w f : K → ℝ)
     (hw : ∀ s, 0 ≤ w s) (hsaturated : ∑ s, w s * f s ≤ 0)
     (k : K) (hweight : 0 < w k) (hrate : 0 < f k) :
     ∃ s, 0 < w s ∧ f s < 0 := by

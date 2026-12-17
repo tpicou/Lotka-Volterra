@@ -44,7 +44,7 @@ theorem rates (p : Parameters) (hp : Positive p) (x : State)
     linear_combination p.v*(hx2)+p.c*hx5
   · simp [growth,hz3,hx2,F,P0]
     ring
-  · simp only [growth,Matrix.cons_val_succ,Matrix.cons_val_zero]
+  · simp only [growth]
     rw [hz3]
     dsimp [U,D,R0,z]
     linear_combination p.j*hx5-(p.q*s p-p.zeta+(p.q*p.e+p.zeta)*x 4)*(hj)

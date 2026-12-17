@@ -169,7 +169,7 @@ theorem formalRate_basis_expansion (B : Interaction) (r x : State)
   simp only [rateCoefficient,add_mul,Finset.sum_add_distrib,Finset.sum_mul,
     ite_mul,one_mul,zero_mul]
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [Finset.sum_ite_eq,Finset.mem_univ,ite_true]
 
 /-- A principal-basis sign deduction is sound if all its actual terms are
 nonnegative and one is strictly positive. The generator must still prove

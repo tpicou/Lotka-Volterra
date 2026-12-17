@@ -88,8 +88,6 @@ theorem transport (z : Parameters) (u budget s w : ℝ)
     dsimp only [D0n]
     rw [hBn]
     dsimp only [D0oldn]
-    change (z.a0-1)*z.VD*u*N*D*F+u*N*z.b*z.l*z.f*F-u*N*z.b*N*D=
-      u*N*D*F*((z.a0-1)*z.VD+z.b*z.d0*z.l*z.f-z.b*z.K)
     have hDD : D*z.d0=1 := hD
     linear_combination -(u*N*z.b*z.l*z.f*F)*hDD-(u*N*z.b*D)*hNF
   have hLin : Lin=D*F*z.Li := by

@@ -10,12 +10,14 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {D : Input ι}
 def Guard (B : Branch D) (v : ι → ℝ) : Prop :=
   (∀ i ≠ B.invader, 0 < v i) ∨ (∀ i ≠ D.loser, 0 < v i)
 
+omit [DecidableEq ι] in
 theorem guard_open (B : Branch D) : IsOpen {v | Guard B v} := by
   have op (a : ι) : IsOpen {v : ι → ℝ | ∀ i ≠ a, 0 < v i} := by
     simp only [ofPred_forall]
     exact isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun _ => isOpen_lt continuous_const (continuous_apply i)
   exact (op B.invader).union (op D.loser)
 
+omit [DecidableEq ι] in
 theorem throughout (M : Model D.field D.upper) (x : ℝ → Box D.upper) (law : Evolution M x)
     (t : ℝ) (i : ι) : 0 < (x t).val i ↔ 0 < (x 0).val i := by
   rcases le_total 0 t with ht | ht
@@ -55,7 +57,7 @@ private theorem past_missing (ok : D.Conditions) (M : Model D.field D.upper)
     apply HasDerivAt.const_mul
     convert (hasDerivAt_pi.mp (evolution_deriv M law t) i).log (pos t i).ne' using 1
     change _ = (x t).val i * _ / (x t).val i
-    field_simp [(pos t i).ne'] <;> rfl
+    field_simp [(pos t i).ne']
   have mono : Antitone (fun t => L t-b*t) := by
     apply antitone_of_hasDerivAt_nonpos (f':=fun t => (∑ i, w i * D.rate (x t).val i)-b*1)
       (fun t => (dL t).sub ((hasDerivAt_id t).const_mul b))

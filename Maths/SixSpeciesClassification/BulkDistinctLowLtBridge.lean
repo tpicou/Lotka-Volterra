@@ -49,12 +49,11 @@ theorem inverse_transport (a : Parameters) (ha : Positives a) (tau : ℝ)
   have hK : (1+w)*a.K=1 := by
     rw [← hwDef]
     field_simp [hKpos.ne']
-    <;> ring
+    ring
   have hSk : (1+s)*a.k=a.K := by
     rw [← hsDef]
     dsimp only [K]
     field_simp [ha.k.ne']
-    <;> ring
   have hk : (1+w)*(1+s)*a.k=1 := by
     linear_combination (1+w)*hSk+hK
   have hsk : s*a.k=a.p := by
@@ -65,7 +64,7 @@ theorem inverse_transport (a : Parameters) (ha : Positives a) (tau : ℝ)
   have hvg : (1+v)*a.g=a.f*tau := by
     rw [← hvDef]
     field_simp [ha.g.ne']
-    <;> ring
+    ring
   have hgy : (1+x+y)*(1+v)*a.g=a.f*y := by
     linear_combination (1+x+y)*hvg+a.f*hy
   have hL : a.l*a.g*v=(1+a.f)*(1-a.K) := by

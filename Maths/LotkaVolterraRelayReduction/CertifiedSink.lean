@@ -30,6 +30,7 @@ def Valid : Prop :=
     (if i = j then 2*S.margin i else 0) + ∑ k, S.piv k * S.L k i * S.L k j)
 instance : Decidable S.Valid := by unfold Valid; infer_instance
 
+omit [DecidableEq ι] in
 private theorem quadratic_expand (g : ι → ι → ℝ) (v : ι → ℝ) :
     (∑ i, ∑ j, (g i j + g j i)*v i*v j) = 2*∑ i, ∑ j, g i j*v i*v j := by
   simp only [add_mul,Finset.sum_add_distrib]
@@ -42,6 +43,7 @@ private theorem quadratic_expand (g : ι → ι → ℝ) (v : ι → ℝ) :
     ring
   rw [swap]; ring
 
+omit [DecidableEq ι] in
 private theorem gram_nonneg (P : ι → ℝ) (L : ι → ι → ℝ) (v : ι → ℝ)
     (hp : ∀ k, 0 ≤ P k) : 0 ≤ ∑ i, ∑ j, (∑ k, P k*L k i*L k j)*v i*v j := by
   calc

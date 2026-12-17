@@ -17,6 +17,7 @@ def PositiveBasin (M : Model (G.ambient C).field (G.ambient C).upper) (cycle : S
       RelayChain.BoxFlow.ForwardSolution (G.ambient C).field x → x 0 = w.val →
       ∀ t ≥ 0, x t = (M.flow t w).val)
 
+omit [NeZero k] in
 private theorem positive {M : Model (G.ambient C).field (G.ambient C).upper} {cycle : Set (Space C G)}
     (geo : G.Valid C) (nonempty : cycle.Nonempty)
     (stable : CharacteristicAttraction.CycleStable (fun z t => M.flow t z) cycle) : PositiveBasin M cycle := by

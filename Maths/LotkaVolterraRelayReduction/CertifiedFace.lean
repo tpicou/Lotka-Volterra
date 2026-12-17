@@ -49,6 +49,7 @@ noncomputable def rate (x : ι → ℝ) := affineGrowth (fun i j => (D.A i j : �
 noncomputable def field (x : ι → ℝ) : ι → ℝ := fun i => x i * D.rate x i
 def upper (i : ι) : ℝ := D.cap i
 
+omit [DecidableEq ι] in
 theorem weighted (v : ι → ℚ) (x : ι → ℝ) :
     ∑ i, (v i : ℝ) * D.rate x i =
       (D.intercept v : ℝ) + ∑ j, (D.slope v j : ℝ) * x j := by
@@ -165,6 +166,7 @@ theorem target_persists (ok : D.Valid) (M : Model D.field D.upper) :
       ∀ᶠ t : ℝ in atTop, ∀ i ∈ D.target, d ≤ (M.flow t z).val i :=
   D.target_persists_of_conditions (D.conditions ok) M
 
+omit [DecidableEq ι] in
 /-- Exact scalar evolution on the compact face, including initial boundary points. -/
 theorem coordinate_pos (M : Model D.field D.upper) (z : Box D.upper)
     (i : ι) (pos : 0 < z.val i) {t : ℝ} (ht : 0 ≤ t) : 0 < (M.flow t z).val i := by
@@ -201,7 +203,8 @@ theorem exponential_loss_of_conditions (ok : D.Conditions) (M : Model D.field D.
     apply HasDerivAt.const_mul
     convert (hasDerivAt_pi.mp (M.deriv z t ht) i).log (pos t ht.le i).ne' using 1
     change _ = x t i * _ / x t i
-    field_simp [(pos t ht.le i).ne'] <;> rfl
+    field_simp [(pos t ht.le i).ne']
+    rfl
   have dec (t : ℝ) (ht : 0 < t) : (∑ i, w i * D.rate (x t) i) ≤ b := by
     rw [show (∑ i, w i * D.rate (x t) i) = _ from D.weighted D.loss (x t)]
     apply add_le_of_nonpos_right

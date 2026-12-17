@@ -225,8 +225,9 @@ private theorem reduced_curves_meet (k : Fin 4) (x y : ℝ → State)
     filter_upwards [hx,hy] with t h1 h2
     apply HasDerivAt.fun_sum
     intro i _
-    convert (((h1 i).sub (h2 i)).pow 2).const_mul (metricWeight k i / 2) using 1 <;>
-      simp only [Pi.sub_apply] <;> ring
+    convert (((h1 i).sub (h2 i)).pow 2).const_mul (metricWeight k i / 2) using 1
+    simp only [Pi.sub_apply]
+    ring
   have signD : ∀ᶠ t in atBot, D t ≤ 0 := by
     filter_upwards [hpair.eventually (reduced_contraction k),ha] with t h hh using h hh
   obtain ⟨A,hA⟩ := eventually_atBot.mp (deriv.and signD)

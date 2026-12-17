@@ -9,9 +9,10 @@ strict at every face. -/
 namespace Maths.SixSpeciesClassification.AnchoredMixtureExclusion
 noncomputable section
 
-variable {K I : Type*} [Fintype K] [DecidableEq K] [Fintype I] [DecidableEq I]
+-- Keep the original instance arguments explicit for callers of the published lemmas.
 
-theorem weighted_certificate_nonpositive (w : K → ℝ) (g : K → I → ℝ)
+theorem weighted_certificate_nonpositive {K I : Type*} [Fintype K] [DecidableEq K] [Fintype I] [DecidableEq I]
+    (w : K → ℝ) (g : K → I → ℝ)
     (p : I → ℝ) (hp : ∀ i, 0 ≤ p i)
     (hrows : ∀ i, ∑ s, w s * g s i ≤ 0) :
     ∑ s, w s * (∑ i, p i * g s i) ≤ 0 := by
@@ -26,7 +27,8 @@ theorem weighted_certificate_nonpositive (w : K → ℝ) (g : K → I → ℝ)
       ring
     _ ≤ 0 := Finset.sum_nonpos (fun i _ => mul_nonpos_of_nonneg_of_nonpos (hp i) (hrows i))
 
-theorem exclusion (w : K → ℝ) (g : K → I → ℝ) (p : I → ℝ)
+theorem exclusion {K I : Type*} [Fintype K] [DecidableEq K] [Fintype I] [DecidableEq I]
+    (w : K → ℝ) (g : K → I → ℝ) (p : I → ℝ)
     (hw : ∀ s, 0 ≤ w s) (hp : ∀ i, 0 ≤ p i)
     (hrows : ∀ i, ∑ s, w s * g s i ≤ 0)
     (j : I) (anchor : K) (hweight : 0 < w anchor) (hrate : 0 < g anchor j)

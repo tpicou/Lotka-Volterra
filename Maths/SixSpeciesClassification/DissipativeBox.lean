@@ -53,7 +53,7 @@ theorem layer_box (B : Interaction) (r lower : State) (rank : Fin 6 → ℕ)
       simpa [V,hne] using hbound i hi
     · have hb : 0 < -B i i := neg_pos.mpr (hdiag i)
       have hv : (positiveInput B r U i+1)/(-B i i) ≤ V i := by
-        simp only [V, hi, if_true]
+        simp only [V, hi, ite_true]
         exact le_max_right _ _
       have hh := (div_le_iff₀ hb).mp hv
       nlinarith

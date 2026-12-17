@@ -266,8 +266,8 @@ forced by positive saturated masses. This is used only after deriving the
 comparisons and all signs from resident equations. -/
 theorem strict_product_exclusion (p : Parameters) (hp : Positive p)
     (GA UA EB GB GC VC GD ID : ℝ)
-    (hGA : 0 < GA) (hUA : 0 < UA) (hEB : 0 < EB) (hGB : 0 < GB)
-    (hGC : 0 < GC) (hVC : 0 < VC) (hGD : 0 < GD) (hID : 0 < ID)
+    (_hGA : 0 < GA) (hUA : 0 < UA) (hEB : 0 < EB) (_hGB : 0 < GB)
+    (_hGC : 0 < GC) (hVC : 0 < VC) (_hGD : 0 < GD) (hID : 0 < ID)
     (h1 : p.Q * EB < p.P * p.f * p.i * GA)
     (h2 : p.L * VC < p.j * p.c * p.l * p.h * GD)
     (h3 : p.P * UA < p.a * p.k * GC)

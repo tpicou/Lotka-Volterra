@@ -124,7 +124,8 @@ private theorem numeratorCorrect0_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate0_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 0) 1 where
@@ -307,7 +308,8 @@ private theorem numeratorCorrect0_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -316,7 +318,8 @@ private theorem numeratorCorrect0_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate0_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 0) 3 where
@@ -498,7 +501,8 @@ private theorem numeratorCorrect0_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -586,7 +590,8 @@ private theorem numeratorCorrect0_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.c)
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -786,7 +791,8 @@ private theorem numeratorCorrect1_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -795,7 +801,8 @@ private theorem numeratorCorrect1_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate1_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 1) 3 where
@@ -977,7 +984,8 @@ private theorem numeratorCorrect1_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -1065,7 +1073,8 @@ private theorem numeratorCorrect1_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.c)
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -1082,7 +1091,8 @@ private theorem numeratorCorrect1_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate2_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 2) 0 where
@@ -1178,7 +1188,8 @@ private theorem numeratorCorrect2_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate2_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 2) 2 where
@@ -1266,7 +1277,8 @@ private theorem numeratorCorrect2_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -1275,7 +1287,8 @@ private theorem numeratorCorrect2_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate2_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 2) 3 where
@@ -1457,7 +1470,8 @@ private theorem numeratorCorrect2_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -1513,7 +1527,8 @@ private theorem rateCorrect2_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -1562,7 +1577,8 @@ private theorem numeratorCorrect2_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate3_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 3) 2 where
@@ -1650,7 +1666,8 @@ private theorem numeratorCorrect3_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -1659,7 +1676,8 @@ private theorem numeratorCorrect3_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate3_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 3) 3 where
@@ -1841,7 +1859,8 @@ private theorem numeratorCorrect3_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -1871,7 +1890,8 @@ private def certificate3_5 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -1897,7 +1917,8 @@ private theorem rateCorrect3_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -1946,7 +1967,8 @@ private theorem numeratorCorrect3_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate4_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 4) 0 where
@@ -2042,7 +2064,8 @@ private theorem numeratorCorrect4_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate4_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 4) 1 where
@@ -2319,7 +2342,8 @@ private theorem numeratorCorrect4_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -2329,7 +2353,8 @@ private theorem numeratorCorrect4_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate4_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 4) 5 where
@@ -2408,7 +2433,8 @@ private theorem numeratorCorrect4_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -2417,7 +2443,8 @@ private theorem numeratorCorrect4_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -2426,7 +2453,8 @@ private theorem numeratorCorrect4_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate5_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 5) 1 where
@@ -2703,7 +2731,8 @@ private theorem numeratorCorrect5_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -2713,7 +2742,8 @@ private theorem numeratorCorrect5_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate5_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 5) 5 where
@@ -2734,7 +2764,8 @@ private def certificate5_5 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -2792,7 +2823,8 @@ private theorem numeratorCorrect5_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -2801,7 +2833,8 @@ private theorem numeratorCorrect5_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.a * p.e))
     suffices hh : HasSign .positive ((p.a * p.e)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.a * p.e) : ℝ)
@@ -2810,7 +2843,8 @@ private theorem numeratorCorrect5_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate6_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 6) 0 where
@@ -2906,7 +2940,8 @@ private theorem numeratorCorrect6_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate6_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 6) 3 where
@@ -3088,7 +3123,8 @@ private theorem numeratorCorrect6_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -3098,7 +3134,8 @@ private theorem numeratorCorrect6_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate6_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 6) 5 where
@@ -3119,7 +3156,8 @@ private def certificate6_5 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -3145,7 +3183,8 @@ private theorem rateCorrect6_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.c))
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -3186,7 +3225,8 @@ private theorem numeratorCorrect6_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -3195,7 +3235,8 @@ private theorem numeratorCorrect6_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate7_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 7) 3 where
@@ -3377,7 +3418,8 @@ private theorem numeratorCorrect7_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -3387,7 +3429,8 @@ private theorem numeratorCorrect7_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate7_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 7) 5 where
@@ -3408,7 +3451,8 @@ private def certificate7_5 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -3434,7 +3478,8 @@ private theorem rateCorrect7_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.c))
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -3475,7 +3520,8 @@ private theorem numeratorCorrect7_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.a * p.e))
     suffices hh : HasSign .positive ((p.a * p.e)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.a * p.e) : ℝ)
@@ -3484,7 +3530,8 @@ private theorem numeratorCorrect7_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate8_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 8) 0 where
@@ -3580,7 +3627,8 @@ private theorem numeratorCorrect8_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate8_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 8) 1 where
@@ -3730,7 +3778,8 @@ private theorem rateCorrect8_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -3755,7 +3804,8 @@ private theorem numeratorCorrect8_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -3769,12 +3819,14 @@ private theorem numeratorCorrect8_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.k))
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate8_4 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 8) 4 where
@@ -3829,7 +3881,8 @@ private theorem rateCorrect8_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -3854,7 +3907,8 @@ private theorem numeratorCorrect8_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.g)
     suffices hh : HasSign .positive (p.g) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.g : ℝ)
@@ -3867,7 +3921,8 @@ private theorem numeratorCorrect8_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -3950,7 +4005,8 @@ private theorem numeratorCorrect8_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.c)
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -4117,7 +4173,8 @@ private theorem rateCorrect9_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -4142,7 +4199,8 @@ private theorem numeratorCorrect9_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -4156,12 +4214,14 @@ private theorem numeratorCorrect9_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.k))
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate9_4 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 9) 4 where
@@ -4216,7 +4276,8 @@ private theorem rateCorrect9_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -4241,7 +4302,8 @@ private theorem numeratorCorrect9_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.g)
     suffices hh : HasSign .positive (p.g) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.g : ℝ)
@@ -4254,7 +4316,8 @@ private theorem numeratorCorrect9_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -4337,7 +4400,8 @@ private theorem numeratorCorrect9_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.c)
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -4354,7 +4418,8 @@ private theorem numeratorCorrect9_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate10_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 10) 0 where
@@ -4450,7 +4515,8 @@ private theorem numeratorCorrect10_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate10_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 10) 2 where
@@ -4497,7 +4563,8 @@ private theorem rateCorrect10_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -4506,7 +4573,8 @@ private theorem rateCorrect10_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -4544,12 +4612,14 @@ private theorem numeratorCorrect10_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.k) + (-1 * p.i * p.j * p.l)))
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate10_4 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 10) 4 where
@@ -4596,7 +4666,8 @@ private theorem rateCorrect10_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -4605,7 +4676,8 @@ private theorem rateCorrect10_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -4642,12 +4714,14 @@ private theorem numeratorCorrect10_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.f * p.i * p.j))
     suffices hh : HasSign .negative ((-1 * p.f * p.i * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i * p.j) : ℝ) < 0
     have hp : 0 < ((p.f * p.i * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate10_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 10) 5 where
@@ -4694,7 +4768,8 @@ private theorem rateCorrect10_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -4743,7 +4818,8 @@ private theorem numeratorCorrect10_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate11_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 11) 2 where
@@ -4790,7 +4866,8 @@ private theorem rateCorrect11_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -4799,7 +4876,8 @@ private theorem rateCorrect11_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -4837,12 +4915,14 @@ private theorem numeratorCorrect11_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.k) + (-1 * p.i * p.j * p.l)))
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate11_4 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 11) 4 where
@@ -4889,7 +4969,8 @@ private theorem rateCorrect11_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -4898,7 +4979,8 @@ private theorem rateCorrect11_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -4935,12 +5017,14 @@ private theorem numeratorCorrect11_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.f * p.i * p.j))
     suffices hh : HasSign .negative ((-1 * p.f * p.i * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i * p.j) : ℝ) < 0
     have hp : 0 < ((p.f * p.i * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate11_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 11) 5 where
@@ -4961,7 +5045,8 @@ private def certificate11_5 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -4987,7 +5072,8 @@ private theorem rateCorrect11_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5036,7 +5122,8 @@ private theorem numeratorCorrect11_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate12_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 12) 0 where
@@ -5132,7 +5219,8 @@ private theorem numeratorCorrect12_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate12_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 12) 1 where
@@ -5282,7 +5370,8 @@ private theorem rateCorrect12_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -5307,7 +5396,8 @@ private theorem numeratorCorrect12_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < (((p.f * p.i) + (p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5320,12 +5410,14 @@ private theorem numeratorCorrect12_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.g * p.k))
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate12_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 12) 5 where
@@ -5380,7 +5472,8 @@ private theorem rateCorrect12_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5405,7 +5498,8 @@ private theorem numeratorCorrect12_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.c * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.c * p.i * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.c * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5418,12 +5512,14 @@ private theorem numeratorCorrect12_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.c * p.k)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate13_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 13) 1 where
@@ -5573,7 +5669,8 @@ private theorem rateCorrect13_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -5598,7 +5695,8 @@ private theorem numeratorCorrect13_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < (((p.f * p.i) + (p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5611,12 +5709,14 @@ private theorem numeratorCorrect13_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.g * p.k))
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate13_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 13) 5 where
@@ -5671,7 +5771,8 @@ private theorem rateCorrect13_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5696,7 +5797,8 @@ private theorem numeratorCorrect13_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.c * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.c * p.i * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.c * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5712,7 +5814,8 @@ private theorem numeratorCorrect13_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate14_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 14) 0 where
@@ -5808,7 +5911,8 @@ private theorem numeratorCorrect14_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate14_4 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 14) 4 where
@@ -5855,7 +5959,8 @@ private theorem rateCorrect14_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < (((p.f * p.i) + (p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.g))
     suffices hh : HasSign .positive (p.g) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.g : ℝ)
@@ -5864,7 +5969,8 @@ private theorem rateCorrect14_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -5901,12 +6007,14 @@ private theorem numeratorCorrect14_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l)))
     suffices hh : HasSign .negative (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.g * p.k) + (p.f * p.i * p.j) + (p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate14_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 14) 5 where
@@ -5953,7 +6061,8 @@ private theorem rateCorrect14_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.c * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.c * p.i * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.c * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.c))
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -5962,7 +6071,8 @@ private theorem rateCorrect14_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -5999,12 +6109,14 @@ private theorem numeratorCorrect14_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate15_4 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 15) 4 where
@@ -6051,7 +6163,8 @@ private theorem rateCorrect15_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f * p.i) + (-1 * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < (((p.f * p.i) + (p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.g))
     suffices hh : HasSign .positive (p.g) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.g : ℝ)
@@ -6060,7 +6173,8 @@ private theorem rateCorrect15_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -6097,12 +6211,14 @@ private theorem numeratorCorrect15_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l)))
     suffices hh : HasSign .negative (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.g * p.k) + (p.f * p.i * p.j) + (p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate15_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 15) 5 where
@@ -6149,7 +6265,8 @@ private theorem rateCorrect15_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.c * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.c * p.i * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.c * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.c))
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -6158,7 +6275,8 @@ private theorem rateCorrect15_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -6198,7 +6316,8 @@ private theorem numeratorCorrect15_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate16_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 16) 0 where
@@ -6286,7 +6405,8 @@ private theorem numeratorCorrect16_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -6295,7 +6415,8 @@ private theorem numeratorCorrect16_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate16_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 16) 1 where
@@ -6478,7 +6599,8 @@ private theorem numeratorCorrect16_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -6487,7 +6609,8 @@ private theorem numeratorCorrect16_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate16_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 16) 3 where
@@ -6574,7 +6697,8 @@ private theorem numeratorCorrect16_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -6661,7 +6785,8 @@ private theorem numeratorCorrect16_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.c)
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -6861,7 +6986,8 @@ private theorem numeratorCorrect17_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -6870,7 +6996,8 @@ private theorem numeratorCorrect17_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate17_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 17) 3 where
@@ -6957,7 +7084,8 @@ private theorem numeratorCorrect17_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7044,7 +7172,8 @@ private theorem numeratorCorrect17_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c + (p.a * p.e * p.g)))
     suffices hh : HasSign .positive ((p.c + (p.a * p.e * p.g))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c + (p.a * p.e * p.g)) : ℝ)
@@ -7053,7 +7182,8 @@ private theorem numeratorCorrect17_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7062,7 +7192,8 @@ private theorem numeratorCorrect17_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate18_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 18) 0 where
@@ -7150,7 +7281,8 @@ private theorem numeratorCorrect18_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7159,7 +7291,8 @@ private theorem numeratorCorrect18_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate18_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 18) 2 where
@@ -7247,7 +7380,8 @@ private theorem numeratorCorrect18_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7256,7 +7390,8 @@ private theorem numeratorCorrect18_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate18_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 18) 3 where
@@ -7343,7 +7478,8 @@ private theorem numeratorCorrect18_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7398,7 +7534,8 @@ private theorem rateCorrect18_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7447,7 +7584,8 @@ private theorem numeratorCorrect18_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate19_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 19) 2 where
@@ -7535,7 +7673,8 @@ private theorem numeratorCorrect19_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7544,7 +7683,8 @@ private theorem numeratorCorrect19_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate19_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 19) 3 where
@@ -7631,7 +7771,8 @@ private theorem numeratorCorrect19_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7660,7 +7801,8 @@ private def certificate19_5 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -7686,7 +7828,8 @@ private theorem rateCorrect19_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7727,7 +7870,8 @@ private theorem numeratorCorrect19_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7736,7 +7880,8 @@ private theorem numeratorCorrect19_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate20_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 20) 0 where
@@ -7757,7 +7902,8 @@ private def certificate20_0 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -7824,7 +7970,8 @@ private theorem numeratorCorrect20_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f) + (p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -7833,7 +7980,8 @@ private theorem numeratorCorrect20_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate20_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 20) 1 where
@@ -8015,7 +8163,8 @@ private theorem numeratorCorrect20_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8024,7 +8173,8 @@ private theorem numeratorCorrect20_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.h * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.h * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.h * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate20_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 20) 5 where
@@ -8103,7 +8253,8 @@ private theorem numeratorCorrect20_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8112,7 +8263,8 @@ private theorem numeratorCorrect20_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8121,7 +8273,8 @@ private theorem numeratorCorrect20_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate21_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 21) 1 where
@@ -8303,7 +8456,8 @@ private theorem numeratorCorrect21_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8312,7 +8466,8 @@ private theorem numeratorCorrect21_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.h * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.h * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.h * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate21_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 21) 5 where
@@ -8391,7 +8546,8 @@ private theorem numeratorCorrect21_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8400,7 +8556,8 @@ private theorem numeratorCorrect21_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.c * p.l) + (p.a * p.e * p.f) + (p.a * p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8409,7 +8566,8 @@ private theorem numeratorCorrect21_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate22_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 22) 0 where
@@ -8430,7 +8588,8 @@ private def certificate22_0 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -8497,7 +8656,8 @@ private theorem numeratorCorrect22_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f) + (p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8506,7 +8666,8 @@ private theorem numeratorCorrect22_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate22_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 22) 3 where
@@ -8593,7 +8754,8 @@ private theorem numeratorCorrect22_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8621,7 +8783,8 @@ private def certificate22_5 (p : Parameters) (hp : Positive p) :
     · rfl
   row_identity := by
     intro j
-    fin_cases j <;> simp [literal,Fin.sum_univ_succ] <;> ring
+    fin_cases j <;> simp [literal,Fin.sum_univ_succ]
+    ring
   numerator_resident := by
     intro j hj
     fin_cases j
@@ -8647,7 +8810,8 @@ private theorem rateCorrect22_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.c))
     suffices hh : HasSign .positive (p.c) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.c : ℝ)
@@ -8688,7 +8852,8 @@ private theorem numeratorCorrect22_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8697,7 +8862,8 @@ private theorem numeratorCorrect22_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate23_3 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 23) 3 where
@@ -8784,7 +8950,8 @@ private theorem numeratorCorrect23_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8838,7 +9005,8 @@ private theorem rateCorrect23_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.b)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.b) : ℝ) < 0
     have hp : 0 < (p.b : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.c + (p.a * p.e * p.g))))
     suffices hh : HasSign .positive ((p.c + (p.a * p.e * p.g))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c + (p.a * p.e * p.g)) : ℝ)
@@ -8879,7 +9047,8 @@ private theorem numeratorCorrect23_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.c * p.l) + (p.a * p.e * p.f) + (p.a * p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -8888,7 +9057,8 @@ private theorem numeratorCorrect23_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate24_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 24) 0 where
@@ -8943,7 +9113,8 @@ private theorem rateCorrect24_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.e))
     suffices hh : HasSign .positive (p.e) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.e : ℝ)
@@ -8964,12 +9135,14 @@ private theorem numeratorCorrect24_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.e * p.f * p.i))
     suffices hh : HasSign .negative ((-1 * p.e * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.e * p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.e * p.g))
     suffices hh : HasSign .positive ((p.e * p.g)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.e * p.g) : ℝ)
@@ -8986,7 +9159,8 @@ private theorem numeratorCorrect24_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate24_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 24) 1 where
@@ -9065,7 +9239,8 @@ private theorem numeratorCorrect24_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9136,12 +9311,14 @@ private theorem rateCorrect24_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9162,12 +9339,14 @@ private theorem numeratorCorrect24_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9180,7 +9359,8 @@ private theorem numeratorCorrect24_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate24_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 24) 5 where
@@ -9259,7 +9439,8 @@ private theorem numeratorCorrect24_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c + (p.c * p.f * p.h)))
     suffices hh : HasSign .positive ((p.c + (p.c * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c + (p.c * p.f * p.h)) : ℝ)
@@ -9276,7 +9457,8 @@ private theorem numeratorCorrect24_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate25_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 25) 1 where
@@ -9355,7 +9537,8 @@ private theorem numeratorCorrect25_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9426,12 +9609,14 @@ private theorem rateCorrect25_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9452,12 +9637,14 @@ private theorem numeratorCorrect25_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9470,7 +9657,8 @@ private theorem numeratorCorrect25_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate25_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 25) 5 where
@@ -9525,7 +9713,8 @@ private theorem rateCorrect25_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.a * p.e)))
     suffices hh : HasSign .positive ((p.a * p.e)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.a * p.e) : ℝ)
@@ -9550,7 +9739,8 @@ private theorem numeratorCorrect25_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.a * p.e * p.f * p.i))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.a * p.e * p.f * p.i)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h) + (p.a * p.e * p.f * p.i)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c + (p.a * p.e * p.g) + (p.c * p.f * p.h)))
     suffices hh : HasSign .positive ((p.c + (p.a * p.e * p.g) + (p.c * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c + (p.a * p.e * p.g) + (p.c * p.f * p.h)) : ℝ)
@@ -9567,7 +9757,8 @@ private theorem numeratorCorrect25_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.f * p.h) + (p.a * p.d * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate26_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 26) 0 where
@@ -9614,7 +9805,8 @@ private theorem rateCorrect26_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.e * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.e * p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9623,7 +9815,8 @@ private theorem rateCorrect26_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.e))
     suffices hh : HasSign .positive (p.e) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.e : ℝ)
@@ -9644,7 +9837,8 @@ private theorem numeratorCorrect26_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9665,7 +9859,8 @@ private theorem numeratorCorrect26_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.f * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.f * p.i * p.j)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h) + (p.e * p.f * p.i * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate26_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 26) 2 where
@@ -9712,7 +9907,8 @@ private theorem rateCorrect26_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.f * p.h)) + 0))
     suffices hh : HasSign .positive ((1 + (p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.f * p.h)) : ℝ)
@@ -9721,12 +9917,14 @@ private theorem rateCorrect26_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9751,7 +9949,8 @@ private theorem numeratorCorrect26_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9764,7 +9963,8 @@ private theorem numeratorCorrect26_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k) + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate26_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 26) 5 where
@@ -9811,7 +10011,8 @@ private theorem rateCorrect26_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9860,7 +10061,8 @@ private theorem numeratorCorrect26_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.f * p.h) + (p.b * p.f * p.h * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate27_2 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 27) 2 where
@@ -9907,7 +10109,8 @@ private theorem rateCorrect27_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.i * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.i * p.l) : ℝ) < 0
     have hp : 0 < ((p.i * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.f * p.h)) + 0))
     suffices hh : HasSign .positive ((1 + (p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.f * p.h)) : ℝ)
@@ -9916,12 +10119,14 @@ private theorem rateCorrect27_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9946,7 +10151,8 @@ private theorem numeratorCorrect27_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -9959,7 +10165,8 @@ private theorem numeratorCorrect27_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k) + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate27_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 27) 5 where
@@ -10006,7 +10213,8 @@ private theorem rateCorrect27_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.a * p.e * p.f * p.i))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.a * p.e * p.f * p.i)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h) + (p.a * p.e * p.f * p.i)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -10015,7 +10223,8 @@ private theorem rateCorrect27_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.a * p.e)))
     suffices hh : HasSign .positive ((p.a * p.e)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.a * p.e) : ℝ)
@@ -10056,7 +10265,8 @@ private theorem numeratorCorrect27_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.f * p.h) + (p.a * p.d * p.f * p.h) + (p.b * p.f * p.h * p.j) + (p.a * p.e * p.f * p.i * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate28_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 28) 0 where
@@ -10111,7 +10321,8 @@ private theorem rateCorrect28_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f) + (p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.e))
     suffices hh : HasSign .positive (p.e) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.e : ℝ)
@@ -10132,12 +10343,14 @@ private theorem numeratorCorrect28_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.e * p.f * p.i) + (-1 * p.e * p.g * p.i * p.l)))
     suffices hh : HasSign .negative (((-1 * p.e * p.f * p.i) + (-1 * p.e * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f * p.i) + (-1 * p.e * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f * p.i) + (p.e * p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -10154,7 +10367,8 @@ private theorem numeratorCorrect28_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h) + (p.e * p.g * p.k) + (p.d * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate28_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 28) 1 where
@@ -10233,7 +10447,8 @@ private theorem numeratorCorrect28_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -10304,12 +10519,14 @@ private theorem rateCorrect28_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.c * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 * p.c * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.f * p.h) + (p.g * p.h * p.l)) + 0))
     suffices hh : HasSign .positive ((1 + (p.f * p.h) + (p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ)
@@ -10330,7 +10547,8 @@ private theorem numeratorCorrect28_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.b * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.b * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h) + (p.c * p.i * p.l) + (p.b * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -10347,7 +10565,8 @@ private theorem numeratorCorrect28_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.c * p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate29_1 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 29) 1 where
@@ -10426,7 +10645,8 @@ private theorem numeratorCorrect29_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -10497,7 +10717,8 @@ private theorem rateCorrect29_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.c * p.l) + (p.a * p.e * p.f) + (p.a * p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown ((0 + ((p.a * p.e) + (-1 * p.c * p.h * p.l))))
     suffices hh : HasSign .unknown (((p.a * p.e) + (-1 * p.c * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -10521,7 +10742,8 @@ private theorem numeratorCorrect29_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.a * p.e * p.f * p.i) + (-1 * p.b * p.g * p.h * p.l) + (-1 * p.a * p.e * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.a * p.e * p.f * p.i) + (-1 * p.b * p.g * p.h * p.l) + (-1 * p.a * p.e * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h) + (p.c * p.i * p.l) + (p.a * p.e * p.f * p.i) + (p.b * p.g * p.h * p.l) + (p.a * p.e * p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -10538,7 +10760,8 @@ private theorem numeratorCorrect29_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.c * p.f * p.h * p.k) + (p.a * p.d * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate30_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 30) 0 where
@@ -10585,7 +10808,8 @@ private theorem rateCorrect30_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.e * p.f * p.i) + (-1 * p.e * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f * p.i) + (-1 * p.e * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f * p.i) + (p.e * p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.e * p.g)))
     suffices hh : HasSign .positive ((p.e * p.g)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.e * p.g) : ℝ)
@@ -10594,7 +10818,8 @@ private theorem rateCorrect30_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f) + (-1 * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f) + (p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.e))
     suffices hh : HasSign .positive (p.e) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.e : ℝ)
@@ -10615,7 +10840,8 @@ private theorem numeratorCorrect30_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -10636,7 +10862,8 @@ private theorem numeratorCorrect30_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l) + (-1 * p.e * p.f * p.i * p.j) + (-1 * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l) + (-1 * p.e * p.f * p.i * p.j) + (-1 * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h) + (p.e * p.g * p.k) + (p.d * p.g * p.h * p.l) + (p.e * p.f * p.i * p.j) + (p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate30_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 30) 5 where
@@ -10683,7 +10910,8 @@ private theorem rateCorrect30_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.b * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.b * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h) + (p.c * p.i * p.l) + (p.b * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.c + (p.c * p.f * p.h))))
     suffices hh : HasSign .positive ((p.c + (p.c * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c + (p.c * p.f * p.h)) : ℝ)
@@ -10692,12 +10920,14 @@ private theorem rateCorrect30_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.c * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 * p.c * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.f * p.h) + (p.g * p.h * p.l)) + 0))
     suffices hh : HasSign .positive ((1 + (p.f * p.h) + (p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.f * p.h) + (p.g * p.h * p.l)) : ℝ)
@@ -10734,7 +10964,8 @@ private theorem numeratorCorrect30_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.b * p.g * p.h * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate31_5 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 31) 5 where
@@ -10781,7 +11012,8 @@ private theorem rateCorrect31_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.a * p.e * p.f * p.i) + (-1 * p.b * p.g * p.h * p.l) + (-1 * p.a * p.e * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.b) + (-1 * p.b * p.f * p.h) + (-1 * p.c * p.i * p.l) + (-1 * p.a * p.e * p.f * p.i) + (-1 * p.b * p.g * p.h * p.l) + (-1 * p.a * p.e * p.g * p.i * p.l)) : ℝ) < 0
     have hp : 0 < ((p.b + (p.b * p.f * p.h) + (p.c * p.i * p.l) + (p.a * p.e * p.f * p.i) + (p.b * p.g * p.h * p.l) + (p.a * p.e * p.g * p.i * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.c + (p.a * p.e * p.g) + (p.c * p.f * p.h))))
     suffices hh : HasSign .positive ((p.c + (p.a * p.e * p.g) + (p.c * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c + (p.a * p.e * p.g) + (p.c * p.f * p.h)) : ℝ)
@@ -10790,7 +11022,8 @@ private theorem rateCorrect31_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.c * p.l) + (-1 * p.a * p.e * p.f) + (-1 * p.a * p.e * p.g * p.l)) : ℝ) < 0
     have hp : 0 < (((p.c * p.l) + (p.a * p.e * p.f) + (p.a * p.e * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown ((0 + ((p.a * p.e) + (-1 * p.c * p.h * p.l))))
     suffices hh : HasSign .unknown (((p.a * p.e) + (-1 * p.c * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -10830,7 +11063,8 @@ private theorem numeratorCorrect31_5 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.a * p.d * p.g * p.h * p.l) + (p.a * p.e * p.f * p.i * p.j) + (p.b * p.g * p.h * p.j * p.l) + (p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def certificate32_0 (p : Parameters) (hp : Positive p) :
     Certificate (literal p) (maskFace 32) 0 where
@@ -10893,7 +11127,8 @@ private theorem rateCorrect32_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns32_0 : Fin 6 → CoefficientSign := ![.negative,.positive,.negative,.zero,.positive,.zero]
 
@@ -10906,7 +11141,8 @@ private theorem numeratorCorrect32_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.b * p.d))
     suffices hh : HasSign .positive ((p.b * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.d) : ℝ)
@@ -10915,7 +11151,8 @@ private theorem numeratorCorrect32_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11006,7 +11243,8 @@ private theorem numeratorCorrect32_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c * p.j))
     suffices hh : HasSign .positive ((p.c * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c * p.j) : ℝ)
@@ -11085,7 +11323,8 @@ private theorem rateCorrect32_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns32_2 : Fin 6 → CoefficientSign := ![.negative,.positive,.negative,.negative,.zero,.zero]
 
@@ -11098,7 +11337,8 @@ private theorem numeratorCorrect32_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.b * p.k))
     suffices hh : HasSign .positive ((p.b * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.k) : ℝ)
@@ -11107,12 +11347,14 @@ private theorem numeratorCorrect32_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.l))
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11302,7 +11544,8 @@ private theorem numeratorCorrect32_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (-1)
     suffices hh : HasSign .negative (-1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (-1 : ℝ) < 0
@@ -11390,7 +11633,8 @@ private theorem numeratorCorrect33_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c * p.j))
     suffices hh : HasSign .positive ((p.c * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c * p.j) : ℝ)
@@ -11449,7 +11693,8 @@ private theorem rateCorrect33_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11470,7 +11715,8 @@ private theorem rateCorrect33_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns33_2 : Fin 6 → CoefficientSign := ![.zero,.positive,.negative,.negative,.negative,.zero]
 
@@ -11491,17 +11737,20 @@ private theorem numeratorCorrect33_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.l) + (-1 * p.a * p.d * p.l)))
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.a * p.d * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.a * p.d * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.a * p.d * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.a * p.e * p.k))
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11592,7 +11841,8 @@ private theorem numeratorCorrect33_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.h + (p.a * p.d * p.h)))
     suffices hh : HasSign .positive ((p.h + (p.a * p.d * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.h + (p.a * p.d * p.h)) : ℝ)
@@ -11687,12 +11937,14 @@ private theorem numeratorCorrect33_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.a * p.d * p.f))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.a * p.d * p.f)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.a * p.d * p.f)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.a * p.d)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11759,7 +12011,8 @@ private theorem rateCorrect34_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns34_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.negative,.zero,.positive,.zero]
 
@@ -11772,7 +12025,8 @@ private theorem numeratorCorrect34_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11781,7 +12035,8 @@ private theorem numeratorCorrect34_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11856,7 +12111,8 @@ private theorem rateCorrect34_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns34_2 : Fin 6 → CoefficientSign := ![.negative,.zero,.negative,.negative,.zero,.zero]
 
@@ -11869,7 +12125,8 @@ private theorem numeratorCorrect34_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11878,12 +12135,14 @@ private theorem numeratorCorrect34_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.l) + (-1 * p.b * p.j * p.l)))
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.b * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.b * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.b * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -11978,7 +12237,8 @@ private theorem numeratorCorrect34_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.h + (p.b * p.h * p.j)))
     suffices hh : HasSign .positive ((p.h + (p.b * p.h * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.h + (p.b * p.h * p.j)) : ℝ)
@@ -12073,12 +12333,14 @@ private theorem numeratorCorrect34_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.b * p.f * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.b * p.f * p.j)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.b * p.f * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.b * p.j)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12125,7 +12387,8 @@ private theorem rateCorrect35_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.b * p.k)))
     suffices hh : HasSign .positive ((p.b * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.k) : ℝ)
@@ -12146,7 +12409,8 @@ private theorem rateCorrect35_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns35_2 : Fin 6 → CoefficientSign := ![.zero,.zero,.negative,.negative,.negative,.zero]
 
@@ -12167,17 +12431,20 @@ private theorem numeratorCorrect35_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (-1 * p.b * p.j * p.l)))
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (-1 * p.b * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (-1 * p.b * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.a * p.d * p.l) + (p.b * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.a * p.e * p.k))
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12268,7 +12535,8 @@ private theorem numeratorCorrect35_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.h + (p.a * p.d * p.h) + (p.b * p.h * p.j) + (p.a * p.e * p.i * p.j)))
     suffices hh : HasSign .positive ((p.h + (p.a * p.d * p.h) + (p.b * p.h * p.j) + (p.a * p.e * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.h + (p.a * p.d * p.h) + (p.b * p.h * p.j) + (p.a * p.e * p.i * p.j)) : ℝ)
@@ -12363,12 +12631,14 @@ private theorem numeratorCorrect35_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.a * p.d * p.f) + (p.b * p.f * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12423,7 +12693,8 @@ private theorem rateCorrect36_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12436,7 +12707,8 @@ private theorem rateCorrect36_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns36_0 : Fin 6 → CoefficientSign := ![.negative,.positive,.zero,.positive,.positive,.zero]
 
@@ -12449,7 +12721,8 @@ private theorem numeratorCorrect36_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.b * p.d))
     suffices hh : HasSign .positive ((p.b * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.d) : ℝ)
@@ -12548,7 +12821,8 @@ private theorem numeratorCorrect36_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12557,7 +12831,8 @@ private theorem numeratorCorrect36_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12652,7 +12927,8 @@ private theorem numeratorCorrect36_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.h + (p.c * p.h * p.k)))
     suffices hh : HasSign .positive ((p.h + (p.c * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.h + (p.c * p.h * p.k)) : ℝ)
@@ -12723,7 +12999,8 @@ private theorem rateCorrect36_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns36_4 : Fin 6 → CoefficientSign := ![.negative,.positive,.zero,.negative,.negative,.zero]
 
@@ -12736,7 +13013,8 @@ private theorem numeratorCorrect36_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.b * p.g * p.k))
     suffices hh : HasSign .positive ((p.b * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.g * p.k) : ℝ)
@@ -12749,12 +13027,14 @@ private theorem numeratorCorrect36_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.c * p.f * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.c * p.f * p.k)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.c * p.f * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.c * p.k)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12837,7 +13117,8 @@ private theorem numeratorCorrect37_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -12846,7 +13127,8 @@ private theorem numeratorCorrect37_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.a * p.e * p.j))
     suffices hh : HasSign .positive ((p.a * p.e * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.a * p.e * p.j) : ℝ)
@@ -12941,7 +13223,8 @@ private theorem numeratorCorrect37_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.h + (p.a * p.d * p.h) + (p.c * p.h * p.k)))
     suffices hh : HasSign .positive ((p.h + (p.a * p.d * p.h) + (p.c * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.h + (p.a * p.d * p.h) + (p.c * p.h * p.k)) : ℝ)
@@ -12992,7 +13275,8 @@ private theorem rateCorrect37_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13013,7 +13297,8 @@ private theorem rateCorrect37_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns37_4 : Fin 6 → CoefficientSign := ![.zero,.positive,.zero,.negative,.negative,.zero]
 
@@ -13038,12 +13323,14 @@ private theorem numeratorCorrect37_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.a * p.d * p.f) + (p.c * p.f * p.k) + (p.a * p.d * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13098,7 +13385,8 @@ private theorem rateCorrect38_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13111,7 +13399,8 @@ private theorem rateCorrect38_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns38_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.zero,.positive,.positive,.zero]
 
@@ -13124,7 +13413,8 @@ private theorem numeratorCorrect38_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13231,7 +13521,8 @@ private theorem numeratorCorrect38_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.h + (p.b * p.h * p.j) + (p.c * p.h * p.k)))
     suffices hh : HasSign .positive ((p.h + (p.b * p.h * p.j) + (p.c * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.h + (p.b * p.h * p.j) + (p.c * p.h * p.k)) : ℝ)
@@ -13302,7 +13593,8 @@ private theorem rateCorrect38_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns38_4 : Fin 6 → CoefficientSign := ![.negative,.zero,.zero,.negative,.negative,.zero]
 
@@ -13315,7 +13607,8 @@ private theorem numeratorCorrect38_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13328,12 +13621,14 @@ private theorem numeratorCorrect38_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.b * p.g * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.b * p.g * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.b * p.f * p.j) + (p.c * p.f * p.k) + (p.b * p.g * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13424,7 +13719,8 @@ private theorem numeratorCorrect39_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.h + (p.a * p.d * p.h) + (p.b * p.h * p.j) + (p.c * p.h * p.k) + (p.a * p.e * p.i * p.j)))
     suffices hh : HasSign .positive ((p.h + (p.a * p.d * p.h) + (p.b * p.h * p.j) + (p.c * p.h * p.k) + (p.a * p.e * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.h + (p.a * p.d * p.h) + (p.b * p.h * p.j) + (p.c * p.h * p.k) + (p.a * p.e * p.i * p.j)) : ℝ)
@@ -13475,7 +13771,8 @@ private theorem rateCorrect39_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.b * p.g * p.k)))
     suffices hh : HasSign .positive ((p.b * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.g * p.k) : ℝ)
@@ -13496,7 +13793,8 @@ private theorem rateCorrect39_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns39_4 : Fin 6 → CoefficientSign := ![.zero,.zero,.zero,.negative,.negative,.zero]
 
@@ -13521,12 +13819,14 @@ private theorem numeratorCorrect39_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l) + (-1 * p.b * p.g * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l) + (-1 * p.b * p.g * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.a * p.d * p.f) + (p.b * p.f * p.j) + (p.c * p.f * p.k) + (p.a * p.d * p.g * p.l) + (p.b * p.g * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)))
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13593,7 +13893,8 @@ private theorem rateCorrect40_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns40_0 : Fin 6 → CoefficientSign := ![.negative,.positive,.negative,.zero,.positive,.zero]
 
@@ -13606,7 +13907,8 @@ private theorem numeratorCorrect40_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.b * p.d))
     suffices hh : HasSign .positive ((p.b * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.d) : ℝ)
@@ -13615,7 +13917,8 @@ private theorem numeratorCorrect40_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13706,7 +14009,8 @@ private theorem numeratorCorrect40_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c * p.j))
     suffices hh : HasSign .positive ((p.c * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c * p.j) : ℝ)
@@ -13777,7 +14081,8 @@ private theorem rateCorrect40_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13786,7 +14091,8 @@ private theorem rateCorrect40_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns40_2 : Fin 6 → CoefficientSign := ![.negative,.unknown,.negative,.zero,.negative,.zero]
 
@@ -13799,7 +14105,8 @@ private theorem numeratorCorrect40_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown (((p.b * p.k) + (-1 * p.i * p.l)))
     suffices hh : HasSign .unknown (((p.b * p.k) + (-1 * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -13807,7 +14114,8 @@ private theorem numeratorCorrect40_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13816,7 +14124,8 @@ private theorem numeratorCorrect40_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13875,7 +14184,8 @@ private theorem rateCorrect40_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f) : ℝ) < 0
     have hp : 0 < (p.f : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((1 + 0))
     suffices hh : HasSign .positive (1) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (1 : ℝ)
@@ -13900,7 +14210,8 @@ private theorem numeratorCorrect40_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (p.g)
     suffices hh : HasSign .positive (p.g) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.g : ℝ)
@@ -13913,7 +14224,8 @@ private theorem numeratorCorrect40_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -13996,7 +14308,8 @@ private theorem numeratorCorrect41_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c * p.j))
     suffices hh : HasSign .positive ((p.c * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c * p.j) : ℝ)
@@ -14055,7 +14368,8 @@ private theorem rateCorrect41_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14068,7 +14382,8 @@ private theorem rateCorrect41_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.a * p.d * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.a * p.d * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.a * p.d * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14077,7 +14392,8 @@ private theorem rateCorrect41_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns41_2 : Fin 6 → CoefficientSign := ![.zero,.unknown,.negative,.zero,.negative,.zero]
 
@@ -14097,7 +14413,8 @@ private theorem numeratorCorrect41_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14106,7 +14423,8 @@ private theorem numeratorCorrect41_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l)) : ℝ) < 0
     have hp : 0 < (((p.h * p.l) + (p.a * p.e * p.k) + (p.a * p.d * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14165,7 +14483,8 @@ private theorem rateCorrect41_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.a * p.d * p.f))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.a * p.d * p.f)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.a * p.d * p.f)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.a * p.d)) + 0))
     suffices hh : HasSign .positive ((1 + (p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.a * p.d)) : ℝ)
@@ -14190,7 +14509,8 @@ private theorem numeratorCorrect41_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f * p.i) + (-1 * p.a * p.d * p.f * p.i))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f * p.i) + (-1 * p.a * p.d * p.f * p.i)) : ℝ) < 0
     have hp : 0 < (((p.f * p.i) + (p.a * p.d * p.f * p.i)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.g + (p.a * p.d * p.g)))
     suffices hh : HasSign .positive ((p.g + (p.a * p.d * p.g))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.g + (p.a * p.d * p.g)) : ℝ)
@@ -14203,7 +14523,8 @@ private theorem numeratorCorrect41_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.f * p.h) + (p.a * p.d * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14270,7 +14591,8 @@ private theorem rateCorrect42_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns42_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.negative,.zero,.positive,.zero]
 
@@ -14283,7 +14605,8 @@ private theorem numeratorCorrect42_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14292,7 +14615,8 @@ private theorem numeratorCorrect42_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14358,7 +14682,8 @@ private theorem rateCorrect42_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.b * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.b * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.b * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14367,7 +14692,8 @@ private theorem rateCorrect42_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns42_2 : Fin 6 → CoefficientSign := ![.negative,.zero,.negative,.zero,.negative,.zero]
 
@@ -14380,7 +14706,8 @@ private theorem numeratorCorrect42_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.k) + (-1 * p.a * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.k) + (-1 * p.a * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.a * p.k) + (p.a * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14389,7 +14716,8 @@ private theorem numeratorCorrect42_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14398,7 +14726,8 @@ private theorem numeratorCorrect42_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.h * p.l) + (p.b * p.h * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14449,7 +14778,8 @@ private theorem rateCorrect42_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i) : ℝ) < 0
     have hp : 0 < ((p.f * p.i) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14458,7 +14788,8 @@ private theorem rateCorrect42_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.b * p.f * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.b * p.f * p.j)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.b * p.f * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.b * p.j)) + 0))
     suffices hh : HasSign .positive ((1 + (p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.b * p.j)) : ℝ)
@@ -14467,7 +14798,8 @@ private theorem rateCorrect42_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i * p.j) : ℝ) < 0
     have hp : 0 < ((p.f * p.i * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns42_4 : Fin 6 → CoefficientSign := ![.negative,.zero,.unknown,.zero,.negative,.zero]
 
@@ -14480,7 +14812,8 @@ private theorem numeratorCorrect42_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.f * p.i * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.f * p.i * p.j) : ℝ) < 0
     have hp : 0 < ((p.a * p.f * p.i * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14496,7 +14829,8 @@ private theorem numeratorCorrect42_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.f * p.h) + (p.b * p.f * p.h * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14543,7 +14877,8 @@ private theorem rateCorrect43_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.k) + (-1 * p.a * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.k) + (-1 * p.a * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.a * p.k) + (p.a * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown ((0 + ((p.b * p.k) + (-1 * p.i * p.l) + (-1 * p.a * p.d * p.i * p.l))))
     suffices hh : HasSign .unknown (((p.b * p.k) + (-1 * p.i * p.l) + (-1 * p.a * p.d * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -14555,7 +14890,8 @@ private theorem rateCorrect43_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (-1 * p.b * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (-1 * p.b * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.a * p.d * p.l) + (p.b * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14564,7 +14900,8 @@ private theorem rateCorrect43_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns43_2 : Fin 6 → CoefficientSign := ![.zero,.zero,.negative,.zero,.negative,.zero]
 
@@ -14585,7 +14922,8 @@ private theorem numeratorCorrect43_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14594,7 +14932,8 @@ private theorem numeratorCorrect43_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l) + (-1 * p.a * p.e * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l) + (-1 * p.a * p.e * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.h * p.l) + (p.a * p.e * p.k) + (p.a * p.d * p.h * p.l) + (p.b * p.h * p.j * p.l) + (p.a * p.e * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14641,12 +14980,14 @@ private theorem rateCorrect43_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.f * p.i * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.f * p.i * p.j) : ℝ) < 0
     have hp : 0 < ((p.a * p.f * p.i * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + ((-1 * p.f * p.i) + (-1 * p.a * p.d * p.f * p.i))))
     suffices hh : HasSign .negative (((-1 * p.f * p.i) + (-1 * p.a * p.d * p.f * p.i))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f * p.i) + (-1 * p.a * p.d * p.f * p.i)) : ℝ) < 0
     have hp : 0 < (((p.f * p.i) + (p.a * p.d * p.f * p.i)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14655,7 +14996,8 @@ private theorem rateCorrect43_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.a * p.d * p.f) + (p.b * p.f * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.a * p.d) + (p.b * p.j)) + 0))
     suffices hh : HasSign .positive ((1 + (p.a * p.d) + (p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ)
@@ -14664,7 +15006,8 @@ private theorem rateCorrect43_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.f * p.i * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.f * p.i * p.j) : ℝ) < 0
     have hp : 0 < ((p.f * p.i * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns43_4 : Fin 6 → CoefficientSign := ![.zero,.zero,.unknown,.zero,.negative,.zero]
 
@@ -14692,7 +15035,8 @@ private theorem numeratorCorrect43_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.f * p.h) + (p.a * p.d * p.f * p.h) + (p.b * p.f * p.h * p.j) + (p.a * p.e * p.f * p.i * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14747,7 +15091,8 @@ private theorem rateCorrect44_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.c * p.d * p.l)))
     suffices hh : HasSign .positive ((p.c * p.d * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c * p.d * p.l) : ℝ)
@@ -14760,7 +15105,8 @@ private theorem rateCorrect44_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns44_0 : Fin 6 → CoefficientSign := ![.negative,.positive,.zero,.zero,.positive,.zero]
 
@@ -14773,7 +15119,8 @@ private theorem numeratorCorrect44_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((p.b * p.d) + (p.c * p.d * p.i * p.l)))
     suffices hh : HasSign .positive (((p.b * p.d) + (p.c * p.d * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (((p.b * p.d) + (p.c * p.d * p.i * p.l)) : ℝ)
@@ -14848,7 +15195,8 @@ private theorem rateCorrect44_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14873,7 +15221,8 @@ private theorem numeratorCorrect44_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14886,7 +15235,8 @@ private theorem numeratorCorrect44_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.h * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.h * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.h * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -14945,7 +15295,8 @@ private theorem rateCorrect44_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.c * p.f * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.c * p.f * p.k)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.c * p.f * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.c * p.k)) + 0))
     suffices hh : HasSign .positive ((1 + (p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.c * p.k)) : ℝ)
@@ -14954,7 +15305,8 @@ private theorem rateCorrect44_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns44_4 : Fin 6 → CoefficientSign := ![.negative,.unknown,.zero,.zero,.negative,.zero]
 
@@ -14967,7 +15319,8 @@ private theorem numeratorCorrect44_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown (((-1 * p.f * p.i) + (p.b * p.g * p.k) + (-1 * p.g * p.i * p.l) + (-1 * p.c * p.f * p.i * p.k)))
     suffices hh : HasSign .unknown (((-1 * p.f * p.i) + (p.b * p.g * p.k) + (-1 * p.g * p.i * p.l) + (-1 * p.c * p.f * p.i * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -14983,7 +15336,8 @@ private theorem numeratorCorrect44_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.c * p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15042,7 +15396,8 @@ private theorem rateCorrect45_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15067,7 +15422,8 @@ private theorem numeratorCorrect45_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15125,7 +15481,8 @@ private theorem rateCorrect45_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15138,7 +15495,8 @@ private theorem rateCorrect45_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.a * p.d * p.f) + (p.c * p.f * p.k) + (p.a * p.d * p.g * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.a * p.d) + (p.c * p.k)) + 0))
     suffices hh : HasSign .positive ((1 + (p.a * p.d) + (p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.a * p.d) + (p.c * p.k)) : ℝ)
@@ -15147,7 +15505,8 @@ private theorem rateCorrect45_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns45_4 : Fin 6 → CoefficientSign := ![.zero,.unknown,.zero,.zero,.negative,.zero]
 
@@ -15175,7 +15534,8 @@ private theorem numeratorCorrect45_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.c * p.f * p.h * p.k) + (p.a * p.d * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15230,7 +15590,8 @@ private theorem rateCorrect46_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.d) : ℝ) < 0
     have hp : 0 < ((p.c * p.d) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.c * p.d * p.l)))
     suffices hh : HasSign .positive ((p.c * p.d * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c * p.d * p.l) : ℝ)
@@ -15243,7 +15604,8 @@ private theorem rateCorrect46_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns46_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.zero,.zero,.positive,.zero]
 
@@ -15256,7 +15618,8 @@ private theorem numeratorCorrect46_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.c * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15329,7 +15692,8 @@ private theorem rateCorrect46_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.b * p.g * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.b * p.g * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.b * p.f * p.j) + (p.c * p.f * p.k) + (p.b * p.g * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) + 0))
     suffices hh : HasSign .positive ((1 + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ)
@@ -15338,7 +15702,8 @@ private theorem rateCorrect46_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.g * p.k) + (p.f * p.i * p.j) + (p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns46_4 : Fin 6 → CoefficientSign := ![.negative,.zero,.zero,.zero,.negative,.zero]
 
@@ -15351,7 +15716,8 @@ private theorem numeratorCorrect46_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.g * p.k) + (-1 * p.a * p.f * p.i * p.j) + (-1 * p.a * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.g * p.k) + (-1 * p.a * p.f * p.i * p.j) + (-1 * p.a * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.a * p.g * p.k) + (p.a * p.f * p.i * p.j) + (p.a * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15368,7 +15734,8 @@ private theorem numeratorCorrect46_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.b * p.g * p.h * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15415,7 +15782,8 @@ private theorem rateCorrect47_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.g * p.k) + (-1 * p.a * p.f * p.i * p.j) + (-1 * p.a * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.g * p.k) + (-1 * p.a * p.f * p.i * p.j) + (-1 * p.a * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.a * p.g * p.k) + (p.a * p.f * p.i * p.j) + (p.a * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown ((0 + ((-1 * p.f * p.i) + (p.b * p.g * p.k) + (-1 * p.g * p.i * p.l) + (-1 * p.a * p.d * p.f * p.i) + (-1 * p.c * p.f * p.i * p.k) + (-1 * p.a * p.d * p.g * p.i * p.l))))
     suffices hh : HasSign .unknown (((-1 * p.f * p.i) + (p.b * p.g * p.k) + (-1 * p.g * p.i * p.l) + (-1 * p.a * p.d * p.f * p.i) + (-1 * p.c * p.f * p.i * p.k) + (-1 * p.a * p.d * p.g * p.i * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -15426,7 +15794,8 @@ private theorem rateCorrect47_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l) + (-1 * p.b * p.g * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.f) + (-1 * p.g * p.l) + (-1 * p.a * p.d * p.f) + (-1 * p.b * p.f * p.j) + (-1 * p.c * p.f * p.k) + (-1 * p.a * p.d * p.g * p.l) + (-1 * p.b * p.g * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.f + (p.g * p.l) + (p.a * p.d * p.f) + (p.b * p.f * p.j) + (p.c * p.f * p.k) + (p.a * p.d * p.g * p.l) + (p.b * p.g * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) + 0))
     suffices hh : HasSign .positive ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.c * p.i * p.j * p.l)) : ℝ)
@@ -15435,7 +15804,8 @@ private theorem rateCorrect47_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.g * p.k) + (-1 * p.f * p.i * p.j) + (-1 * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.g * p.k) + (p.f * p.i * p.j) + (p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns47_4 : Fin 6 → CoefficientSign := ![.zero,.zero,.zero,.zero,.negative,.zero]
 
@@ -15464,7 +15834,8 @@ private theorem numeratorCorrect47_4 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.a * p.d * p.g * p.h * p.l) + (p.a * p.e * p.f * p.i * p.j) + (p.b * p.g * p.h * p.j * p.l) + (p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15531,7 +15902,8 @@ private theorem rateCorrect48_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns48_0 : Fin 6 → CoefficientSign := ![.negative,.positive,.unknown,.negative,.zero,.zero]
 
@@ -15544,7 +15916,8 @@ private theorem numeratorCorrect48_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.b * p.d))
     suffices hh : HasSign .positive ((p.b * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.d) : ℝ)
@@ -15556,7 +15929,8 @@ private theorem numeratorCorrect48_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15643,7 +16017,8 @@ private theorem numeratorCorrect48_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.c * p.j))
     suffices hh : HasSign .positive ((p.c * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.c * p.j) : ℝ)
@@ -15722,7 +16097,8 @@ private theorem rateCorrect48_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns48_2 : Fin 6 → CoefficientSign := ![.negative,.positive,.negative,.negative,.zero,.zero]
 
@@ -15735,7 +16111,8 @@ private theorem numeratorCorrect48_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.b * p.k))
     suffices hh : HasSign .positive ((p.b * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.k) : ℝ)
@@ -15744,12 +16121,14 @@ private theorem numeratorCorrect48_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((-1 * p.l))
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15844,7 +16223,8 @@ private theorem numeratorCorrect48_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15931,7 +16311,8 @@ private theorem numeratorCorrect49_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((p.c * p.j) + (p.a * p.e * p.g * p.j)))
     suffices hh : HasSign .positive (((p.c * p.j) + (p.a * p.e * p.g * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (((p.c * p.j) + (p.a * p.e * p.g * p.j)) : ℝ)
@@ -15940,7 +16321,8 @@ private theorem numeratorCorrect49_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.f * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.f * p.j) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.f * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -15991,7 +16373,8 @@ private theorem rateCorrect49_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16008,12 +16391,14 @@ private theorem rateCorrect49_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.k)))
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns49_2 : Fin 6 → CoefficientSign := ![.zero,.positive,.negative,.unknown,.zero,.zero]
 
@@ -16034,7 +16419,8 @@ private theorem numeratorCorrect49_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (p.a * p.e * p.f * p.k)))
     suffices hh : HasSign .unknown (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (p.a * p.e * p.f * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -16132,7 +16518,8 @@ private theorem numeratorCorrect49_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.f * p.h) + (p.a * p.d * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16203,7 +16590,8 @@ private theorem rateCorrect50_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.d)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.d) : ℝ) < 0
     have hp : 0 < (p.d : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns50_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.unknown,.negative,.zero,.zero]
 
@@ -16216,7 +16604,8 @@ private theorem numeratorCorrect50_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16228,7 +16617,8 @@ private theorem numeratorCorrect50_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.e * p.f) + (-1 * p.b * p.e * p.f * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f) + (-1 * p.b * p.e * p.f * p.j)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f) + (p.b * p.e * p.f * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16299,7 +16689,8 @@ private theorem rateCorrect50_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns50_2 : Fin 6 → CoefficientSign := ![.negative,.zero,.negative,.negative,.zero,.zero]
 
@@ -16312,7 +16703,8 @@ private theorem numeratorCorrect50_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16321,12 +16713,14 @@ private theorem numeratorCorrect50_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative (((-1 * p.l) + (-1 * p.b * p.j * p.l)))
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.b * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.b * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.b * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16421,7 +16815,8 @@ private theorem numeratorCorrect50_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.f * p.h) + (p.b * p.f * p.h * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16472,7 +16867,8 @@ private theorem rateCorrect51_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.b * p.k)))
     suffices hh : HasSign .positive ((p.b * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.b * p.k) : ℝ)
@@ -16489,12 +16885,14 @@ private theorem rateCorrect51_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.k)))
     suffices hh : HasSign .negative ((-1 * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.k) : ℝ) < 0
     have hp : 0 < (p.k : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns51_2 : Fin 6 → CoefficientSign := ![.zero,.zero,.negative,.unknown,.zero,.zero]
 
@@ -16515,7 +16913,8 @@ private theorem numeratorCorrect51_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (-1 * p.b * p.j * p.l) + (p.a * p.e * p.f * p.k)))
     suffices hh : HasSign .unknown (((-1 * p.l) + (-1 * p.a * p.d * p.l) + (-1 * p.b * p.j * p.l) + (p.a * p.e * p.f * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -16613,7 +17012,8 @@ private theorem numeratorCorrect51_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.f * p.h) + (p.a * p.d * p.f * p.h) + (p.b * p.f * p.h * p.j) + (p.a * p.e * p.f * p.i * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16683,7 +17083,8 @@ private theorem rateCorrect52_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns52_0 : Fin 6 → CoefficientSign := ![.negative,.positive,.zero,.unknown,.zero,.zero]
 
@@ -16696,7 +17097,8 @@ private theorem numeratorCorrect52_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((p.b * p.d) + (p.b * p.e * p.g * p.k)))
     suffices hh : HasSign .positive (((p.b * p.d) + (p.b * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (((p.b * p.d) + (p.b * p.e * p.g * p.k)) : ℝ)
@@ -16794,7 +17196,8 @@ private theorem numeratorCorrect52_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16803,7 +17206,8 @@ private theorem numeratorCorrect52_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16874,7 +17278,8 @@ private theorem rateCorrect52_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.h * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.h * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.h * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns52_3 : Fin 6 → CoefficientSign := ![.negative,.positive,.zero,.negative,.zero,.zero]
 
@@ -16887,7 +17292,8 @@ private theorem numeratorCorrect52_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.h * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.h * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.h * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((p.i + (p.c * p.i * p.k) + (p.b * p.g * p.h * p.k)))
     suffices hh : HasSign .positive ((p.i + (p.c * p.i * p.k) + (p.b * p.g * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.i + (p.c * p.i * p.k) + (p.b * p.g * p.h * p.k)) : ℝ)
@@ -16900,7 +17306,8 @@ private theorem numeratorCorrect52_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.c * p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16987,7 +17394,8 @@ private theorem numeratorCorrect53_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -16996,7 +17404,8 @@ private theorem numeratorCorrect53_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.c * p.j * p.l) + (-1 * p.a * p.e * p.f * p.j) + (-1 * p.a * p.e * p.g * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.c * p.j * p.l) + (-1 * p.a * p.e * p.f * p.j) + (-1 * p.a * p.e * p.g * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.c * p.j * p.l) + (p.a * p.e * p.f * p.j) + (p.a * p.e * p.g * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17047,7 +17456,8 @@ private theorem rateCorrect53_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.g * p.h * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.g * p.h * p.k) : ℝ) < 0
     have hp : 0 < ((p.a * p.g * p.h * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17068,7 +17478,8 @@ private theorem rateCorrect53_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.g * p.h * p.k)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.g * p.h * p.k) : ℝ) < 0
     have hp : 0 < ((p.g * p.h * p.k) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns53_3 : Fin 6 → CoefficientSign := ![.zero,.positive,.zero,.negative,.zero,.zero]
 
@@ -17093,7 +17504,8 @@ private theorem numeratorCorrect53_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.c * p.f * p.h * p.k) + (p.a * p.d * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17163,7 +17575,8 @@ private theorem rateCorrect54_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns54_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.zero,.unknown,.zero,.zero]
 
@@ -17176,7 +17589,8 @@ private theorem numeratorCorrect54_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.a * p.e * p.g * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.a * p.e * p.g * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17280,7 +17694,8 @@ private theorem numeratorCorrect54_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.b * p.g * p.h * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17373,7 +17788,8 @@ private theorem numeratorCorrect55_3 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.a * p.d * p.g * p.h * p.l) + (p.a * p.e * p.f * p.i * p.j) + (p.b * p.g * p.h * p.j * p.l) + (p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17436,7 +17852,8 @@ private theorem rateCorrect56_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.e * p.f)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.e * p.f) : ℝ) < 0
     have hp : 0 < ((p.e * p.f) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + p.e))
     suffices hh : HasSign .positive (p.e) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (p.e : ℝ)
@@ -17445,7 +17862,8 @@ private theorem rateCorrect56_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns56_0 : Fin 6 → CoefficientSign := ![.negative,.unknown,.unknown,.zero,.zero,.zero]
 
@@ -17458,7 +17876,8 @@ private theorem numeratorCorrect56_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.f * p.h) + (p.a * p.d * p.f * p.h)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown (((p.b * p.d) + (-1 * p.e * p.f * p.i) + (p.b * p.d * p.f * p.h)))
     suffices hh : HasSign .unknown (((p.b * p.d) + (-1 * p.e * p.f * p.i) + (p.b * p.d * p.f * p.h))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -17555,7 +17974,8 @@ private theorem numeratorCorrect56_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.f * p.h) + (p.b * p.f * p.h * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((p.c * p.j) + (p.c * p.f * p.h * p.j)))
     suffices hh : HasSign .positive (((p.c * p.j) + (p.c * p.f * p.h * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (((p.c * p.j) + (p.c * p.f * p.h * p.j)) : ℝ)
@@ -17626,17 +18046,20 @@ private theorem rateCorrect56_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.l) : ℝ) < 0
     have hp : 0 < (p.l : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.h * p.l)))
     suffices hh : HasSign .negative ((-1 * p.h * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.h * p.l) : ℝ) < 0
     have hp : 0 < ((p.h * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + ((-1 * p.k) + (-1 * p.f * p.h * p.k))))
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns56_2 : Fin 6 → CoefficientSign := ![.negative,.unknown,.negative,.zero,.zero,.zero]
 
@@ -17649,7 +18072,8 @@ private theorem numeratorCorrect56_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < (((p.a * p.k) + (p.a * p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown (((p.b * p.k) + (-1 * p.i * p.l) + (p.b * p.f * p.h * p.k)))
     suffices hh : HasSign .unknown (((p.b * p.k) + (-1 * p.i * p.l) + (p.b * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -17657,7 +18081,8 @@ private theorem numeratorCorrect56_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.c * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((1 + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.c * p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17724,7 +18149,8 @@ private theorem rateCorrect57_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.a * p.e * p.f * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.a * p.e * p.f * p.j) : ℝ) < 0
     have hp : 0 < ((p.a * p.e * p.f * p.j) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.a * p.e * p.j)))
     suffices hh : HasSign .positive ((p.a * p.e * p.j)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.a * p.e * p.j) : ℝ)
@@ -17749,7 +18175,8 @@ private theorem numeratorCorrect57_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.f * p.h) + (p.a * p.d * p.f * p.h) + (p.b * p.f * p.h * p.j) + (p.a * p.e * p.f * p.i * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive (((p.c * p.j) + (p.a * p.e * p.g * p.j) + (p.c * p.f * p.h * p.j)))
     suffices hh : HasSign .positive (((p.c * p.j) + (p.a * p.e * p.g * p.j) + (p.c * p.f * p.h * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < (((p.c * p.j) + (p.a * p.e * p.g * p.j) + (p.c * p.f * p.h * p.j)) : ℝ)
@@ -17808,7 +18235,8 @@ private theorem rateCorrect57_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < (((p.a * p.k) + (p.a * p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero ((0 + 0))
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17824,12 +18252,14 @@ private theorem rateCorrect57_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l)) : ℝ) < 0
     have hp : 0 < (((p.h * p.l) + (p.a * p.e * p.k) + (p.a * p.d * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + ((-1 * p.k) + (-1 * p.f * p.h * p.k))))
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns57_2 : Fin 6 → CoefficientSign := ![.zero,.unknown,.negative,.zero,.zero,.zero]
 
@@ -17849,7 +18279,8 @@ private theorem numeratorCorrect57_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.c * p.f * p.h * p.k) + (p.a * p.d * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -17915,7 +18346,8 @@ private theorem rateCorrect58_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.e * p.f) + (-1 * p.b * p.e * p.f * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.e * p.f) + (-1 * p.b * p.e * p.f * p.j)) : ℝ) < 0
     have hp : 0 < (((p.e * p.f) + (p.b * p.e * p.f * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.e + (p.b * p.e * p.j))))
     suffices hh : HasSign .positive ((p.e + (p.b * p.e * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.e + (p.b * p.e * p.j)) : ℝ)
@@ -17924,7 +18356,8 @@ private theorem rateCorrect58_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.f * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.f * p.i * p.j)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h) + (p.e * p.f * p.i * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns58_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.unknown,.zero,.zero,.zero]
 
@@ -17937,7 +18370,8 @@ private theorem numeratorCorrect58_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.f * p.h) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.a * p.e * p.f * p.i * p.j)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.f * p.h) + (p.a * p.d * p.f * p.h) + (p.b * p.f * p.h * p.j) + (p.a * p.e * p.f * p.i * p.j)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -18010,17 +18444,20 @@ private theorem rateCorrect58_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.l) + (-1 * p.b * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.l) + (-1 * p.b * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.l + (p.b * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + ((-1 * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l))))
     suffices hh : HasSign .negative (((-1 * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.h * p.l) + (p.b * p.h * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + ((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l))))
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k) + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns58_2 : Fin 6 → CoefficientSign := ![.negative,.zero,.negative,.zero,.zero,.zero]
 
@@ -18033,7 +18470,8 @@ private theorem numeratorCorrect58_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k) + (-1 * p.a * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k) + (-1 * p.a * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.a * p.k) + (p.a * p.f * p.h * p.k) + (p.a * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -18042,7 +18480,8 @@ private theorem numeratorCorrect58_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.b * p.g * p.h * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -18097,7 +18536,8 @@ private theorem rateCorrect59_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k) + (-1 * p.a * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.a * p.k) + (-1 * p.a * p.f * p.h * p.k) + (-1 * p.a * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.a * p.k) + (p.a * p.f * p.h * p.k) + (p.a * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown ((0 + ((p.b * p.k) + (-1 * p.i * p.l) + (p.b * p.f * p.h * p.k) + (-1 * p.a * p.d * p.i * p.l) + (p.a * p.e * p.f * p.i * p.k))))
     suffices hh : HasSign .unknown (((p.b * p.k) + (-1 * p.i * p.l) + (p.b * p.f * p.h * p.k) + (-1 * p.a * p.d * p.i * p.l) + (p.a * p.e * p.f * p.i * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -18112,12 +18552,14 @@ private theorem rateCorrect59_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l) + (-1 * p.a * p.e * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.h * p.l) + (-1 * p.a * p.e * p.k) + (-1 * p.a * p.d * p.h * p.l) + (-1 * p.b * p.h * p.j * p.l) + (-1 * p.a * p.e * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.h * p.l) + (p.a * p.e * p.k) + (p.a * p.d * p.h * p.l) + (p.b * p.h * p.j * p.l) + (p.a * p.e * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + ((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l))))
     suffices hh : HasSign .negative (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.k) + (-1 * p.f * p.h * p.k) + (-1 * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.k + (p.f * p.h * p.k) + (p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns59_2 : Fin 6 → CoefficientSign := ![.zero,.zero,.negative,.zero,.zero,.zero]
 
@@ -18138,7 +18580,8 @@ private theorem numeratorCorrect59_2 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.a * p.d * p.g * p.h * p.l) + (p.a * p.e * p.f * p.i * p.j) + (p.b * p.g * p.h * p.j * p.l) + (p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -18211,7 +18654,8 @@ private theorem rateCorrect60_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h) + (p.e * p.g * p.k) + (p.d * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns60_0 : Fin 6 → CoefficientSign := ![.negative,.unknown,.zero,.zero,.zero,.zero]
 
@@ -18224,7 +18668,8 @@ private theorem numeratorCorrect60_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.a * p.d * p.g * p.h * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.c * p.f * p.h * p.k) + (p.a * p.d * p.g * p.h * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown (((p.b * p.d) + (-1 * p.e * p.f * p.i) + (p.b * p.d * p.f * p.h) + (p.b * p.e * p.g * p.k) + (p.c * p.d * p.i * p.l) + (-1 * p.e * p.g * p.i * p.l) + (p.b * p.d * p.g * p.h * p.l) + (-1 * p.c * p.e * p.f * p.i * p.k)))
     suffices hh : HasSign .unknown (((p.b * p.d) + (-1 * p.e * p.f * p.i) + (p.b * p.d * p.f * p.h) + (p.b * p.e * p.g * p.k) + (p.c * p.d * p.i * p.l) + (-1 * p.e * p.g * p.i * p.l) + (p.b * p.d * p.g * p.h * p.l) + (-1 * p.c * p.e * p.f * p.i * p.k))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -18298,12 +18743,14 @@ private theorem rateCorrect60_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 * p.c * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .negative ((0 + (-1 * p.c * p.h * p.j * p.l)))
     suffices hh : HasSign .negative ((-1 * p.c * p.h * p.j * p.l)) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 * p.c * p.h * p.j * p.l) : ℝ) < 0
     have hp : 0 < ((p.c * p.h * p.j * p.l) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .positive ((0 + (p.j + (p.f * p.h * p.j) + (p.g * p.h * p.j * p.l))))
     suffices hh : HasSign .positive ((p.j + (p.f * p.h * p.j) + (p.g * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change 0 < ((p.j + (p.f * p.h * p.j) + (p.g * p.h * p.j * p.l)) : ℝ)
@@ -18324,7 +18771,8 @@ private theorem numeratorCorrect60_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.b * p.g * p.h * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.b * p.g * p.h * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -18395,7 +18843,8 @@ private theorem rateCorrect61_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.c * p.j * p.l) + (-1 * p.a * p.e * p.f * p.j) + (-1 * p.a * p.e * p.g * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.c * p.j * p.l) + (-1 * p.a * p.e * p.f * p.j) + (-1 * p.a * p.e * p.g * p.j * p.l)) : ℝ) < 0
     have hp : 0 < (((p.c * p.j * p.l) + (p.a * p.e * p.f * p.j) + (p.a * p.e * p.g * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .unknown ((0 + ((p.a * p.e * p.j) + (-1 * p.c * p.h * p.j * p.l))))
     suffices hh : HasSign .unknown (((p.a * p.e * p.j) + (-1 * p.c * p.h * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     trivial
@@ -18419,7 +18868,8 @@ private theorem numeratorCorrect61_1 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.a * p.d * p.g * p.h * p.l) + (p.a * p.e * p.f * p.i * p.j) + (p.b * p.g * p.h * p.j * p.l) + (p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0
@@ -18495,7 +18945,8 @@ private theorem rateCorrect62_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l) + (-1 * p.e * p.f * p.i * p.j) + (-1 * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (((-1 * p.d) + (-1 * p.d * p.f * p.h) + (-1 * p.e * p.g * p.k) + (-1 * p.d * p.g * p.h * p.l) + (-1 * p.e * p.f * p.i * p.j) + (-1 * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((p.d + (p.d * p.f * p.h) + (p.e * p.g * p.k) + (p.d * p.g * p.h * p.l) + (p.e * p.f * p.i * p.j) + (p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
 
 private def numeratorSigns62_0 : Fin 6 → CoefficientSign := ![.negative,.zero,.zero,.zero,.zero,.zero]
 
@@ -18508,7 +18959,8 @@ private theorem numeratorCorrect62_0 (p : Parameters) (hp : Positive p) :
     suffices hh : HasSign .negative ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l))) from by simpa only [HasSign,zero_add,add_zero] using hh
     change ((-1 + (-1 * p.a * p.d) + (-1 * p.b * p.j) + (-1 * p.c * p.k) + (-1 * p.f * p.h) + (-1 * p.g * p.h * p.l) + (-1 * p.a * p.d * p.f * p.h) + (-1 * p.a * p.e * p.g * p.k) + (-1 * p.b * p.f * p.h * p.j) + (-1 * p.c * p.f * p.h * p.k) + (-1 * p.c * p.i * p.j * p.l) + (-1 * p.a * p.d * p.g * p.h * p.l) + (-1 * p.a * p.e * p.f * p.i * p.j) + (-1 * p.b * p.g * p.h * p.j * p.l) + (-1 * p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) < 0
     have hp : 0 < ((1 + (p.a * p.d) + (p.b * p.j) + (p.c * p.k) + (p.f * p.h) + (p.g * p.h * p.l) + (p.a * p.d * p.f * p.h) + (p.a * p.e * p.g * p.k) + (p.b * p.f * p.h * p.j) + (p.c * p.f * p.h * p.k) + (p.c * p.i * p.j * p.l) + (p.a * p.d * p.g * p.h * p.l) + (p.a * p.e * p.f * p.i * p.j) + (p.b * p.g * p.h * p.j * p.l) + (p.a * p.e * p.g * p.i * p.j * p.l)) : ℝ) := by positivity
-    convert neg_lt_zero.mpr hp using 1 <;> ring
+    convert neg_lt_zero.mpr hp using 1
+    ring
   · change HasSign .zero (0)
     suffices hh : HasSign .zero (0) from by simpa only [HasSign,zero_add,add_zero] using hh
     change (0:ℝ) = 0

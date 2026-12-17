@@ -35,7 +35,7 @@ theorem extend_forward {x : ℝ → I → ℝ} (hc : ContinuousOn x (Ici 0))
     ∃ y, Solution A r y ∧ ∀ t ≥ 0, y t = x t := by
   let f := fun z : I → ℝ => fun i => z i * growth A r z i
   let y := fun t : ℝ => if 0 ≤ t then x t else fun i => x 0 i + t * f (x 0) i
-  have eq (t : ℝ) (h : 0 ≤ t) : y t = x t := if_pos h
+  have eq (t : ℝ) (h : 0 ≤ t) : y t = x t := by simp [y, h]
   refine ⟨y, ?_, eq⟩
   intro t ht i
   rw [eq t ht]

@@ -45,6 +45,7 @@ def IsAttractor (M : Model (G.ambient C).field (G.ambient C).upper) : Prop :=
 
 variable {C G}
 
+omit [NeZero k] in
 private theorem open_allowed : IsOpen {z : Space C G | G.allowed C (fun i => 0 < z.val i)} := by
   have op (j : Fin n) : IsOpen {z : Space C G | 0 < z.val j} :=
     isOpen_lt continuous_const ((continuous_apply j).comp continuous_subtype_val)
@@ -95,7 +96,7 @@ theorem attracts_of_conditions (fit : C.Fits) (valid : ∀ a, (C.face a).Conditi
     · obtain ⟨j,rfl⟩ := mem
       simpa [e,lift,extend_at (inj fit a),Sink.point] using tendsto_pi_nhds.mp (finish a) j
     · have off := fun (z : Fin m → ℝ) => extend_off (order:=(C.face a).order) z (fun j h => mem ⟨j,h⟩)
-      simpa [e,lift,off] using (tendsto_const_nhds (f:=atTop (α:=ℝ)) (x:=(0:ℝ)))
+      simp [e, lift, off]
   refine ⟨p,pval,e,lawE,supp,src,dst,?_⟩
   let cycle := closure (⋃ a, range (e a))
   let H : Set (Space C G) := {z | ∃ i, z.val i = 0}

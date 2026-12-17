@@ -13,9 +13,9 @@ import sys
 import tempfile
 
 TARGET = "Maths.SixSpeciesClassification.Hybrid.FinalAssembly"
-GRAPH = "80a9e6841738a4c575039a641e1c60c1c556b2539db3c432c47ec91d1b00a7e3"
+GRAPH = "52ba96e8a0282cb05b78443fc2b672766c19aeac6ac7c6b00e3dcd3223dc01ba"
 PINS = {
-    "lakefile.lean": "2c37a318cf291af928acbedf57f8811d768d15c2ebdd3b9a5913144440eb6b1d",
+    "lakefile.lean": "367eb35cec70e0051a68118987a4f21d581d464f8801fbdb7df26c79a705a017",
     "lake-manifest.json": "6869b54bc7f87097d04419982399d0f643eae401e64b2092cbd1f66340bdaf45",
     "lean-toolchain": "8152090414016dd5dc871752f8ce4ecdbd604d9845758e9b9047cb80101280b5",
     "scripts/check_sources.py": "eb4a2283c4bb0ae908872b9f27299540e0ff02f4a2d7bba1dae0104799c019d9",
@@ -131,7 +131,7 @@ def identity(project, bins, packages, revision):
         cache[name] = {"revision": dep["rev"], "files": len(files), "digest": digest(encode(files))}
     run = dict(graph=GRAPH, baseline=revision, version=version, packages=cache, pins=PINS,
                tools={p.name: sha(p) for p in tools}, harness=sha(Path(__file__)),
-               options=["-DautoImplicit=false"], lean_num_threads=1)
+               options=["-DautoImplicit=false", "-DwarningAsError=true"], lean_num_threads=1)
     return run, tools, paths
 
 
@@ -153,7 +153,9 @@ def validate_log(name, text):
             require(match and (not match[2] or
                     set(match[2].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}),
                     f"Unexpected axiom report: {line}")
-    return text.count("warning:")
+    warnings = text.count("warning:")
+    require(warnings == 0, f"Unexpected warning: {name}")
+    return warnings
 
 
 def estimate(ancestors, records):
@@ -241,7 +243,7 @@ class Replay:
         obj.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=self.out / "staging") as stage, log.open("wb") as stream:
             temp = Path(stage) / (name + ".olean")
-            invoke([self.tools[0], "-DautoImplicit=false", "-o", temp, rel(name)],
+            invoke([self.tools[0], "-DautoImplicit=false", "-DwarningAsError=true", "-o", temp, rel(name)],
                    self.project, self.env, stream)
             require(list(Path(stage).iterdir()) == [temp], f"Expected a single new object: {name}")
             temp.replace(obj)

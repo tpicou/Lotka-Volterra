@@ -10,7 +10,7 @@ open scoped BoundedContinuousFunction
 namespace Maths.SixSpeciesClassification.RealMonomialPersistence
 noncomputable section
 
-variable {ι X : Type*} [Fintype ι] [MetricSpace X] [CompactSpace X]
+variable {ι X : Type*} [Fintype ι] [MetricSpace X]
 
 def value (p : ι → ℝ) (v : ι → X →ᵇ ℝ) (x : X) : ℝ :=
   ∏ i, (v i x) ^ p i
@@ -61,6 +61,8 @@ theorem evolution (F : ℝ → X → X) (hF : Continuous (Function.uncurry F))
   rw [he, Real.mul_rpow (hn i x) (Real.exp_pos _).le,
     Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp,
     intervalIntegral.integral_const_mul, mul_comm (p i)]
+
+variable [CompactSpace X]
 
 /-- A positive block on the zero boundary yields a uniform eventual
 lower bound for the real weighted product. -/

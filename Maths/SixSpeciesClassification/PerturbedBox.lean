@@ -17,7 +17,7 @@ def rate (A D : Interaction) (r q : State) (s : ℝ) (x : State) (i : Fin 6) : �
 theorem rate_eq (A D : Interaction) (r q : State) (s : ℝ) (x : State) (i : Fin 6) :
     rate A D r q s x i = perCapita A r x i + s * ∑ j, D i j * (x j - q j) := by
   simp only [rate,perCapita,matrix,intrinsicAt,add_mul,mul_sub,Finset.sum_add_distrib,
-    Finset.sum_sub_distrib,← mul_assoc,← Finset.mul_sum]
+    Finset.sum_sub_distrib]
   ring_nf
   simp only [mul_assoc,← Finset.mul_sum]
   ring

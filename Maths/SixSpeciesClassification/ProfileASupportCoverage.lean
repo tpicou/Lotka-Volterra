@@ -315,7 +315,7 @@ theorem invariant_family_positive_rate (μ : ProbabilityMeasure X) (v : Fin 6 �
     (hout : ∀ S, (∀ mask ∈ family, S ≠ support mask) → InvariantPhysicalMeans.weight μ v S = 0) :
     ∃ i, 0 < ∫ x, growth B r (fun j => v j x) i ∂(μ : Measure X) := by
   by_contra hn
-  push_neg at hn
+  push Not at hn
   exact invariant_family_exclusion μ v F hF h0 hinv B r q hB hq heq hnonneg hode
     family hfamily hpositive hout hn
 

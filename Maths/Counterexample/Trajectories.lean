@@ -36,7 +36,7 @@ theorem forward_coordinate_factor {x : ℝ → State} (hx : ForwardSolution x)
   have hc : Continuous (fun s : ℝ => x (max 0 s)) :=
     hcont.comp_continuous (continuous_const.max continuous_id) (fun s => show (0 : ℝ) ≤ max 0 s from le_max_left 0 s)
   have hg₀ : Continuous (fun z : State => growth z i) := by
-    fin_cases i <;> simp [growth, Matrix.cons_val_succ] <;> fun_prop
+    fin_cases i <;> simp [growth] <;> fun_prop
   have hg : Continuous g := hg₀.comp hc
   let v := fun s : ℝ => Real.exp (-(∫ u in (0 : ℝ)..s, g u))
   have hv (s : ℝ) : HasDerivAt v (-g s * v s) s := by
@@ -47,7 +47,7 @@ theorem forward_coordinate_factor {x : ℝ → State} (hx : ForwardSolution x)
       HasDerivAt (fun u => x u i * v u) 0 s := by
     convert (hx s hs i).mul (hv s) using 1
     simp [g, max_eq_right hs, field]
-    <;> ring
+    ring
   refine ⟨v t, Real.exp_pos _, ?_⟩
   have heq := constant_of_has_deriv_right_zero (a := 0) (b := t)
     (f := fun u => x u i * v u)

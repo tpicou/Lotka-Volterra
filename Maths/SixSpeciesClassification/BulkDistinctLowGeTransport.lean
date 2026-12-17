@@ -29,7 +29,7 @@ theorem actual_gap_identity (a : Parameters) (tau : ℝ) :
   ring
 
 theorem transport (a : Parameters) (ha : Positives a) (tau : ℝ)
-    (htau : 0<tau) (hwt : a.omega= -a.l*a.f*tau)
+    (_htau : 0<tau) (hwt : a.omega= -a.l*a.f*tau)
     (hbudget : 0<(1-a.d0-tau)*a.P-a.e*a.T) :
     let delta := 1-a.d0-tau
     let x := a.d0/delta

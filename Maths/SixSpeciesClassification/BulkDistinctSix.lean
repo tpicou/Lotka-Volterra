@@ -36,11 +36,12 @@ theorem numerator_FE_exclusion (z : Parameters) (hz : Positives z)
     have hmerged : 0<merged := by dsimp [merged]; positivity
     have hthree : z.E3n*merged=z.E3n*we+z.F3n*wf := by
       dsimp [merged]
-      field_simp [ne_of_gt hE3] <;> ring
+      field_simp [ne_of_gt hE3]
     have htwoid : z.E3n*(z.E2n*merged-(z.E2n*we+z.F2n*wf))=
         wf*(z.E2n*z.F3n-z.F2n*z.E3n) := by
       dsimp [merged]
-      field_simp [ne_of_gt hE3] <;> ring
+      field_simp [ne_of_gt hE3]
+      ring
     have htwo : z.E2n*merged≤z.E2n*we+z.F2n*wf := by
       have hnegative : z.E2n*z.F3n-z.F2n*z.E3n<0 := by nlinarith only [hratio]
       have hright := mul_neg_of_pos_of_neg hwf hnegative

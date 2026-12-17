@@ -17,6 +17,7 @@ def CycleStable {Y : Type*} [TopologicalSpace Y] (f : Y → ℝ → Y) (G : Set 
   (∀ O : Set Y, IsOpen O → G ⊆ O →
     ∃ V : Set Y, IsOpen V ∧ G ⊆ V ∧ ∀ x ∈ V, ∀ t, 0 ≤ t → f x t ∈ O)
 
+omit [CompactSpace X] in
 private theorem budget (rate : X → ℝ) (rateCont : Continuous rate) (path : ℝ → X)
     (hpath : Continuous path) {p q : X} (leftLimit : Tendsto path atBot (𝓝 p))
     (rightLimit : Tendsto path atTop (𝓝 q)) {eps : ℝ}

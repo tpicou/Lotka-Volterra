@@ -26,8 +26,8 @@ theorem first_connection : BoundaryConnection (cycleNode 0) (cycleNode 1) := by
   · intro t
     refine ⟨?_, 1, rfl⟩
     intro i
-    fin_cases i <;> norm_num [firstOrbit, Matrix.cons_val_succ] <;>
-      exact Real.sigmoid_nonneg _
+    fin_cases i <;> norm_num [firstOrbit, Matrix.cons_val_succ]
+    exact Real.sigmoid_nonneg _
   · apply tendsto_pi_nhds.mpr
     intro i
     fin_cases i <;> first

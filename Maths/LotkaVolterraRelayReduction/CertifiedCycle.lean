@@ -72,7 +72,7 @@ theorem ambient {A : Fin n → Fin n → ℚ} {r p q : Fin n → ℚ}
     intro i
     apply continuous_finsetSum
     intro j _
-    by_cases eq : F.order j = i <;> simp only [eq,if_true,if_false]
+    by_cases eq : F.order j = i <;> simp only [eq,ite_true,ite_false]
     · exact continuous_apply j
     · exact continuous_const
   refine ⟨e,?_,?_,?_,?_,?_,?_⟩
@@ -86,7 +86,7 @@ theorem ambient {A : Fin n → Fin n → ℚ} {r p q : Fin n → ℚ}
       rw [restrict]
       simpa [e,extend_at inj,Input.field,Input.rate,Maths.SixSpeciesClassification.ResidentMeanBridge.affineGrowth,
         h.2.2.1 j] using d
-    · push_neg at hi
+    · push Not at hi
       simpa [e,field,extend_off _ hi] using hasDerivAt_const t (0:ℝ)
   · intro t i
     apply Finset.sum_nonneg

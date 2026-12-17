@@ -54,9 +54,10 @@ def main():
             shutil.copyfile(ROOT / source, reports / source)
             log = reports / (name + ".txt")
             with log.open("wb") as stream:
-                invoke([tools[0], "-DautoImplicit=false", "-o", name + ".olean", source], reports, env, stream)
+                invoke([tools[0], "-DautoImplicit=false", "-DwarningAsError=true", "-o", name + ".olean", source], reports, env, stream)
                 invoke([tools[1], "-v", name], reports, env, stream)
             text = log.read_text("utf8")
+            require("warning:" not in text, f"Unexpected warning: {name}")
             if name == "AuditClassification":
                 audit(text)
             else:

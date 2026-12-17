@@ -35,9 +35,9 @@ class SmallProject(unittest.TestCase):
         self.assertEqual(env["LEAN_NUM_THREADS"], "1")
         self.assertEqual(env["LEAN_PATH"], str(self.runner.lib))
         if args[0] == "compiler":
-            self.assertEqual(args[1:3], ["-DautoImplicit=false", "-o"])
+            self.assertEqual(args[1:4], ["-DautoImplicit=false", "-DwarningAsError=true", "-o"])
             self.assertEqual(cwd, self.project)
-            args[3].write_bytes((cwd / args[4]).read_bytes() * 10)
+            args[4].write_bytes((cwd / args[5]).read_bytes() * 10)
         else:
             self.assertEqual(args[:2], ["checker", "-v"])
             self.assertEqual(cwd, self.runner.lib)
@@ -125,6 +125,7 @@ class SmallProject(unittest.TestCase):
     def test_log_rejections(self):
         for bad in ("", "replaying Maths.B\n", "PANIC\nreplaying Maths.A\n",
                     "AUDIT stray: [sorryAx]\nreplaying Maths.A\n",
+                    "Maths/A.lean:1:0: warning: diagnostic\nreplaying Maths.A\n",
                     "warning: declaration uses sorry\nreplaying Maths.A\n",
                     "replaying Maths.A\nreplaying Maths.A\n", "error: fatal\nreplaying Maths.A\n"):
             with self.subTest(bad=bad), self.assertRaises(ValueError):

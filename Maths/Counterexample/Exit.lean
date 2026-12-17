@@ -40,7 +40,8 @@ theorem resident_energy_during_exit {a b K rateMin : ℝ} {u W du dW : ℝ → �
     apply antitoneOn_Icc_of_rate
       (d := fun s => dW s - A*(2*u s*du s))
     · intro s hs
-      convert (hw s hs).sub (((hu s hs).pow 2).const_mul A) using 1 <;> ring
+      convert (hw s hs).sub (((hu s hs).pow 2).const_mul A) using 1
+      ring
     · intro s hs
       have hmul := mul_le_mul_of_nonneg_left (hg s hs)
         (show 0 ≤ A*(2*u s) by exact mul_nonneg ha (mul_nonneg (by norm_num) (hp s hs)))

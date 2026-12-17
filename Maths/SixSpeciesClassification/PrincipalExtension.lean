@@ -25,7 +25,7 @@ theorem adjugate_diag_subtype {I : Type*} [Fintype I] [DecidableEq I]
     A.adjugate i i =
       (A.submatrix (fun j : {j : I // j ≠ i} => j.val)
         (fun j : {j : I // j ≠ i} => j.val)).det := by
-  letI : Nonempty I := ⟨i⟩
+  let : Nonempty I := ⟨i⟩
   obtain ⟨n,hn⟩ := Nat.exists_eq_succ_of_ne_zero (Fintype.card_ne_zero (α := I))
   let e : I ≃ Fin (n+1) := Fintype.equivFinOfCardEq hn
   let f : Fin n → {j : I // j ≠ i} := fun j =>

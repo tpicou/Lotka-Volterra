@@ -45,6 +45,7 @@ variable {C G} {a : Fin k}
 abbrev Space (C : Packet n m k) (G : Geometry n k) := Box (G.ambient C).upper
 abbrev Side (C : Packet n m k) (a : Fin k) := Box (C.face a).data.upper
 
+omit [NeZero n] in
 theorem inj (fits : C.Fits) (a : Fin k) : Injective (C.face a).order :=
   fun i j eq => (fits.1 a).1 i j eq
 
@@ -75,6 +76,7 @@ theorem continuous_lift (fit : C.Fits) (geo : G.Valid C) (a : Fin k) :
   · exact (continuous_apply j).comp continuous_subtype_val
   · exact continuous_const
 
+omit [NeZero k] in
 theorem continuous_restrict (geo : G.Valid C) (a : Fin k) : Continuous (restrict geo a) := by
   apply Continuous.subtype_mk
   exact continuous_pi fun j => (continuous_apply ((C.face a).order j)).comp continuous_subtype_val

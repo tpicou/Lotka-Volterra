@@ -8,7 +8,7 @@ noncomputable section
 /-- Taking first exits of points tending to a fixed point constructs an
 entire orbit with its whole negative history in the closed exit ball. -/
 theorem exit_history {X : Type*} [MetricSpace X] [CompactSpace X]
-    (F : ℝ → X → X) (cF : Continuous (uncurry F)) (zero : ∀ x, F 0 x = x)
+    (F : ℝ → X → X) (cF : Continuous (uncurry F))
     (add : ∀ s ≥ 0, ∀ t ≥ 0, ∀ x, F s (F t x) = F (t+s) x)
     (p : X) (fixed : ∀ t ≥ 0, F t p = p) {r : ℝ} (rp : 0 < r)
     (escape : ∀ V ∈ 𝓝 p, ∃ z ∈ V, ∃ b ≥ (0:ℝ), r < dist (F b z) p) :
@@ -58,6 +58,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {D : Input ι}
 abbrev Evolution (M : Model D.field D.upper) (x : ℝ → Box D.upper) :=
   ∀ t, ∀ s ≥ 0, x (t+s) = M.flow s (x t)
 
+omit [DecidableEq ι] in
 theorem evolution_deriv (M : Model D.field D.upper) {x : ℝ → Box D.upper}
     (law : Evolution M x) (t : ℝ) : HasDerivAt (fun s => (x s).val) (D.field (x t).val) t := by
   let back := x (t-1)
@@ -70,6 +71,7 @@ theorem evolution_deriv (M : Model D.field D.upper) {x : ℝ → Box D.upper}
     HasDerivAt (fun u => (M.flow (u-(t-1)) back).val) _ t).congr_of_eventuallyEq
   filter_upwards [Ioi_mem_nhds (show t-1<t by linarith)] with u hu using eqn u hu
 
+omit [DecidableEq ι] in
 theorem support_flow (M : Model D.field D.upper) (z : Box D.upper)
     (i : ι) {t : ℝ} (ht : 0 ≤ t) :
     0 < (M.flow t z).val i ↔ 0 < z.val i := by
@@ -310,7 +312,7 @@ theorem connection_of_conditions (Bok : B.Valid) (ok : D.Conditions) (S : Sink D
       constructor <;> intro i <;> by_cases hi : i = a
       · subst i; simpa using hb.le
       · simpa [Function.update_of_ne hi] using p.property.1 i
-      · subst i; simpa [b] using min_le_right (e/2) (D.upper a)
+      · subst i; simp [b]
       · simpa [Function.update_of_ne hi] using p.property.2 i⟩
     have pr : p.val a = 0 := by change (B.source.node B.invader : ℝ) = 0; simp [B.node_invader Bok]
     have distb : dist z p ≤ b := by
@@ -318,7 +320,7 @@ theorem connection_of_conditions (Bok : B.Valid) (ok : D.Conditions) (S : Sink D
       apply (dist_pi_le_iff hb.le).mpr
       intro i
       by_cases hi : i = a
-      · subst i; simp [z,pr,Real.dist_eq,abs_of_pos hb]
+      · subst i; simp [z,pr,abs_of_pos hb]
       · simp [z,Function.update_of_ne hi,hb.le]
     have zp (i : ι) : 0 < z.val i := by
       by_cases hi : i = a
@@ -328,7 +330,7 @@ theorem connection_of_conditions (Bok : B.Valid) (ok : D.Conditions) (S : Sink D
     have tlim := (S.converges_of_conditions ok hs M z zp).dist (tendsto_const_nhds (x:=p.val))
     obtain ⟨t,out,ht⟩ := (tlim.eventually (eventually_gt_nhds far) |>.and (eventually_ge_atTop (0:ℝ))).exists
     exact ⟨z,inside (distb.trans_lt (by dsimp [b]; linarith [min_le_left (e/2) (D.upper a)])),t,ht,out⟩
-  obtain ⟨x,law,stay,exitDist⟩ := exit_history M.flow M.continuous M.zero M.add p (B.fixed Bok M) hr escape
+  obtain ⟨x,law,stay,exitDist⟩ := exit_history M.flow M.continuous M.add p (B.fixed Bok M) hr escape
   have bounds (t : ℝ) (ht : t ≤ 0) := ballprop (mem_ball.mpr ((stay t ht).trans_lt small))
   have floor (t : ℝ) (ht : t ≤ 0) (i : ι) (hi : i ≠ a) : d ≤ (x t).val i := by
     simpa [hi] using (bounds t ht i).le

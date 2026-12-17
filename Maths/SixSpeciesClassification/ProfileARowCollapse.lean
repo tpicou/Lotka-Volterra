@@ -162,7 +162,7 @@ theorem negative_L_physical57 (p : Parameters) (hp : Positive p) (beta x : State
   have hx1 : x 1 = 0 := by
     by_contra hz
     have hr1 := resident hs 1 hz
-    simpa [K,H,hr0,hr1,hr4] using hK
+    simp [K,H,hr0,hr1,hr4] at hK
   have hg1 : growth p x 1 < 0 := by
     simp only [K,H,hr0,hr4,mul_zero,zero_add,add_zero] at hK
     by_contra! hh

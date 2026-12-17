@@ -19,7 +19,7 @@ theorem h50_pos (z : Parameters) (hz : Positives z)
       exact div_pos (neg_pos.mpr hwneg) hden
     have hwt : z.omega= -z.l*z.f*tau := by
       dsimp [tau]
-      field_simp [hz.l.ne',hz.f.ne'] <;> ring
+      field_simp [hz.l.ne',hz.f.ne']
     obtain ⟨hh,hbudget⟩ := low_cone_budget hz he hq hD2 hC4 hcone tau htau hwt
     have hR : 0<z.HR+z.HU*tau := by
       by_cases hK : 1≤z.K

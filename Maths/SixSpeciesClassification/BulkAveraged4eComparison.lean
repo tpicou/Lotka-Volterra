@@ -6,8 +6,8 @@ asserted by these ordered-field comparison lemmas alone. -/
 namespace Maths.SixSpeciesClassification.BulkAveraged4eComparison
 
 theorem four_rows_bound (GA B0 K L UA E I M am bm dm cm : ℝ)
-    (hGA : 0<GA) (hB0 : 0<B0) (hK : 0<K) (hL : 0<L)
-    (hUA : 0<UA) (hE : 0<E) (hI : 0<I) (hM : 0<M)
+    (hGA : 0<GA) (_hB0 : 0<B0) (hK : 0<K) (hL : 0<L)
+    (hUA : 0<UA) (hE : 0<E) (hI : 0<I) (_hM : 0<M)
     (ha : 0<am) (hb : 0<bm) (hd : 0<dm) (hc : 0<cm)
     (h4 : bm*B0≤am*UA) (h2 : dm*K≤bm*E)
     (h0 : cm*L≤dm*I) (h1 : am*GA≤cm*M) :
@@ -21,7 +21,7 @@ theorem four_rows_bound (GA B0 K L UA E I M am bm dm cm : ℝ)
 
 theorem coefficient_gap (alpha GA B0 UA E Ihat M Khat Lhat d f : ℝ)
     (ha : 0<alpha) (hGA : 0<GA) (hB : 0<B0) (hUA : 0<UA)
-    (hE : 0<E) (hI : 0<Ihat) (hM : 0<M)
+    (hE : 0<E) (_hI : 0<Ihat) (hM : 0<M)
     (hsource : UA<alpha*GA) (hBcomp : Ihat<B0)
     (hdf : E<d*f) (hK : d*alpha*f*M<Khat) (hL : 1<Lhat) :
     UA*E*Ihat*M<GA*B0*Khat*Lhat := by

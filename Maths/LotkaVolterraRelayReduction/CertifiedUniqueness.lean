@@ -22,9 +22,11 @@ include ok in
 private theorem expands : 0 < D.rate B.source.point B.invader := by
   change 0 < (D.r B.invader : ℝ) + ∑ j, (D.A B.invader j : ℝ)*(B.source.node j : ℝ)
   exact_mod_cast ok.2.2.2
+omit [DecidableEq ι] in
 private theorem growth_cont (D : Input ι) (i : ι) : Continuous (fun x => D.rate x i) := by
   change Continuous (fun x : ι → ℝ => (D.r i : ℝ) + ∑ j, (D.A i j : ℝ)*x j)
   fun_prop
+omit [DecidableEq ι] in
 private theorem growth_sub (x y : ι → ℝ) (i : ι) :
     D.rate x i - D.rate y i = ∑ j, (D.A i j : ℝ)*(x j-y j) := by
   simp [Input.rate,Maths.SixSpeciesClassification.ResidentMeanBridge.affineGrowth,mul_sub,Finset.sum_sub_distrib]
@@ -70,16 +72,16 @@ private theorem source_form (v : ι → ℝ) (ha : v B.invader = 0) :
   have rz : D.rate B.source.point i = 0 := by
     change (D.r i : ℝ) + ∑ j, (D.A i j : ℝ)*(B.source.node j : ℝ) = 0
     exact_mod_cast (ok.1.2.2.2.2.1 i hi).2.2
-  have term : (if i = j then D.rate B.source.point i else 0) = 0 := by split <;> simp [rz]
-  simp only [secant,metricWeight,term,zero_add,Input.field,rz,mul_zero,zero_mul,sub_zero]
+  simp only [secant,metricWeight,Input.field,rz,mul_zero,zero_mul,sub_zero]
   have coeff : (B.source.entry i j : ℝ) = (B.source.diag i : ℝ)*(D.A i j : ℝ) := by
     simp [Sink.entry,sourceInput,hj]
   rw [coeff]
   have alg (a p u g v w : ℝ) (hp : p ≠ 0) :
-      a/p*(p*u*g)*v*w = g*(a*u*v*w) := by field_simp <;> ring
+      a/p*(p*u*g)*v*w = g*(a*u*v*w) := by field_simp
   simp only [ite_self,zero_add]
   exact alg _ _ _ _ _ _ (resident_pos B ok i hi).ne'
 
+omit [DecidableEq ι] in
 private theorem form_perturbation (A B : ι → ι → ℝ) (v : ι → ℝ)
     (δ : ℝ) (hδ : 0 ≤ δ) (h : ∀ i j, |A i j - B i j| ≤ δ) :
     form A v ≤ form B v + ((Fintype.card ι : ℝ)*δ) * (∑ i, (v i)^2) := by
@@ -247,8 +249,9 @@ private theorem reduced_curves_meet (x y : ℝ → (ι → ℝ))
     filter_upwards [hx,hy] with t h1 h2
     apply HasDerivAt.fun_sum
     intro i _
-    convert (((h1 i).sub (h2 i)).pow 2).const_mul (metricWeight B i / 2) using 1 <;>
-      simp only [Pi.sub_apply] <;> ring
+    convert (((h1 i).sub (h2 i)).pow 2).const_mul (metricWeight B i / 2) using 1
+    simp only [Pi.sub_apply]
+    ring
   have signD : ∀ᶠ t in atBot, D t ≤ 0 := by
     filter_upwards [hpair.eventually (reduced_contraction B ok),ha] with t h hh using h hh
   obtain ⟨A,hA⟩ := eventually_atBot.mp (deriv.and signD)

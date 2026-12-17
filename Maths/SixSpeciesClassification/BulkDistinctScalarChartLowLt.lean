@@ -29,7 +29,7 @@ theorem hR_low_lt (a : Parameters) (ha : Positives a) (he : 1<a.e)
   have hvg : (1+v)*a.g=a.f*tau := by
     dsimp only [v]
     field_simp [ha.g.ne']
-    <;> ring
+    ring
   have hvid : a.l*a.g*v=(1+a.f)*(1-a.K) := by
     dsimp only [omega] at hwt
     linear_combination a.l*hvg+hwt

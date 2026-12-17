@@ -85,7 +85,7 @@ theorem Certificate.rowScale_rateCoefficient {B : Interaction} {S : Face} {i : F
   by_cases hij : i = j
   · subst j
     simp only [Certificate.rateCoefficient,Certificate.rowScale,ite_true,add_div]
-  · simp only [Certificate.rateCoefficient,Certificate.rowScale,if_neg hij,zero_add]
+  · simp only [Certificate.rateCoefficient,Certificate.rowScale,hij,ite_false,zero_add]
 
 theorem Certificate.common_resident_difference {B : Interaction} {S : Face} {i : Fin 6}
     (c : Certificate B S i) (r x y : State)
