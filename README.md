@@ -12,6 +12,12 @@
 
 The paper targets share modules. The default build checks 756 modules. The separate classification audit checks 537,348 project declarations including 480,186 theorems. Use `python -B verification/check_records.py` with Python 3.12 to check the saved results without compiling Lean. Only a fresh replay reruns the kernel.
 
+## Test a sign matrix
+
+Use the [Python classifier](research/six-species-classification/#classify-a-matrix) for a quick verdict with witnesses. The [Lean classifier](classifier/) runs against a completed proof build. Its [correctness theorems](classifier/Final.lean) connect both verdicts to the ecological definition. A negative verdict rules out a universal guarantee. It does not predict the fate of an individual realization.
+
+The [recorded tests](classifier/evidence/results.json) cover 140 inputs, including all 49 obstructions. Lean checks parsing and the mathematical decision. The interpreter, launcher and operating system remain trusted.
+
 ## Six-species theorem and corollary
 
 **Classification theorem.** For six species with strictly negative self-interactions, the signs guarantee permanence for every realization admitting a strictly positive equilibrium if and only if every simple directed cycle of length at least two has exactly one negative edge and the graph contains none of the 49 minimal signed obstructions. For each such realization, every positive start has a global positive solution. Common eventual lower and upper bounds work for all its positive trajectories, with entry times that may differ. [Classification paper, p. 1](research/six-species-classification/paper.pdf#page=1)

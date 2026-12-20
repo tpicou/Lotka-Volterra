@@ -1,0 +1,77 @@
+{
+  "audited_cli_declarations": 48,
+  "cases": 140,
+  "cli_checks": [
+    {
+      "argument": "-00000/0-0000/00-000/000-00/0000-0/00000-",
+      "exit_code": 0,
+      "output": "qualitatively permanent\n"
+    },
+    {
+      "argument": "-++000/--0+00/-0-000/000--0/0000-+/0+000-",
+      "exit_code": 0,
+      "output": "not qualitatively permanent\n"
+    },
+    {
+      "argument": "-00000/0-0000/00-000/000-00/0000-0/000000",
+      "exit_code": 2,
+      "output": "invalid input\n"
+    }
+  ],
+  "execution_model": "Lean --run on Windows x86-64. The launcher, interpreter, compiler, operating system and I/O are trusted.",
+  "exhaustive_regression": false,
+  "file_sha256": {
+    "Audit.lean": "d9bd66570a573a00812135eb5dade237110a3c9e055d86bf7abf972c6e94d8c4",
+    "Batch.lean": "d72184c66f7fd66f1b6fe002d99fc98a4c970b562513cb293b9dfbc8294ed2e6",
+    "DecisionCli.lean": "5ba3fd4301401bccf83fbcbda45ec16be59c96e285d1ae462105577ce76a12e3",
+    "Final.lean": "99c34e611758f9394e9e4aab6cd3808516518516dea1fa125397866b86b77601",
+    "cases.py": "f12f9f75192cb40f487f55fc0e647587083b662888a20d446d382373aa5d4b26",
+    "classifier.py": "0644df53e91f0234b42cc442fb1d0dd838a1d1086066e5ae03b662ca16bb2d59",
+    "evidence/Audit.compile.log": "a17cddf13df320a710e67bc95a163b6d14b617ebd76e695476211881ee4fcf46",
+    "evidence/Audit.kernel.log": "9e3f841c439c64da5aa8f4ae181c0e163d2a4f11fd24eb64d2397bf1c0a71038",
+    "evidence/DecisionCli.kernel.log": "33d3b01653d1d7f2dd7023b6b6db1527c387513ba6a8cdf1132668348afcd124",
+    "evidence/Final.compile.log": "8ff55124506dfa6b2ea718947fff99825f84a805a8d3810bad6a77503990c1a0",
+    "evidence/Final.kernel.log": "2cb95ad136aa1be547c6533ad912fb22ee59e5e5024320f6c2bd38a0caec0532",
+    "evidence/regression.json": "d22c99511cc90ce87746e65b95909b771d8ed7ce04458b703741f196cfa44438"
+  },
+  "graph_sha256": "6fe5111429f5a5c755aeb6cca43359ac629fd646febd304e103bd24b74956dca",
+  "input_archive_manifest_sha256": "ba784bfe92411a7efeaae57d505aec00281bedc16c8130946c546cfe73688372",
+  "input_archive_sha256": {
+    "six-inputs-01.zip": "9f66f727da79271acf6090b6e80978657c02d3de251f832cd19005e794a4ff7f",
+    "six-inputs-02.zip": "1bcd9be16952d6312207f7b4cc42e02c322f4a56524807e94f0a30bdc66ba8a3",
+    "six-inputs-03.zip": "806d59b664e23ac39fcc8571854a4147936828dc11986b048eae22b3b6ff7fc5",
+    "six-inputs-04.zip": "4fa57fe9a57f6ad2a9851fc4b8bd43d9db89702b255720100ae74c3dd961282f",
+    "six-inputs-05.zip": "00eaba65ec51e1193dc40a1e0ca2152e589c9dd64e251999277856124dd8a54c",
+    "six-inputs-06.zip": "d84fdff2165b3874573bd8537d94a49e9530936fcc5f5ceff3838e4715889853",
+    "six-inputs-07.zip": "2779b158ef35dd3f1ff30665e5708daaf5f034051d7305418f62dcca47eaaf5b",
+    "six-inputs-08.zip": "939c67c74163814a139aaee40a4b6e3f84375c3fc9967d4dcc49a947e4aebbcb",
+    "six-inputs-09.zip": "13e6575ec683a92c0101759346476c8d542ada87939a9973dac0a36101a0ccd8",
+    "six-inputs-10.zip": "08f87b69caa13a0f538d504092398b3a7414aee50dc223bf9a94ea0493a5cc12",
+    "six-inputs-11.zip": "2cffe757c6f3991af9d3ed2b4d75b8b87ada8f2384166683f58178d405e5cac4",
+    "six-inputs-12.zip": "e62c6bac70d6f7d5b086d61ba6502032654ca6ce2b0cd31672a3cf8db4b598f0",
+    "six-inputs-13.zip": "745d10a45f7e2f79941c28854237eb0a89f0e85ebcc84fa5b138c37a1705a4fe",
+    "six-inputs-14.zip": "ccb5f5a76486c11e7b03623cbfeb8bb037abf5dadda7496f327072fceb103b85",
+    "six-inputs-15.zip": "484182068997a221feac770b741950c56afb0855780df12f688aeb695f4da099"
+  },
+  "lean": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "lean_tool_sha256": {
+    "lean.exe": "fcc4a10077d5fdd575592cea5f2981c91cbd77c490c80bc74407908e57e8b87b",
+    "leanchecker.exe": "1f18d5f13e24519bc7e21217500b45be36bc6bfde70229556c857e6ad066811f"
+  },
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "options": [
+    "-DautoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "proof_commit": "e96d54a685e62f3bbcd4cf03a542768bf6458aaa",
+  "proof_object_sha256": {
+    "Maths.SixSpeciesClassification.GraphDecision": "f981090a52c5200c40ed5ab1db2cfb8405598faa2e7ee73794dd52a906f9acb1",
+    "Maths.SixSpeciesClassification.Hybrid.FinalAssembly": "193ff05fca721c2ab003d15f652e73e969e0bd4499e404657b9a826981996c5e"
+  },
+  "reader_object_sha256": {
+    "Audit": "5fc40e860f023e4e7661573ede3aa186d5a60ecc0003580af53f30237ccd6373",
+    "DecisionCli": "968fe43506f708e61e39330a5863ef52fa20614e896d0c72366c203d7f14088d",
+    "Final": "fab0a17514ac9b92c2e9d92bf2690f8cb024d3663928ed501f6e5264bbf1059d"
+  },
+  "verified_machine_code": false
+}

@@ -1,0 +1,3 @@
+AUDIT LVDecision.accepts_iff: [propext, Classical.choice, Quot.sound]
+AUDIT LVDecision.positive_iff: [propext, Classical.choice, Quot.sound]
+AUDIT LVDecision.negative_iff: [propext, Classical.choice, Quot.sound]

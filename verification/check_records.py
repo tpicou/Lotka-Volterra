@@ -94,6 +94,35 @@ def classification():
     print("Paper 2 passed. 2,890 receipts, four readers and 480,186 theorem axiom lists.")
 
 
+def classifier():
+    folder = ROOT / "classifier"
+    evidence = folder / "evidence"
+    data = json.loads((evidence / "results.json").read_bytes())
+    require(data["proof_commit"] == PROOF and data["graph_sha256"] == r.GRAPH and
+            data["input_archive_manifest_sha256"] == sha(ROOT / "verification/archives.tsv"),
+            "Classifier baseline changed")
+    for path, pin in data["file_sha256"].items():
+        require(sha(folder / path) == pin, path)
+    for module in ("DecisionCli", "Audit", "Final"):
+        r.validate_log(module, text(evidence / (module + ".kernel.log")))
+    expected = [f"AUDIT LVDecision.{name}: [propext, Classical.choice, Quot.sound]"
+                for name in ("accepts_iff", "positive_iff", "negative_iff")]
+    require(text(evidence / "Final.compile.log").splitlines() == expected, "Classifier axioms")
+    audit = text(evidence / "Audit.compile.log").splitlines()
+    require(audit[-1] == "CHECKED 48 declarations" and len(audit) == 49, "Classifier audit")
+    names = set()
+    for line in audit[:-1]:
+        m = re.fullmatch(r"AUDIT (.+): \[([^\]]*)\]", line)
+        require(m and m[1] not in names, line)
+        names.add(m[1])
+        axes = m[2].split(", ") if m[2] else []
+        require(len(set(axes)) == len(axes) and
+                set(axes) <= {"propext", "Classical.choice", "Quot.sound"}, line)
+    cases = json.loads((evidence / "regression.json").read_bytes())
+    require(len(cases) == len(dict(cases)) == data["cases"] == 140, "Regression coverage")
+    print("Classifier records passed. 48 CLI declarations, three verdict theorems and 140 cases.")
+
+
 def other_targets():
     folder = SAVED / "default"
     rows = table(folder / "build.tsv", 756)
@@ -158,3 +187,4 @@ if __name__ == "__main__":
         require(sha(SAVED / path) == pin, path)
     classification()
     other_targets()
+    classifier()

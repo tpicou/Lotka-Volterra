@@ -11,6 +11,10 @@ All five targets compiled with zero warnings and passed kernel replay by 20 Dece
 | [5. Surviving weights](../../research/lotka-volterra-surviving-weights/#replay) | [71](../elimination/paper-5/kernel.txt) | [2,699 declarations and 1,689 theorems](../elimination/paper-5/audit.txt), plus a reader |
 | [Default project](../../scripts/check.sh) | [756](default/kernel.txt) | [Build records](default/build.tsv), [negative controls](default/negative.txt), 60,707 declarations and 51,633 theorems |
 
+The separate [Lean classifier](../../classifier/) links the decision on strings to the theorem of Paper 2. Its [evidence](../../classifier/evidence/results.json) covers parsing, the three ecological equivalences and 140 regression cases. Execution uses the Lean interpreter and assumes correct I/O and runtime behavior.
+
+The 63 modules of Paper 3 produce 115 replay lines. Lean replays 52 descendants a second time when the checker requests the module prefix. The checker requires the exact multiplicity of every name.
+
 Targets share dependencies. Each audit checks transitive dependencies against `propext`, `Classical.choice` and `Quot.sound`. Paper 1 also falls within the default project audit. The classification theorem covers the signed-graph criterion. The [numerical census](../../research/six-species-classification/census.md) has its own reproduction procedure.
 
 ## Check the saved results

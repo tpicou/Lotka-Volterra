@@ -34,6 +34,8 @@ The census also gives counts by interaction density and by strongly connected co
 
 ## Classify a matrix
 
+The [Lean classifier](../../classifier/) proves the verdict for parsed strings against the ecological definition and requires a completed classification build. For a quick check without Lean, use the Python commands below.
+
 From this directory, give the six rows in order, separated by slashes. Each entry is `+`, `-`, or `0`. Row *i*, column *j* gives the effect of species *j* on species *i*. Include the six negative diagonal entries.
 
 ```sh
