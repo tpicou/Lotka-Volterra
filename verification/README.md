@@ -13,6 +13,18 @@ The clean classification build completed on 17 December 2026 with Lean 4.34.1 on
 
 The build used a separate driver before packaging. We matched the release sources, imports and proof inputs to that run, rechecked every saved replay log and compared the four reader sources. The proof graph SHA-256 is `80a9e6841738a4c575039a641e1c60c1c556b2539db3c432c47ec91d1b00a7e3`. The commands below reproduce the checks with the portable runner. The recorded totals come from the original clean run. The graph and logs do not establish the numerical orbit counts.
 
+### Zero-warning maintenance revision
+
+This revision requires exactly 537,348 declarations including 480,186 theorems. Removing two unused simplifier arguments in `PerturbedBox.rate_eq` eliminated the unused reverse `mul_assoc` theorem `_simp_1_4`. Lean renumbered the reverse `Finset.mul_sum` theorem from `_simp_1_5` to `_simp_1_4`. The retained helper has the same compiled type and proof. The public proof agrees after that one reference is renamed.
+
+[The reader](readers.py) checks a SHA-256 digest of the complete mapping from theorem names to sorted transitive axiom lists, serialized with `replay.encode`. Only the original release inventory is adjusted to derive the digest. Every candidate theorem is checked under its emitted name. The Lean audit still checks the axiom allowlist for every declaration.
+
+To reproduce the pin from the original Windows report, run the following from `verification` with the path to the archived release audit.
+
+~~~sh
+python -c "from pathlib import Path; import readers, sys; readers.verify_reference(Path(sys.argv[1]))" RELEASE_AUDIT
+~~~
+
 ## Prepare a dedicated checkout
 
 Use Python 3.12 with assertions enabled, Git with long paths enabled on Windows, and a fresh checkout of the exact release commit with line-ending conversion off.

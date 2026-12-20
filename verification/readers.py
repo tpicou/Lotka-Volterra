@@ -5,26 +5,55 @@ from pathlib import Path
 import re
 import shutil
 
-from replay import Replay, encode, freeze, identity, invoke, require, sha
+from replay import Replay, digest, encode, freeze, identity, invoke, require, sha
 
 ROOT = Path(__file__).resolve().parent
+RELEASE_LOG = "c71957695eb51e6f45da69134b28e09c937dce1a66805187fa327c6fef36dd69"
+RELEASE_TOTALS = (537349, 480187)
+# One unused generated theorem disappeared. See verify_reference for the exact mapping.
+TOTALS = (537348, 480186)
+INVENTORY = "b58525c2b0f7d4bedd1a1814991832412c40e7ac2e979401610a64ede846b7d1"
 
 
-def audit(text):
+def theorem_rows(text, totals):
     # Lean wraps axiom arrays for long declaration names.
     lines = re.sub(r"\n +", " ", text).splitlines()
+    declarations, theorems = totals
     require(lines[-2:] == [
-        "AUDIT PASSED: 537349 declarations, including 480187 theorem declarations; standard axioms only.",
+        f"AUDIT PASSED: {declarations} declarations, including {theorems} theorem declarations; standard axioms only.",
         "replaying AuditClassification"], "Wrong audit totals or replay")
-    names = set()
+    rows = {}
     for line in lines[:-2]:
         m = re.fullmatch(r"AUDIT (.+): \[([^\]]*)\]", line)
-        require(m and m[1] not in names, f"Unexpected audit entry: {line}")
-        names.add(m[1])
+        require(m and m[1] not in rows, f"Unexpected audit entry: {line}")
         axioms = m[2].split(", ") if m[2] else []
         require(len(set(axioms)) == len(axioms) and
                 set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}, line)
-    require(len(names) == 480187, "Incomplete theorem audit")
+        rows[m[1]] = sorted(axioms)
+    require(len(rows) == theorems, "Incomplete theorem audit")
+    return rows
+
+
+def verify_reference(path):
+    """Reproduce the inventory pin solely from the original release report."""
+    raw = path.read_bytes()
+    require(digest(raw) == RELEASE_LOG, "Wrong release audit")
+    rows = theorem_rows(raw.decode("utf8").replace("\r\n", "\n"), RELEASE_TOTALS)
+    parent = "Maths.SixSpeciesClassification.PerturbedBox.rate_eq"
+    unused, retained = parent + "._simp_1_4", parent + "._simp_1_5"
+    require(rows.get(parent) == ["Classical.choice", "Quot.sound", "propext"] and
+            rows.get(unused) == [] and rows.get(retained) == ["Quot.sound", "propext"],
+            "Unexpected release simp helpers")
+    # The retained reverse Finset.mul_sum rule took the unused reverse mul_assoc slot.
+    rows[unused] = rows.pop(retained)
+    require(TOTALS == (RELEASE_TOTALS[0] - 1, len(rows)) and digest(encode(rows)) == INVENTORY,
+            "Inventory pin disagrees with the release")
+
+
+def audit(text):
+    # Check the candidate as emitted. No entries are dropped, renamed or exempted.
+    rows = theorem_rows(text, TOTALS)
+    require(digest(encode(rows)) == INVENTORY, "Unexpected theorem names or axiom dependencies")
 
 
 def main():
