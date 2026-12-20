@@ -147,5 +147,5 @@ give $w^top g(x)>=1$. To reject a support take $c=-d$ and check a nonnegative in
 [3] J. Hofbauer and S. J. Schreiber. Permanence via invasion graphs. _J. Math. Biol._ 85, 54 (2022). #ref("10.1007/s00285-022-01815-2").\
 [4] R. E. Morrison. Exact reduction of the generalized Lotka–Volterra equations via integral and algebraic substitutions. _Computation_ 9, 49 (2021). #ref("10.3390/computation9050049").\
 [5] M. C. Bortolan, P. Kalita, J. A. Langa and R. O. Moura. A theoretical and computational study of heteroclinic cycles in Lotka–Volterra systems. _J. Math. Biol._ 90, 28 (2025). #ref("10.1007/s00285-025-02190-4").\
-[6] T. J. Picou. #link("https://github.com/tpicou/Lotka-Volterra/blob/eab1de88790e04561383842e78df412eb55040b5/research/six-species-classification/paper.pdf")[Qualitative permanence with six species. A complete signed-graph census] (2026).
+[6] T. J. Picou. #link("https://github.com/tpicou/Lotka-Volterra/blob/749eb8efaf919fa9c36c0bba81169bef29039628/research/six-species-classification/paper.pdf")[Qualitative permanence with six species. A complete signed-graph census] (2026).
 ]

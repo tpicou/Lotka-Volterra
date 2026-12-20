@@ -43,7 +43,7 @@ def table(paper, folder):
     for item in paths:
         rev, path = item.split("/", 1)
         if path == "research/six-species-classification/paper.pdf":
-            require(rev == "eab1de88790e04561383842e78df412eb55040b5", path)
+            require(rev == "749eb8efaf919fa9c36c0bba81169bef29039628", path)
         else:
             folder_prefix = "research/lotka-volterra-elimination/"
             require(rev == PROOF and path.startswith(folder_prefix), item)
