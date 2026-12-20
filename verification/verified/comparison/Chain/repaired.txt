@@ -1,0 +1,16 @@
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.exclude_prefix [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.sumRate._proof_1 [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.product.eq_1 [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.variablesOnPrefix [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.eventual_product [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.ratesOnPrefix [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.prefix_on_hull [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.sumRate.eq_1 [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.evolve [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.chain_contains [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.sumRate [propext, Classical.choice, Quot.sound]
+AXIOMS Maths.SixSpeciesClassification.Hybrid.Phase.zero_iff [propext, Classical.choice, Quot.sound]
+CHECKED 12 declarations
+RESTORED Maths.SixSpeciesClassification.Hybrid.Phase.evolve [propext, Classical.choice, Quot.sound]
+RESTORED Maths.SixSpeciesClassification.Hybrid.Phase.zero_iff [propext, Classical.choice, Quot.sound]
+PROVED 2 original statements

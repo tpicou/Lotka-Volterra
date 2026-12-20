@@ -1,0 +1,10 @@
+module declarations before=35 after=34
+rate_eq same type=true same universes=true same raw value=false
+old4/new4 same type=false same value=false
+old5/new4 same type=true same value=true same universes=true
+old4 constants #[Semigroup, Eq.symm, HMul.hMul, instHMul, Semigroup.toMul, mul_assoc]
+old5 constants #[NonUnitalNonAssocSemiring, Finset, Eq.symm, HMul.hMul, instHMul, Distrib.toMul, NonUnitalNonAssocSemiring.toDistrib, Finset.sum, NonUnitalNonAssocSemiring.toAddCommMonoid, Finset.mul_sum]
+new4 constants #[NonUnitalNonAssocSemiring, Finset, Eq.symm, HMul.hMul, instHMul, Distrib.toMul, NonUnitalNonAssocSemiring.toDistrib, Finset.sum, NonUnitalNonAssocSemiring.toAddCommMonoid, Finset.mul_sum]
+old rate_eq uses old4=false, old5=true
+new rate_eq uses new4=true
+rate_eq identical after comparing old5 with new4=true

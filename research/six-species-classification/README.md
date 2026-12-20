@@ -1,5 +1,7 @@
 # Which six-species Lotka–Volterra systems are permanent?
 
+The [20 December verification record](../../verification/verified/) covers all 2,890 modules with zero warnings and successful kernel replay. The [audit](../../verification/verified/classification/readers.txt) covers 537,348 declarations, including 480,186 theorems. The census remains a separate computation.
+
 **Classification theorem.** For six species with strictly negative self-interactions, the signs guarantee permanence **if and only if** every simple directed cycle of length at least two has exactly one negative edge and the graph contains none of the 49 minimal signed obstructions. This quantifies over every real interaction matrix with those signs (including zeros) and every growth vector admitting a strictly positive equilibrium. Every positive start has a global positive solution. For a fixed realization, common positive lower and finite upper bounds hold eventually for every such solution. Entry times may vary.
 
 **Edge-deletion corollary.** Deleting any set of off-diagonal interactions from a qualitatively permanent six-species pattern preserves qualitative permanence. The positive-equilibrium premise applies to each realization of the reduced pattern. Each surviving cycle keeps its signs, and each signed subgraph of the reduced pattern already occurred in the original. [Theorem and proof of the corollary, p. 1](paper.pdf#page=1)

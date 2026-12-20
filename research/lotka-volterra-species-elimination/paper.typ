@@ -1,7 +1,7 @@
 #let title = "When species elimination preserves persistence in Lotka–Volterra systems"
 #let displaytitle = [When species elimination preserves persistence\ in Lotka–Volterra systems]
 #let short = [Species elimination at original speed]
-#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 17))
+#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 20))
 #set page(paper: "us-letter", margin: (x: 1.02in, top: 0.88in, bottom: 0.88in),
   header: context if counter(page).get().first() > 1 [
     #set text(size: 9pt, fill: rgb("#425966"))
@@ -17,7 +17,7 @@
 #show math.equation.where(block: true): set block(above: 0.4em, below: 0.4em)
 #show link: set text(fill: rgb("#174e68"))
 #let result(label, body) = block(inset: (left: 10pt, y: 2pt), stroke: (left: 1.15pt + rgb("#426374")), [*#label* #body])
-#let files = "https://github.com/tpicou/Lotka-Volterra/blob/f752ed0e08d5e8eb73233a323932081915c2b56b/"
+#let files = "https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/lotka-volterra-elimination/"
 #let iv = files + "Maths/LotkaVolterraRelayReduction/"
 #let vproof = files + "Maths/LotkaVolterraSurvivingWeights/"
 #let check(file, label) = link(file + ".lean")[#text(size:10pt)[#label]]
@@ -25,7 +25,7 @@
 #let byline = [#align(center)[#text(size: 21pt, weight: "semibold")[#displaytitle]\
 #v(3pt)
 Theodore J Picou\
-#text(size: 10.5pt)[17 December 2026]]
+#text(size: 10.5pt)[20 December 2026]]
 #v(6pt)]
 #let disclosure = [*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project. Codex assisted with this revision and the additional Lean checks.]
 #byline
@@ -136,7 +136,7 @@ give $w^top g(x)>=1$. To reject a support take $c=-d$ and check a nonnegative in
 
 *Relation to prior work.* The boundary test draws on Jansen [1] and invariant-measure criteria [2, 3]. Morrison [4] treats exact trajectory reduction. Bortolan and collaborators [5] analyze heteroclinic cycles for Volterra–Lyapunov stable matrices. Our resident inequalities concern specified submatrices. The result compares two coefficient systems using a common face weighting and separate checks of the connecting orbits. The seven examples concern fixed realizations. They imply no universal rule for deleting a species from a sign pattern.
 
-*Reproduction.* The #link(files+"research/lotka-volterra-species-elimination/README.md")[verification guide] gives the pinned Lean environment, two rational checks against the manifests, the declaration audit and kernel replay. The theorem inputs are the Lean matrices. The independent file comparison connects them to the external JSON records.
+*Reproduction.* The #link(files+"research/lotka-volterra-species-elimination/README.md")[verification guide] covers two rational checks against the manifests and the axiom audit. All 63 Lean modules passed kernel replay without warnings. The theorem inputs are the Lean matrices. The independent file comparison connects them to the external JSON records.
 
 #text(size:10.3pt)[#disclosure]
 

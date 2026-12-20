@@ -20,13 +20,13 @@ The [reader file](ReadFour.lean) joins the cycle conclusions, weight margin, lif
 
 The [verification record](../../verification/elimination/) contains the clean build, [reader transcript](../../verification/elimination/paper-4/statements.txt), [kernel replay](../../verification/elimination/paper-4/kernel.txt) and [catalogue check](../../verification/elimination/paper-4/examples.txt).
 
-Use a fresh checkout for this target with Elan and Python 3.10 or later. Run from the root. The large classification archives are unnecessary.
+Use a fresh checkout for this target with Elan and Python 3.10 or later. Run these commands from the repository root. The package treats compiler warnings as errors. The large classification archives are unnecessary.
 
 ~~~sh
 python -B research/lotka-volterra-species-elimination/catalogue_weights.py
 python -B research/lotka-volterra-species-elimination/support_table.py
 lake exe cache get
-lake build Maths.LotkaVolterraRelayReduction
+lake --wfail build Maths.LotkaVolterraRelayReduction
 lake env python scripts/check_elimination.py 4
 ~~~
 

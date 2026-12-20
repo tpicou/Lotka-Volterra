@@ -1,5 +1,7 @@
 # Six-species classification proof map
 
+The [20 December verification record](../../verification/verified/) covers all 2,890 modules with zero warnings and successful kernel replay. The [audit](../../verification/verified/classification/readers.txt) covers 537,348 declarations, including 480,186 theorems. The census remains a separate computation.
+
 [FinalAssembly.classification](../../Maths/SixSpeciesClassification/Hybrid/FinalAssembly.lean) proves the [locked equivalence](../../Maths/SixSpeciesClassification/Classification.lean) for all six-species interaction matrices with strictly negative diagonal. The same module proves `edge_deletion`. The numerical orbit counts have a [separate reproduction procedure](census.md). See the [classification verification guide](../../verification/README.md) for proof inputs, build, replay and audit scope. The [historical runs](#historical-builds-and-computational-checks) below describe earlier revisions.
 
 ## Reading the proof

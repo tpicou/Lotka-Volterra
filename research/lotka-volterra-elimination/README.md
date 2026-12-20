@@ -15,6 +15,6 @@ To check the [recorded results](verification/elimination/) without compiling Lea
 
 ## Version and scope
 
-The manuscripts point to [the exact proof sources](https://github.com/tpicou/Lotka-Volterra/tree/b56ccca892c34df37ccaa2bd86cb9f6a51c44226/research/lotka-volterra-elimination). This standalone project isolates the warning fixes from the source hashes of the [published six-species classification](https://github.com/tpicou/Lotka-Volterra/releases/tag/six-species-v1). The [previous two-paper release](https://github.com/tpicou/Lotka-Volterra/tree/lv-elimination-v1) remains available. The mathematical text and data are unchanged. The current PDFs link to the standalone proof sources.
+The manuscripts cite the [verified source tree](https://github.com/tpicou/Lotka-Volterra/tree/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/lotka-volterra-elimination). All 77 modules match their counterparts in the full project. Both paper targets also passed strict builds and kernel replay at the repository root. The [earlier release](https://github.com/tpicou/Lotka-Volterra/tree/lv-elimination-v1) preserves the original warning records.
 
 [Code license](LICENSE-MIT.txt) · [Manuscript license](LICENSE-CC-BY-4.0.txt) · [Apache 2.0 license](verification/LICENSE-Apache-2.0.txt)

@@ -1,0 +1,255 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Compiling Maths.LotkaVolterraObstructions.Family
+Compiling Maths.LotkaVolterraObstructions.LogisticLimit
+Compiling Maths.LotkaVolterraObstructions.BoxFlow
+Compiling Maths.LotkaVolterraObstructions.RelayChain
+Compiling Maths.LotkaVolterraObstructions.Positive
+'RelayChain.logRatioDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.ratioDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.missesLoopAtChosenLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.AttractorTransfer
+'RelayChain.Family.interior_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Family.node_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Family.attraction_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterra.Permanence
+'RelayChain.logistic_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.SixSpeciesClassification.TerminalTrap
+Compiling Maths.SixSpeciesClassification.InvariantSupportPartition
+'RelayChain.Positive.global_attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Positive.positive_equilibrium_permanence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.SixSpeciesClassification.ResidentMean
+Compiling Maths.SixSpeciesClassification.InvariantAverage
+Compiling Maths.LotkaVolterraObstructions.FamilyFlow
+Compiling Maths.LotkaVolterraObstructions.ForestCompiling Maths.LotkaVolterraObstructions.ResidentRigidity
+
+Compiling Maths.LotkaVolterraObstructions.BoundarySupportsCompiling Maths.LotkaVolterra.ForwardSolutions
+
+Compiling Maths.SixSpeciesClassification.PopulationSupport
+'RelayChain.BoundarySupports.protected_boundary_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BoundarySupports.protected_transverse_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.SixSpeciesClassification.ResidentMeanBridge
+'RelayChain.Family.global_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Family.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.ResidentRigidity.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Forest.ranked_attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Forest.ranked_permanence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.Semiflow
+Compiling Maths.LotkaVolterraObstructions.ThreeCore
+Compiling Maths.LotkaVolterraObstructions.HardFace
+Compiling Maths.LotkaVolterraObstructions.RelayLimits
+Compiling Maths.LotkaVolterraObstructions.BrokenOrder
+'RelayChain.Family.entry_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Family.fifth_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.SixSpeciesClassification.ResidentMeanAE
+'RelayChain.Family.continuous_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Family.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BrokenOrder.leaf_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BrokenOrder.reciprocal_nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BrokenOrder.small_subgraph_permanence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BrokenOrder.saturated_attraction_of_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.RepellerAlgebra
+'RelayChain.HardFace.fourth_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.ThreeCore.easyAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.ThreeCore.easyBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.ThreeCore.easyEA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Family.crossing_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Family.crossing_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.FirstExit
+Compiling Maths.LotkaVolterraObstructions.BoundaryFacet
+Compiling Maths.LotkaVolterraObstructions.HardFaceCoreCompiling Maths.LotkaVolterraObstructions.ConnectionsCompiling Maths.LotkaVolterraObstructions.NodeWeights
+
+
+'RelayChain.NodeWeights.resident_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.Barriers
+Compiling Maths.SixSpeciesClassification.InvariantPhysicalMeans
+'RelayChain.FirstExit.compact_first_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.Obstructions
+'RelayChain.Family.first_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.HardFace.core_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Obstructions.no_bounded_forbidden_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.TransverseCompiling Maths.LotkaVolterraObstructions.BackwardLimit
+
+Compiling Maths.LotkaVolterraObstructions.BranchUniqueness
+Compiling Maths.LotkaVolterraObstructions.HardEndpoint
+Compiling Maths.LotkaVolterraObstructions.RegionBox
+'RelayChain.FirstExit.invader_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.FirstExit.past_limit_of_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.BoundaryMeasures
+'RelayChain.HardFace.from_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Transverse.contraction_of_connections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BranchUniqueness.outgoing_orbits_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BranchUniqueness.outgoing_orbits_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BranchUniqueness.outgoing_unique_of_backward_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelayChain.BoundaryMeasures.mean_on_protected_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BoundaryMeasures.mean_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.CyclePropagation
+Compiling Maths.LotkaVolterraObstructions.BoundaryWindow
+Compiling Maths.LotkaVolterraObstructions.Branch
+Compiling Maths.LotkaVolterraObstructions.FaceEndpoints
+Compiling Maths.LotkaVolterraObstructions.ProtectedRegion
+'RelayChain.FaceEndpoints.from_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.Trapping
+'RelayChain.BoundaryWindow.common_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.CyclePropagation.relative_boundary_of_node_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelayChain.Barriers.protected_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Trapping.small_population_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Trapping.open_basin_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.BranchOrbit
+Compiling Maths.LotkaVolterraObstructions.CaptureFlow
+Compiling Maths.LotkaVolterraObstructions.NodeRigidity
+'RelayChain.NodeRigidity.node_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.NodeCapture.stays_or_exit_captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Branch.connection_of_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.NodeDynamics
+Compiling Maths.LotkaVolterraObstructions.Cycle
+'RelayChain.Cycle.connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.NodeCapture.terminal_stable_and_attracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.NodeCapture.backward_exit_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.CycleSet
+Compiling Maths.LotkaVolterraObstructions.NodeCapture
+Compiling Maths.LotkaVolterraObstructions.OutgoingClassification
+Compiling Maths.LotkaVolterraObstructions.Theorem
+'RelayChain.NodeCapture.backward_exit_on_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.open_basin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.host_not_qualitatively_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.no_bounded_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.no_finite_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.BranchUniqueness.classify_outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.CycleBoundaryBinding
+Compiling Maths.LotkaVolterraObstructions.CyclePoints
+Compiling Maths.LotkaVolterraObstructions.StrongHosts
+Compiling Maths.LotkaVolterraObstructions.CycleTransfer
+'RelayChain.Cycle.set_eq_edges_union_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Cycle.transverse_boundary_attraction_of_backward_exit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelayChain.Obstructions.no_bounded_strong_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Obstructions.no_finite_strong_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.PermanenceContract
+Compiling Maths.LotkaVolterraObstructions.BoundaryAttraction
+'RelayChain.Cycle.relative_boundary_attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayChain.Cycle.transverse_boundary_attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Maths.LotkaVolterraObstructions.CycleAttractor
+Compiling Maths.LotkaVolterraObstructions.Audit
+AUDIT PASSED: 61 modules, 1002 declarations, 772 theorem declarations.
+Compiling Maths.LotkaVolterraObstructions
+replaying Maths.LotkaVolterraObstructions.Family
+replaying Maths.LotkaVolterraObstructions.FamilyFlow
+replaying Maths.LotkaVolterraObstructions.FirstExit
+replaying Maths.LotkaVolterraObstructions.BoxFlow
+replaying Maths.LotkaVolterraObstructions.Semiflow
+replaying Maths.LotkaVolterraObstructions.BackwardLimit
+replaying Maths.LotkaVolterraObstructions.BoundaryFacet
+replaying Maths.LotkaVolterraObstructions.Transverse
+replaying Maths.LotkaVolterraObstructions.Connections
+replaying Maths.LotkaVolterraObstructions.CyclePropagation
+replaying Maths.LotkaVolterraObstructions.LogisticLimit
+replaying Maths.LotkaVolterraObstructions.Positive
+replaying Maths.LotkaVolterraObstructions.Branch
+replaying Maths.LotkaVolterraObstructions.BranchOrbit
+replaying Maths.LotkaVolterraObstructions.ThreeCore
+replaying Maths.LotkaVolterraObstructions.RelayChain
+replaying Maths.LotkaVolterraObstructions.HardFace
+replaying Maths.LotkaVolterraObstructions.HardFaceCore
+replaying Maths.LotkaVolterraObstructions.RelayLimits
+replaying Maths.LotkaVolterraObstructions.HardEndpoint
+replaying Maths.LotkaVolterraObstructions.FaceEndpoints
+replaying Maths.LotkaVolterraObstructions.Forest
+replaying Maths.LotkaVolterraObstructions.BrokenOrder
+replaying Maths.LotkaVolterraObstructions.NodeRigidity
+replaying Maths.LotkaVolterraObstructions.ResidentRigidity
+replaying Maths.LotkaVolterraObstructions.Cycle
+replaying Maths.LotkaVolterraObstructions.CycleSet
+replaying Maths.LotkaVolterraObstructions.CaptureFlow
+replaying Maths.LotkaVolterraObstructions.CycleBoundaryBinding
+replaying Maths.LotkaVolterraObstructions.NodeDynamics
+replaying Maths.LotkaVolterraObstructions.NodeWeights
+replaying Maths.LotkaVolterraObstructions.BranchUniqueness
+replaying Maths.LotkaVolterraObstructions.NodeCapture
+replaying Maths.LotkaVolterraObstructions.BoundaryAttraction
+replaying Maths.LotkaVolterraObstructions.CyclePoints
+replaying Maths.LotkaVolterraObstructions.AttractorTransfer
+replaying Maths.LotkaVolterraObstructions.Barriers
+replaying Maths.LotkaVolterraObstructions.RegionBox
+replaying Maths.LotkaVolterraObstructions.CycleAttractor
+replaying Maths.LotkaVolterraObstructions.CycleTransfer
+replaying Maths.LotkaVolterraObstructions.OutgoingClassification
+replaying Maths.LotkaVolterra.Permanence
+replaying Maths.SixSpeciesClassification.TerminalTrap
+replaying Maths.LotkaVolterraObstructions.BoundarySupports
+replaying Maths.LotkaVolterra.ForwardSolutions
+replaying Maths.SixSpeciesClassification.InvariantSupportPartition
+replaying Maths.SixSpeciesClassification.PopulationSupport
+replaying Maths.SixSpeciesClassification.ResidentMean
+replaying Maths.SixSpeciesClassification.ResidentMeanBridge
+replaying Maths.SixSpeciesClassification.ResidentMeanAE
+replaying Maths.SixSpeciesClassification.InvariantPhysicalMeans
+replaying Maths.LotkaVolterraObstructions.BoundaryMeasures
+replaying Maths.SixSpeciesClassification.InvariantAverage
+replaying Maths.LotkaVolterraObstructions.BoundaryWindow
+replaying Maths.LotkaVolterraObstructions.RepellerAlgebra
+replaying Maths.LotkaVolterraObstructions.ProtectedRegion
+replaying Maths.LotkaVolterraObstructions.Obstructions
+replaying Maths.LotkaVolterraObstructions.Trapping
+replaying Maths.LotkaVolterraObstructions.Theorem
+replaying Maths.LotkaVolterraObstructions.StrongHosts
+replaying Maths.LotkaVolterraObstructions.PermanenceContract
+replaying Maths.LotkaVolterraObstructions.Audit
+replaying Maths.LotkaVolterraObstructions
+replaying Maths.LotkaVolterraObstructions.Trapping
+replaying Maths.LotkaVolterraObstructions.Transverse
+replaying Maths.LotkaVolterraObstructions.ThreeCore
+replaying Maths.LotkaVolterraObstructions.Theorem
+replaying Maths.LotkaVolterraObstructions.StrongHosts
+replaying Maths.LotkaVolterraObstructions.Semiflow
+replaying Maths.LotkaVolterraObstructions.ResidentRigidity
+replaying Maths.LotkaVolterraObstructions.RepellerAlgebra
+replaying Maths.LotkaVolterraObstructions.RelayLimits
+replaying Maths.LotkaVolterraObstructions.RelayChain
+replaying Maths.LotkaVolterraObstructions.RegionBox
+replaying Maths.LotkaVolterraObstructions.ProtectedRegion
+replaying Maths.LotkaVolterraObstructions.Positive
+replaying Maths.LotkaVolterraObstructions.PermanenceContract
+replaying Maths.LotkaVolterraObstructions.OutgoingClassification
+replaying Maths.LotkaVolterraObstructions.Obstructions
+replaying Maths.LotkaVolterraObstructions.NodeWeights
+replaying Maths.LotkaVolterraObstructions.NodeRigidity
+replaying Maths.LotkaVolterraObstructions.NodeDynamics
+replaying Maths.LotkaVolterraObstructions.NodeCapture
+replaying Maths.LotkaVolterraObstructions.LogisticLimit
+replaying Maths.LotkaVolterraObstructions.HardFaceCore
+replaying Maths.LotkaVolterraObstructions.HardFace
+replaying Maths.LotkaVolterraObstructions.HardEndpoint
+replaying Maths.LotkaVolterraObstructions.Forest
+replaying Maths.LotkaVolterraObstructions.FirstExit
+replaying Maths.LotkaVolterraObstructions.FamilyFlow
+replaying Maths.LotkaVolterraObstructions.Family
+replaying Maths.LotkaVolterraObstructions.FaceEndpoints
+replaying Maths.LotkaVolterraObstructions.CycleTransfer
+replaying Maths.LotkaVolterraObstructions.CycleSet
+replaying Maths.LotkaVolterraObstructions.CyclePropagation
+replaying Maths.LotkaVolterraObstructions.CyclePoints
+replaying Maths.LotkaVolterraObstructions.CycleBoundaryBinding
+replaying Maths.LotkaVolterraObstructions.CycleAttractor
+replaying Maths.LotkaVolterraObstructions.Cycle
+replaying Maths.LotkaVolterraObstructions.Connections
+replaying Maths.LotkaVolterraObstructions.CaptureFlow
+replaying Maths.LotkaVolterraObstructions.BrokenOrder
+replaying Maths.LotkaVolterraObstructions.BranchUniqueness
+replaying Maths.LotkaVolterraObstructions.BranchOrbit
+replaying Maths.LotkaVolterraObstructions.Branch
+replaying Maths.LotkaVolterraObstructions.BoxFlow
+replaying Maths.LotkaVolterraObstructions.BoundaryWindow
+replaying Maths.LotkaVolterraObstructions.BoundarySupports
+replaying Maths.LotkaVolterraObstructions.BoundaryMeasures
+replaying Maths.LotkaVolterraObstructions.BoundaryFacet
+replaying Maths.LotkaVolterraObstructions.BoundaryAttraction
+replaying Maths.LotkaVolterraObstructions.Barriers
+replaying Maths.LotkaVolterraObstructions.BackwardLimit
+replaying Maths.LotkaVolterraObstructions.Audit
+replaying Maths.LotkaVolterraObstructions.AttractorTransfer
+Clean build and kernel replay passed for all 63 modules.

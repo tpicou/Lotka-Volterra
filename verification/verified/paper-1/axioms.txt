@@ -1,0 +1,6 @@
+'Maths.Counterexample.witness_boundary_attracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.Counterexample.witness_cycle_attracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.Counterexample.six_species_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.Counterexample.open_basin_with_species_approaching_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,2 @@
+NEGATIVE CONTROL PASSED: rejected unused admitted definition in root namespace
+NEGATIVE CONTROL PASSED: rejected unused custom axiom in root namespace

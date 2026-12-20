@@ -1,6 +1,6 @@
 # Verification of the two elimination papers
 
-The 17 December 2026 records cover the [standalone project](../../). The [proof revision](https://github.com/tpicou/Lotka-Volterra/tree/b56ccca892c34df37ccaa2bd86cb9f6a51c44226/research/lotka-volterra-elimination) fixes the Lean files, reader files, examples, dependencies and replay scripts cited by both manuscripts.
+The 17 December 2026 records cover the [standalone project](../../). The [proof revision](https://github.com/tpicou/Lotka-Volterra/tree/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/lotka-volterra-elimination) contains the same Lean files, readers, examples and pinned dependencies used here. The manuscripts were refreshed on 20 December 2026.
 
 | Paper | Project modules replayed | Modules inspected by axiom audit | Declarations | Theorems | Reader reports | Lean warnings |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

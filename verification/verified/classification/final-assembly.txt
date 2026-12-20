@@ -1,0 +1,7 @@
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.classification: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.criterion_suffices: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.edge_deletion: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.required: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.end_to_end: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.valid_rows: [propext, Classical.choice, Quot.sound]
+replaying Maths.SixSpeciesClassification.Hybrid.FinalAssembly

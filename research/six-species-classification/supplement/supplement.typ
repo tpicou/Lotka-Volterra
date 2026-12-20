@@ -1,6 +1,6 @@
 // From the classification directory: typst compile --root . supplement/supplement.typ
 #set document(title: "Technical supplement to Qualitative permanence with six species",
-  author: ("Theodore J Picou",))
+  author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 20))
 #set page(paper: "us-letter", margin: (x: 0.93in, top: 0.85in, bottom: 0.8in), numbering: "1")
 #set text(font: "Libertinus Serif", size: 12pt, lang: "en")
 #set par(justify: true, leading: 0.65em, spacing: 0.8em)
@@ -8,9 +8,9 @@
 #show heading.where(level: 1): set text(size: 16pt)
 #show math.equation.where(block: true): set block(above: 0.64em, below: 0.64em)
 #let repo = "https://github.com/tpicou/Lotka-Volterra/"
-#let revision = "622f36f988bd65ccd16b890fd1f13899c8f1f1a7"
+#let revision = "e96d54a685e62f3bbcd4cf03a542768bf6458aaa"
 #let base = repo + "blob/" + revision + "/"
-#let notes = repo + "blob/622f36f988bd65ccd16b890fd1f13899c8f1f1a7/research/six-species-classification/"
+#let notes = repo + "blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/six-species-classification/"
 #let note(name, body) = link(notes + name, body)
 #let source(name, body) = link(base + "research/six-species-classification/" + name, body)
 #let formal(name, body) = link(base + "Maths/SixSpeciesClassification/" + name + ".lean", body)
@@ -761,9 +761,9 @@ Across the 74 patterns in the deletion-minimal sample the replay finds 157 candi
 
 An interval of supports specifies required and forbidden bits and leaves the others free. Lean checks a refutation of the assertion that a support misses all #formal("Hybrid/CoverageAll")[8,481 intervals]. Of these, 946 exhibit an incoming cut, a forbidden cycle or an obstruction. The others give 1,819 placements of 551 templates and 5,716 placements of 2,230 exact patterns. Intervals may overlap. The #formal("Hybrid/Optional")[template proofs] treat the permitted deletions directly. Applying #formal("Hybrid/ProgressSlim")[`ProgressSlim.classification_of_templates`] to #formal("Hybrid/FinalTemplates")[`FinalTemplates.proved`] completes the equivalence. The general deletion theorem and `criterion_suffices` follow from it. A #link(base + "verification/CheckCover.lean")[second derivation] combines the two kinds of certificates without importing the final module or its immediate reduction.
 
-*Replay.* Before packaging, a clean build and kernel replay covered all 2,890 modules of the proof, including its transitive project imports. It used Lean 4.34.1 and cached libraries of the pinned dependencies. The six final declarations reported only `propext`, `Classical.choice` and `Quot.sound`. A separate audit checked 537,349 project declarations in the classification environment. See the #link(base + "verification/README.md")[replay guide] for input checks, resource requirements and the separate audit commands.
+*Replay.* Lean 4.34.1 compiled all 2,890 project modules without warnings. Each passed kernel replay. The axiom audit checked 537,348 declarations, including 480,186 theorems. It found only `propext`, `Classical.choice` and `Quot.sound`. The #link(base + "verification/README.md")[replay guide] explains the four reader checks, memory requirements and exact comparison with the earlier release.
 
-From the repository root, run the #link(base + "verification/install_inputs.py")[input installer] and #link(base + "verification/replay.py")[replay script] as follows. Supply the directory of 15 input archives, full proof commit ID, Lean binary directory, compiled Lake packages and a fresh output directory outside the checkout. For each module the runner compiles its source and invokes `leanchecker -v` on the resulting module. Use the full revision below for `COMMIT`.
+From the repository root, run the #link(base + "verification/install_inputs.py")[input installer] and #link(base + "verification/replay.py")[replay script] as follows. Use the 15 input archives, Lean binaries, compiled Lake packages and fresh output directories outside the checkout. Set `COMMIT` to the full revision below. The guide gives the subsequent verify and reader commands.
 #align(center, raw(revision))
 
 ```sh
@@ -942,7 +942,7 @@ The #note("README.md")[classification guide] links each family theorem to its in
 
 2. M.-M. Beldiman and A.-D. Halanay. _A five-species counterexample to the Hofbauer–Kon–Saito conjecture on qualitative permanence._ #link("https://arxiv.org/abs/2610.38374v3")[arXiv:2610.38374v3].
 
-3. T. J. Picou. _A six-species counterexample to four-motif containment for qualitative permanence._ #link("https://github.com/tpicou/Lotka-Volterra/tree/297a6c2b36e382d6e0e44e46aa949a0741360846/research/counterexample")[Paper and Lean sources].
+3. T. J. Picou. _A six-species counterexample to four-motif containment for qualitative permanence._ #link("https://github.com/tpicou/Lotka-Volterra/tree/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/counterexample")[Paper and Lean sources].
 
 4. N. Fenichel. _Geometric singular perturbation theory for ordinary differential equations._ J. Differential Equations 31 (1979), 53–98. #link("https://doi.org/10.1016/0022-0396(79)90152-9")[Publisher].
 

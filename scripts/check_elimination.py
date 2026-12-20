@@ -69,9 +69,12 @@ def check(paper, logdir=None):
 
         with tempfile.TemporaryDirectory() as tmp:
             obj = Path(tmp).resolve() / (reader + ".olean")
-            report = run("lean", "-DautoImplicit=false", f"--root={folder}", "-o", str(obj), str(source))
+            report = run("lean", "-DautoImplicit=false", "-DwarningAsError=true", f"--root={folder}", "-o", str(obj), str(source))
             reader_log = run("leanchecker", "-v", reader, extra=obj.parent)
         kernel = run("leanchecker", "-v", "Maths")
+    for output in (kernel, report, reader_log):
+        if re.search(r"(?:^|: )warning:", output, re.M):
+            raise ValueError("Unexpected warning in the reader or kernel replay")
     check_reader(report, statements)
     checked_modules({reader}, reader_log)
     checked_modules(modules, kernel)

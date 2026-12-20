@@ -1,7 +1,7 @@
 #let title = "Which persistence weights survive species elimination?"
 #let displaytitle = [Which persistence weights survive\ species elimination?]
 #let short = [Persistence weights after species elimination]
-#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 17))
+#set document(title: title, author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 20))
 #set page(paper: "us-letter", margin: (x: 1.02in, top: 0.88in, bottom: 0.88in),
   header: context if counter(page).get().first() > 1 [
     #set text(size: 9pt, fill: rgb("#425966"))
@@ -17,7 +17,7 @@
 #show math.equation.where(block: true): set block(above: 0.4em, below: 0.4em)
 #show link: set text(fill: rgb("#174e68"))
 #let result(label, body) = block(inset: (left: 10pt, y: 2pt), stroke: (left: 1.15pt + rgb("#426374")), [*#label* #body])
-#let files = "https://github.com/tpicou/Lotka-Volterra/blob/b56ccca892c34df37ccaa2bd86cb9f6a51c44226/research/lotka-volterra-elimination/"
+#let files = "https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/lotka-volterra-elimination/"
 #let iv = files + "Maths/LotkaVolterraRelayReduction/"
 #let vproof = files + "Maths/LotkaVolterraSurvivingWeights/"
 #let check(file, label) = link(file + ".lean")[#text(size:10pt)[#label]]
@@ -25,7 +25,7 @@
 #let byline = [#align(center)[#text(size: 21pt, weight: "semibold")[#displaytitle]\
 #v(3pt)
 Theodore J Picou\
-#text(size: 10.5pt)[17 December 2026]]
+#text(size: 10.5pt)[20 December 2026]]
 #v(6pt)]
 #let disclosure = [*Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project. Codex assisted with this revision and the additional Lean checks.]
 #byline
@@ -140,7 +140,7 @@ _Proof._ With no eliminated coordinates the reduced system is the original one. 
 
 *Computational scope.* For a system with $n$ coordinates there are up to $2^n$ support subsets. Pairing every positive and negative vector at a cut may introduce many redundant vectors. Termination gives no practical guarantee for a large model. The executable searches single deletions. Theorems 2 and 3 concern prescribed weights with an arbitrary invertible eliminated block.
 
-*Verification.* The #link(files+"research/lotka-volterra-surviving-weights/README.md")[replay instructions] identify the pinned Lean environment, axiom audit and full project dependency replay. The #link(files+"research/lotka-volterra-surviving-weights/replay.lean")[examples] exercise the decision procedure. Proposition 5 concerns one face. An attracting cycle requires additional dynamical checks [5].
+*Verification.* The #link(files+"research/lotka-volterra-surviving-weights/README.md")[replay instructions] cover the axiom audit. All 71 Lean modules passed kernel replay without warnings. The #link(files+"research/lotka-volterra-surviving-weights/replay.lean")[examples] exercise the decision procedure. Proposition 5 concerns one face. An attracting cycle requires additional dynamical checks [5].
 
 #text(size:10.4pt)[#disclosure]
 

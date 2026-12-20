@@ -1,37 +1,46 @@
-# Lean verification for the species elimination papers
+# Verification of the two elimination papers
 
-[Paper 5 and proof map](../../research/lotka-volterra-surviving-weights/) · [Paper 4 and proof map](../../research/lotka-volterra-species-elimination/) · [Proof revision f752ed0e](https://github.com/tpicou/Lotka-Volterra/commit/f752ed0e08d5e8eb73233a323932081915c2b56b)
+The zero-warning builds in the full project matched the [standalone project](../../research/lotka-volterra-elimination/) on every Lean source, object hash, reader and audit result. The two layouts contain identical manuscripts. The [proof revision](https://github.com/tpicou/Lotka-Volterra/tree/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/lotka-volterra-elimination) contains the same Lean files, readers, examples and pinned dependencies used here. The manuscripts were refreshed on 20 December 2026.
 
-On 17 December 2026 both paper targets compiled from empty, separate project object directories. Lean’s kernel replayed every project module in each import graph. It also replayed one additional reader file per paper. The two graphs share dependencies and together contain 77 distinct project modules.
-
-| Paper | Kernel replay | Modules with audited declarations | Declarations | Theorems | Reader reports | Compiler warnings |
+| Paper | Project modules replayed | Modules inspected by axiom audit | Declarations | Theorems | Reader reports | Lean warnings |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [5. Surviving weights](paper-5/) | 71 | 69 | 2,699 | 1,689 | 14 | 57 |
-| [4. Species elimination](paper-4/) | 63 | 61 | 2,466 | 1,528 | 11 | 56 |
+| [5](paper-5/) | 71 | 69 | 2,699 | 1,689 | 14 | 0 |
+| [4](paper-4/) | 63 | 61 | 2,466 | 1,528 | 11 | 0 |
 
-The audit and the import root contribute no mathematical declarations. The audit inspects project constants by originating module, including private proofs, and allows only `propext`, `Classical.choice` and `Quot.sound`. The reader files check the statements listed in the proof maps. The warnings all occur in sources unchanged from the previous public revision. The compiler records include these warnings.
+## Build and replay
 
-The original tagged summary counted a follow-up hint as one extra warning in each build. The current checker counts only Lean diagnostic headers and compares the result with each module's build record. The raw logs and proof sources are unchanged. Across both runs, 55 distinct diagnostics include seven deprecation warnings. The rest are linter suggestions about tactics, variables and style.
+Each paper used a separate project output directory, starting empty, with the external libraries from the pinned [Lake manifest](../../lake-manifest.json). Lean 4.34.1 compiled modules in import order with `-DautoImplicit=false -DwarningAsError=true`. After the last helper edit, the edited module and all its transitive dependents were rebuilt in both graphs. Independent modules from the clean builds were retained with their source and object hashes checked. No project objects from the root classification or the previous release were imported.
 
-## Reproduce the mathematical checks
+The two audits inspect declarations by originating module, including private proofs. The audit command and the import-only entry point account for the two additional modules in each kernel replay. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. Lean's `leanchecker -v Maths` replayed the exact project module list for each target. The two reader files were compiled and replayed separately. Imported external libraries are trusted at their pinned revisions.
 
-Use a separate checkout for each paper, with Elan and Python 3.10 or later. Follow the [paper 5 commands](../../research/lotka-volterra-surviving-weights/#replay) or [paper 4 commands](../../research/lotka-volterra-species-elimination/#replay). The paper targets include all project dependencies. Neither requires the classification release archives. The kernel tool checks the exact project module set, so a combined build in the same directory will have extra modules.
+Each directory records source and object SHA-256 digests and diagnostic counts in `build.tsv`, compiler output, the axiom audit, kernel coverage, reader axioms and replay, and example output. Object digests describe this run and may differ across platforms. The Lean checks cover the formal statements. Interpreting those statements in the articles, comparing the JSON inputs and checking the PDFs are separate steps.
 
-The recorded run used Lean 4.34.1 for Windows, commit `5045d0056413266e57c625dcd7c365b10e377c52`, and Python 3.12.14. A local driver invoked Lean with `-DautoImplicit=false` in import order, using only each paper’s own output directory and the external libraries at the [pinned package revisions](../../lake-manifest.json). It reused external dependency caches, including mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. It checked source hashes, imported object hashes and compiler status, rebuilding changed inputs and their dependents before replay. The replay used `leanchecker -v Maths` and separate checks of the reader modules. The portable commands use Lake to prepare the same environment.
+## Compatibility with the earlier proofs
 
-## Inspect the saved run
+[Compare.lean](Compare.lean) compares the two project environments loaded through each reader. The reference objects matched the hashes in the [earlier two-paper record](https://github.com/tpicou/Lotka-Volterra/tree/lv-elimination-v1/verification/elimination). The comparison covers named project and reader declarations except private and compiler-internal names. The separate axiom audit includes private proofs.
 
-Run these commands at the root of the manuscript release. The first compares the source hashes, build records, audited statement names, axioms and exact replay coverage. The second also reads the two PDF tables and checks their pinned repository paths. It uses pypdf, tested with 6.21.4. Neither command reruns the kernel.
+| Reader | Identical types | Other definitionally equal types | Earlier statements proved from revised helpers | Definition bodies matched | Failures |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [ReadFive](paper-5/compatibility.txt) | 1,760 | 1 | 18 | 804 | 0 |
+| [ReadFour](paper-4/compatibility.txt) | 1,582 | 1 | 18 | 724 | 0 |
+
+The same 18 helpers occur in both targets. They no longer require certain unused hypotheses or type class instances. The comparison applies the revised theorem under the earlier binders and checks the resulting term against the previous type with Lean's kernel. A caller explicitly passing a removed argument may need to change. This test concerns the mathematical statements. It does not guarantee source compatibility for arbitrary external callers.
+
+To repeat this optional comparison, first build the corresponding target separately in each revision. Compile the reader in each environment with `lake env lean --root=FOLDER -o OUT/ReadFive.olean FOLDER/ReadFive.lean`, substituting the paper directory and a distinct output directory for each revision. From the new project, supply absolute paths to the two build library directories (each containing `Maths/`) and to the two reader output directories. For paper 4 use `ReadFour` throughout.
 
 ~~~sh
+lake env lean -DwarningAsError=true --run verification/elimination/Compare.lean ReadFive OLD_LIB OLD_READER NEW_LIB NEW_READER
+~~~
+
+## Repeat the checks
+
+From the [repository root](../../), follow the [paper 5 instructions](../../research/lotka-volterra-surviving-weights/) or [paper 4 instructions](../../research/lotka-volterra-species-elimination/). Use a fresh copy for each target. To check the records with Python 3.10 or later, run the following commands there.
+
+~~~sh
+python -B scripts/check_sources.py --self-test
+python -B scripts/check_sources.py
 python -B verification/elimination/check.py
 python -B verification/elimination/check.py --pdf
 ~~~
 
-Each folder includes the per-module SHA-256 digests and compiler exit codes in `build.tsv`, the nonempty compiler output in `compiler.txt`, the axiom audit in `audit.txt`, module replay in `kernel.txt`, reader output in `statements.txt` and `reader.txt`, and the separate example run in `examples.txt`. Object hashes identify this build and can depend on the platform. The [file manifest](SHA256SUMS) includes the two PDFs, Typst sources, proof readers, examples, inputs, checks and records. The manuscripts were rendered with Typst 0.15.2.
-
-## Scope
-
-Paper 5 links the rational decision to a real certificate and, with the stated dynamical hypotheses, to selective persistence. The worked example constructs its own reduced box flow. The arbitrary-block test takes prescribed weights. The executable weight search handles one pivot at a time. Paper 4 links all seven sets of real equilibrium tests to rational certificates, both ordered cycles, their positive basins and failure of whole-system permanence. Its support counts and attained lift minima are Lean results.
-
-The trusted base includes Lean’s kernel, its standard axioms and the pinned external libraries. This is a replay by Lean itself. The comparison with external JSON, PDF extraction, prose, historical claims and identification of mathematical intent are separate from the formal proofs.
+The last command also requires pypdf. It compares the printed examples against Lean data and checks the repository paths and proof revisions in the PDFs. The [hash manifest](SHA256SUMS) covers the records, scripts, inputs, project configuration and manuscript files. The build tables authenticate each Lean source. These file checks can be run offline and do not repeat the kernel replay.

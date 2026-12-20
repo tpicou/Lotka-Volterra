@@ -1,7 +1,7 @@
 // Compile from this directory with: typst compile paper.typ
 #set document(
   title: "A six-species counterexample to four-motif containment for qualitative permanence",
-  author: ("Theodore J Picou",),
+  author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 20),
 )
 #set page(paper: "us-letter", margin: (x: 1.0in, top: 0.88in, bottom: 0.85in),
   numbering: "1", number-align: center)
@@ -140,9 +140,9 @@ Hofbauer, Kon and Saito formulated qualitative permanence and proved the necessi
 
 There is prior work on replacing an interaction by a path. Fathi's construction [4, Thm. 6.2] inserts two fast logistic species into a competitive system satisfying a permanence and global-attraction certificate. Our seed has mixed off-diagonal signs and our added species evolves on a fixed unit time scale. Bortolan, Kalita, Langa and Moura give sufficient conditions for acyclicity, including generalized strict diagonal dominance [5]. In the present loop the product of edge magnitudes divided by the product of the diagonal magnitudes is $3456/2=1728$, which rules out that dominance condition.
 
-*Formal verification.* The theorem #raw("six_species_counterexample") takes no hypotheses. It constructs the global forward flow and four connecting orbits, proves boundary attraction, and transfers attraction to the full orthant by contraction of a weighted product of species densities. A #link("https://github.com/tpicou/Lotka-Volterra/blob/f799b72c9f1ca72885f29108ef0e32b34d27f38e/Maths/Counterexample/Counterexample.lean")[corollary] proves that the least density tends to zero throughout an open basin meeting the strictly positive orthant. The #link("https://github.com/tpicou/Lotka-Volterra/blob/f799b72c9f1ca72885f29108ef0e32b34d27f38e/Maths/Counterexample/Permanence.lean")[ecological formulation] also requires a global positive solution from every positive initial state. The theorem #raw("witness_fails_common_permanence") proves failure for the given system and its sign pattern under this definition.
+*Formal verification.* The theorem #raw("six_species_counterexample") takes no hypotheses. It constructs the global forward flow and four connecting orbits, proves boundary attraction, and transfers attraction to the full orthant by contraction of a weighted product of species densities. A #link("https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/Maths/Counterexample/Counterexample.lean")[corollary] proves that the least density tends to zero throughout an open basin meeting the strictly positive orthant. The #link("https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/Maths/Counterexample/Permanence.lean")[ecological formulation] also requires a global positive solution from every positive initial state. The theorem #raw("witness_fails_common_permanence") proves failure for the given system and its sign pattern under this definition.
 
-*Reproduction.* From the root of the #link("https://github.com/tpicou/Lotka-Volterra/tree/f799b72c9f1ca72885f29108ef0e32b34d27f38e")[pinned proof revision], run #raw("lake build Maths.Counterexample.Permanence") with Lean 4.34.1. The full project axiom audit is #raw("lake env lean Maths/Audit.lean") after #raw("lake build"). Independently, #raw("python3 research/counterexample/verify.py") checks the rational data, including all 2,880 motif injections.
+*Reproduction.* All 20 modules passed kernel replay without warnings. See the #link("https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/counterexample/LEAN.md")[Lean 4.34.1 instructions]. Run #raw("python3 research/counterexample/verify.py") for the rational checks and all 2,880 motif injections.
 
 *Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
 

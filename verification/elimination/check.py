@@ -12,7 +12,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_elimination import PAPERS, check, closure
 
-PROOF = "f752ed0e08d5e8eb73233a323932081915c2b56b"
+PROOF = "e96d54a685e62f3bbcd4cf03a542768bf6458aaa"
 
 
 def require(ok, label):
@@ -45,7 +45,9 @@ def table(paper, folder):
         if path == "research/six-species-classification/paper.pdf":
             require(rev == "eab1de88790e04561383842e78df412eb55040b5", path)
         else:
-            require(rev == PROOF and (ROOT / path).is_file(), item)
+            folder_prefix = "research/lotka-volterra-elimination/"
+            require(rev == PROOF and path.startswith(folder_prefix), item)
+            require((ROOT / path.removeprefix(folder_prefix)).is_file(), item)
     content = doc.pages[4].extract_text().replace("−", "-").split("Table 1.")[0]
     if paper == 5:
         example = (ROOT / "Maths/LotkaVolterraSurvivingWeights/SchurSynthesisExamples.lean").read_text("utf8")
@@ -66,7 +68,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", action="store_true", help="Requires pypdf")
     args = parser.parse_args()
-    require(Path.cwd().resolve() == ROOT, "Run this from the repository root")
+    require(Path.cwd().resolve() == ROOT, "Run this from the standalone project root")
     for line in (HERE / "SHA256SUMS").read_text("utf8").splitlines():
         digest, file = line.split("  ", 1)
         require(hashlib.sha256((ROOT / file).read_bytes()).hexdigest() == digest, file)
@@ -84,7 +86,9 @@ def main():
         modules = closure("Maths.LotkaVolterra" + group)
         require(len(rows) == count + 1 and {r["module"] for r in rows} == modules | {reader}, group)
         warnings = warning_counts((logs / "compiler.txt").read_text("utf8"))
-        require(set(warnings) <= modules, f"Unexpected warning source for paper {paper}")
+        require(not warnings, f"Unexpected compiler warnings for paper {paper}")
+        for log in logs.glob("*.txt"):
+            require("warning:" not in log.read_text("utf8"), log.name)
         for r in rows:
             name = r["module"]
             require(int(r["warnings"]) == warnings[name], f"Incorrect warning count for {name}")

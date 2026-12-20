@@ -1,0 +1,4 @@
+Maths.Counterexample.EasyFaces previous=true current=true
+identical proof expressions checked directly in Maths.Counterexample.EasyFaces
+Maths.LotkaVolterraRelayReduction.CertifiedSink previous=true current=true
+identical proof expressions checked directly in Maths.LotkaVolterraRelayReduction.CertifiedSink

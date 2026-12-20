@@ -1,0 +1,69 @@
+Checked Maths.Counterexample.BranchUniqueness 4
+Checked Maths.Counterexample.Certificate 68
+Checked Maths.Counterexample.Connections 23
+Checked Maths.Counterexample.EasyFaces 10
+Checked Maths.Counterexample.Exit 11
+Checked Maths.Counterexample.Orbit 4
+Checked Maths.Counterexample.Trajectories 5
+Checked Maths.LotkaVolterra.ForwardSolutions 3
+Checked Maths.LotkaVolterraRelayReduction.CertifiedAttractor 5
+Checked Maths.LotkaVolterraRelayReduction.CertifiedBasin 6
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedFace.support_flow
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedFace.exit_history
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedFace.evolution_deriv
+Checked Maths.LotkaVolterraRelayReduction.CertifiedConnection 31
+Checked Maths.LotkaVolterraRelayReduction.CertifiedCycle 50
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedFace.Input.weighted
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedFace.Input.coordinate_pos
+Checked Maths.LotkaVolterraRelayReduction.CertifiedFace 66
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedFace.throughout
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedFace.guard_open
+Checked Maths.LotkaVolterraRelayReduction.CertifiedHistory 5
+Identical shared theorem Maths.Counterexample.coordinateEntropy.eq_1 in Maths.LotkaVolterraRelayReduction.CertifiedSink and Maths.Counterexample.EasyFaces
+Checked Maths.LotkaVolterraRelayReduction.CertifiedSink 35
+Checked Maths.LotkaVolterraRelayReduction.CertifiedUniqueness 2
+Checked Maths.LotkaVolterraRelayReduction.CharacteristicAttraction 2
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedCycle.Geometry.continuous_restrict
+Old statement proved: Maths.LotkaVolterraRelayReduction.CertifiedCycle.Geometry.inj
+Checked Maths.LotkaVolterraRelayReduction.FacetDynamics 35
+Checked Maths.SixSpeciesClassification.AnchoredMixtureExclusion 2
+Checked Maths.SixSpeciesClassification.AveragedTerminal60 121
+Old statement proved: Maths.SixSpeciesClassification.BoundaryRepulsion.zeroFlow_continuous
+Old statement proved: Maths.SixSpeciesClassification.BoundaryRepulsion.zero_preserved
+Old statement proved: Maths.SixSpeciesClassification.BoundaryRepulsion.orbit_integral_lower
+Definitionally equal type: Maths.SixSpeciesClassification.BoundaryRepulsion.flow_persistence_of_boundary_means
+Old statement proved: Maths.SixSpeciesClassification.BoundaryRepulsion.zeroFlow_add
+Checked Maths.SixSpeciesClassification.BoundaryRepulsion 14
+Checked Maths.SixSpeciesClassification.BulkAveraged4eComparison 4
+Checked Maths.SixSpeciesClassification.BulkAveraged4eSource53 31
+Checked Maths.SixSpeciesClassification.BulkDistinctAlgebra 15
+Checked Maths.SixSpeciesClassification.BulkDistinctLowGeTransport 3
+Checked Maths.SixSpeciesClassification.BulkDistinctLowLtBridge 1
+Checked Maths.SixSpeciesClassification.BulkDistinctScalar 1
+Checked Maths.SixSpeciesClassification.BulkDistinctScalarChartHighTransport 3
+Checked Maths.SixSpeciesClassification.BulkDistinctScalarChartLowLt 1
+Checked Maths.SixSpeciesClassification.BulkDistinctSigns 14
+Checked Maths.SixSpeciesClassification.BulkDistinctSix 2
+Checked Maths.SixSpeciesClassification.CompactBoxFlow 24
+Checked Maths.SixSpeciesClassification.DissipativeBox 3
+Checked Maths.SixSpeciesClassification.GrowthRowCertificate 56
+Checked Maths.SixSpeciesClassification.PerturbedBox 27
+Checked Maths.SixSpeciesClassification.PrincipalExtension 3
+Checked Maths.SixSpeciesClassification.PrincipalRestriction 2
+Checked Maths.SixSpeciesClassification.ProfileACollapseMixture 2
+Checked Maths.SixSpeciesClassification.ProfileACompensationRules 118
+Checked Maths.SixSpeciesClassification.ProfileAExclusion 183
+Checked Maths.SixSpeciesClassification.ProfileAGrowthTransport 18
+Checked Maths.SixSpeciesClassification.ProfileARowCertificates 17
+Checked Maths.SixSpeciesClassification.ProfileARowCollapse 17
+Checked Maths.SixSpeciesClassification.ProfileASourceCompensation 4
+Checked Maths.SixSpeciesClassification.ProfileASupportCoverage 25
+Old statement proved: Maths.SixSpeciesClassification.RealMonomialPersistence.continuous_value
+Old statement proved: Maths.SixSpeciesClassification.RealMonomialPersistence.value_nonnegative
+Old statement proved: Maths.SixSpeciesClassification.RealMonomialPersistence.value_eq_zero_iff
+Old statement proved: Maths.SixSpeciesClassification.RealMonomialPersistence.evolution
+Old statement proved: Maths.SixSpeciesClassification.RealMonomialPersistence.value_positive
+Checked Maths.SixSpeciesClassification.RealMonomialPersistence 9
+Checked Maths.SixSpeciesClassification.SaturatedCompensation 2
+Checked Maths.SixSpeciesClassification.WitnessReturn 3
+Modules 48 types identical 1071 definitionally equal 1 old statements recovered 18 definitions matched 428 failures 0

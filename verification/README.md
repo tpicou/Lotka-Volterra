@@ -7,11 +7,17 @@ Read [InspectClassification](InspectClassification.lean) for its expanded quanti
 [AuditClassification](AuditClassification.lean) checks the project declarations in the classification environment, including auxiliary definitions.
 These checks do not enumerate isomorphism classes or give a Lean proof of numerical census totals.
 
-## Verification record
+## Verified build of 20 December 2026
+
+The [proof revision](https://github.com/tpicou/Lotka-Volterra/tree/e96d54a685e62f3bbcd4cf03a542768bf6458aaa) passed kernel replay for 2,890 modules with zero warnings. Its graph digest is `6fe5111429f5a5c755aeb6cca43359ac629fd646febd304e103bd24b74956dca`. See the [current module records](verified/classification/build.tsv), [four reader results](verified/classification/readers.txt) and [all five paper checks](verified/). The classification and default targets share 431 modules.
+
+Run `python -B verification/check_records.py` from the repository root with Python 3.12 to verify the archived evidence. This checks both compressed classification audits, the exact theorem inventory, the default audit and the individual paper records. It requires no external datasets. The commands below describe a fresh build.
+
+### Historical release of 17 December 2026
 
 The clean classification build completed on 17 December 2026 with Lean 4.34.1 on Windows. It started with an empty project object directory and reused pinned dependency caches. All 2,890 project modules compiled and passed Lean's kernel replay. The [per-module record](clean.tsv) lists source, object and log digests and warning counts. There were 576 warnings. The transitive axiom audit accepted 537,349 project declarations including 480,187 theorems, allowing only propext, Classical.choice and Quot.sound.
 
-The build used a separate driver before packaging. We matched the release sources, imports and proof inputs to that run, rechecked every saved replay log and compared the four reader sources. The proof graph SHA-256 is `80a9e6841738a4c575039a641e1c60c1c556b2539db3c432c47ec91d1b00a7e3`. The commands below reproduce the checks with the portable runner. The recorded totals come from the original clean run. The graph and logs do not establish the numerical orbit counts.
+The build used a separate driver before packaging. We matched the release sources, imports and proof inputs to that run, rechecked every saved replay log and compared the four reader sources. The proof graph SHA-256 is `80a9e6841738a4c575039a641e1c60c1c556b2539db3c432c47ec91d1b00a7e3`. These figures describe the earlier release. The current runner checks the revised graph and treats warnings as errors. The graph and logs do not establish the numerical orbit counts.
 
 ### Zero-warning maintenance revision
 
@@ -28,7 +34,7 @@ python -c "from pathlib import Path; import readers, sys; readers.verify_referen
 ## Prepare a dedicated checkout
 
 Use Python 3.12 with assertions enabled, Git with long paths enabled on Windows, and a fresh checkout of the exact release commit with line-ending conversion off.
-Use the full 40-character commit ID printed by `git rev-parse HEAD` at the release tag or the proof revision cited in the paper as REV below. Keep the checkout unchanged throughout.
+Use `e96d54a685e62f3bbcd4cf03a542768bf6458aaa` for REV to reproduce the verified proof snapshot. The current branch also supports a fresh run using its own full `git rev-parse HEAD` as REV. Keep the checkout and REV fixed throughout. A checkpoint is bound to its exact revision.
 Download the 15 six-inputs-NN.zip files listed in [archives.tsv](archives.tsv) from the [six-species release](https://github.com/tpicou/Lotka-Volterra/releases/tag/six-species-v1). With the GitHub CLI, run `gh release download six-species-v1 --repo tpicou/Lotka-Volterra --pattern "six-inputs-*.zip" --dir ARCHIVES`. Place them together in a separate directory ARCHIVES. Do not unpack them manually.
 The installer checks all hashes and file names before installation. It requires a filesystem supporting hard links, preserves identical files, and refuses differing files. It creates 4,201 untracked input files (about 2.15 GiB). Keep them out of Git.
 The other 87 inputs are versioned with the sources. [payload.tsv](payload.tsv) gives exact byte counts and hashes, with provenance relative to commit 297a6c2b36e382d6e0e44e46aa949a0741360846.
@@ -49,9 +55,9 @@ python verification/replay.py plan --project . --revision REV
 ~~~
 
 The default release check is separate. Run `bash scripts/check.sh` followed by `python scripts/check_kernel.py` with the pinned toolchain and dependencies available to Lake.
-That path builds the ordinary Maths root (756 modules, including three new Paper IV modules) and runs the default audit and its negative controls. It does not need the ZIPs. It can also require considerable memory.
+That path builds the ordinary Maths root (756 modules) and runs the default audit and its negative controls. It does not need the ZIPs. It can also require considerable memory.
 Use a fresh default build directory. Lean 4.34.1 selects module prefixes, so the default replay requests Maths once with one Lean worker and verifies all 756 replay reports. Extra objects under that prefix fail the check. The classification runner keeps its objects in a separate directory.
-The two roots share 431 modules. The source scan checks the union of the roots and Maths/Audit.lean. The hosted workflow performs source and script checks only.
+The source scan checks the union of the roots and Maths/Audit.lean. The hosted workflow performs source and script checks only.
 
 ## Classification build
 
@@ -67,7 +73,7 @@ python verification/replay.py verify --project . --revision REV --toolchain-bin 
 python verification/readers.py --revision REV --toolchain-bin BIN --packages PACKAGES --out OUT --reports REPORTS
 ~~~
 
-Build compiles each of 2,890 modules from source into an initially empty tree and runs leanchecker on it. Each receipt binds the source, inputs, direct import objects, compiled object, log, and run identity. The build validates receipts, tools and package inventory again on completion. Inspect warnings in OUT/logs.
+Build compiles each of 2,890 modules from source into an initially empty tree and runs leanchecker on it. Each receipt binds the source, inputs, direct import objects, compiled object, log, and run identity. The build validates receipts, tools and package inventory again on completion. Any compiler warning fails the build. Inspect diagnostics in OUT/logs.
 Use `resume` in place of `build` after interruption. Keep paths and revision fixed. Jobs and budget may change. Incomplete modules without receipts are rebuilt. Only remove a stale OUT/active lock directory after confirming no writer or child processes remain. For inconsistent receipts retain the evidence and start a new build elsewhere.
 The verify command rehashes existing evidence. The readers command additionally compiles and kernel-replays the four checks and validates their output. Logs of those checks go to REPORTS.
 

@@ -1,0 +1,16 @@
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.edge_deletion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.obstruction_host_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.SixSpeciesClassification.HKS.cycle_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Combined680.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.ProgressTemplates.points_required' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Maths.SixSpeciesClassification.Hybrid.Coverage.FinalAssembly.required' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CheckRelease

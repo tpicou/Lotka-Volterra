@@ -1,0 +1,8 @@
+C1/C2 verified on 3 directed cycles; 0 embeddings in 4 x 720 injections.
+Published five-species control
+Hard face 1245: 10 feasible proper supports, 26 edges, DAG.
+Interior equilibrium, four connection hypotheses and Cp = (13/3, 1/3, 19, 15) verified.
+Six-species witness
+On x3=0, the logarithmic derivative is exactly -23 - 865*x4.
+Hard face 12456: 18 feasible proper supports, 72 edges, DAG.
+Interior equilibrium, four connection hypotheses and Cp = (13/3, 1/3, 19, 15) verified.

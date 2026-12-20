@@ -3,7 +3,7 @@
 Lotka–Volterra permanence]
 #set document(title: "No bounded forbidden-subgraph test for Lotka–Volterra permanence",
   author: ("Theodore J Picou",),
-  date: datetime(year: 2026, month: 12, day: 8, hour: 12, minute: 0, second: 0))
+  date: datetime(year: 2026, month: 12, day: 20, hour: 12, minute: 0, second: 0))
 #set page(paper: "us-letter", margin: (x: 0.98in, top: 0.78in, bottom: 0.83in),
   numbering: "1", number-align: center)
 #set text(font: "Libertinus Serif", size: 12pt, lang: "en")
@@ -19,7 +19,7 @@ Lotka–Volterra permanence]
 #let bib(i, body) = block(inset: (left: 1.7em), above: 7pt,
   [#h(-1.7em)#box(width: 1.7em)[#i.]#body])
 #let repo = "https://github.com/tpicou/Lotka-Volterra/"
-#let revision = "136c8f58dc9bc89bed35bff19a8c884318f5d66b"
+#let revision = "e96d54a685e62f3bbcd4cf03a542768bf6458aaa"
 #let files = repo + "blob/" + revision + "/"
 #let proofs = files + "Maths/LotkaVolterraObstructions/"
 #let edition = files + "research/"
@@ -124,7 +124,7 @@ The #link(files + "Maths/LotkaVolterraObstructions.lean")[Lean development] prov
   *Small subgraphs (§4).* The #link(proofs + "BrokenOrder.lean")[convergence theorem] covers every compatible realization with a positive equilibrium on fewer than $m+3$ vertices. The #link(proofs + "StrongHosts.lean")[completion theorem] handles disconnected forbidden patterns. The #link(proofs + "PermanenceContract.lean")[equivalence of permanence definitions] includes global forward existence and eventual bounds for every positive solution.
 ]
 
-*Reproduction.* The #link(edition + "lotka-volterra-obstructions/verify_lean.py")[replay script] builds the 61 proof modules, the #link(proofs + "Audit.lean")[axiom audit] and the entry module in a fresh directory. Lean’s kernel then rechecks all 63 modules. The #link(edition + "lotka-volterra-obstructions/verify.py")[arithmetic checks] include all seven deletions in §1. The general proof is independent of that finite check and of the six-species classification.
+*Reproduction.* The #link(edition + "lotka-volterra-obstructions/verify_lean.py")[replay script] builds the 61 proof modules, the #link(proofs + "Audit.lean")[axiom audit] and the entry module in a fresh directory. All 63 modules passed kernel replay without warnings. The #link(edition + "lotka-volterra-obstructions/verify.py")[arithmetic checks] include all seven deletions in §1. The general proof is independent of that finite check and of the six-species classification.
 
 The audit covers 1,002 declarations, including 772 theorems. It permits only `propext`, `Classical.choice` and `Quot.sound`. The #link(edition + "lotka-volterra-obstructions/README.md")[reproduction instructions] specify the Lean version, dependency setup and commands for the kernel replay.
 

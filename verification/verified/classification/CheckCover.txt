@@ -1,0 +1,6 @@
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.CheckCover.everyRow: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.CheckCover.fromFamilies: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.CheckCover.templates: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.CheckCover.points: [propext, Classical.choice, Quot.sound]
+AUDIT Maths.SixSpeciesClassification.Hybrid.Coverage.CheckCover.reconstructed: [propext, Classical.choice, Quot.sound]
+replaying CheckCover

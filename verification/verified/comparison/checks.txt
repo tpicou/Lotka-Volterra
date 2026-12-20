@@ -1,0 +1,13 @@
+PASS 2890 pairs of receipts, only the run ID changed, 0 warnings
+PASS original f1b5c70e8e4020def3e426aa12dbc8316942d1c4d245b9742e397f9236149ede
+PASS independent verification 25dd7dad149ca959a4d0d99c6bcdd9f02e0afabfdcde353ac1a6e24eacdd0989
+PASS Maths.SixSpeciesClassification.Hybrid.Dynamics 29 identical dependency sets and restored ['product_zero']
+PASS Maths.SixSpeciesClassification.Hybrid.Chain 12 identical dependency sets and restored ['evolve', 'zero_iff']
+PASS unchanged reader source and output CheckRelease 25c1b1970b17aab3295edfe9ef5af990f7873fcfa97e5c415385c2b3621f8c2a
+PASS unchanged reader source and output InspectClassification 24e8cff3ba69bc94840c55d266e26b2a52cc12bf3690cf68eea4f4176c462735
+PASS unchanged reader source and output CheckCover 2b267a9da525379b5f3fcee8d4182d30749912cc67132ea24417ad2be31359e3
+PASS unchanged reader source and output AuditClassification 14a3aa59aab1a6a18e7d74b881b48f1c35b49425619c23f20e21baacb0583e86
+PASS original helper unused, retained helper unchanged, rate_eq identical after one rename
+PASS release-derived inventory b58525c2b0f7d4bedd1a1814991832412c40e7ac2e979401610a64ede846b7d1
+PASS candidate theorem inventory and axiom sets (537348, 480186)
+PASS corrected audit complete

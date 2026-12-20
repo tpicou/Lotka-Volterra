@@ -29,13 +29,13 @@ python3 scripts/check_kernel.py
 python3 research/counterexample/verify.py --details
 ```
 
-The build imports every delivered Lean module. The source guard rejects admissions, custom axioms, native decision shortcuts and implementation overrides. The declaration audit checks transitive axiom dependencies, including unused declarations. Its allowlist contains propositional extensionality, classical choice and quotient soundness. Two negative controls deliberately introduce an unused admission and a custom axiom in isolated projects and require the audit to reject both. Finally, Lean's `leanchecker` replays each project module with the pinned dependencies. The checker uses Lean's kernel. [Source guard](../../scripts/check_sources.py) · [Axiom audit](../../Maths/Audit.lean) · [Negative controls](../../scripts/check_negative_controls.py) · [Kernel replay](../../scripts/check_kernel.py)
+The default build covers 756 modules. The [Paper 1 record](../../verification/verified/paper-1/) covers the 20-module dependency closure of `Maths.Counterexample.Permanence` with zero warnings. The [full classification](../../verification/README.md) uses a separate build. The source guard rejects admissions, custom axioms, native decision shortcuts and implementation overrides. The declaration audit checks transitive axiom dependencies, including unused declarations. Its allowlist contains propositional extensionality, classical choice and quotient soundness. Two negative controls deliberately introduce an unused admission and a custom axiom in isolated projects and require the audit to reject both. Finally, Lean's `leanchecker` replays each project module with the pinned dependencies. The checker uses Lean's kernel. [Source guard](../../scripts/check_sources.py) · [Axiom audit](../../Maths/Audit.lean) · [Negative controls](../../scripts/check_negative_controls.py) · [Kernel replay](../../scripts/check_kernel.py)
 
 Lean reports exactly `[propext, Classical.choice, Quot.sound]` for `witness_boundary_attracts`, `witness_cycle_attracts`, `six_species_counterexample` and `open_basin_with_species_approaching_zero`. To inspect a particular result, import `Maths.Counterexample.Counterexample` and run `#print axioms Maths.Counterexample.six_species_counterexample`.
 
 For a targeted replay after building the module, run
 
 ```sh
-lake build Maths.Counterexample.Counterexample
+lake --wfail build Maths.Counterexample.Permanence
 lake env leanchecker -v Maths.Counterexample.Counterexample
 ```

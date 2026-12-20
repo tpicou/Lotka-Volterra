@@ -39,12 +39,12 @@ With Elan installed, Lake selects Lean 4.34.1 from [lean-toolchain](../../lean-t
 
 ```sh
 lake exe cache get
-lake build Maths.LotkaVolterraObstructions
+lake --wfail build Maths.LotkaVolterraObstructions
 python -B research/lotka-volterra-obstructions/verify_lean.py --jobs 1
 ```
 
 The replay script checks the pinned toolchain and dependency revisions, builds the 63 modules in the paper's import closure in a fresh directory, and invokes `leanchecker` on each. The 63 modules comprise 61 proof modules, the audit and the entry point. The script checks that the audit lists all 61 proof modules, including the bridge to the common permanence definition.
 
-The audit checked 1,002 declarations, including 772 theorems. It covers private declarations and admits only `propext`, `Classical.choice` and `Quot.sound`. [Replay script](verify_lean.py) · [Axiom audit](../../Maths/LotkaVolterraObstructions/Audit.lean)
+The [warning-free replay](../../verification/verified/paper-3/build-and-replay.txt) covered all 63 modules. The audit checked 1,002 declarations, including 772 theorems. It covers private declarations and admits only `propext`, `Classical.choice` and `Quot.sound`. [Replay script](verify_lean.py) · [Axiom audit](../../Maths/LotkaVolterraObstructions/Audit.lean)
 
 The PDF was built with Typst 0.15.2 and Libertinus Serif. From the repository root, run `typst compile research/lotka-volterra-obstructions/paper.typ`.

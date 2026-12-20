@@ -37,12 +37,12 @@ The [reader file](ReadFive.lean) identifies the printed coefficient matrix, targ
 
 The [verification record](../../verification/elimination/) contains the clean build, [reader transcript](../../verification/elimination/paper-5/statements.txt), [kernel replay](../../verification/elimination/paper-5/kernel.txt) and [example output](../../verification/elimination/paper-5/examples.txt).
 
-Start in a fresh checkout containing only this paper’s build products. Install Elan and Python 3.10 or later. The repository pins Lean and mathlib. Run from the root. The large classification archives are unnecessary.
+Start in a fresh checkout containing only this paper’s build products. Install Elan and Python 3.10 or later. The repository pins Lean and mathlib. Run these commands from the repository root. The package treats compiler warnings as errors. The large classification archives are unnecessary.
 
 ~~~sh
 lake exe cache get
-lake build Maths.LotkaVolterraSurvivingWeights
-lake env lean research/lotka-volterra-surviving-weights/replay.lean
+lake --wfail build Maths.LotkaVolterraSurvivingWeights
+lake env lean -DwarningAsError=true research/lotka-volterra-surviving-weights/replay.lean
 lake env python scripts/check_elimination.py 5
 ~~~
 

@@ -1,0 +1,12 @@
+PASS unmodified report
+REJECTED changed helper name
+REJECTED ordinary theorem substitution
+REJECTED new standard dependency
+REJECTED omitted dependency
+REJECTED unapproved axiom
+REJECTED duplicate axiom
+REJECTED missing helper
+REJECTED duplicate helper
+REJECTED wrong total
+REJECTED missing kernel replay
+PASS all ten negative controls

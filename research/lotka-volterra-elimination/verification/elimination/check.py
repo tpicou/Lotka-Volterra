@@ -12,7 +12,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_elimination import PAPERS, check, closure
 
-PROOF = "b56ccca892c34df37ccaa2bd86cb9f6a51c44226"
+PROOF = "e96d54a685e62f3bbcd4cf03a542768bf6458aaa"
 
 
 def require(ok, label):
