@@ -2,12 +2,12 @@
 
 ## First submission — the standalone counterexample
 
-The six-page manuscript gives a counterexample to four-motif containment. The formal results needed for this claim are complete. The paper cites proof revision `f799b72c9f1ca72885f29108ef0e32b34d27f38e`. Its matrix, interior equilibrium, motif test, boundary attraction and open basin can be reviewed independently of the classification. [Manuscript](../counterexample/paper.pdf) · [Theorem and open basin](../../Maths/Counterexample/Counterexample.lean) · [Shared ecological definition and negative endpoint](../../Maths/Counterexample/Permanence.lean)
+The seven-page manuscript gives a counterexample to four-motif containment. The formal results needed for this claim are complete. The paper cites proof revision `e96d54a685e62f3bbcd4cf03a542768bf6458aaa`. Its matrix, interior equilibrium, motif test, boundary attraction and open basin can be reviewed independently of the classification. [Manuscript](../counterexample/paper.pdf) · [Theorem and open basin](../../Maths/Counterexample/Counterexample.lean) · [Shared ecological definition and negative endpoint](../../Maths/Counterexample/Permanence.lean)
 
 | Before submission | Status |
 | --- | --- |
-| Build and audit the cited Lean proofs, replay the two counterexample modules and reproduce the rational checks. | Complete. The axiom transcripts are public. The rational checker covered all 2,880 motif injections. [Verification](verification/) |
-| Check the manuscript byline, proof links, equations, references and final rendering. | The rendered PDF has six pages and embeds all six fonts. Its proof links identify the tested commit. The author reviews the statement against Beldiman and Halanay’s question, the dynamics and the AI-use disclosure before submission. |
+| Build and audit the cited Lean proofs, replay the counterexample dependencies and reproduce the rational checks. | Complete. The [current record](../../verification/verified/paper-1/) covers all 20 modules and includes the axiom transcripts. The rational checker covered all 2,880 motif injections. [Verification](verification/) |
+| Check the manuscript byline, proof links, equations, references and final rendering. | The rendered PDF has seven pages and embeds all six fonts. Its proof links identify the tested commit. The author reviews the statement against Beldiman and Halanay’s question, the dynamics and the AI-use disclosure before submission. |
 | Approve the submission metadata, license and arXiv preview. | Author action. The classification can proceed separately. |
 
 Optional improvements include generating the printed tables from the checked data, running a focused Lean build in Linux CI and archiving a paper-specific release with a DOI. The pinned public proof and reproduction commands are already available.
