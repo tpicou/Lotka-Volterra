@@ -7,7 +7,7 @@ Lotka–Volterra permanence]
 #set page(paper: "us-letter", margin: (x: 0.98in, top: 0.78in, bottom: 0.83in),
   numbering: "1", number-align: center)
 #set text(font: "Libertinus Serif", size: 12pt, lang: "en")
-#set par(justify: true, leading: 0.61em, spacing: 0.80em)
+#set par(justify: true, leading: 0.67em, spacing: 0.92em)
 #set heading(numbering: "1.")
 #show heading.where(level: 1): set text(size: 15pt)
 #show heading: set block(above: 0.95em, below: 0.55em)
@@ -34,20 +34,32 @@ Lotka–Volterra permanence]
 #v(4pt)
 *Abstract.* For every $k$ we construct a strongly connected Lotka–Volterra sign pattern that satisfies the necessary cycle condition for qualitative permanence and fails permanence for an explicit integer realization. Every signed subgraph on at most $k$ vertices is qualitatively permanent. Thus no list of bounded-order forbidden signed subgraphs characterizes the property, even among strongly connected inputs. The construction subdivides one interaction with unit-speed relays. At every length a four-orbit boundary cycle attracts an open set of positive trajectories. Any subgraph small enough to miss the feedback loop instead admits a diagonal Lyapunov function for every compatible interaction matrix.
 
-= The obstruction theorem
+= Introduction
+
+A Lotka–Volterra interaction diagram with six species can be tested for qualitative permanence by inspecting its directed cycles and searching for 49 forbidden signed subgraphs [4]. For each diagram that passes the cycle condition but fails the permanence test, one can exhibit a pattern from the list and point to the arrows that realize it. Could a similar search work for a community of any size?
+
+The appeal of such a test is that the list could be prepared once. For a fixed bound on the number of vertices there are only finitely many signed diagrams up to relabelling. After checking the cycle condition, we could examine a larger network one small group of species at a time. Allowing additional arrows in a match is essential here. The question concerns ordinary signed subgraphs, so even a sparse pattern inside a densely connected community would count.
+
+Hofbauer, Kon and Saito [1] proved the necessary cycle condition. The five-species example of Beldiman and Halanay [2] showed why a further test was needed. They asked whether four five-species motifs might suffice and suggested investigating longer feedback loops. Replacing one interaction by a path through a sixth species avoids all four motifs [3]. A longer list still succeeds in dimension six [4].
+
+Here we let the length of that path grow. The full system admits a positive equilibrium, yet an open set of positive trajectories approaches a cycle on the extinction boundary. Any group smaller than the feedback loop misses a link essential to this behavior. In fact, on every such subgraph the presence of a positive equilibrium forces every positive trajectory to converge to it.
+
+The proof has two parts. Sections 2 and 3 explain how the same four invasions recur no matter how many species relay the interaction. Section 4 proves convergence when the loop is broken and handles tests restricted to strongly connected communities. The Lean proof covers all lengths at once (§5).
+
+#pagebreak(weak: true)
+== The obstruction theorem
 
 Consider $dot(x)_i = x_i (r_i + sum_j a_(i j) x_j)$ with $a_(i i)<0$. The signed graph has an arrow $j -> i$ of sign $op("sgn")(a_(i j))$ for each nonzero off-diagonal entry. A pattern is _qualitatively permanent_ if, for every matrix with those signs and every growth vector admitting a positive equilibrium, all strictly positive solutions exist globally and eventually stay in a common compact subset of the open orthant. The set may depend on the matrix and growth vector, and the entry time on the initial state. Call a pattern _admissible_ if each simple directed cycle of length at least two has exactly one negative arrow. An ordinary signed embedding is an injection preserving each specified arrow and its sign. Vertices and arrows may be omitted when taking a subgraph.
 
 #result([Theorem 1 (unbounded obstructions).], [On strongly connected admissible patterns, no family of forbidden signed subgraphs of bounded order characterizes qualitative permanence. More precisely, for every integer $k>=1$ there is a strongly connected admissible pattern on $max(5,k+3)$ vertices with two properties. An integer realization has a positive equilibrium and an asymptotically stable four-orbit boundary cycle attracting a nonempty open set of positive initial states. For every signed subgraph on at most $k$ vertices and every realization of that subgraph with a positive equilibrium $a$, every positive solution converges to $a$.])
 
-The six-species classification gives 49 minimal forbidden patterns after the admissibility test [4]. For example, take the seven-species graph with two relays. Each of its seven one-vertex deletions passes the #link(files + "research/lotka-volterra-obstructions/verify.py")[six-species test]. Each is therefore qualitatively permanent. The proof for arbitrary cutoffs is independent of this example. Admissibility matters because long all-positive directed cycles already violate the necessary sign condition of Hofbauer, Kon and Saito [1, Thm. 2.3]. Our witnesses pass it at every length.
+*A first example.* Take the seven-species graph with two relays. Each of its seven one-vertex deletions passes the #link(files + "research/lotka-volterra-obstructions/verify.py")[six-species test]. Each is therefore qualitatively permanent. The proof for arbitrary cutoffs is independent of this example. Admissibility matters because long all-positive directed cycles already violate the necessary sign condition of Hofbauer, Kon and Saito [1, Thm. 2.3]. Our witnesses pass it at every length.
 
-The proof has two parts. The intact feedback loop sustains an attracting boundary cycle. Cutting the loop leaves a forest. If a positive equilibrium exists, all positive solutions converge to it. To handle a test that is valid only on strongly connected inputs, we show how to complete every small embedded pattern to a permanent strongly connected graph.
+There is a subtlety in restricting the test to strongly connected graphs. A small forbidden pattern might itself be disconnected. Proving that it is permanent would then say nothing about the accuracy of the proposed test on its intended inputs. In §4 we embed each such pattern in a strongly connected graph that also passes the cycle condition and is qualitatively permanent.
 
-#pagebreak()
 = Extending the five-species loop
 
-Beldiman and Halanay [2, Thm. 1.2, Cor. 1.3] constructed a five-species attracting cycle and extended it by adding independent species. They asked whether every larger admissible failure contains one of four five-species motifs and suggested longer loops [2, §6]. Subdividing one positive arrow avoids all four [3]. The #link(relays)[fast-species lemma] [4] gives conditions under which a fast relay preserves attraction. Fathi [6, Thm. 6.2] uses two fast mediators for a different problem in competitive systems. Here every relay has the same unit-speed equation.
+In the construction of [2, Thm. 1.2, Cor. 1.3], adding independent species preserves the original obstruction as a subgraph. We insert the new species into the loop itself. The #link(relays)[fast-species lemma] [4] gives conditions under which a fast relay preserves attraction. Fathi [6, Thm. 6.2] uses two fast mediators for a different problem in competitive systems. Here every relay has the same unit-speed equation.
 
 Take an integer $m>=0$, with core populations $x_1, dots, x_5$ and relays $z_1, dots, z_m$. Write $u=(x,z)$ for the full state and put $z_0=12x_2$. The per-capita rates $f_i$ of the core and $g_j$ of the relays are
 $ f_1 &= 1-x_1+x_2+2x_3, & f_2 &= 3-2x_1-2x_2+12x_4, \
@@ -71,35 +83,36 @@ At an equilibrium where every relay is present, $g_j=0$ recursively gives $z_j=j
 ]
 Each resident block misses the long loop and is diagonally stable by §4. Its linearization at the node is Hurwitz. The Jacobian is block triangular, with the absent rates as its other eigenvalues. Its sole expanding eigenvector, up to scaling, has nonzero invader coordinate. The orthant has a global forward flow $Phi_t$. Logistic comparisons bound $x_3,x_4$, then $x_2$, the successive relays, $x_5$ and finally $x_1$. The population factors preserve support at finite times.
 
-Along an arbitrary trajectory the relay rates telescope. On three connecting faces the loss of a core species already cuts the long loop. On the fourth, the relay populations remain dynamical variables. The following cancellation makes it possible to control that face for arbitrary $m$.
+*From equilibria to trajectories.* The recurrence for the relay densities holds at equilibrium. A moving input from species 2 need not be transmitted instantaneously to species 5. Along an arbitrary trajectory the relay rates telescope. On three connecting faces the loss of a core species already cuts the long loop. On the fourth, the relay populations remain dynamical variables. The following cancellation makes it possible to control that face for arbitrary $m$.
 #math.equation(block: true, numbering: "(1)", $ f_5 + sum_(j=1)^m g_j = -2+12x_2-x_5. $) <sumrates>
 
-#pagebreak()
 = Why four orbits attract positive trajectories
 
 Write $Gamma_m$ for the four nodes and the connecting orbits $A -> B -> C -> E -> A$. We first construct the connections, then show why positive trajectories approach their union. All relays are present in the relative interior of each connecting face.
 
 At each node, restrict the vector field to the face spanned by its resident species and its invader. As in [2, Lem. 3.1], the unstable eigenvector has a nonzero invader coordinate, so the positive branch enters the relative interior of this face. For $A -> B$, $B -> C$ and $E -> A$, the union face also breaks the long loop. The diagonal entropy of §4 gives convergence to the target there. A species present on that face but absent at the target contributes a linear entropy term $d_i x_i$, with nonpositive invasion rate at the target.
 
-In the relative interior of the remaining face $x_3=0$, put
+*The connection that uses the entire loop.* The passage from $C$ to $E$ must lose species 4 while species 5 enters. All the relay species are present at both ends. We give each relay the same exponent as species 5 so that their logarithmic derivatives combine into the sum in @sumrates. In the relative interior of the remaining face $x_3=0$, put
 $ H = (x_1^144 x_4)/(x_2^72 x_5^24 product_(j=1)^m z_j^24). $
 Differentiating and applying @sumrates gives
 $ (dif)/(dif t) log H =144 f_1-72 f_2+f_4-24(f_5+sum_j g_j) = -23-865x_4. $
 Here $f_1>=1-x_1$ also bounds $x_1$ away from zero. Solving for $x_4$ in the formula for $H$ gives $x_4(t)<=K exp(-23t)$. On the remaining resident coordinates $y$, the only input from species 4 is $12x_4$ in row 2. For their equilibrium $a$ at $E$, the diagonal entropy satisfies $dot(V)<=-c norm(y-a)^2+K' x_4$. Integration and uniform continuity of $norm(y-a)^2$ on the bounded trajectory imply $y->a$. This supplies the connection $C -> E$.
 
-Each absent rate in the table is nonzero. After removing the zero columns for species 1 and the relays, every row and column has exactly one positive entry. The cycle is therefore simple, hyperbolic and internally stable in the sense of [2, §2]. Proposition 2.3 there gives asymptotic stability within the boundary. Indeed, on a facet missing an invader, its node is locally attracting. Near the other nodes, exits follow the outgoing branch. The remaining facets miss the compact cycle.
+*Attraction within the boundary.* Each absent rate in the table is nonzero. After removing the zero columns for species 1 and the relays, every row and column has exactly one positive entry. The cycle is therefore simple, hyperbolic and internally stable in the sense of [2, §2]. Proposition 2.3 there gives asymptotic stability within the boundary. Indeed, on a facet missing an invader, its node is locally attracting. Near the other nodes, exits follow the outgoing branch. The remaining facets miss the compact cycle.
 
-To pass to the full orthant, take $P=x_4^200 x_2^17 x_5^88 x_3^2620$. The identity $dot(P)=P Q$ holds throughout the orthant, with $Q=200 f_4+17 f_2+88 f_5+2620 f_3$. Its values at $A,B,C,E$ are $-13/3,-1/3,-19,-15$. Thus $Q$ is strictly negative on both tails of each connecting orbit. The time spent on the middle segment is bounded. Integrating over a sufficiently long common time $T$ and using continuity therefore gives $P(Phi_T u)<=rho P(u)$ near $Gamma_m$, with $0<rho<1$ for this $m$. Let $M$ be the characteristic matrix of absent-species rates restricted to columns $4,2,5,3$. For $q=(200,17,88,2620)^top$, the entries of $M q$ are exactly the four displayed values of $Q$. Thus $p=-q<0$ and $M p>0$, as required by [5, Thm. 1(b)]. With boundary attraction this proves Lyapunov stability and attraction of a neighborhood in the closed orthant. The Lean proof transfers attraction on $P=0$ to small positive levels using this contraction, then passes from sampled to continuous time. A nonempty open set of strictly positive states in this neighborhood satisfies $op("dist")(Phi_t u,Gamma_m)->0$.
+*Attraction from the interior.* To pass to the full orthant, take $P=x_4^200 x_2^17 x_5^88 x_3^2620$. The identity $dot(P)=P Q$ holds throughout the orthant, with $Q=200 f_4+17 f_2+88 f_5+2620 f_3$. Its values at $A,B,C,E$ are $-13/3,-1/3,-19,-15$. Thus $Q$ is strictly negative on both tails of each connecting orbit. The time spent on the middle segment is bounded. Integrating over a sufficiently long common time $T$ and using continuity therefore gives $P(Phi_T u)<=rho P(u)$ near $Gamma_m$, with $0<rho<1$ for this $m$.
 
-#pagebreak()
-#set par(leading: 0.64em, spacing: 0.82em)
+Let $M$ be the characteristic matrix of absent-species rates restricted to columns $4,2,5,3$. For $q=(200,17,88,2620)^top$, the entries of $M q$ are exactly the four displayed values of $Q$. Thus $p=-q<0$ and $M p>0$, as required by [5, Thm. 1(b)]. With boundary attraction this proves Lyapunov stability and attraction of a neighborhood in the closed orthant. The Lean proof transfers attraction on $P=0$ to small positive levels using this contraction, then passes from sampled to continuous time. A nonempty open set of strictly positive states in this neighborhood satisfies $op("dist")(Phi_t u,Gamma_m)->0$.
+
 = Why bounded signed subgraphs miss the failure
 
 Fix $k$ and take $m=max(0,k-2)$, giving $m+5=max(5,k+3)$ species. Every point of $Gamma_m$ has a zero coordinate. Thus for every nonnegative $u$,
 $ 0 <= min_i u_i <= op("dist")_(infinity)(u,Gamma_m). $
 On the positive open set of §3, the least population tends to zero. This contradicts permanence of the displayed realization, which has a positive equilibrium. Since $k<m+3$, an embedding of at most $k$ vertices must miss a vertex of the long loop.
 
-*Broken-loop lemma.* For any subgraph missing a vertex of the long loop and any compatible matrix $B$, some positive diagonal $D$ makes $D B+B^top D$ negative definite. The underlying undirected graph is a forest. Within a strongly connected component each tree edge occurs in both directions with opposite signs. Starting at a root, choose positive weights recursively so that $d_i b_(i j)+d_j b_(j i)=0$ on each such pair. Within the component the symmetrization is diagonal and strictly negative. Order the components from sources to sinks. When appending a new diagonal block, multiply its weights by $eta>0$. The negative symmetrization has positive diagonal blocks $S$ and $eta T$, and off-diagonal blocks of order $eta$. Its Schur complement is $eta T-O(eta^2)$, positive definite for small $eta$. Induction gives $D$.
+*Broken-loop lemma.* For any subgraph missing a vertex of the long loop and any compatible matrix $B$, some positive diagonal $D$ makes $D B+B^top D$ negative definite. The underlying undirected graph is a forest. Within a strongly connected component each tree edge occurs in both directions with opposite signs. Starting at a root, choose positive weights recursively so that $d_i b_(i j)+d_j b_(j i)=0$ on each such pair. Within the component the symmetrization is diagonal and strictly negative.
+
+The weights within each component can still be scaled by a common factor. We use this freedom to handle the one-way interactions between components. Order the components from sources to sinks. When appending a new diagonal block, multiply its weights by $eta>0$. The negative symmetrization has positive diagonal blocks $S$ and $eta T$, and off-diagonal blocks of order $eta$. Its Schur complement is $eta T-O(eta^2)$, positive definite for small $eta$. Induction gives $D$.
 
 At a positive equilibrium $a$, let $V(y)=sum_i d_i (y_i-a_i-a_i log(y_i/a_i))$. Its sublevels are compact in the open orthant and $dot(V)=(y-a)^top D B(y-a)<=-c norm(y-a)^2$. Compactness gives global existence. The squared distance is integrable and uniformly continuous because the vector field is bounded on the sublevel. Hence $y(t)->a$. Every positive trajectory eventually lies in $product_i [a_i/2,2a_i]$.
 
@@ -111,8 +124,14 @@ For $A -> B$ all species in the face are present at the target. For $B -> C$ the
 
 The extra root allows the forbidden pattern itself to be disconnected. The argument uses only the bound on its order and therefore applies even if the proposed family is infinite.
 
-#pagebreak()
-= Formal verification
+= Discussion and verification
+
+The full diagram fails the sign guarantee. Yet on every signed subgraph up to the prescribed size, the existence of a positive equilibrium implies convergence to it from every positive start. The choice of cutoff comes first. The counterexample then has a feedback loop longer than the cutoff. The argument does not require every proper subgraph of that particular example to be permanent.
+
+This leaves a question about algorithms. Is there a terminating procedure that decides qualitative permanence from a signed diagram of arbitrary finite order? A procedure might use the structure of the whole diagram or inspect subgraphs whose size grows with the input. The theorem rules out a fixed bound for the forbidden-subgraph test and leaves those possibilities open.
+
+#pagebreak(weak: true)
+== Scope of the formal proof
 
 The #link(files + "Maths/LotkaVolterraObstructions.lean")[Lean development] proves Theorem 1 for arbitrary relay length. The #link(edition + "lotka-volterra-obstructions/proof.md")[proof notes] give the intermediate estimates. The links below point to the checked sources.
 
