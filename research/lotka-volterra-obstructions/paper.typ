@@ -36,7 +36,7 @@ Lotka–Volterra permanence]
 
 = Introduction
 
-A Lotka–Volterra interaction diagram with six species can be tested for qualitative permanence by inspecting its directed cycles and searching for 49 forbidden signed subgraphs [4]. For each diagram that passes the cycle condition but fails the permanence test, one can exhibit a pattern from the list and point to the arrows that realize it. Could a similar search work for a community of any size?
+Which Lotka–Volterra interaction diagrams guarantee permanence whenever a positive equilibrium exists? For six species with negative self-interactions, one can answer this question by checking the directed cycles and searching for 49 forbidden signed subgraphs [4]. For each diagram that passes the cycle condition but fails the permanence test, one can exhibit a pattern from the list and point to the arrows that realize it. Could a similar search work for a community of any size?
 
 The appeal of such a test is that the list could be prepared once. For a fixed bound on the number of vertices there are only finitely many signed diagrams up to relabelling. After checking the cycle condition, we could examine a larger network one small group of species at a time. Allowing additional arrows in a match is essential here. The question concerns ordinary signed subgraphs, so even a sparse pattern inside a densely connected community would count.
 
