@@ -33,7 +33,7 @@ def warning_counts(log):
 def table(paper, folder):
     import pypdf
     doc = pypdf.PdfReader(folder / "paper.pdf")
-    require(len(doc.pages) == 6, "Unexpected pagination")
+    require(len(doc.pages) == 7, "Unexpected pagination")
     urls = {a.get_object()["/A"]["/URI"]
             for p in doc.pages for a in p.get("/Annots", [])
             if "/A" in a.get_object() and "/URI" in a.get_object()["/A"]}
@@ -48,7 +48,12 @@ def table(paper, folder):
             folder_prefix = "research/lotka-volterra-elimination/"
             require(rev == PROOF and path.startswith(folder_prefix), item)
             require((ROOT / path.removeprefix(folder_prefix)).is_file(), item)
-    content = doc.pages[4].extract_text().replace("−", "-").split("Table 1.")[0]
+    # The two articles place Table 1 on different pages. Keep the rows and caption together.
+    caption = "\nTable 1. "
+    pages = [page.extract_text() for page in doc.pages]
+    require(sum(text.count(caption) for text in pages) == 1, "Missing or duplicate Table 1 caption")
+    content = next(text for text in pages if caption in text)
+    content = content.split(caption, 1)[0].replace("−", "-")
     if paper == 5:
         example = (ROOT / "Maths/LotkaVolterraSurvivingWeights/SchurSynthesisExamples.lean").read_text("utf8")
         block = example.split("theorem printed_scores :", 1)[1].split(":= by", 1)[0]
