@@ -1,4 +1,4 @@
 # Pinned Windows certificate-workflow solver versions; see DEPENDENCIES.md.
-cvc5==1.4.2
+cvc5==1.5.0
 z3-solver==5.5.0.0
 sympy==1.14.0
