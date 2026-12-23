@@ -13,4 +13,4 @@ The [additional theorem](outgoing/results.json) concerns complete nonnegative tr
 
 The [original](main/lean-4.34.1.txt) and [compatibility](main/lean-4.35.0.txt) query outputs match exactly. Only the temporary build copy of `FamilyFlow` needed an explicit constant real family in `contDiff_apply` for mathlib 4.35. The original source stays intact. See the [checked statements](main/results.json), [shared translation review](../shared/) and [reproduction steps](../README.md).
 
-The [reviewed manuscript](https://github.com/tpicou/Lotka-Volterra/tree/44297d98a44374d6ab80a68d6a82be32d1ecd35e) supplies the line numbers in the review. The new manuscript changes only the document date and the paragraph on independent verification. It retains the introduction and all theorem statements.
+The [reviewed manuscript](https://github.com/tpicou/Lotka-Volterra/tree/44297d98a44374d6ab80a68d6a82be32d1ecd35e) supplies the line numbers in the review. The manuscript adds the AnTT check alongside the Lean proof in the introduction and gives its scope in the verification section. The mathematical argument and theorem statements are unchanged.

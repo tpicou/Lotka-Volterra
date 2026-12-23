@@ -39,7 +39,7 @@ We answer their question in dimension six. Beldiman and Halanay suggested lookin
 
 The difficulty is dynamical. At an equilibrium with species 6 present, solving for its density recovers the original equations. Along a trajectory the sixth species evolves at its own finite rate. We must show that orbits still join the four boundary equilibria in order and that the cycle attracts positive trajectories.
 
-Section 2 explains the construction and lists the invasion rates. Sections 3 and 4 establish convergence on the connecting faces. Section 5 completes the cycle and proves attraction. The written proof uses published stability criteria. A separate Lean proof establishes attraction directly for this system, including the existence of an open basin meeting the positive orthant (§6).
+Section 2 gives the construction and invasion rates. Sections 3–4 prove convergence on the connecting faces. Section 5 completes the cycle and proves attraction using published stability criteria. A separate Lean proof establishes attraction directly, including an open basin meeting the positive orthant. Both AnTT kernels in #link("https://github.com/tpicou/Lotka-Volterra/tree/8b01abba8e37eb08196c1f62a7300107668ad38c/verification/rattle/paper-1/")[Rattle] checked translations of 44 Lean results (§6.1).
 
 == The six-species counterexample
 

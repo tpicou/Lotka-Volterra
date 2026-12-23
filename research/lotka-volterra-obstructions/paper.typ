@@ -44,7 +44,7 @@ Hofbauer, Kon and Saito [1] proved the necessary cycle condition. The five-speci
 
 Here we let the length of that path grow. The full system admits a positive equilibrium, yet an open set of positive trajectories approaches a cycle on the extinction boundary. Any group smaller than the feedback loop misses a link essential to this behavior. In fact, on every such subgraph the presence of a positive equilibrium forces every positive trajectory to converge to it.
 
-The proof has two parts. Sections 2 and 3 explain how the same four invasions recur no matter how many species relay the interaction. Section 4 proves convergence when the loop is broken and handles tests restricted to strongly connected communities. The Lean proof covers all lengths at once (§5).
+The proof has two parts. Sections 2 and 3 explain how the same four invasions recur no matter how many species relay the interaction. Section 4 proves convergence when the loop is broken and handles tests restricted to strongly connected communities. The Lean proof covers all lengths at once. Both AnTT kernels in #link("https://github.com/tpicou/Lotka-Volterra/tree/8b01abba8e37eb08196c1f62a7300107668ad38c/verification/rattle/paper-3/")[Rattle] checked translations of 35 Lean results (§5.1).
 
 #pagebreak(weak: true)
 == The obstruction theorem
