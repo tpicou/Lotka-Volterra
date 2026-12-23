@@ -1,0 +1,27 @@
+[1 s] 1795 declarations in 50 modules
+[5 s] 50 modules, 2 MB, 4 s: 0 refused
+[5 s] 1795 of 1795 declarations are kept; 0 weren't translated or were refused, and 0 more use those (<RUN>/left-out.tsv)
+[6 s] antt report <RUN>/tree, over this run's cache: exit status 0
+[8 s] antt-core, the check with no elaborator, ended with exit status 0
+
+-- eps_exists
+"ml.Base.Choice.eps_exists" {ℓ} : "Prim.∥◌∥₁" {ℓ + 1} ("ml.Base.Choice.Eps" {ℓ})
+-- it rests on 256 other items; items that took an answer from native code: 0; axioms: "Prim.Axiom.lem", "Prim.Axiom.ac"
+
+-- Maths.Counterexample.InvasionGraph.edge_membership
+"ml.Maths.Counterexample.InvasionGraph.edge_membership" : (s : "ml.Init.Prelude.Fin" (\nat 32)) → (t : "ml.Init.Prelude.Fin" (\nat 32)) → "std.Logic.◌↔◌" {0, 0} ("ml.Base.Classes.Membership-mem" {0, 0} ("ml.Base.Data.Prod" {0, 0} ("ml.Init.Prelude.Fin" (\nat 32)) ("ml.Init.Prelude.Fin" (\nat 32))) ("ml.Init.Prelude.List" {0} ("ml.Base.Data.Prod" {0, 0} ("ml.Init.Prelude.Fin" (\nat 32)) ("ml.Init.Prelude.Fin" (\nat 32)))) ("ml.Init.Data.List.Basic.List-inst_membership" {0} ("ml.Base.Data.Prod" {0, 0} ("ml.Init.Prelude.Fin" (\nat 32)) ("ml.Init.Prelude.Fin" (\nat 32)))) "ml.Maths.Counterexample.InvasionGraph.edges" record {0 = s; 1 = t}) ("ml.Maths.Counterexample.InvasionGraph.Maths-Counterexample-InvasionGraph-Edge" s t)
+-- it rests on 3714 other items; items that took an answer from native code: 1396; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"
+
+-- Maths.Counterexample.InvasionGraph.absent_rates_nonzero
+"ml.Maths.Counterexample.InvasionGraph.absent_rates_nonzero" : (m : "ml.Init.Prelude.Fin" (\nat 32)) → "ml.Maths.Counterexample.InvasionGraph.Feasible" m → (i : "ml.Init.Prelude.Fin" (\nat 6)) → ("std.Path.◌≡◌" {0} ("ml.Init.Prelude.Fin" (\nat 6)) i ("ml.Init.Data.Fin.Basic.Fin-of_nat" (\nat 6) ("ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ" (\nat 5)) (\nat 2)) → "Prim.⊥") → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("ml.Maths.Counterexample.InvasionGraph.member" m i) "std.Bool.false" → "std.Path.◌≡◌" {0} "ml.Init.Data.Rat.Basic.Rat" ("ml.Maths.Counterexample.InvasionGraph.Maths-Counterexample-InvasionGraph-rate" ("ml.Maths.Counterexample.InvasionGraph.Maths-Counterexample-InvasionGraph-point" m) i) ("ml.Init.Data.Rat.Basic.Rat-inst_of_nat" (\nat 0)).of_nat → "Prim.⊥"
+-- it rests on 3770 other items; items that took an answer from native code: 1477; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"
+
+-- Maths.Counterexample.InvasionGraph.no_duplicates
+"ml.Maths.Counterexample.InvasionGraph.no_duplicates" : "ml.Init.Data.List.Basic.List-Nodup" {0} ("ml.Init.Prelude.Fin" (\nat 32)) "ml.Maths.Counterexample.InvasionGraph.vertices" × "ml.Init.Data.List.Basic.List-Nodup" {0} ("ml.Base.Data.Prod" {0, 0} ("ml.Init.Prelude.Fin" (\nat 32)) ("ml.Init.Prelude.Fin" (\nat 32))) "ml.Maths.Counterexample.InvasionGraph.edges"
+-- it rests on 3800 other items; items that took an answer from native code: 1478; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"
+
+-- Maths.Counterexample.InvasionGraph.vertex_membership
+"ml.Maths.Counterexample.InvasionGraph.vertex_membership" : (m : "ml.Init.Prelude.Fin" (\nat 32)) → "std.Logic.◌↔◌" {0, 0} ("ml.Base.Classes.Membership-mem" {0, 0} ("ml.Init.Prelude.Fin" (\nat 32)) ("ml.Init.Prelude.List" {0} ("ml.Init.Prelude.Fin" (\nat 32))) ("ml.Init.Data.List.Basic.List-inst_membership" {0} ("ml.Init.Prelude.Fin" (\nat 32))) "ml.Maths.Counterexample.InvasionGraph.vertices" m) ("ml.Maths.Counterexample.InvasionGraph.Feasible" m)
+-- it rests on 3466 other items; items that took an answer from native code: 1275; axioms: "Prim.Axiom.lem", "ml.Base.Choice.eps"
+
+PASSED: 1795 of 1795 declarations; each kernel checked 6385 items. The axioms and statements, with all that they mention, are in <RUN>/statements

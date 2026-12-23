@@ -1,0 +1,5 @@
+import Maths.LotkaVolterraObstructions.OutgoingClassification
+set_option pp.fullNames true
+set_option pp.universes true in
+#check @RelayChain.BranchUniqueness.classify_outgoing
+#print axioms RelayChain.BranchUniqueness.classify_outgoing

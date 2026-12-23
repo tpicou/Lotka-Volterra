@@ -25,6 +25,12 @@ Import `Maths.LotkaVolterraObstructions` for the full development. Its 61 proof 
 | For every relay length, a nonempty open set stays strictly positive and its distance to the cycle tends to zero | [CycleAttractor.lean](../../Maths/LotkaVolterraObstructions/CycleAttractor.lean) |
 | Independent proof that the least population tends to zero on an open set | [Theorem.lean](../../Maths/LotkaVolterraObstructions/Theorem.lean) |
 
+## Independent verification with Rattle
+
+The [mathematical review](../../verification/rattle/paper-3/review.md) connects the 34 named statements and the additional `classify_outgoing` theorem to the paper. Both AnTT kernels checked their translations. [Reproduction and trust assumptions](../../verification/rattle/) · [Checked statements and evidence](../../verification/rattle/paper-3/)
+
+The arbitrary-cutoff theorem is independent of the six-species classification. The seven one-vertex deletions in the example pass the finite sign tests. Inferring qualitative permanence there invokes Paper 2’s sufficiency theorem. That cited result has its own Lean verification and lies outside this AnTT check.
+
 ## Replay
 
 Run the commands below from the **repository root** using Python 3.9 or later. The exact-arithmetic checks use the Python standard library.

@@ -1,0 +1,287 @@
+{
+  "Maths.Counterexample.Attraction": {
+    "compatibility_object": "92422f0b8a912f36170e3d123c7221f5dc38d3a699dc31736b52997a029036ae",
+    "compatibility_source": "f0db5869862b173d5bd8f5373e37b9506f29ebf49d15c79e8486dde95562416b",
+    "dependencies": [
+      "Maths.Counterexample.Certificate"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring"
+    ],
+    "original_object": "3c341ebf0dc60dbfa461f9bb5a1b308947825d4c3cde8b06f81d9be0e125e4e9",
+    "source": "f0db5869862b173d5bd8f5373e37b9506f29ebf49d15c79e8486dde95562416b"
+  },
+  "Maths.Counterexample.BackwardLimit": {
+    "compatibility_object": "b89a9cc89243f4e9c696841341370131f61bfd139e20c604b346cecd9c29b466",
+    "compatibility_source": "132a71130186ff4e13e69eea3441f824d1b60407d025e5963530e26c01339134",
+    "dependencies": [
+      "Maths.Counterexample.BoundaryFaces"
+    ],
+    "mathlib": [],
+    "original_object": "e3256d7f6565af6aa6ef66a900f2ab74e4783b37387363651a833062593fc3db",
+    "source": "132a71130186ff4e13e69eea3441f824d1b60407d025e5963530e26c01339134"
+  },
+  "Maths.Counterexample.BoundaryChain": {
+    "compatibility_object": "700fbf470a38d50f9a23f937e89878eedcffa862499a11ebc6e5dd1a3b6d23aa",
+    "compatibility_source": "c30f907424f840c0fae47587586ba1f4106e4b4c2045990f39f9b8814f827903",
+    "dependencies": [
+      "Maths.Counterexample.BoundaryFaces",
+      "Maths.Counterexample.CycleAttraction"
+    ],
+    "mathlib": [],
+    "original_object": "afd709bd363c1acc2a56a960cb827f0cbf74d8fbcaa29829f1c75d2ac15ef473",
+    "source": "c30f907424f840c0fae47587586ba1f4106e4b4c2045990f39f9b8814f827903"
+  },
+  "Maths.Counterexample.BoundaryCycle": {
+    "compatibility_object": "6d3a8c55ff8c6e349afef125c6ab9ee44b37bf26ce75e0caa9c63f4869e26c6c",
+    "compatibility_source": "e9d14d017dd8a6fca35b0350e0ea55ff7e152fa5662b175603d74007277be0fa",
+    "dependencies": [
+      "Maths.Counterexample.BoundaryChain",
+      "Maths.Counterexample.ExitCapture"
+    ],
+    "mathlib": [],
+    "original_object": "c1115de8bb394767023f56016c75e3f4902ec7d5948adf4324933bce749ab93c",
+    "source": "e9d14d017dd8a6fca35b0350e0ea55ff7e152fa5662b175603d74007277be0fa"
+  },
+  "Maths.Counterexample.BoundaryFaces": {
+    "compatibility_object": "9b5db2f27298074fc68737bde4fdbd205f384c6b70b610823be1791eec7f6558",
+    "compatibility_source": "811c6460a124db03134735004eb58e9bf8d9e1e89bc0cc113d5e4c33ad3a4aa2",
+    "dependencies": [
+      "Maths.Counterexample.Exit",
+      "Maths.Counterexample.GlobalFlow",
+      "Maths.Counterexample.Trajectories"
+    ],
+    "mathlib": [],
+    "original_object": "0579ef90bf30260ca0d816700092032724b42fb777d50105d330aa6fcc1106c2",
+    "source": "811c6460a124db03134735004eb58e9bf8d9e1e89bc0cc113d5e4c33ad3a4aa2"
+  },
+  "Maths.Counterexample.BoundaryTransfer": {
+    "compatibility_object": "c98522794bda56cf49c5607ac80cd73452e70a0fdccc83ff6e147821620cb9fd",
+    "compatibility_source": "ee2827f541146371c8d05c9889af809e714d0a431795043f17d1f309ebb46c4c",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Topology.Compactness.LocallyCompact",
+      "Mathlib.Topology.Constructions",
+      "Mathlib.Topology.Order.Compact"
+    ],
+    "original_object": "7b1c806ab3e603f8d937cecb3ba0e9259d1141dc637be5247893cc93fb921ff9",
+    "source": "ee2827f541146371c8d05c9889af809e714d0a431795043f17d1f309ebb46c4c"
+  },
+  "Maths.Counterexample.BranchUniqueness": {
+    "compatibility_object": "e8b79e5a2f2554df8854dfad5d27218c14cc830fa178b0f82d6f356000231bbb",
+    "compatibility_source": "02432d5d484f3e16e6cba661874f06aaabbe20fb066ac6e2b5ae52160f81a962",
+    "dependencies": [
+      "Maths.Counterexample.Exit",
+      "Maths.Counterexample.GlobalFlow"
+    ],
+    "mathlib": [],
+    "original_object": "a2b60a0f13e0c00b40271e81272e58761ddf3b429e3dc9cc0dc0f6e8310ec90c",
+    "source": "02432d5d484f3e16e6cba661874f06aaabbe20fb066ac6e2b5ae52160f81a962"
+  },
+  "Maths.Counterexample.Certificate": {
+    "compatibility_object": "128a91833909cf66fa71d479020913174d892375f8ff4f68c4f5fca5ea1e81b4",
+    "compatibility_source": "b833a302c9f9eefde23910d47013d061a9b9a4b28f79eb3144c7267f6da0f181",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring"
+    ],
+    "original_object": "cce7e511884864a9ac56bd9891292c6f4c780ad8091ebb0408676beb8cfb8968",
+    "source": "b833a302c9f9eefde23910d47013d061a9b9a4b28f79eb3144c7267f6da0f181"
+  },
+  "Maths.Counterexample.CompactEdges": {
+    "compatibility_object": "fef76038f54dd536ed33bc45a641c60bef4e6d27d9e862a4c2dcb8132c923918",
+    "compatibility_source": "e28a97f2d6e2ad4c910ee3813aae86dbe1d8b658aee98c871ef8015ee3c858e9",
+    "dependencies": [
+      "Maths.Counterexample.Connections",
+      "Maths.Counterexample.EasyFaces",
+      "Maths.Counterexample.EntropyExit"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.ContDiff.RCLike"
+    ],
+    "original_object": "22a045cc4982c17f80b7e1b69f075fbe052bb307e27f6e063fdb6fd594f45780",
+    "source": "e28a97f2d6e2ad4c910ee3813aae86dbe1d8b658aee98c871ef8015ee3c858e9"
+  },
+  "Maths.Counterexample.Connections": {
+    "compatibility_object": "5cc815e7740d69ac39721cb0bac319592c68b39548e8e312e0bd2fa0bae2b193",
+    "compatibility_source": "d7c28d52682ae72485fabc455dd325586591515d3aef50fd516c1ebd60282455",
+    "dependencies": [
+      "Maths.Counterexample.Trajectories"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "original_object": "96d4757b1b5ffb922742407bb235dd893b1dbc443386d974fbadf45fd4008244",
+    "source": "d7c28d52682ae72485fabc455dd325586591515d3aef50fd516c1ebd60282455"
+  },
+  "Maths.Counterexample.Counterexample": {
+    "compatibility_object": "8d94fc358e272f0ec555f32a7b617d9633680dace651a2e7177c6de0f69c8005",
+    "compatibility_source": "af4d7b528b5ffcc8d2f7eeb732551c049c6b6563d8f3ecbe7b684975b792b631",
+    "dependencies": [
+      "Maths.Counterexample.BoundaryCycle"
+    ],
+    "mathlib": [],
+    "original_object": "96b32b385f557e27e070f2975c4f8d7fb83e136255777d3d016e107927b64223",
+    "source": "af4d7b528b5ffcc8d2f7eeb732551c049c6b6563d8f3ecbe7b684975b792b631"
+  },
+  "Maths.Counterexample.CycleAttraction": {
+    "compatibility_object": "022cd7f330c113a7cd3b17df0dd69b3c875b2c72f19edc2ae14fa924916faf93",
+    "compatibility_source": "74e8d65f3ac02a834858fc327dfd8c3ef4c459d61aa8b2f43f983e921b956a84",
+    "dependencies": [
+      "Maths.Counterexample.Attraction",
+      "Maths.Counterexample.BoundaryTransfer",
+      "Maths.Counterexample.CompactEdges",
+      "Maths.Counterexample.GlobalFlow"
+    ],
+    "mathlib": [],
+    "original_object": "61191b40203f3a9b71a9daa62e65000fb23c4f73164365f87eeabc9f7186ed11",
+    "source": "74e8d65f3ac02a834858fc327dfd8c3ef4c459d61aa8b2f43f983e921b956a84"
+  },
+  "Maths.Counterexample.EasyFaces": {
+    "compatibility_object": "3b6997c29e1939449ef8603fc615b4d137ae1b81354bb135dc7fb76ecc520894",
+    "compatibility_source": "ff63e15448615b8c105fe18f20d1e1fc6f3e4d0ef3776c88e212db06783d7bd9",
+    "dependencies": [
+      "Maths.Counterexample.Connections",
+      "Maths.Counterexample.GlobalFlow"
+    ],
+    "mathlib": [],
+    "original_object": "dd9f26ca248f669303f044c4c3f38d194a814e3c2e777ead8250bfab63a8e1d6",
+    "source": "ff63e15448615b8c105fe18f20d1e1fc6f3e4d0ef3776c88e212db06783d7bd9"
+  },
+  "Maths.Counterexample.EntropyExit": {
+    "compatibility_object": "43a2a00bed18bed38e9e0f90c8c3e8c04f92d2bd5f831b1358298f3482c8d12e",
+    "compatibility_source": "38a3ac91befd4cc4108a20ff957659e9feba9b8034b3c6c192e08fb983210005",
+    "dependencies": [
+      "Maths.Counterexample.Connections",
+      "Maths.Counterexample.Exit"
+    ],
+    "mathlib": [],
+    "original_object": "a2f8954b6af4a298897a902a6fbd96581fd11cce59018b24780b7c8fa23a2d7d",
+    "source": "38a3ac91befd4cc4108a20ff957659e9feba9b8034b3c6c192e08fb983210005"
+  },
+  "Maths.Counterexample.Exit": {
+    "compatibility_object": "39e96e4c112dfe95b914388239a5e0abdb82be98541e99171ecd079f9659238b",
+    "compatibility_source": "c2169c950124c80f4de8d55fd70dd669713136658cb8ceb4cf28ce63b34f67e2",
+    "dependencies": [
+      "Maths.Counterexample.Certificate"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "original_object": "dfe6e05f1ce4960dc5c39c0bdc4fd70ec4cdcaa7aa17d9de9cc7ce126a78b65d",
+    "source": "c2169c950124c80f4de8d55fd70dd669713136658cb8ceb4cf28ce63b34f67e2"
+  },
+  "Maths.Counterexample.ExitCapture": {
+    "compatibility_object": "d77f8cf721a57a0fe36bd2379004ccb8654fa08c133ed3783a9dda3b87e02c9a",
+    "compatibility_source": "a2e240cd8f188a62bb4d22eeb0c343b4a76dc9357e9bf2b7a536e9a35cda164c",
+    "dependencies": [
+      "Maths.Counterexample.BackwardLimit",
+      "Maths.Counterexample.BoundaryFaces",
+      "Maths.Counterexample.BranchUniqueness",
+      "Maths.Counterexample.CompactEdges",
+      "Maths.Counterexample.CycleAttraction"
+    ],
+    "mathlib": [],
+    "original_object": "da4e33870b56bd307bd21e5ea97199403e22d8323f119474e8d825178b398a17",
+    "source": "a2e240cd8f188a62bb4d22eeb0c343b4a76dc9357e9bf2b7a536e9a35cda164c"
+  },
+  "Maths.Counterexample.GlobalFlow": {
+    "compatibility_object": "d4b44d0896a78b6d1df565b01fe79f8a4475b648ad8984cd28e82a0c84b8d73b",
+    "compatibility_source": "dc8c2e0f4c6fe337dad474ed4a59d7bc72d1a52482f74d5349127beae5ec4cca",
+    "dependencies": [
+      "Maths.Counterexample.Trajectories"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.ODE.Gronwall"
+    ],
+    "original_object": "1d74f1eaa8cedf0de7c5d4efe11047ca5cc8e45567257313466bb45ac252cf4c",
+    "source": "dc8c2e0f4c6fe337dad474ed4a59d7bc72d1a52482f74d5349127beae5ec4cca"
+  },
+  "Maths.Counterexample.InvasionGraph": {
+    "compatibility_object": "2ef838d985ddd8a65543dd34c9b8946534e1ec3f54304baf33641c38cda1c513",
+    "compatibility_source": "e940e835c2ba593b7250a27964e160690c1118f7f92ef1aee2673d6b2ed290d9",
+    "dependencies": [
+      "Maths.Counterexample.Certificate"
+    ],
+    "mathlib": [
+      "Mathlib.Data.Rat.Cast.Order"
+    ],
+    "original_object": "3a3c0170809e7cf35f94f951f637b9b4b76ac3fe1553fddb6bfcb8e75e59428e",
+    "source": "e940e835c2ba593b7250a27964e160690c1118f7f92ef1aee2673d6b2ed290d9"
+  },
+  "Maths.Counterexample.Orbit": {
+    "compatibility_object": "664ce20c150e6cd1ca687946753a76cb05b8225219b57e35601790f259f19e9d",
+    "compatibility_source": "22d94e58733642198b3ed199cedddea5eaf910d9368ec28c4c3032497e4d2452",
+    "dependencies": [
+      "Maths.Counterexample.Certificate"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.SpecialFunctions.Sigmoid"
+    ],
+    "original_object": "0e5cb6d15f5fa28258a53b0de22760a8f4eb62141c5e8b18547acb576d0c627d",
+    "source": "22d94e58733642198b3ed199cedddea5eaf910d9368ec28c4c3032497e4d2452"
+  },
+  "Maths.Counterexample.Permanence": {
+    "compatibility_object": "e9da1649339ce20d80b506cb3e8bad9e99a07cf56e5e61779137543b7a55f305",
+    "compatibility_source": "11bd01bf48c77e82d7d32dc266b52dfe8792ff2206a52e3517cbd7e3af344c4c",
+    "dependencies": [
+      "Maths.Counterexample.Counterexample",
+      "Maths.LotkaVolterra.Permanence"
+    ],
+    "mathlib": [],
+    "original_object": "388b3eab9d8d2f3a3ef11919f8ae7dce7c344e84cf2acae15ae3ac1e519f4f1d",
+    "source": "11bd01bf48c77e82d7d32dc266b52dfe8792ff2206a52e3517cbd7e3af344c4c"
+  },
+  "Maths.Counterexample.Trajectories": {
+    "compatibility_object": "a34a692b4c2ae720d3d87d6ce737a10a7140fff9dfcf47bd7cee5cec95339171",
+    "compatibility_source": "4bc3a86b8b3d43fb69cd1766ac4357e790c1d729deeac0f505c2a3a3d52b8650",
+    "dependencies": [
+      "Maths.Counterexample.Certificate"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.ODE.ExistUnique",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+    ],
+    "original_object": "4b7d26e541b0aff20dc67b9a7e41ab77cc1b898da89efde2fbe235b9b56a04b4",
+    "source": "4bc3a86b8b3d43fb69cd1766ac4357e790c1d729deeac0f505c2a3a3d52b8650"
+  },
+  "Maths.LotkaVolterra.Permanence": {
+    "compatibility_object": "6b99f4a33d74b8510d1e2483c2b4ac75c0ef01d89f8b8c2b6b022bb09acd84e2",
+    "compatibility_source": "1556879180344d1b5a3b0aa9b6a7bb5259275ad76eb0ca6b68dcc25641414bad",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Normed.Module.FiniteDimension",
+      "Mathlib.Topology.Instances.Real.Lemmas"
+    ],
+    "original_object": "d1f14532d88f2e482c3548fc87fd20f264b1f242628413d63d6c9e1425d0a76e",
+    "source": "1556879180344d1b5a3b0aa9b6a7bb5259275ad76eb0ca6b68dcc25641414bad"
+  }
+}

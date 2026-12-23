@@ -1,0 +1,246 @@
+Maths.Counterexample.six_species_counterexample : (∀ (i : Fin 6), LT.lt.{0} (Maths.Counterexample.witnessA i i) 0) ∧
+  (∀ (s u : Fin 6) (tail : List.{0} (Fin 6)),
+      Ne.{1} s u →
+        Maths.Counterexample.freshVertices (List.cons.{0} u (List.cons.{0} s List.nil.{0})) tail →
+          LE.le.{0}
+              (List.prod.{0}
+                (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))
+              0 ∧
+            (LT.lt.{0}
+                (List.prod.{0}
+                  (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))
+                0 →
+              Eq.{1}
+                (Maths.Counterexample.negativeFactors
+                  (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))
+                1)) ∧
+    (∀ (m : Fin 4), ¬Maths.Counterexample.Embeds m) ∧
+      ((∀ (i : Fin 6), LT.lt.{0} 0 (Maths.Counterexample.interior i)) ∧
+          Eq.{1} (Maths.Counterexample.field Maths.Counterexample.interior) 0) ∧
+        Function.Injective.{1, 1} Maths.Counterexample.cycleNode ∧
+          Maths.Counterexample.IsBoundaryCycle Maths.Counterexample.witnessEdge ∧
+            IsCompact.{0} (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge) ∧
+              (∀ (t : ℝ),
+                  LE.le.{0} 0 t →
+                    Eq.{1}
+                      (Set.image.{0, 0} (Maths.Counterexample.orthantFlow t)
+                        (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge))
+                      (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)) ∧
+                Maths.Counterexample.AsymptoticallyStable (fun z t => Maths.Counterexample.orthantFlow t z)
+                    (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge) ∧
+                  ¬Maths.Counterexample.Permanent Maths.Counterexample.realWitness Maths.Counterexample.intrinsic ∧
+                    ¬Maths.Counterexample.QualitativelyPermanent Maths.Counterexample.realWitness
+'Maths.Counterexample.six_species_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.open_basin_with_species_approaching_zero : ∃ W,
+  IsOpen.{0} W ∧
+    Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge ⊆ W ∧
+      (∃ z, Membership.mem.{0, 0} W z ∧ ∀ (i : Fin 6), LT.lt.{0} 0 (↑z i)) ∧
+        ∀ (z : Maths.Counterexample.Orthant),
+          Membership.mem.{0, 0} W z →
+            Filter.Tendsto.{0, 0} (fun t => Maths.Counterexample.leastPopulation (Maths.Counterexample.orthantFlow t z))
+              Filter.atTop.{0} (nhds.{0} 0)
+'Maths.Counterexample.open_basin_with_species_approaching_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Maths.Counterexample.witness_cycle_attracts : Maths.Counterexample.AsymptoticallyStable
+  (fun z t => Maths.Counterexample.orthantFlow t z) (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)
+'Maths.Counterexample.witness_cycle_attracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.witness_cycle_invariant : ∀ (t : ℝ),
+  LE.le.{0} 0 t →
+    Set.MapsTo.{0, 0} (Maths.Counterexample.orthantFlow t)
+      (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)
+      (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)
+'Maths.Counterexample.witness_cycle_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.permanent_of_common : ∀ {A : Maths.Counterexample.Interaction} {r : Maths.Counterexample.State},
+  Maths.LotkaVolterra.Permanent.{0} A r → Maths.Counterexample.Permanent A r
+'Maths.Counterexample.permanent_of_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.qualitative_of_common : ∀ {A : Maths.Counterexample.Interaction},
+  Maths.LotkaVolterra.QualitativelyPermanent.{0} A → Maths.Counterexample.QualitativelyPermanent A
+'Maths.Counterexample.qualitative_of_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.witness_fails_common_permanence : ¬Maths.LotkaVolterra.Permanent.{0}
+      Maths.Counterexample.realWitness Maths.Counterexample.intrinsic ∧
+  ¬Maths.LotkaVolterra.QualitativelyPermanent.{0} Maths.Counterexample.realWitness
+'Maths.Counterexample.witness_fails_common_permanence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.growth_matrix : ∀ (x : Maths.Counterexample.State) (i : Fin 6),
+  Eq.{1} (Maths.Counterexample.growth x i)
+    (HAdd.hAdd.{0, 0, 0} (Maths.Counterexample.intrinsic i)
+      (∑ j, HMul.hMul.{0, 0, 0} (↑(Maths.Counterexample.witnessA i j)) (x j)))
+'Maths.Counterexample.growth_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.negative_diagonal : ∀ (i : Fin 6), LT.lt.{0} (Maths.Counterexample.witnessA i i) 0
+'Maths.Counterexample.negative_diagonal' depends on axioms: [propext]
+Maths.Counterexample.cycle_product_and_count : ∀ (s u : Fin 6) (tail : List.{0} (Fin 6)),
+  Ne.{1} s u →
+    Maths.Counterexample.freshVertices (List.cons.{0} u (List.cons.{0} s List.nil.{0})) tail →
+      LE.le.{0}
+          (List.prod.{0}
+            (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))
+          0 ∧
+        (LT.lt.{0}
+            (List.prod.{0}
+              (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))
+            0 →
+          Eq.{1}
+            (Maths.Counterexample.negativeFactors
+              (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))
+            1)
+'Maths.Counterexample.cycle_product_and_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.interior_equilibrium : Eq.{1} (Maths.Counterexample.field Maths.Counterexample.interior) 0
+'Maths.Counterexample.interior_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.cycle_equilibria : ∀ (k : Fin 4),
+  Eq.{1} (Maths.Counterexample.field (Maths.Counterexample.cycleNode k)) 0
+'Maths.Counterexample.cycle_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.cycle_invasion_rates : ∀ (k : Fin 4),
+  Eq.{1} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k)) (Maths.Counterexample.cycleRates k)
+'Maths.Counterexample.cycle_invasion_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.cycle_invasion_sign : ∀ (k : Fin 4) (i : Fin 6),
+  (LT.lt.{0} 0 (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i) ↔
+      Eq.{1} i (Maths.Counterexample.invader k)) ∧
+    (Eq.{1} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i) 0 ↔
+      LT.lt.{0} 0 (Maths.Counterexample.cycleNode k i))
+'Maths.Counterexample.cycle_invasion_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.attractionWeight_neg : ∀ (i : Fin 6), LT.lt.{0} (Maths.Counterexample.attractionWeight i) 0
+'Maths.Counterexample.attractionWeight_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.characteristic_product : ∀ (k : Fin 4),
+  Eq.{1}
+    (∑ i,
+      HMul.hMul.{0, 0, 0} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i)
+        (Maths.Counterexample.attractionWeight i))
+    (Matrix.vecCons.{0} (13 / 3)
+      (Matrix.vecCons.{0} (1 / 3) (Matrix.vecCons.{0} 19 (Matrix.vecCons.{0} 15 Matrix.vecEmpty.{0}))) k)
+'Maths.Counterexample.characteristic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.characteristicMargin : ∀ (k : Fin 4),
+  LT.lt.{0} 0
+    (∑ i,
+      HMul.hMul.{0, 0, 0} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i)
+        (Maths.Counterexample.attractionWeight i))
+'Maths.Counterexample.characteristicMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.avoids_motifs : ∀ (m : Fin 4), ¬Maths.Counterexample.Embeds m
+'Maths.Counterexample.avoids_motifs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.global_forward_solution : ∀ (z : Maths.Counterexample.State),
+  LE.le.{0} 0 z → ∃ x, Eq.{1} (x 0) z ∧ Maths.Counterexample.ForwardSolution x
+'Maths.Counterexample.global_forward_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.forward_unique : ∀ {x y : ℝ → Maths.Counterexample.State},
+  Maths.Counterexample.ForwardSolution x →
+    Maths.Counterexample.ForwardSolution y → Eq.{1} (x 0) (y 0) → ∀ {T : ℝ}, LE.le.{0} 0 T → Eq.{1} (x T) (y T)
+'Maths.Counterexample.forward_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.continuous_orthantFlow : Continuous.{0, 0} fun p => Maths.Counterexample.orthantFlow p.1 p.2
+'Maths.Counterexample.continuous_orthantFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.forward_support : ∀ {x : ℝ → Maths.Counterexample.State},
+  Maths.Counterexample.ForwardSolution x →
+    ∀ (i : Fin 6) {t : ℝ},
+      LE.le.{0} 0 t → (Eq.{1} (x t i) 0 ↔ Eq.{1} (x 0 i) 0) ∧ (LT.lt.{0} 0 (x t i) ↔ LT.lt.{0} 0 (x 0 i))
+'Maths.Counterexample.forward_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.face1346_converges : ∀ {x : ℝ → Maths.Counterexample.State},
+  Maths.Counterexample.ForwardSolution x →
+    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.RelintFace Maths.Counterexample.weights1346 (x t)) →
+      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 1))
+'Maths.Counterexample.face1346_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.face12346_converges : ∀ {x : ℝ → Maths.Counterexample.State},
+  Maths.Counterexample.ForwardSolution x →
+    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.RelintFace Maths.Counterexample.weights12346 (x t)) →
+      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 2))
+'Maths.Counterexample.face12346_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.face12356_converges : ∀ {x : ℝ → Maths.Counterexample.State},
+  Maths.Counterexample.ForwardSolution x →
+    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.RelintFace Maths.Counterexample.weights12356 (x t)) →
+      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 0))
+'Maths.Counterexample.face12356_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.hard_face_species_four_tendsto_zero : ∀ {x : ℝ → Maths.Counterexample.State},
+  Maths.Counterexample.ForwardSolution x →
+    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.InHardFace (x t)) →
+      Filter.Tendsto.{0, 0} (fun t => x t 3) Filter.atTop.{0} (nhds.{0} 0)
+'Maths.Counterexample.hard_face_species_four_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Maths.Counterexample.hard_face_converges : ∀ {x : ℝ → Maths.Counterexample.State},
+  Maths.Counterexample.ForwardSolution x →
+    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.InHardFace (x t)) →
+      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 3))
+'Maths.Counterexample.hard_face_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.entire_cycle_edge : ∀ (k : Fin 4),
+  ∃ z,
+    (∀ (t : ℝ), HasDerivAt.{0, 0} z (Maths.Counterexample.field (z t)) t) ∧
+      (∀ (t : ℝ), Maths.Counterexample.SourceFace k (z t)) ∧
+        Filter.Tendsto.{0, 0} z Filter.atBot.{0} (nhds.{0} (Maths.Counterexample.cycleNode k)) ∧
+          Filter.Tendsto.{0, 0} z Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode (HAdd.hAdd.{0, 0, 0} k 1)))
+'Maths.Counterexample.entire_cycle_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.first_connection : Maths.Counterexample.BoundaryConnection (Maths.Counterexample.cycleNode 0)
+  (Maths.Counterexample.cycleNode 1)
+'Maths.Counterexample.first_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.outgoing_orbits_meet : ∀ (k : Fin 4) (x y : ℝ → Maths.Counterexample.State),
+  (∀ (t : ℝ) (i : Fin 6), HasDerivAt.{0, 0} (fun s => x s i) (Maths.Counterexample.field (x t) i) t) →
+    (∀ (t : ℝ) (i : Fin 6), HasDerivAt.{0, 0} (fun s => y s i) (Maths.Counterexample.field (y t) i) t) →
+      Filter.Tendsto.{0, 0} x Filter.atBot.{0} (nhds.{0} (Maths.Counterexample.cycleNode k)) →
+        Filter.Tendsto.{0, 0} y Filter.atBot.{0} (nhds.{0} (Maths.Counterexample.cycleNode k)) →
+          (∀ (t : ℝ), LT.lt.{0} 0 (x t (Maths.Counterexample.invader k))) →
+            (∀ (t : ℝ), LT.lt.{0} 0 (y t (Maths.Counterexample.invader k))) →
+              (∀ (t : ℝ) (i : Fin 6),
+                  Eq.{1} (Maths.Counterexample.cycleNode k i) 0 →
+                    Ne.{1} i (Maths.Counterexample.invader k) → Eq.{1} (x t i) 0) →
+                (∀ (t : ℝ) (i : Fin 6),
+                    Eq.{1} (Maths.Counterexample.cycleNode k i) 0 →
+                      Ne.{1} i (Maths.Counterexample.invader k) → Eq.{1} (y t i) 0) →
+                  ∀ (T : ℝ), ∃ S, Eq.{1} (x T) (y S)
+'Maths.Counterexample.outgoing_orbits_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.first_exit_capture : ∀ (k : Fin 4) {r : ℝ},
+  LT.lt.{0} 0 r →
+    ∀ (W : Set.{0} Maths.Counterexample.Orthant),
+      IsOpen.{0} W →
+        (∀ (x : ℝ → Maths.Counterexample.Orthant),
+            (∀ (t : ℝ), HasDerivAt.{0, 0} (fun s => ↑(x s)) (Maths.Counterexample.field ↑(x t)) t) →
+              (∀ (t : ℝ), LE.le.{0} t 0 → LE.le.{0} (Dist.dist.{0} (↑(x t)) (Maths.Counterexample.cycleNode k)) r) →
+                Eq.{1} (Dist.dist.{0} (↑(x 0)) (Maths.Counterexample.cycleNode k)) r → Membership.mem.{0, 0} W (x 0)) →
+          ∃ δ,
+            GT.gt.{0} δ 0 ∧
+              ∀ (z : Maths.Counterexample.Orthant),
+                LT.lt.{0} (Dist.dist.{0} (↑z) (Maths.Counterexample.cycleNode k)) δ →
+                  ∀ (T : ℝ),
+                    GE.ge.{0} T 0 →
+                      Eq.{1}
+                          (Dist.dist.{0} (↑(Maths.Counterexample.orthantFlow T z)) (Maths.Counterexample.cycleNode k))
+                          r →
+                        (∀ (s : ℝ),
+                            Membership.mem.{0, 0} (Set.Icc.{0} 0 T) s →
+                              LE.le.{0}
+                                (Dist.dist.{0} (↑(Maths.Counterexample.orthantFlow s z))
+                                  (Maths.Counterexample.cycleNode k))
+                                r) →
+                          Membership.mem.{0, 0} W (Maths.Counterexample.orthantFlow T z)
+'Maths.Counterexample.first_exit_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.witness_boundary_attracts : Maths.Counterexample.RelativeBoundaryAttraction
+  (fun z t => Maths.Counterexample.orthantFlow t z) (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)
+'Maths.Counterexample.witness_boundary_attracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.witness_is_boundary_cycle : Maths.Counterexample.IsBoundaryCycle Maths.Counterexample.witnessEdge
+'Maths.Counterexample.witness_is_boundary_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.witness_attracts_of_boundary : ∀ (e : Fin 4 → ℝ → Maths.Counterexample.LVPhase),
+  Maths.Counterexample.IsBoundaryCycle e →
+    Maths.Counterexample.RelativeBoundaryAttraction (fun x t => Maths.Counterexample.orthantFlow t x)
+        (Maths.Counterexample.cycleSet e) →
+      Maths.Counterexample.AsymptoticallyStable (fun x t => Maths.Counterexample.orthantFlow t x)
+          (Maths.Counterexample.cycleSet e) ∧
+        ∃ x,
+          (∀ (i : Fin 6), LT.lt.{0} 0 (↑x i)) ∧
+            ∀ (d : ℝ),
+              LT.lt.{0} 0 d →
+                ∀ (L : ℝ), ∃ t, LE.le.{0} L t ∧ ∃ i, LT.lt.{0} (↑(Maths.Counterexample.orthantFlow t x) i) d
+'Maths.Counterexample.witness_attracts_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.InvasionGraph.vertex_count : Eq.{1} (List.length.{0} Maths.Counterexample.InvasionGraph.vertices)
+  18
+'Maths.Counterexample.InvasionGraph.vertex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.InvasionGraph.edge_count : Eq.{1} (List.length.{0} Maths.Counterexample.InvasionGraph.edges) 72
+'Maths.Counterexample.InvasionGraph.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.InvasionGraph.equilibria_iff : ∀ (x : Maths.Counterexample.State),
+  LE.le.{0} 0 x ∧ Eq.{1} (x 2) 0 ∧ Eq.{1} (Maths.Counterexample.field x) 0 ↔
+    ∃ m, Maths.Counterexample.InvasionGraph.Feasible m ∧ Eq.{1} x (Maths.Counterexample.InvasionGraph.liftPoint m)
+'Maths.Counterexample.InvasionGraph.equilibria_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.InvasionGraph.real_edge_iff : ∀ (s t : Maths.Counterexample.InvasionGraph.Mask),
+  Maths.Counterexample.InvasionGraph.Feasible s →
+    Maths.Counterexample.InvasionGraph.Feasible t →
+      (Maths.Counterexample.InvasionGraph.RealEdge (Maths.Counterexample.InvasionGraph.liftPoint s)
+          (Maths.Counterexample.InvasionGraph.liftPoint t) ↔
+        Maths.Counterexample.InvasionGraph.Edge s t)
+'Maths.Counterexample.InvasionGraph.real_edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.InvasionGraph.full_face_infeasible : ¬Maths.Counterexample.InvasionGraph.Feasible 31 ∧
+  Eq.{1} (Maths.Counterexample.InvasionGraph.point 31 3) (-23 / 865)
+'Maths.Counterexample.InvasionGraph.full_face_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maths.Counterexample.InvasionGraph.acyclic : ∀ (s : Maths.Counterexample.InvasionGraph.Mask),
+  ¬Relation.TransGen.{1} Maths.Counterexample.InvasionGraph.Edge s s
+'Maths.Counterexample.InvasionGraph.acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]

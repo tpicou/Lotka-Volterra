@@ -1,0 +1,322 @@
+{
+  "Maths.LotkaVolterraObstructions.BackwardLimit": {
+    "compatibility_object": "514fbcc57c27c3113fcb34b230566dd0c6d041d59ba913fcea8878b195b539aa",
+    "compatibility_source": "d174b577375b7386785fb7d2e5615b5ba54b86a7ce98ecf087fab445022f2e92",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.FirstExit"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "original_object": "1acb62070453f388ec38b7de8f95d3c80f24bba1ca49abad84bf673f1d22df03",
+    "source": "d174b577375b7386785fb7d2e5615b5ba54b86a7ce98ecf087fab445022f2e92"
+  },
+  "Maths.LotkaVolterraObstructions.BoxFlow": {
+    "compatibility_object": "103a1926cfbbde9c2705b2a0ceff0c3fc86d08d97e571b1b84b88652a8b475a0",
+    "compatibility_source": "ce45471ce2b7b5e8f6c6fb4b08c9d47dcfc8a6e02527eae8f698a3cbdb23991b",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.ODE.ExistUnique",
+      "Mathlib.Analysis.ODE.Gronwall",
+      "Mathlib.Tactic"
+    ],
+    "original_object": "465321f2d38fa25fa5ba56394e95a443e61d841c0482e8babecaf939d8c83aea",
+    "source": "ce45471ce2b7b5e8f6c6fb4b08c9d47dcfc8a6e02527eae8f698a3cbdb23991b"
+  },
+  "Maths.LotkaVolterraObstructions.Branch": {
+    "compatibility_object": "816c0b821bb8753e5fb5caaeaff6de9e9de6a1b3b923ebfa7418cdc92cc5e59a",
+    "compatibility_source": "ca129f0835e3c914b051b9ecdc477c4190bb402a99ca988cbf3772a869c61ec3",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.BackwardLimit",
+      "Maths.LotkaVolterraObstructions.Connections",
+      "Maths.LotkaVolterraObstructions.ThreeCore"
+    ],
+    "mathlib": [],
+    "original_object": "41899c566be495f8395302a01cb79f1ffcf20afa0b57381417433fffc0d4cef3",
+    "source": "ca129f0835e3c914b051b9ecdc477c4190bb402a99ca988cbf3772a869c61ec3"
+  },
+  "Maths.LotkaVolterraObstructions.BranchOrbit": {
+    "compatibility_object": "7d725d0c7b58fc51e095921fc7cb659b7a1f46a06005ec15840e89dd02e7d105",
+    "compatibility_source": "2b234bb22a19fd326ff6c611891ec7a0944a6c4af07cb43247da1979caadf63a",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.Branch"
+    ],
+    "mathlib": [],
+    "original_object": "c016009a5c6eed2aeb9be28d7222a0b595df04e7fd5ec0138629c391729b02d8",
+    "source": "2b234bb22a19fd326ff6c611891ec7a0944a6c4af07cb43247da1979caadf63a"
+  },
+  "Maths.LotkaVolterraObstructions.BranchUniqueness": {
+    "compatibility_object": "0a2eb1c5108bf21110f590105fb7583a5afd88dd6e3cadecb854b65f4b142fa5",
+    "compatibility_source": "fde37680c95f99f86941a99228bde218d1bc3dc064dce9868d7e745034bb0362",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.FamilyFlow",
+      "Maths.LotkaVolterraObstructions.NodeWeights"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+    ],
+    "original_object": "ac6a396e902f0546f9d764ef91028a97e814cf9ef1935f510e35a2e9f17cee09",
+    "source": "fde37680c95f99f86941a99228bde218d1bc3dc064dce9868d7e745034bb0362"
+  },
+  "Maths.LotkaVolterraObstructions.BrokenOrder": {
+    "compatibility_object": "8d17ba154fc80f600f680a1f69ee3a24dd097aebc7fe022475eff29cd310a825",
+    "compatibility_source": "b67cf5af8768f447e1f57a2aa69d9c41279dbb094cd5e2050a4b37f922cd52f4",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.Family",
+      "Maths.LotkaVolterraObstructions.Forest",
+      "Maths.LotkaVolterraObstructions.RelayChain"
+    ],
+    "mathlib": [],
+    "original_object": "0b5e3137dfb8c7762fa4cff627f7ab078d2d8523e55ed6616c52a78c2ab15c5a",
+    "source": "b67cf5af8768f447e1f57a2aa69d9c41279dbb094cd5e2050a4b37f922cd52f4"
+  },
+  "Maths.LotkaVolterraObstructions.Connections": {
+    "compatibility_object": "9343689ec226482569998b9786441dcc4015e398b37f0433c465f0dee1e3a518",
+    "compatibility_source": "d252a6078dd38be6348c3098b8136fee6602115f9c103606f156772b74128c73",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.Semiflow"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.SpecialFunctions.Sigmoid"
+    ],
+    "original_object": "62cee4628d9a975d0705291fb198f0f5bd1d23fea49bb85f4a7a238ba687eea0",
+    "source": "d252a6078dd38be6348c3098b8136fee6602115f9c103606f156772b74128c73"
+  },
+  "Maths.LotkaVolterraObstructions.Cycle": {
+    "compatibility_object": "60aec27d58e4ba20c75b57662904f164356016556f25ce9ae766476d228007ec",
+    "compatibility_source": "e17f6c61004650d4c61c9c698aa26c970b2c4eef2554dc0652149de23891f054",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.BranchOrbit",
+      "Maths.LotkaVolterraObstructions.FaceEndpoints",
+      "Maths.LotkaVolterraObstructions.NodeRigidity"
+    ],
+    "mathlib": [],
+    "original_object": "1a5fd2c0a963186be5fa6f71c04661dc3268ed11c11ea22d5fab3f779bd27561",
+    "source": "e17f6c61004650d4c61c9c698aa26c970b2c4eef2554dc0652149de23891f054"
+  },
+  "Maths.LotkaVolterraObstructions.FaceEndpoints": {
+    "compatibility_object": "86d27ab99a7ea80fb3c05ad92194f242b439ed52765cfa4cd9684e62b1b01313",
+    "compatibility_source": "616ff1713c73be903b7c0f5846ae57b244e09eac7a358de7c399faafd7ab7e4c",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.HardEndpoint",
+      "Maths.LotkaVolterraObstructions.ThreeCore"
+    ],
+    "mathlib": [],
+    "original_object": "05836c3e43919b59d12544c31907a1164a35f4f9c700661cbd94edf2056900a8",
+    "source": "616ff1713c73be903b7c0f5846ae57b244e09eac7a358de7c399faafd7ab7e4c"
+  },
+  "Maths.LotkaVolterraObstructions.Family": {
+    "compatibility_object": "356cc60f98262c1ebcb30d7d5ed925252035229c65199f22ef08417a6b3e4b91",
+    "compatibility_source": "cf6fbb2a3041dd71f3d8a2a10b48f286c178ab7ae9bcc4ff599ad503c6f81082",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring"
+    ],
+    "original_object": "f822c8c1227f77368f720dd7f6dd26c3cc1cb7e94bb97c09531f28e4963cac60",
+    "source": "cf6fbb2a3041dd71f3d8a2a10b48f286c178ab7ae9bcc4ff599ad503c6f81082"
+  },
+  "Maths.LotkaVolterraObstructions.FamilyFlow": {
+    "compatibility_object": "f14ad5558e7b4946e8590fb0e2762eb402ddf3e99899934538f7617d71d85648",
+    "compatibility_source": "3b8b31d6ce6e3d3a2a8d8b6a51b4dbb5cd9fdf2872cbf3f22237b9b99c03350d",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.BoxFlow",
+      "Maths.LotkaVolterraObstructions.Family"
+    ],
+    "mathlib": [
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+    ],
+    "original_object": "0c01c8eeeec896fc4b66928624647a0c83baf25f0cd2a5636790dae97c48cea1",
+    "source": "dcdb5dccf2b9ba34149db223f10a289c14172e5d412ae881fbe84378833b9323"
+  },
+  "Maths.LotkaVolterraObstructions.FirstExit": {
+    "compatibility_object": "d383296ab75fecb69cdf01ee637966aa5941ca6383eaad7ae1c3b0315a76e33c",
+    "compatibility_source": "dbb593e648e539222d7d450bfe6288bd410b631303215accce12b202cb7adbe9",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.Semiflow"
+    ],
+    "mathlib": [
+      "Mathlib.Topology.Ultrafilter"
+    ],
+    "original_object": "b188e233651f9addd724f16d359a869a5d7973ca38c9b14bc2896fba8a082dea",
+    "source": "dbb593e648e539222d7d450bfe6288bd410b631303215accce12b202cb7adbe9"
+  },
+  "Maths.LotkaVolterraObstructions.Forest": {
+    "compatibility_object": "d5f76413b7d1fc876a4b1c6a0121063181222472c33d6407a218f6e41f2c4228",
+    "compatibility_source": "16bef3bc54c94d7bcf220dca252338f02bc41cb2a17365d3f5a6e28fddb44ec3",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.Positive"
+    ],
+    "mathlib": [
+      "Mathlib.Data.Finset.Sort"
+    ],
+    "original_object": "51526895d4d831ac512fa586333a511d654c312555928567db307fde9e0c08cd",
+    "source": "16bef3bc54c94d7bcf220dca252338f02bc41cb2a17365d3f5a6e28fddb44ec3"
+  },
+  "Maths.LotkaVolterraObstructions.HardEndpoint": {
+    "compatibility_object": "798808fabc2d28984c5d2df51373a3cdc44e0612944ab5e75ba532cc29c88dc0",
+    "compatibility_source": "40f5ee98669a133585e85784a392c87e7cc2bfd2191a219d8aa29c46c1752263",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.HardFaceCore",
+      "Maths.LotkaVolterraObstructions.RelayLimits",
+      "Maths.LotkaVolterraObstructions.Semiflow"
+    ],
+    "mathlib": [],
+    "original_object": "162221cc4d5c07846a5d88fe68db3ecf3f17ab2d1c401ab6fa53121dab2dbdb9",
+    "source": "40f5ee98669a133585e85784a392c87e7cc2bfd2191a219d8aa29c46c1752263"
+  },
+  "Maths.LotkaVolterraObstructions.HardFace": {
+    "compatibility_object": "330452f74d625d7fa49ec46b0ca45cd014556ace209b3ee1534c1361e7573d0e",
+    "compatibility_source": "2d9bd9dfdf2cfef4f88e3e3ba38d26ace3d10d9088fa50f2e76d0e0c916692a8",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.FamilyFlow",
+      "Maths.LotkaVolterraObstructions.RelayChain"
+    ],
+    "mathlib": [
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+    ],
+    "original_object": "639af1158fb0e3159b3f7ae70a78951f27cf08cf42c864ce075cab40f82d9eb2",
+    "source": "2d9bd9dfdf2cfef4f88e3e3ba38d26ace3d10d9088fa50f2e76d0e0c916692a8"
+  },
+  "Maths.LotkaVolterraObstructions.HardFaceCore": {
+    "compatibility_object": "2b370b02f8a74c1a77333805eff69837cdaffcd455d8cc84983d0e79785a1408",
+    "compatibility_source": "27377aa16276ede5ee175413ba1e46616b762879d87e7cd1ff6d2a28f00b0db5",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.HardFace",
+      "Maths.LotkaVolterraObstructions.Positive"
+    ],
+    "mathlib": [],
+    "original_object": "391ed6e6914a1bb5ad1f3104fbeaa63bde761d7d204a9be19b6383625c83899d",
+    "source": "27377aa16276ede5ee175413ba1e46616b762879d87e7cd1ff6d2a28f00b0db5"
+  },
+  "Maths.LotkaVolterraObstructions.LogisticLimit": {
+    "compatibility_object": "d2e5978449c2e8f63b9cda2a739e9f65e891e1709d86389592e276993f50b2f6",
+    "compatibility_source": "b8404eba652acee29e9d56f0aac59443e3bef9874a00f50ea41e20a3fed34610",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Tactic"
+    ],
+    "original_object": "f6ce29c37ca94e7f4ae39b63ac74f616c007360352f6c6c9830c9e6413fed876",
+    "source": "b8404eba652acee29e9d56f0aac59443e3bef9874a00f50ea41e20a3fed34610"
+  },
+  "Maths.LotkaVolterraObstructions.NodeRigidity": {
+    "compatibility_object": "26b2dd431e28dae008c9e4c698eb8a32bbfc92d765bee8a5fa763784e635bd61",
+    "compatibility_source": "418b564139aef680897429a2a4e8c7827a3f99a8f51bc574e01767ded4891017",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.Branch",
+      "Maths.LotkaVolterraObstructions.BrokenOrder",
+      "Maths.LotkaVolterraObstructions.ResidentRigidity"
+    ],
+    "mathlib": [],
+    "original_object": "15dc69042646e06fa365a6eca5d63117b6e945f4af727625640f7ad413579683",
+    "source": "418b564139aef680897429a2a4e8c7827a3f99a8f51bc574e01767ded4891017"
+  },
+  "Maths.LotkaVolterraObstructions.NodeWeights": {
+    "compatibility_object": "098d05b1dad95a496373b6b15feea593cdc231f075ce01ecbc9923892216bb87",
+    "compatibility_source": "40a042a9b787abe59cea38bf3ae4b24000a50ad30a1ec26b77e9130c7aa59e1e",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.BrokenOrder"
+    ],
+    "mathlib": [],
+    "original_object": "fe1d707bf41628659daaba6a4a740797466bd1af86534890995fc133f069aa9f",
+    "source": "40a042a9b787abe59cea38bf3ae4b24000a50ad30a1ec26b77e9130c7aa59e1e"
+  },
+  "Maths.LotkaVolterraObstructions.OutgoingClassification": {
+    "compatibility_object": "2d834a69015516939b66b4998e904d6d4de25e666d2451d30af55693061201ac",
+    "compatibility_source": "190085dd328c7b4912da6d5f2c1c2ae0c10a73fa24b99574a393ace0a5f41883",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.BranchUniqueness",
+      "Maths.LotkaVolterraObstructions.Cycle"
+    ],
+    "mathlib": [],
+    "original_object": "faf63e0f9e33c4112b8519a26799e0b9b1df07608f4450a8ddc6249907af0641",
+    "source": "190085dd328c7b4912da6d5f2c1c2ae0c10a73fa24b99574a393ace0a5f41883"
+  },
+  "Maths.LotkaVolterraObstructions.Positive": {
+    "compatibility_object": "d0ef9642de467ea591c7e531f8aa45188edba28430471619b4dbfc55ff28b8d1",
+    "compatibility_source": "09d8e6ae040eab6c27499445a99930b8de494af3ec61568638c7d48a4626d395",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.ODE.ExistUnique",
+      "Mathlib.Analysis.ODE.PicardLindelof",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic",
+      "Mathlib.Topology.Order.Compact"
+    ],
+    "original_object": "1ccd652427d9aee2c5154c02dcc090bf04ba98e161394dd9b63fedecd10415ed",
+    "source": "09d8e6ae040eab6c27499445a99930b8de494af3ec61568638c7d48a4626d395"
+  },
+  "Maths.LotkaVolterraObstructions.RelayChain": {
+    "compatibility_object": "b42ed3c33b005cfaff81370e7a9a06205b3b008983687f8566481dfce7882a37",
+    "compatibility_source": "08c9145b65e907837494a37a329fd6ef2e09ed44a3716fdcf6990c6dc5fd3bac",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring"
+    ],
+    "original_object": "03f3299b8895f6a543f7b0431790a6c78a918e1cef94b4eca768259e1040192b",
+    "source": "08c9145b65e907837494a37a329fd6ef2e09ed44a3716fdcf6990c6dc5fd3bac"
+  },
+  "Maths.LotkaVolterraObstructions.RelayLimits": {
+    "compatibility_object": "79efb84eb935e19b47e63c96b5e21cd19e245174bf183692a20328e110818482",
+    "compatibility_source": "e079acc40e661651faf0e8cd7a0e75f8fc8da1b3fef1c0c609ef13bceb8df62d",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.FamilyFlow",
+      "Maths.LotkaVolterraObstructions.LogisticLimit"
+    ],
+    "mathlib": [],
+    "original_object": "1805e0006b133c27039b873cb403727439572a9d6fcb389a86f445380e28d9ba",
+    "source": "e079acc40e661651faf0e8cd7a0e75f8fc8da1b3fef1c0c609ef13bceb8df62d"
+  },
+  "Maths.LotkaVolterraObstructions.ResidentRigidity": {
+    "compatibility_object": "4387586a0ba4e16213fd6b77a455f587832afd37a6814520f5dfcc5e201073a5",
+    "compatibility_source": "d08b675725e14111eac01d171d4f8337537c2f30b35e6286c0ecf8c2994a9c0b",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.Positive"
+    ],
+    "mathlib": [],
+    "original_object": "b0b51be520902351d75becbd27c968a61f47f760ce65ddfce05f8bb527d1adb0",
+    "source": "d08b675725e14111eac01d171d4f8337537c2f30b35e6286c0ecf8c2994a9c0b"
+  },
+  "Maths.LotkaVolterraObstructions.Semiflow": {
+    "compatibility_object": "bf1e28d3999746d77eb5524c08d54fd7cc86ad936002c9bf5640e209b09629da",
+    "compatibility_source": "66eb86a02d2a00504f88ff1846b543dcdbe1ee4fbf792ee1b282d93fb86ffbf1",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.FamilyFlow"
+    ],
+    "mathlib": [],
+    "original_object": "87adacc3096459f3ffcfdb67664f3d6c1a37fd981ea96eb33c35d77e2ff017dd",
+    "source": "66eb86a02d2a00504f88ff1846b543dcdbe1ee4fbf792ee1b282d93fb86ffbf1"
+  },
+  "Maths.LotkaVolterraObstructions.ThreeCore": {
+    "compatibility_object": "ab844dbc0c51defe2f7b19184924c2573d9ab64687bbf7ef69548db9936e3db2",
+    "compatibility_source": "3cb4dcd06a43860721d0dc5ccca61c82e994dfa8d877f3ca3aac6e82412eae90",
+    "dependencies": [
+      "Maths.LotkaVolterraObstructions.FamilyFlow",
+      "Maths.LotkaVolterraObstructions.LogisticLimit",
+      "Maths.LotkaVolterraObstructions.Positive"
+    ],
+    "mathlib": [],
+    "original_object": "6c55dd8ccbfc9db6ffeac0d3a99b13a1dc8b91d5ad75815730d1a078d3a96a93",
+    "source": "3cb4dcd06a43860721d0dc5ccca61c82e994dfa8d877f3ca3aac6e82412eae90"
+  }
+}

@@ -1,0 +1,1746 @@
+{
+  "changed": [
+    "instDecidableEqRat.decEq\tInit.Data.Rat.Basic\tbody: idle cast",
+    "_private.Mathlib.Tactic.NormNum.Basic.0.Mathlib.Meta.NormNum.invertibleOfMul.match_1\tMathlib.Tactic.NormNum.Basic\tbody: idle cast",
+    "Fin.induction.go._f\tInit.Data.Fin.Lemmas\tbody: idle cast",
+    "Lean.Grind.Linarith.le_lt_combine_cert\tInit.Grind.Ordered.Linarith\tbody: native arithmetic",
+    "Lean.Grind.Linarith.norm_cert\tInit.Grind.Ordered.Linarith\tbody: native arithmetic",
+    "Lean.Grind.CommRing.Stepwise.core_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Lean.Grind.CommRing.Stepwise.mul_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Lean.Grind.Linarith.eq_diseq_subst1_cert\tInit.Grind.Ordered.Linarith\tbody: native arithmetic",
+    "Int.Internal.Linear.diseq_eq_subst_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_of_le_ge_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.le_of_le_diseq_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.norm_eq_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Lean.Grind.CommRing.Stepwise.unsat_eq_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Lean.Grind.CommRing.Stepwise.simp_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Fin.snoc\tMathlib.Data.Fin.Tuple.Basic\tbody: idle cast",
+    "Lean.Grind.Linarith.le_le_combine_cert\tInit.Grind.Ordered.Linarith\tbody: native arithmetic",
+    "Int.Internal.Linear.le_combine_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Lean.Grind.CommRing.norm_cnstr_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_le_subst_nonneg_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Lean.Grind.Linarith.lt_lt_combine_cert\tInit.Grind.Ordered.Linarith\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_le_subst_nonpos_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_eq_subst'_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_def_struct_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_of_core_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.le_neg_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Lean.Grind.CommRing.Stepwise.imp_1eq_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Lean.Grind.CommRing.Stepwise.d_step1_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_def_struct_norm_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Lean.Grind.CommRing.norm_int_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Int.Nonneg.num_cert\tInit.Data.Int.OfNat\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_def'_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.eq_unsat_coeff_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Int.Internal.Linear.emod_le_cert\tInit.Data.Int.Linear\tbody: native arithmetic",
+    "Lean.Grind.CommRing.cancel_var_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic",
+    "Lean.Grind.CommRing.mul_ineq_cert\tInit.Grind.Ring.CommSolver\tbody: native arithmetic"
+  ],
+  "claims": {
+    "01": {
+      "antt": "ml.Maths.Counterexample.Counterexample.six_species_counterexample",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Counterexample.six_species_counterexample\" : ((i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Base.Notation.◌<◌\" {0} \"ml.Base.Int.ℤ\" \"ml.Init.Data.Int.Basic.Int-inst_lt_int\" (\"ml.Maths.Counterexample.Certificate.witness_a\" i i) (\"ml.Base.Int.of_nat\" (\\nat 0))) × (((i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → (u : \"ml.Init.Prelude.Fin\" (\\nat 6)) → (tail : \"ml.Init.Prelude.List\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6))) → (\"std.Path.◌≡◌\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) i u → \"Prim.⊥\") → \"ml.Maths.Counterexample.Certificate.FreshVertices\" (\"ml.Init.Prelude.List-cons-con\" u (\"ml.Init.Prelude.List-cons-con\" i \"ml.Init.Prelude.List-nil-con\")) tail → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Base.Int.ℤ\" \"ml.Init.Data.Int.Basic.Int-inst_le_int\" (\"ml.Init.Data.List.Basic.List-prod\" {0} \"ml.Base.Int.ℤ\" \"ml.Base.Int.ℤ_coded\" \"ml.Init.Data.Int.Basic.Int-inst_mul\" \"ml.Mathlib.Algebra.Group.Int.Defs.Int-inst_monoid\".to_one (\"ml.Init.Prelude.List-cons-con\" (\"ml.Maths.Counterexample.Certificate.witness_a\" u i) (\"ml.Maths.Counterexample.Certificate.return_entries\" i u tail))) (\"ml.Base.Int.of_nat\" (\\nat 0)) × (\"ml.Base.Notation.◌<◌\" {0} \"ml.Base.Int.ℤ\" \"ml.Init.Data.Int.Basic.Int-inst_lt_int\" (\"ml.Init.Data.List.Basic.List-prod\" {0} \"ml.Base.Int.ℤ\" \"ml.Base.Int.ℤ_coded\" \"ml.Init.Data.Int.Basic.Int-inst_mul\" \"ml.Mathlib.Algebra.Group.Int.Defs.Int-inst_monoid\".to_one (\"ml.Init.Prelude.List-cons-con\" (\"ml.Maths.Counterexample.Certificate.witness_a\" u i) (\"ml.Maths.Counterexample.Certificate.return_entries\" i u tail))) (\"ml.Base.Int.of_nat\" (\\nat 0)) → \"std.Path.◌≡◌\" {0} \"Prim.Native.Nat.ℕ\" (\"ml.Maths.Counterexample.Certificate.negative_factors\" (\"ml.Init.Prelude.List-cons-con\" (\"ml.Maths.Counterexample.Certificate.witness_a\" u i) (\"ml.Maths.Counterexample.Certificate.return_entries\" i u tail))) (\\nat 1))) × (((m : \"ml.Init.Prelude.Fin\" (\\nat 4)) → \"ml.Maths.Counterexample.Certificate.Embeds\" m → \"Prim.⊥\") × ((((i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-interior\" i)) × \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" \"ml.Maths.Counterexample.Certificate.Maths-Counterexample-interior\") (\"ml.Mathlib.Algebra.Notation.Pi.Defs.inst_zero\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_zero\")).zero) × (\"ml.Init.Data.Function.Injective\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 4)) \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.cycle_node\" × (\"ml.Maths.Counterexample.CycleAttraction.IsBoundaryCycle\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\" × (\"ml.Mathlib.Topology.Defs.Filter.IsCompact\" {0} \"ml.Maths.Counterexample.CycleAttraction.LVPhase\" \"ml.Maths.Counterexample.CycleAttraction.LVPhase-coded\" (\"ml.Mathlib.Topology.Defs.Induced.inst_topological_space_subtype\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (λ z. \"ml.Base.Logic.Allᵖ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ u. \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\".le \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (z u))) (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space))) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\") × (((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"std.Path.◌≡◌\" {0} (\"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") (\"ml.Mathlib.Data.Set.Defs.Set-image\" {0, 0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\")) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\")) × (\"ml.Maths.Counterexample.CycleAttraction.AsymptoticallyStable\" (λ z t. \"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t z) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\") × ((\"ml.Maths.Counterexample.Counterexample.Maths-Counterexample-Permanent\" \"ml.Maths.Counterexample.Counterexample.real_witness\" \"ml.Maths.Counterexample.Certificate.intrinsic\" → \"Prim.⊥\") × (\"ml.Maths.Counterexample.Counterexample.Maths-Counterexample-QualitativelyPermanent\" \"ml.Maths.Counterexample.Counterexample.real_witness\" → \"Prim.⊥\"))))))))))",
+      "dependencies": 43431,
+      "draft_sha256": "7e41b2486359f2dc669811580ba5382cb6172c5a0671f02e103bf6d273dc2096",
+      "draft_signature": "pub six_species_counterexample : ((i : Fin 6) → ◌<◌ {0} {α = ℤ} ⦃i = Int-inst_lt_int⦄ (witness_a i\n    i) (ℤ.of_nat 0)) × (((i : Fin 6) → (u : Fin 6) → (tail : List {0} (Fin 6)) → (◌≡◌ {0} {A = Fin\n    6} i u → ⊥) → FreshVertices (List-cons-con u (List-cons-con i List-nil-con)) tail → (◌≤◌ {0} {α = ℤ}\n    ⦃i = Int-inst_le_int⦄ (List-prod {0} {α = ℤ} ⦃cα = ℤ_coded⦄ ⦃i1 = Int-inst_mul⦄ ⦃i2 = (Int-inst_monoid).to_one⦄\n    (List-cons-con (witness_a u i) (return_entries i u tail))) (ℤ.of_nat 0)) × (◌<◌ {0} {α = ℤ} ⦃i = Int-inst_lt_int⦄\n    (List-prod {0} {α = ℤ} ⦃cα = ℤ_coded⦄ ⦃i1 = Int-inst_mul⦄ ⦃i2 = (Int-inst_monoid).to_one⦄\n    (List-cons-con (witness_a u i) (return_entries i u tail))) (ℤ.of_nat 0) → ◌≡◌ {0} {A = ℕ} (negative_factors\n    (List-cons-con (witness_a u i) (return_entries i u tail))) 1)) × (((m : Fin 4) → Embeds m → ⊥) × ((((i : Fin\n    6) → ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero (Maths-Counterexample-interior i)) × ◌≡◌ {0}\n    {A = State} (Maths-Counterexample-field Maths-Counterexample-interior) (inst_zero {0, 0} {ι = Fin 6} {M = λ _. Real}\n    ⦃i1 = λ _. Real-inst_zero⦄).zero) × ((Injective {0, 0} {α = Fin 4} {β = State} cycle_node) × ((IsBoundaryCycle\n    witness_edge) × ((IsCompact {0} {X = LVPhase} ⦃cX = LVPhase-coded⦄ ⦃i1 = inst_topological_space_subtype {0}\n    {X = State} ⦃cX = State-coded⦄ {p = λ z. Allᵖ {0} (Fin 6) (λ u. (Real-inst_le).le Real-zero (z u))}\n    ⦃t = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄\n    ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄⦄ (cycle_set witness_edge)) ×\n    (((t : Real) → ◌≤◌ {0} {α = Real} ⦃i = Real-inst_le⦄ Real-zero t → ◌≡◌ {0} {A = Set {0}\n    Orthant} (Set-image {0, 0} {α = Orthant} {β = Orthant} (orthant_flow t) (cycle_set witness_edge)) (cycle_set\n    witness_edge)) × ((AsymptoticallyStable (λ z t. orthant_flow t z) (cycle_set witness_edge)) × ((Maths-Counterexample-Permanent\n    real_witness intrinsic → ⊥) × (Maths-Counterexample-QualitativelyPermanent real_witness → ⊥))))))))))",
+      "lean": "Maths.Counterexample.six_species_counterexample",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 136,
+      "module": "Maths.Counterexample.Counterexample",
+      "native_answers": 18544,
+      "original": "Maths.Counterexample.six_species_counterexample : (∀ (i : Fin 6), LT.lt.{0} (Maths.Counterexample.witnessA i i) 0) ∧\n  (∀ (s u : Fin 6) (tail : List.{0} (Fin 6)),\n      Ne.{1} s u →\n        Maths.Counterexample.freshVertices (List.cons.{0} u (List.cons.{0} s List.nil.{0})) tail →\n          LE.le.{0}\n              (List.prod.{0}\n                (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))\n              0 ∧\n            (LT.lt.{0}\n                (List.prod.{0}\n                  (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))\n                0 →\n              Eq.{1}\n                (Maths.Counterexample.negativeFactors\n                  (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))\n                1)) ∧\n    (∀ (m : Fin 4), ¬Maths.Counterexample.Embeds m) ∧\n      ((∀ (i : Fin 6), LT.lt.{0} 0 (Maths.Counterexample.interior i)) ∧\n          Eq.{1} (Maths.Counterexample.field Maths.Counterexample.interior) 0) ∧\n        Function.Injective.{1, 1} Maths.Counterexample.cycleNode ∧\n          Maths.Counterexample.IsBoundaryCycle Maths.Counterexample.witnessEdge ∧\n            IsCompact.{0} (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge) ∧\n              (∀ (t : ℝ),\n                  LE.le.{0} 0 t →\n                    Eq.{1}\n                      (Set.image.{0, 0} (Maths.Counterexample.orthantFlow t)\n                        (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge))\n                      (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)) ∧\n                Maths.Counterexample.AsymptoticallyStable (fun z t => Maths.Counterexample.orthantFlow t z)\n                    (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge) ∧\n                  ¬Maths.Counterexample.Permanent Maths.Counterexample.realWitness Maths.Counterexample.intrinsic ∧\n                    ¬Maths.Counterexample.QualitativelyPermanent Maths.Counterexample.realWitness",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Attraction",
+        "Maths.Counterexample.BackwardLimit",
+        "Maths.Counterexample.BoundaryChain",
+        "Maths.Counterexample.BoundaryCycle",
+        "Maths.Counterexample.BoundaryFaces",
+        "Maths.Counterexample.BoundaryTransfer",
+        "Maths.Counterexample.BranchUniqueness",
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Counterexample",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.ExitCapture",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 353,
+      "reportTail": "-- it rests on 43431 other items; items that took an answer from native code: 18544; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "68911540c9605f57d14e918aa5f723f52ec0d4c564c9ad4f9f0f9ed58730b4db"
+    },
+    "02": {
+      "antt": "ml.Maths.Counterexample.Counterexample.open_basin_with_species_approaching_zero",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Counterexample.open_basin_with_species_approaching_zero\" : \"Prim.∥◌∥₁\" {0} ((x : \"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") × (\"ml.Mathlib.Topology.Defs.Basic.IsOpen\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Mathlib.Topology.Defs.Induced.inst_topological_space_subtype\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (λ z. \"ml.Base.Logic.Allᵖ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ i. \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\".le \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (z i))) (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space))) x × (\"ml.Base.Notation.◌≤◌\" {0} (\"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.CycleAttraction.LVPhase\") (\"ml.Mathlib.Data.Set.Defs.Set-inst_le\" {0} \"ml.Maths.Counterexample.CycleAttraction.LVPhase\") (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\") x × (\"Prim.∥◌∥₁\" {0} ((x' : \"ml.Maths.Counterexample.GlobalFlow.Orthant\") × (\"ml.Base.Classes.Membership-mem\" {0, 0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") (\"ml.Mathlib.Data.Set.Defs.Set-inst_membership\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") x x' × ((i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (x'.val i)))) × ((z : \"ml.Maths.Counterexample.GlobalFlow.Orthant\") → \"ml.Base.Classes.Membership-mem\" {0, 0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") (\"ml.Mathlib.Data.Set.Defs.Set-inst_membership\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") x z → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (λ t. \"ml.Maths.Counterexample.Counterexample.least_population\" (\"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t z)) (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_top\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Basic.Real.Basic.Real-zero\"))))))",
+      "dependencies": 43329,
+      "draft_sha256": "7e41b2486359f2dc669811580ba5382cb6172c5a0671f02e103bf6d273dc2096",
+      "draft_signature": "pub open_basin_with_species_approaching_zero : ∥◌∥₁ {0} ((W : Set {0} Orthant) × ((IsOpen {0} {X = Orthant}\n    ⦃i1 = inst_topological_space_subtype {0} {X = State} ⦃cX = State-coded⦄ {p = λ z. Allᵖ {0} (Fin 6)\n    (λ i. (Real-inst_le).le Real-zero (z i))} ⦃t = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄⦄\n    W) × ((◌≤◌ {0} {α = Set {0} LVPhase} ⦃i = Set-inst_le {0} {α = LVPhase}⦄ (cycle_set witness_edge)\n    W) × ((∥◌∥₁ {0} ((z : Orthant) × ((Membership-mem {0, 0} {α = Orthant} {γ = Set {0} Orthant} ⦃i = Set-inst_membership {0}\n    {α = Orthant}⦄ W z) × ((i : Fin 6) → ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero (z.val i))))) ×\n    ((z : Orthant) → Membership-mem {0, 0} {α = Orthant} {γ = Set {0} Orthant} ⦃i = Set-inst_membership {0}\n    {α = Orthant}⦄ W z → Filter-Tendsto {0, 0} {α = Real} {β = Real} ⦃cβ = Real-coded⦄ (λ t. least_population\n    (orthant_flow t z)) (Filter-at_top {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄) (nhds {0}\n    {X = Real} ⦃cX = Real-coded⦄ ⦃i1 = (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄\n    Real-zero))))))",
+      "lean": "Maths.Counterexample.open_basin_with_species_approaching_zero",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 156,
+      "module": "Maths.Counterexample.Counterexample",
+      "native_answers": 18476,
+      "original": "Maths.Counterexample.open_basin_with_species_approaching_zero : ∃ W,\n  IsOpen.{0} W ∧\n    Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge ⊆ W ∧\n      (∃ z, Membership.mem.{0, 0} W z ∧ ∀ (i : Fin 6), LT.lt.{0} 0 (↑z i)) ∧\n        ∀ (z : Maths.Counterexample.Orthant),\n          Membership.mem.{0, 0} W z →\n            Filter.Tendsto.{0, 0} (fun t => Maths.Counterexample.leastPopulation (Maths.Counterexample.orthantFlow t z))\n              Filter.atTop.{0} (nhds.{0} 0)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Attraction",
+        "Maths.Counterexample.BackwardLimit",
+        "Maths.Counterexample.BoundaryChain",
+        "Maths.Counterexample.BoundaryCycle",
+        "Maths.Counterexample.BoundaryFaces",
+        "Maths.Counterexample.BoundaryTransfer",
+        "Maths.Counterexample.BranchUniqueness",
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Counterexample",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.ExitCapture",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 314,
+      "reportTail": "-- it rests on 43329 other items; items that took an answer from native code: 18476; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "6b3c4881ab3e7d148b2389690026503cd385415e3cee1dcb848a3383da5691e7"
+    },
+    "03": {
+      "antt": "ml.Maths.Counterexample.Counterexample.witness_cycle_attracts",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Counterexample.witness_cycle_attracts\" : \"ml.Maths.Counterexample.CycleAttraction.AsymptoticallyStable\" (λ z t. \"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t z) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\")",
+      "dependencies": 43318,
+      "draft_sha256": "7e41b2486359f2dc669811580ba5382cb6172c5a0671f02e103bf6d273dc2096",
+      "draft_signature": "pub witness_cycle_attracts : AsymptoticallyStable (λ z t. orthant_flow t z) (cycle_set witness_edge)",
+      "lean": "Maths.Counterexample.witness_cycle_attracts",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 101,
+      "module": "Maths.Counterexample.Counterexample",
+      "native_answers": 18470,
+      "original": "Maths.Counterexample.witness_cycle_attracts : Maths.Counterexample.AsymptoticallyStable\n  (fun z t => Maths.Counterexample.orthantFlow t z) (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Attraction",
+        "Maths.Counterexample.BackwardLimit",
+        "Maths.Counterexample.BoundaryChain",
+        "Maths.Counterexample.BoundaryCycle",
+        "Maths.Counterexample.BoundaryFaces",
+        "Maths.Counterexample.BoundaryTransfer",
+        "Maths.Counterexample.BranchUniqueness",
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Counterexample",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.ExitCapture",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 309,
+      "reportTail": "-- it rests on 43318 other items; items that took an answer from native code: 18470; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "93edc485d59b0b4d7b4d4df46dbe35b636a5b93d8323d4f1e4fbe21f02059855"
+    },
+    "04": {
+      "antt": "ml.Maths.Counterexample.Counterexample.witness_cycle_invariant",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Counterexample.witness_cycle_invariant\" : (t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"ml.Mathlib.Data.Set.Operations.Set-MapsTo\" {0, 0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\") (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\")",
+      "dependencies": 42855,
+      "draft_sha256": "7e41b2486359f2dc669811580ba5382cb6172c5a0671f02e103bf6d273dc2096",
+      "draft_signature": "pub witness_cycle_invariant : (t : Real) (ht : ◌≤◌ {0} {α = Real} ⦃i = Real-inst_le⦄ Real-zero t) →\n    Set-MapsTo {0, 0} {α = Orthant} {β = Orthant} (orthant_flow t) (cycle_set witness_edge) (cycle_set witness_edge)",
+      "lean": "Maths.Counterexample.witness_cycle_invariant",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 114,
+      "module": "Maths.Counterexample.Counterexample",
+      "native_answers": 18194,
+      "original": "Maths.Counterexample.witness_cycle_invariant : ∀ (t : ℝ),\n  LE.le.{0} 0 t →\n    Set.MapsTo.{0, 0} (Maths.Counterexample.orthantFlow t)\n      (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)\n      (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Counterexample",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 173,
+      "reportTail": "-- it rests on 42855 other items; items that took an answer from native code: 18194; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "ef9684447e6b1bde4cfe79204731a0247a238e0c7e41d44f89e8d1f8f760efd4"
+    },
+    "05": {
+      "antt": "ml.Maths.Counterexample.Permanence.permanent_of_common",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Permanence.permanent_of_common\" : (A : \"ml.Maths.Counterexample.Counterexample.Interaction\") → (r : \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Permanent\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) A r → \"ml.Maths.Counterexample.Counterexample.Maths-Counterexample-Permanent\" A r",
+      "dependencies": 13030,
+      "draft_sha256": "965a8c0c320aeea878bd345027695ca5df74bb5195fa19c7253fb48cdcd2c0fb",
+      "draft_signature": "pub permanent_of_common : {A : Interaction} {r : State} (h : Maths-LotkaVolterra-Permanent {0} {I = Fin 6} ⦃cI = Fin-coded\n    {n = 6}⦄ ⦃i1 = Fin-fintype 6⦄ A r) → Maths-Counterexample-Permanent A r",
+      "lean": "Maths.Counterexample.permanent_of_common",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 9,
+      "module": "Maths.Counterexample.Permanence",
+      "native_answers": 4966,
+      "original": "@Maths.Counterexample.permanent_of_common : ∀ {A : Maths.Counterexample.Interaction} {r : Maths.Counterexample.State},\n  Maths.LotkaVolterra.Permanent.{0} A r → Maths.Counterexample.Permanent A r",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Counterexample",
+        "Maths.Counterexample.Permanence",
+        "Maths.LotkaVolterra.Permanence"
+      ],
+      "projectReachableIncludingRoot": 11,
+      "reportTail": "-- it rests on 13030 other items; items that took an answer from native code: 4966; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "654c8d27e962e149295a18538049500eb343b250572a78d3443c5459bfde060f"
+    },
+    "06": {
+      "antt": "ml.Maths.Counterexample.Permanence.qualitative_of_common",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Permanence.qualitative_of_common\" : (A : \"ml.Maths.Counterexample.Counterexample.Interaction\") → \"ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanent\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) A → \"ml.Maths.Counterexample.Counterexample.Maths-Counterexample-QualitativelyPermanent\" A",
+      "dependencies": 13038,
+      "draft_sha256": "965a8c0c320aeea878bd345027695ca5df74bb5195fa19c7253fb48cdcd2c0fb",
+      "draft_signature": "pub qualitative_of_common : {A : Interaction} (h : Maths-LotkaVolterra-QualitativelyPermanent {0} {I = Fin 6} ⦃cI = Fin-coded\n    {n = 6}⦄ ⦃i1 = Fin-fintype 6⦄ A) → Maths-Counterexample-QualitativelyPermanent A",
+      "lean": "Maths.Counterexample.qualitative_of_common",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 22,
+      "module": "Maths.Counterexample.Permanence",
+      "native_answers": 4970,
+      "original": "@Maths.Counterexample.qualitative_of_common : ∀ {A : Maths.Counterexample.Interaction},\n  Maths.LotkaVolterra.QualitativelyPermanent.{0} A → Maths.Counterexample.QualitativelyPermanent A",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Counterexample",
+        "Maths.Counterexample.Permanence",
+        "Maths.LotkaVolterra.Permanence"
+      ],
+      "projectReachableIncludingRoot": 17,
+      "reportTail": "-- it rests on 13038 other items; items that took an answer from native code: 4970; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "ddba1d6d75183109722435fcbdf6f27b5ead56df320539b58765e657d52434e5"
+    },
+    "07": {
+      "antt": "ml.Maths.Counterexample.Permanence.witness_fails_common_permanence",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Permanence.witness_fails_common_permanence\" : (\"ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Permanent\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) \"ml.Maths.Counterexample.Counterexample.real_witness\" \"ml.Maths.Counterexample.Certificate.intrinsic\" → \"Prim.⊥\") × (\"ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanent\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) \"ml.Maths.Counterexample.Counterexample.real_witness\" → \"Prim.⊥\")",
+      "dependencies": 43447,
+      "draft_sha256": "965a8c0c320aeea878bd345027695ca5df74bb5195fa19c7253fb48cdcd2c0fb",
+      "draft_signature": "pub witness_fails_common_permanence : (Maths-LotkaVolterra-Permanent {0} {I = Fin 6} ⦃cI = Fin-coded {n = 6}⦄\n    ⦃i1 = Fin-fintype 6⦄ real_witness intrinsic → ⊥) × (Maths-LotkaVolterra-QualitativelyPermanent {0}\n    {I = Fin 6} ⦃cI = Fin-coded {n = 6}⦄ ⦃i1 = Fin-fintype 6⦄ real_witness → ⊥)",
+      "lean": "Maths.Counterexample.witness_fails_common_permanence",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 28,
+      "module": "Maths.Counterexample.Permanence",
+      "native_answers": 18551,
+      "original": "Maths.Counterexample.witness_fails_common_permanence : ¬Maths.LotkaVolterra.Permanent.{0}\n      Maths.Counterexample.realWitness Maths.Counterexample.intrinsic ∧\n  ¬Maths.LotkaVolterra.QualitativelyPermanent.{0} Maths.Counterexample.realWitness",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Attraction",
+        "Maths.Counterexample.BackwardLimit",
+        "Maths.Counterexample.BoundaryChain",
+        "Maths.Counterexample.BoundaryCycle",
+        "Maths.Counterexample.BoundaryFaces",
+        "Maths.Counterexample.BoundaryTransfer",
+        "Maths.Counterexample.BranchUniqueness",
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Counterexample",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.ExitCapture",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Permanence",
+        "Maths.Counterexample.Trajectories",
+        "Maths.LotkaVolterra.Permanence"
+      ],
+      "projectReachableIncludingRoot": 363,
+      "reportTail": "-- it rests on 43447 other items; items that took an answer from native code: 18551; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "c56e7907e0055893904dd3d01ec55b339eef13ab18d28b9ce98028ef5713c648"
+    },
+    "08": {
+      "antt": "ml.Maths.Counterexample.Certificate.growth_matrix",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.growth_matrix\" : (x : \"ml.Maths.Counterexample.Certificate.State\") → (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-growth\" x i) (\"ml.Mathlib.Basic.Real.Basic.Real-add\" (\"ml.Maths.Counterexample.Certificate.intrinsic\" i) (\"ml.Mathlib.Algebra.BigOperators.Group.Finset.Defs.Finset-sum\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add_comm_monoid\" (\"ml.Mathlib.Data.Fintype.Defs.Finset-univ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6))) (λ j. \"ml.Mathlib.Basic.Real.Basic.Real-mul\" (\"ml.Init.Data.Int.Basic.Int-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_int_cast\" (\"ml.Maths.Counterexample.Certificate.witness_a\" i j)) (x j))))",
+      "dependencies": 8576,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub growth_matrix : (x : State) (i : Fin 6) → ◌≡◌ {0} {A = Real} (Maths-Counterexample-growth x i) (Real-add\n    (intrinsic i) (Finset-sum {0, 0} {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {M = Real} ⦃cM = Real-coded⦄\n    ⦃i1 = Real-inst_add_comm_monoid⦄ (Finset-univ {0} {α = Fin 6} ⦃cα = Fin-coded {n = 6}⦄ ⦃i1 = Fin-fintype\n    6⦄) (λ j. Real-mul (Int-cast {0} {R = Real} ⦃i1 = Real-inst_int_cast⦄ (witness_a i j)) (x j))))",
+      "lean": "Maths.Counterexample.growth_matrix",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 30,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 3591,
+      "original": "Maths.Counterexample.growth_matrix : ∀ (x : Maths.Counterexample.State) (i : Fin 6),\n  Eq.{1} (Maths.Counterexample.growth x i)\n    (HAdd.hAdd.{0, 0, 0} (Maths.Counterexample.intrinsic i)\n      (∑ j, HMul.hMul.{0, 0, 0} (↑(Maths.Counterexample.witnessA i j)) (x j)))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 12,
+      "reportTail": "-- it rests on 8576 other items; items that took an answer from native code: 3591; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "7bc667251d68d1613b2274ea4bfc43638c06da039cb2d21f9e3dee530c18d28b"
+    },
+    "09": {
+      "antt": "ml.Maths.Counterexample.Certificate.negative_diagonal",
+      "antt_axioms": [
+        "Prim.Axiom.lem"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.negative_diagonal\" : (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Base.Notation.◌<◌\" {0} \"ml.Base.Int.ℤ\" \"ml.Init.Data.Int.Basic.Int-inst_lt_int\" (\"ml.Maths.Counterexample.Certificate.witness_a\" i i) (\"ml.Base.Int.of_nat\" (\\nat 0))",
+      "dependencies": 1809,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub negative_diagonal : (i : Fin 6) → ◌<◌ {0} {α = ℤ} ⦃i = Int-inst_lt_int⦄ (witness_a i i) (ℤ.of_nat\n    0)",
+      "lean": "Maths.Counterexample.negative_diagonal",
+      "lean_axioms": [
+        "propext"
+      ],
+      "line": 34,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 276,
+      "original": "Maths.Counterexample.negative_diagonal : ∀ (i : Fin 6), LT.lt.{0} (Maths.Counterexample.witnessA i i) 0",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 2,
+      "reportTail": "-- it rests on 1809 other items; items that took an answer from native code: 276; axioms: \"Prim.Axiom.lem\"",
+      "statement_sha256": "ac54373fe0557c7b9991a17f51f4441ab44ad429953d638898f58589a86fef2d"
+    },
+    "10": {
+      "antt": "ml.Maths.Counterexample.Certificate.cycle_product_and_count",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.cycle_product_and_count\" : (s : \"ml.Init.Prelude.Fin\" (\\nat 6)) → (u : \"ml.Init.Prelude.Fin\" (\\nat 6)) → (tail : \"ml.Init.Prelude.List\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6))) → (\"std.Path.◌≡◌\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) s u → \"Prim.⊥\") → \"ml.Maths.Counterexample.Certificate.FreshVertices\" (\"ml.Init.Prelude.List-cons-con\" u (\"ml.Init.Prelude.List-cons-con\" s \"ml.Init.Prelude.List-nil-con\")) tail → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Base.Int.ℤ\" \"ml.Init.Data.Int.Basic.Int-inst_le_int\" (\"ml.Init.Data.List.Basic.List-prod\" {0} \"ml.Base.Int.ℤ\" \"ml.Base.Int.ℤ_coded\" \"ml.Init.Data.Int.Basic.Int-inst_mul\" \"ml.Mathlib.Algebra.Group.Int.Defs.Int-inst_monoid\".to_one (\"ml.Init.Prelude.List-cons-con\" (\"ml.Maths.Counterexample.Certificate.witness_a\" u s) (\"ml.Maths.Counterexample.Certificate.return_entries\" s u tail))) (\"ml.Base.Int.of_nat\" (\\nat 0)) × (\"ml.Base.Notation.◌<◌\" {0} \"ml.Base.Int.ℤ\" \"ml.Init.Data.Int.Basic.Int-inst_lt_int\" (\"ml.Init.Data.List.Basic.List-prod\" {0} \"ml.Base.Int.ℤ\" \"ml.Base.Int.ℤ_coded\" \"ml.Init.Data.Int.Basic.Int-inst_mul\" \"ml.Mathlib.Algebra.Group.Int.Defs.Int-inst_monoid\".to_one (\"ml.Init.Prelude.List-cons-con\" (\"ml.Maths.Counterexample.Certificate.witness_a\" u s) (\"ml.Maths.Counterexample.Certificate.return_entries\" s u tail))) (\"ml.Base.Int.of_nat\" (\\nat 0)) → \"std.Path.◌≡◌\" {0} \"Prim.Native.Nat.ℕ\" (\"ml.Maths.Counterexample.Certificate.negative_factors\" (\"ml.Init.Prelude.List-cons-con\" (\"ml.Maths.Counterexample.Certificate.witness_a\" u s) (\"ml.Maths.Counterexample.Certificate.return_entries\" s u tail))) (\\nat 1))",
+      "dependencies": 3204,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub cycle_product_and_count : (s u : Fin 6) (tail : List {0} (Fin 6)) (h : ◌≡◌ {0} {A = Fin 6} s u → ⊥)\n    (hf : FreshVertices (List-cons-con u (List-cons-con s List-nil-con)) tail) → (◌≤◌ {0} {α = ℤ} ⦃i = Int-inst_le_int⦄\n    (List-prod {0} {α = ℤ} ⦃cα = ℤ_coded⦄ ⦃i1 = Int-inst_mul⦄ ⦃i2 = (Int-inst_monoid).to_one⦄\n    (List-cons-con (witness_a u s) (return_entries s u tail))) (ℤ.of_nat 0)) × (◌<◌ {0} {α = ℤ} ⦃i = Int-inst_lt_int⦄\n    (List-prod {0} {α = ℤ} ⦃cα = ℤ_coded⦄ ⦃i1 = Int-inst_mul⦄ ⦃i2 = (Int-inst_monoid).to_one⦄\n    (List-cons-con (witness_a u s) (return_entries s u tail))) (ℤ.of_nat 0) → ◌≡◌ {0} {A = ℕ} (negative_factors\n    (List-cons-con (witness_a u s) (return_entries s u tail))) 1)",
+      "lean": "Maths.Counterexample.cycle_product_and_count",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 127,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 877,
+      "original": "Maths.Counterexample.cycle_product_and_count : ∀ (s u : Fin 6) (tail : List.{0} (Fin 6)),\n  Ne.{1} s u →\n    Maths.Counterexample.freshVertices (List.cons.{0} u (List.cons.{0} s List.nil.{0})) tail →\n      LE.le.{0}\n          (List.prod.{0}\n            (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))\n          0 ∧\n        (LT.lt.{0}\n            (List.prod.{0}\n              (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))\n            0 →\n          Eq.{1}\n            (Maths.Counterexample.negativeFactors\n              (List.cons.{0} (Maths.Counterexample.witnessA u s) (Maths.Counterexample.returnEntries s u tail)))\n            1)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 18,
+      "reportTail": "-- it rests on 3204 other items; items that took an answer from native code: 877; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "ac101aa8a7f88ad967560018151595ec9ab4eabe2e56e254903c30ea141c5f2b"
+    },
+    "11": {
+      "antt": "ml.Maths.Counterexample.Certificate.interior_equilibrium",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.interior_equilibrium\" : \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" \"ml.Maths.Counterexample.Certificate.Maths-Counterexample-interior\") (\"ml.Mathlib.Algebra.Notation.Pi.Defs.inst_zero\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_zero\")).zero",
+      "dependencies": 7753,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub interior_equilibrium : ◌≡◌ {0} {A = State} (Maths-Counterexample-field Maths-Counterexample-interior)\n    (inst_zero {0, 0} {ι = Fin 6} {M = λ _. Real} ⦃i1 = λ _. Real-inst_zero⦄).zero",
+      "lean": "Maths.Counterexample.interior_equilibrium",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 147,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 3507,
+      "original": "Maths.Counterexample.interior_equilibrium : Eq.{1} (Maths.Counterexample.field Maths.Counterexample.interior) 0",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 13,
+      "reportTail": "-- it rests on 7753 other items; items that took an answer from native code: 3507; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "2e57250d25baba242b0c8f1f849d5984286a2fbacc6877395fb8b08d8f227add"
+    },
+    "12": {
+      "antt": "ml.Maths.Counterexample.Certificate.cycle_equilibria",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.cycle_equilibria\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) (\"ml.Mathlib.Algebra.Notation.Pi.Defs.inst_zero\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_zero\")).zero",
+      "dependencies": 7829,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub cycle_equilibria : (k : Fin 4) → ◌≡◌ {0} {A = State} (Maths-Counterexample-field (cycle_node k)) (inst_zero {0, 0}\n    {ι = Fin 6} {M = λ _. Real} ⦃i1 = λ _. Real-inst_zero⦄).zero",
+      "lean": "Maths.Counterexample.cycle_equilibria",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 163,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 3574,
+      "original": "Maths.Counterexample.cycle_equilibria : ∀ (k : Fin 4),\n  Eq.{1} (Maths.Counterexample.field (Maths.Counterexample.cycleNode k)) 0",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 18,
+      "reportTail": "-- it rests on 7829 other items; items that took an answer from native code: 3574; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "7e515f78a463298df9aaaf685c21523fcddb3244c7b8c65d64cc030f3f64eaa1"
+    },
+    "13": {
+      "antt": "ml.Maths.Counterexample.Certificate.cycle_invasion_rates",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.cycle_invasion_rates\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-growth\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) (\"ml.Maths.Counterexample.Certificate.cycle_rates\" k)",
+      "dependencies": 7823,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub cycle_invasion_rates : (k : Fin 4) → ◌≡◌ {0} {A = State} (Maths-Counterexample-growth (cycle_node k))\n    (cycle_rates k)",
+      "lean": "Maths.Counterexample.cycle_invasion_rates",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 159,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 3569,
+      "original": "Maths.Counterexample.cycle_invasion_rates : ∀ (k : Fin 4),\n  Eq.{1} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k)) (Maths.Counterexample.cycleRates k)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 16,
+      "reportTail": "-- it rests on 7823 other items; items that took an answer from native code: 3569; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "fc93ad1311b7310292a3649b6b2ba52f4c70a8125f7d344988eeccd6a75d61d8"
+    },
+    "14": {
+      "antt": "ml.Maths.Counterexample.Certificate.cycle_invasion_sign",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.cycle_invasion_sign\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"std.Logic.◌↔◌\" {0, 0} (\"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-growth\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k) i)) (\"std.Path.◌≡◌\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) i (\"ml.Maths.Counterexample.Certificate.invader\" k)) × \"std.Logic.◌↔◌\" {0, 0} (\"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-growth\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k) i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\") (\"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k i))",
+      "dependencies": 8512,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub cycle_invasion_sign : (k : Fin 4) (i : Fin 6) → (◌↔◌ {0, 0} (◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄\n    Real-zero (Maths-Counterexample-growth (cycle_node k) i)) (◌≡◌ {0} {A = Fin 6} i (invader k))) × ◌↔◌ {0, 0}\n    (◌≡◌ {0} {A = Real} (Maths-Counterexample-growth (cycle_node k) i) Real-zero) (◌<◌ {0} {α = Real}\n    ⦃i = Real-inst_lt⦄ Real-zero (cycle_node k i))",
+      "lean": "Maths.Counterexample.cycle_invasion_sign",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 170,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 3980,
+      "original": "Maths.Counterexample.cycle_invasion_sign : ∀ (k : Fin 4) (i : Fin 6),\n  (LT.lt.{0} 0 (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i) ↔\n      Eq.{1} i (Maths.Counterexample.invader k)) ∧\n    (Eq.{1} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i) 0 ↔\n      LT.lt.{0} 0 (Maths.Counterexample.cycleNode k i))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 22,
+      "reportTail": "-- it rests on 8512 other items; items that took an answer from native code: 3980; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "e539bba5ffcdf8d36b269f3a4a718facdb3ff3520c73d3193072fcd8fb6547fe"
+    },
+    "15": {
+      "antt": "ml.Maths.Counterexample.Certificate.attraction_weight-neg",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.attraction_weight-neg\" : (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" (\"ml.Maths.Counterexample.Certificate.attraction_weight\" i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\"",
+      "dependencies": 7576,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub attraction_weight-neg : (i : Fin 6) → ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ (attraction_weight i)\n    Real-zero",
+      "lean": "Maths.Counterexample.attractionWeight_neg",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 178,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 3369,
+      "original": "Maths.Counterexample.attractionWeight_neg : ∀ (i : Fin 6), LT.lt.{0} (Maths.Counterexample.attractionWeight i) 0",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 3,
+      "reportTail": "-- it rests on 7576 other items; items that took an answer from native code: 3369; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "f6eceae9c1b922a3d8487392e96261b498981c8ac689e973b8556e544e933616"
+    },
+    "16": {
+      "antt": "ml.Maths.Counterexample.Certificate.characteristic_product",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.characteristic_product\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (\"ml.Mathlib.Algebra.BigOperators.Group.Finset.Defs.Finset-sum\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add_comm_monoid\" (\"ml.Mathlib.Data.Fintype.Defs.Finset-univ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6))) (λ i. \"ml.Mathlib.Basic.Real.Basic.Real-mul\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-growth\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k) i) (\"ml.Maths.Counterexample.Certificate.attraction_weight\" i))) (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 3) (\"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div (\"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 13)) (\"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 3))) (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 2) (\"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.Real-one\" (\"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 3))) (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 1) (\"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 19)) (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 0) (\"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 15)) (\"ml.Mathlib.Data.Fin.VecNotation.vec_empty\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\")))) k)",
+      "dependencies": 9211,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub characteristic_product : (k : Fin 4) → ◌≡◌ {0} {A = Real} (Finset-sum {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {M = Real} ⦃cM = Real-coded⦄ ⦃i1 = Real-inst_add_comm_monoid⦄ (Finset-univ {0} {α = Fin\n    6} ⦃cα = Fin-coded {n = 6}⦄ ⦃i1 = Fin-fintype 6⦄) (λ i. Real-mul (Maths-Counterexample-growth (cycle_node\n    k) i) (attraction_weight i))) (vec_cons {0} {α = Real} ⦃cα = Real-coded⦄ {n = 3} ((Real-inst_div_inv_monoid).to_div.div\n    (Nat-cast {0} {R = Real} ⦃i1 = Real-inst_nat_cast⦄ 13) (Nat-cast {0} {R = Real} ⦃i1 = Real-inst_nat_cast⦄\n    3)) (vec_cons {0} {α = Real} ⦃cα = Real-coded⦄ {n = 2} ((Real-inst_div_inv_monoid).to_div.div Real-one\n    (Nat-cast {0} {R = Real} ⦃i1 = Real-inst_nat_cast⦄ 3)) (vec_cons {0} {α = Real} ⦃cα = Real-coded⦄\n    {n = 1} (Nat-cast {0} {R = Real} ⦃i1 = Real-inst_nat_cast⦄ 19) (vec_cons {0} {α = Real} ⦃cα = Real-coded⦄\n    {n = 0} (Nat-cast {0} {R = Real} ⦃i1 = Real-inst_nat_cast⦄ 15) (vec_empty {0} {α = Real})))) k)",
+      "lean": "Maths.Counterexample.characteristic_product",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 181,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 4039,
+      "original": "Maths.Counterexample.characteristic_product : ∀ (k : Fin 4),\n  Eq.{1}\n    (∑ i,\n      HMul.hMul.{0, 0, 0} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i)\n        (Maths.Counterexample.attractionWeight i))\n    (Matrix.vecCons.{0} (13 / 3)\n      (Matrix.vecCons.{0} (1 / 3) (Matrix.vecCons.{0} 19 (Matrix.vecCons.{0} 15 Matrix.vecEmpty.{0}))) k)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 18,
+      "reportTail": "-- it rests on 9211 other items; items that took an answer from native code: 4039; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "25ab583bbacdcfc046878275d3a42d7dab5d33b3738339ade2881bfa49e013f1"
+    },
+    "17": {
+      "antt": "ml.Maths.Counterexample.Certificate.characteristic_margin",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.characteristic_margin\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Mathlib.Algebra.BigOperators.Group.Finset.Defs.Finset-sum\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add_comm_monoid\" (\"ml.Mathlib.Data.Fintype.Defs.Finset-univ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6))) (λ i. \"ml.Mathlib.Basic.Real.Basic.Real-mul\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-growth\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k) i) (\"ml.Maths.Counterexample.Certificate.attraction_weight\" i)))",
+      "dependencies": 9669,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub characteristic_margin : (k : Fin 4) → ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero (Finset-sum {0, 0}\n    {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {M = Real} ⦃cM = Real-coded⦄ ⦃i1 = Real-inst_add_comm_monoid⦄\n    (Finset-univ {0} {α = Fin 6} ⦃cα = Fin-coded {n = 6}⦄ ⦃i1 = Fin-fintype 6⦄) (λ i. Real-mul (Maths-Counterexample-growth\n    (cycle_node k) i) (attraction_weight i)))",
+      "lean": "Maths.Counterexample.characteristicMargin",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 187,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 4329,
+      "original": "Maths.Counterexample.characteristicMargin : ∀ (k : Fin 4),\n  LT.lt.{0} 0\n    (∑ i,\n      HMul.hMul.{0, 0, 0} (Maths.Counterexample.growth (Maths.Counterexample.cycleNode k) i)\n        (Maths.Counterexample.attractionWeight i))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 19,
+      "reportTail": "-- it rests on 9669 other items; items that took an answer from native code: 4329; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "9e746d3ab35dbe22d94deed2937ed12ef5dd699c3a8b25c8c4f372cec3c3de9e"
+    },
+    "18": {
+      "antt": "ml.Maths.Counterexample.Certificate.avoids_motifs",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Certificate.avoids_motifs\" : (m : \"ml.Init.Prelude.Fin\" (\\nat 4)) → \"ml.Maths.Counterexample.Certificate.Embeds\" m → \"Prim.⊥\"",
+      "dependencies": 3804,
+      "draft_sha256": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "draft_signature": "pub avoids_motifs : (m : Fin 4) → Embeds m → ⊥",
+      "lean": "Maths.Counterexample.avoids_motifs",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 302,
+      "module": "Maths.Counterexample.Certificate",
+      "native_answers": 1217,
+      "original": "Maths.Counterexample.avoids_motifs : ∀ (m : Fin 4), ¬Maths.Counterexample.Embeds m",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "projectReachableIncludingRoot": 9,
+      "reportTail": "-- it rests on 3804 other items; items that took an answer from native code: 1217; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "f37c1507c9c75efaa58d742e2e6f6c1cc98509b1777e78b2247ac0d93a0bd961"
+    },
+    "19": {
+      "antt": "ml.Maths.Counterexample.GlobalFlow.global_forward_solution",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.GlobalFlow.global_forward_solution\" : (z : \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (\"ml.Mathlib.Order.Defs.Prop.has_le\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\")) (\"ml.Mathlib.Algebra.Notation.Pi.Defs.inst_zero\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_zero\")).zero z → \"Prim.∥◌∥₁\" {0} ((x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") × (\"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (x \"ml.Mathlib.Basic.Real.Basic.Real-zero\") z × \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x))",
+      "dependencies": 42195,
+      "draft_sha256": "4df73a69955b4beb8dde842f05404a0d9e3d2764f7dce8fc320a9604bdc0aaa6",
+      "draft_signature": "pub global_forward_solution : (z : State) (hz : ◌≤◌ {0} {α = State} ⦃i = has_le {0, 0} {ι = Fin 6} {π = λ _. Real}\n    ⦃i1 = λ _. Real-inst_le⦄⦄ (inst_zero {0, 0} {ι = Fin 6} {M = λ _. Real} ⦃i1 = λ _. Real-inst_zero⦄).zero\n    z) → ∥◌∥₁ {0} ((x : Real → State) × ((◌≡◌ {0} {A = State} (x Real-zero) z) × ForwardSolution\n    x))",
+      "lean": "Maths.Counterexample.global_forward_solution",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 161,
+      "module": "Maths.Counterexample.GlobalFlow",
+      "native_answers": 17721,
+      "original": "Maths.Counterexample.global_forward_solution : ∀ (z : Maths.Counterexample.State),\n  LE.le.{0} 0 z → ∃ x, Eq.{1} (x 0) z ∧ Maths.Counterexample.ForwardSolution x",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 27,
+      "reportTail": "-- it rests on 42195 other items; items that took an answer from native code: 17721; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "30ce0dfdb639da948cc9bc7bad900b609ffccccf8d0d862145a1403a34ac4dc0"
+    },
+    "20": {
+      "antt": "ml.Maths.Counterexample.GlobalFlow.forward_unique",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.GlobalFlow.forward_unique\" : (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → (y : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" y → \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (x \"ml.Mathlib.Basic.Real.Basic.Real-zero\") (y \"ml.Mathlib.Basic.Real.Basic.Real-zero\") → (T : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" T → \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (x T) (y T)",
+      "dependencies": 27864,
+      "draft_sha256": "4df73a69955b4beb8dde842f05404a0d9e3d2764f7dce8fc320a9604bdc0aaa6",
+      "draft_signature": "pub forward_unique : {x y : Real → State} (hx : ForwardSolution x) (hy : ForwardSolution y) (h0 : ◌≡◌ {0}\n    {A = State} (x Real-zero) (y Real-zero)) {T : Real} (hT : ◌≤◌ {0} {α = Real} ⦃i = Real-inst_le⦄ Real-zero\n    T) → ◌≡◌ {0} {A = State} (x T) (y T)",
+      "lean": "Maths.Counterexample.forward_unique",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 173,
+      "module": "Maths.Counterexample.GlobalFlow",
+      "native_answers": 11685,
+      "original": "@Maths.Counterexample.forward_unique : ∀ {x y : ℝ → Maths.Counterexample.State},\n  Maths.Counterexample.ForwardSolution x →\n    Maths.Counterexample.ForwardSolution y → Eq.{1} (x 0) (y 0) → ∀ {T : ℝ}, LE.le.{0} 0 T → Eq.{1} (x T) (y T)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 16,
+      "reportTail": "-- it rests on 27864 other items; items that took an answer from native code: 11685; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "7008bce056d6a024a10377b176596fad36ca52b5623ef00c6cbe7c2aed318fa1"
+    },
+    "21": {
+      "antt": "ml.Maths.Counterexample.GlobalFlow.continuous_orthant_flow",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.GlobalFlow.continuous_orthant_flow\" : \"ml.Mathlib.Topology.Defs.Basic.Continuous\" {0, 0} (\"ml.Base.Data.Prod\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.GlobalFlow.Orthant\") \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Mathlib.Topology.Constructions.SumProd.inst_topological_space_prod\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Maths.Counterexample.GlobalFlow.Orthant\" \"ml.Maths.Counterexample.GlobalFlow.Orthant-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Mathlib.Topology.Defs.Induced.inst_topological_space_subtype\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (λ z. \"ml.Base.Logic.Allᵖ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ i. \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\".le \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (z i))) (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)))) (\"ml.Mathlib.Topology.Defs.Induced.inst_topological_space_subtype\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (λ z. \"ml.Base.Logic.Allᵖ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ i. \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\".le \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (z i))) (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space))) (λ p. \"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" p.0 p.1)",
+      "dependencies": 42228,
+      "draft_sha256": "4df73a69955b4beb8dde842f05404a0d9e3d2764f7dce8fc320a9604bdc0aaa6",
+      "draft_signature": "pub continuous_orthant_flow : Continuous {0, 0} {X = Prod {0, 0} Real Orthant} {Y = Orthant} ⦃i1 = inst_topological_space_prod {0, 0}\n    {X = Real} ⦃cX = Real-coded⦄ {Y = Orthant} ⦃cY = Orthant-coded⦄ ⦃t₁ = (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄\n    ⦃t₂ = inst_topological_space_subtype {0} {X = State} ⦃cX = State-coded⦄ {p = λ z. Allᵖ {0} (Fin 6)\n    (λ i. (Real-inst_le).le Real-zero (z i))} ⦃t = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄⦄⦄\n    ⦃i2 = inst_topological_space_subtype {0} {X = State} ⦃cX = State-coded⦄ {p = λ z. Allᵖ {0} (Fin 6)\n    (λ i. (Real-inst_le).le Real-zero (z i))} ⦃t = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄⦄\n    (λ p. orthant_flow p.0 p.1)",
+      "lean": "Maths.Counterexample.continuous_orthantFlow",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 231,
+      "module": "Maths.Counterexample.GlobalFlow",
+      "native_answers": 17742,
+      "original": "Maths.Counterexample.continuous_orthantFlow : Continuous.{0, 0} fun p => Maths.Counterexample.orthantFlow p.1 p.2",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 37,
+      "reportTail": "-- it rests on 42228 other items; items that took an answer from native code: 17742; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "fdfa947ddffeb1943bd92154cf92e7d63afd0fd8af5eaa5ed5c784ef1838eecf"
+    },
+    "22": {
+      "antt": "ml.Maths.Counterexample.Trajectories.forward_support",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Trajectories.forward_support\" : (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x → (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → (t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"std.Logic.◌↔◌\" {0, 0} (\"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (x t i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\") (\"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (x \"ml.Mathlib.Basic.Real.Basic.Real-zero\" i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\") × \"std.Logic.◌↔◌\" {0, 0} (\"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (x t i)) (\"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (x \"ml.Mathlib.Basic.Real.Basic.Real-zero\" i))",
+      "dependencies": 35350,
+      "draft_sha256": "3d4bc4f58d8644b62d160b90a0a6a87a0c1eba7b900d238fc9d21679dca93017",
+      "draft_signature": "pub forward_support : {x : Real → State} (hx : ForwardSolution x) (i : Fin 6) {t : Real} (ht : ◌≤◌ {0} {α = Real}\n    ⦃i = Real-inst_le⦄ Real-zero t) → (◌↔◌ {0, 0} (◌≡◌ {0} {A = Real} (x t i) Real-zero) (◌≡◌ {0}\n    {A = Real} (x Real-zero i) Real-zero)) × ◌↔◌ {0, 0} (◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero\n    (x t i)) (◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero (x Real-zero i))",
+      "lean": "Maths.Counterexample.forward_support",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 58,
+      "module": "Maths.Counterexample.Trajectories",
+      "native_answers": 14008,
+      "original": "@Maths.Counterexample.forward_support : ∀ {x : ℝ → Maths.Counterexample.State},\n  Maths.Counterexample.ForwardSolution x →\n    ∀ (i : Fin 6) {t : ℝ},\n      LE.le.{0} 0 t → (Eq.{1} (x t i) 0 ↔ Eq.{1} (x 0 i) 0) ∧ (LT.lt.{0} 0 (x t i) ↔ LT.lt.{0} 0 (x 0 i))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 16,
+      "reportTail": "-- it rests on 35350 other items; items that took an answer from native code: 14008; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "f37f96213fa63930c54b1ae4d35b2d39871be552c399cd7118b258b493ec1bc7"
+    },
+    "23": {
+      "antt": "ml.Maths.Counterexample.EasyFaces.face1346_converges",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.EasyFaces.face1346_converges\" : (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"ml.Maths.Counterexample.EasyFaces.RelintFace\" \"ml.Maths.Counterexample.Certificate.weights1346\" (x t)) → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" x (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_top\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 4) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 3)) (\\nat 1))))",
+      "dependencies": 27194,
+      "draft_sha256": "e4c022b027d439ae31384f73165507cede5d8116503c368bf7be8b63cbd21ca1",
+      "draft_signature": "pub face1346_converges : {x : Real → State} (hx : ForwardSolution x) (hf : (t : Real) → ◌≤◌ {0} {α = Real}\n    ⦃i = Real-inst_le⦄ Real-zero t → RelintFace weights1346 (x t)) → Filter-Tendsto {0, 0} {α = Real} {β = State}\n    ⦃cβ = State-coded⦄ x (Filter-at_top {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄)\n    (nhds {0} {X = State} ⦃cX = State-coded⦄ ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    (cycle_node (Fin-of_nat 4 ⦃i1 = Nat-inst_ne_zero_succ 3⦄ 1)))",
+      "lean": "Maths.Counterexample.face1346_converges",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 128,
+      "module": "Maths.Counterexample.EasyFaces",
+      "native_answers": 11442,
+      "original": "@Maths.Counterexample.face1346_converges : ∀ {x : ℝ → Maths.Counterexample.State},\n  Maths.Counterexample.ForwardSolution x →\n    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.RelintFace Maths.Counterexample.weights1346 (x t)) →\n      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 1))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 50,
+      "reportTail": "-- it rests on 27194 other items; items that took an answer from native code: 11442; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "5fc09e66206a2428e9de293ddc04a471afa04b46cda948b20fff5fce8c28e997"
+    },
+    "24": {
+      "antt": "ml.Maths.Counterexample.EasyFaces.face12346_converges",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.EasyFaces.face12346_converges\" : (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"ml.Maths.Counterexample.EasyFaces.RelintFace\" \"ml.Maths.Counterexample.Certificate.weights12346\" (x t)) → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" x (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_top\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 4) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 3)) (\\nat 2))))",
+      "dependencies": 27228,
+      "draft_sha256": "e4c022b027d439ae31384f73165507cede5d8116503c368bf7be8b63cbd21ca1",
+      "draft_signature": "pub face12346_converges : {x : Real → State} (hx : ForwardSolution x) (hf : (t : Real) → ◌≤◌ {0} {α = Real}\n    ⦃i = Real-inst_le⦄ Real-zero t → RelintFace weights12346 (x t)) → Filter-Tendsto {0, 0} {α = Real}\n    {β = State} ⦃cβ = State-coded⦄ x (Filter-at_top {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄)\n    (nhds {0} {X = State} ⦃cX = State-coded⦄ ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    (cycle_node (Fin-of_nat 4 ⦃i1 = Nat-inst_ne_zero_succ 3⦄ 2)))",
+      "lean": "Maths.Counterexample.face12346_converges",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 136,
+      "module": "Maths.Counterexample.EasyFaces",
+      "native_answers": 11470,
+      "original": "@Maths.Counterexample.face12346_converges : ∀ {x : ℝ → Maths.Counterexample.State},\n  Maths.Counterexample.ForwardSolution x →\n    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.RelintFace Maths.Counterexample.weights12346 (x t)) →\n      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 2))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 53,
+      "reportTail": "-- it rests on 27228 other items; items that took an answer from native code: 11470; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "f0505ed546b518f5169ac0f107ed7be035026a7afe7f9ec6b3f9b08e7d907c3f"
+    },
+    "25": {
+      "antt": "ml.Maths.Counterexample.EasyFaces.face12356_converges",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.EasyFaces.face12356_converges\" : (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"ml.Maths.Counterexample.EasyFaces.RelintFace\" \"ml.Maths.Counterexample.Certificate.weights12356\" (x t)) → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" x (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_top\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 4) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 3)) (\\nat 0))))",
+      "dependencies": 27215,
+      "draft_sha256": "e4c022b027d439ae31384f73165507cede5d8116503c368bf7be8b63cbd21ca1",
+      "draft_signature": "pub face12356_converges : {x : Real → State} (hx : ForwardSolution x) (hf : (t : Real) → ◌≤◌ {0} {α = Real}\n    ⦃i = Real-inst_le⦄ Real-zero t → RelintFace weights12356 (x t)) → Filter-Tendsto {0, 0} {α = Real}\n    {β = State} ⦃cβ = State-coded⦄ x (Filter-at_top {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄)\n    (nhds {0} {X = State} ⦃cX = State-coded⦄ ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    (cycle_node (Fin-of_nat 4 ⦃i1 = Nat-inst_ne_zero_succ 3⦄ 0)))",
+      "lean": "Maths.Counterexample.face12356_converges",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 144,
+      "module": "Maths.Counterexample.EasyFaces",
+      "native_answers": 11458,
+      "original": "@Maths.Counterexample.face12356_converges : ∀ {x : ℝ → Maths.Counterexample.State},\n  Maths.Counterexample.ForwardSolution x →\n    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.RelintFace Maths.Counterexample.weights12356 (x t)) →\n      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 0))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 51,
+      "reportTail": "-- it rests on 27215 other items; items that took an answer from native code: 11458; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "fcf2d4ab2ef42e97907476cb8c9ab21819a32b694820804f10aff4c60192fcc4"
+    },
+    "26": {
+      "antt": "ml.Maths.Counterexample.Connections.hard_face_species_four_tendsto_zero",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Connections.hard_face_species_four_tendsto_zero\" : (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"ml.Maths.Counterexample.Connections.InHardFace\" (x t)) → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (λ t. x t (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 6) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 5)) (\\nat 3))) (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_top\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Basic.Real.Basic.Real-zero\")",
+      "dependencies": 26998,
+      "draft_sha256": "6f1d151e3a8412402226c043db6aa50c3bfcbef702797bc8efd6f7d4ef74d2a4",
+      "draft_signature": "pub hard_face_species_four_tendsto_zero : {x : Real → State} (hx : ForwardSolution x) (hf : (t : Real) → ◌≤◌ {0}\n    {α = Real} ⦃i = Real-inst_le⦄ Real-zero t → InHardFace (x t)) → Filter-Tendsto {0, 0} {α = Real} {β = Real}\n    ⦃cβ = Real-coded⦄ (λ t. x t (Fin-of_nat 6 ⦃i1 = Nat-inst_ne_zero_succ 5⦄ 3)) (Filter-at_top {0} {α = Real}\n    ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄) (nhds {0} {X = Real} ⦃cX = Real-coded⦄ ⦃i1 = (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄\n    Real-zero)",
+      "lean": "Maths.Counterexample.hard_face_species_four_tendsto_zero",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 146,
+      "module": "Maths.Counterexample.Connections",
+      "native_answers": 11283,
+      "original": "@Maths.Counterexample.hard_face_species_four_tendsto_zero : ∀ {x : ℝ → Maths.Counterexample.State},\n  Maths.Counterexample.ForwardSolution x →\n    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.InHardFace (x t)) →\n      Filter.Tendsto.{0, 0} (fun t => x t 3) Filter.atTop.{0} (nhds.{0} 0)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 30,
+      "reportTail": "-- it rests on 26998 other items; items that took an answer from native code: 11283; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "2e6874c20a9a10f23177360d6ce555153a675d80187c976c6002d9d52f13279c"
+    },
+    "27": {
+      "antt": "ml.Maths.Counterexample.Connections.hard_face_converges",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Connections.hard_face_converges\" : (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → \"ml.Maths.Counterexample.Trajectories.ForwardSolution\" x → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → \"ml.Maths.Counterexample.Connections.InHardFace\" (x t)) → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" x (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_top\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 4) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 3)) (\\nat 3))))",
+      "dependencies": 27228,
+      "draft_sha256": "6f1d151e3a8412402226c043db6aa50c3bfcbef702797bc8efd6f7d4ef74d2a4",
+      "draft_signature": "pub hard_face_converges : {x : Real → State} (hx : ForwardSolution x) (hf : (t : Real) → ◌≤◌ {0} {α = Real}\n    ⦃i = Real-inst_le⦄ Real-zero t → InHardFace (x t)) → Filter-Tendsto {0, 0} {α = Real} {β = State}\n    ⦃cβ = State-coded⦄ x (Filter-at_top {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄)\n    (nhds {0} {X = State} ⦃cX = State-coded⦄ ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    (cycle_node (Fin-of_nat 4 ⦃i1 = Nat-inst_ne_zero_succ 3⦄ 3)))",
+      "lean": "Maths.Counterexample.hard_face_converges",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 272,
+      "module": "Maths.Counterexample.Connections",
+      "native_answers": 11457,
+      "original": "@Maths.Counterexample.hard_face_converges : ∀ {x : ℝ → Maths.Counterexample.State},\n  Maths.Counterexample.ForwardSolution x →\n    (∀ (t : ℝ), LE.le.{0} 0 t → Maths.Counterexample.InHardFace (x t)) →\n      Filter.Tendsto.{0, 0} x Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode 3))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 56,
+      "reportTail": "-- it rests on 27228 other items; items that took an answer from native code: 11457; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "3f5b02528e744d7fa8723895c2baa7fe666031b4f247762d6c17f0fb3ce1d13e"
+    },
+    "28": {
+      "antt": "ml.Maths.Counterexample.CompactEdges.entire_cycle_edge",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.CompactEdges.entire_cycle_edge\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → \"Prim.∥◌∥₁\" {0} ((x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") × (((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Mathlib.Analysis.Calculus.Deriv.Basic.HasDerivAt\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\"ml.Mathlib.Analysis.Normed.Field.Basic.DenselyNormedField-to_nontrivially_normed_field\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-DenselyNormedField\") \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Algebra.Group.Pi.Basic.add_comm_group\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_add_comm_group\")) (\"ml.Mathlib.Algebra.Module.Pi.Pi-Function-module\" {0, 0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-NormedField\".to_field.to_comm_ring.to_ring.to_semiring \"ml.Mathlib.Basic.Real.Basic.Real-inst_ring\".to_semiring.to_add_comm_monoid (\"ml.Mathlib.Algebra.Module.Defs.Semiring-to_module\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-NormedField\".to_field.to_comm_ring.to_ring.to_semiring)) (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Mathlib.Topology.Algebra.MulAction.inst_continuous_s_mul_forall\" {0, 0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space) (λ a. (\"ml.Mathlib.Algebra.Group.Action.Defs.Monoid-to_mul_action\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-CommRing\".to_ring.to_semiring.to_monoid).to_semigroup_action.to_s_mul) (λ i. \"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsModuleTopology-to_continuous_s_mul\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add\" (\"ml.Init.Prelude.inst_s_mul_of_mul\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_mul\") \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsTopologicalSemiring-to_is_module_topology\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-semiring\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Topology.Algebra.Ring.Real.inst_is_topological_ring_real\".to_is_topological_semiring))) x (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" (x t)) t) × (((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Maths.Counterexample.CompactEdges.SourceFace\" k (x t)) × (\"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" x (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_bot\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) × \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" x (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_top\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" (\"ml.Init.Data.Fin.Basic.Fin-add\" (\\nat 4) k (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 4) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 3)) (\\nat 1)))))))))",
+      "dependencies": 42815,
+      "draft_sha256": "bbfb335d51af696b72d89d8889ed3edbde5da08086ef6ceadcb318bd183fe317",
+      "draft_signature": "pub entire_cycle_edge : (k : Fin 4) → ∥◌∥₁ {0} ((z : Real → State) × (((t : Real) → HasDerivAt {0, 0}\n    {𝕜 = Real} ⦃c𝕜 = Real-coded⦄ ⦃i1 = DenselyNormedField-to_nontrivially_normed_field {0} {α = Real}\n    ⦃cα = Real-coded⦄ ⦃i1 = Real-DenselyNormedField⦄⦄ {F = State} ⦃cF = State-coded⦄ ⦃i2 = add_comm_group {0, 0}\n    {I = Fin 6} ⦃cI = Fin-coded {n = 6}⦄ {f = λ _. Real} ⦃cf = λ _. Real-coded⦄ ⦃i1 = λ _. Real-inst_add_comm_group⦄⦄\n    ⦃i3 = Pi-Function-module {0, 0, 0} (Fin 6) ⦃cI = Fin-coded {n = 6}⦄ Real Real ⦃cβ = Real-coded⦄ ⦃i1 = (Real-NormedField).to_field.to_comm_ring.to_ring.to_semiring⦄\n    ⦃i2 = (Real-inst_ring).to_semiring.to_add_comm_monoid⦄ ⦃i3 = Semiring-to_module {0} {R = Real} ⦃cR = Real-coded⦄\n    ⦃i1 = (Real-NormedField).to_field.to_comm_ring.to_ring.to_semiring⦄⦄⦄ ⦃i4 = Pi-TopologicalSpace {0, 0}\n    {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    ⦃i5 = inst_continuous_s_mul_forall {0, 0, 0} Real Real-coded (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    (Fin 6) (Fin-coded {n = 6}) (λ _. Real) (λ _. Real-coded) (λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space)\n    (λ _. (Monoid-to_mul_action {0} Real ⦃cM = Real-coded⦄ ⦃i1 = (Real-CommRing).to_ring.to_semiring.to_monoid⦄).to_semigroup_action.to_s_mul)\n    (λ _. IsModuleTopology-to_continuous_s_mul {0, 0} Real Real-coded (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    Real Real-coded Real-inst_add (inst_s_mul_of_mul {0} {α = Real} ⦃i1 = Real-inst_mul⦄) (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    (IsTopologicalSemiring-to_is_module_topology {0} Real Real-coded Real-semiring (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    (inst_is_topological_ring_real).to_is_topological_semiring))⦄ z (Maths-Counterexample-field (z t)) t) × (((t : Real) →\n    SourceFace k (z t)) × ((Filter-Tendsto {0, 0} {α = Real} {β = State} ⦃cβ = State-coded⦄ z (Filter-at_bot {0}\n    {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄) (nhds {0} {X = State} ⦃cX = State-coded⦄\n    ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄\n    ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄ (cycle_node k))) × Filter-Tendsto {0, 0}\n    {α = Real} {β = State} ⦃cβ = State-coded⦄ z (Filter-at_top {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄)\n    (nhds {0} {X = State} ⦃cX = State-coded⦄ ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded\n    {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    (cycle_node (Fin-add {n = 4} k (Fin-of_nat 4 ⦃i1 = Nat-inst_ne_zero_succ 3⦄ 1))))))))",
+      "lean": "Maths.Counterexample.entire_cycle_edge",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 243,
+      "module": "Maths.Counterexample.CompactEdges",
+      "native_answers": 18162,
+      "original": "Maths.Counterexample.entire_cycle_edge : ∀ (k : Fin 4),\n  ∃ z,\n    (∀ (t : ℝ), HasDerivAt.{0, 0} z (Maths.Counterexample.field (z t)) t) ∧\n      (∀ (t : ℝ), Maths.Counterexample.SourceFace k (z t)) ∧\n        Filter.Tendsto.{0, 0} z Filter.atBot.{0} (nhds.{0} (Maths.Counterexample.cycleNode k)) ∧\n          Filter.Tendsto.{0, 0} z Filter.atTop.{0} (nhds.{0} (Maths.Counterexample.cycleNode (HAdd.hAdd.{0, 0, 0} k 1)))",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 147,
+      "reportTail": "-- it rests on 42815 other items; items that took an answer from native code: 18162; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "e979a3b56703d306dffd81ce910502e733f356fd42b6f1c3443079c676465a9c"
+    },
+    "29": {
+      "antt": "ml.Maths.Counterexample.Orbit.first_connection",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.Orbit.first_connection\" : \"ml.Maths.Counterexample.Orbit.BoundaryConnection\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 4) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 3)) (\\nat 0))) (\"ml.Maths.Counterexample.Certificate.cycle_node\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 4) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 3)) (\\nat 1)))",
+      "dependencies": 18476,
+      "draft_sha256": "733bc96a09e118e51ff92ab6c025aab4fe2e473cc7aa7d9d02e0957f32092381",
+      "draft_signature": "pub first_connection : BoundaryConnection (cycle_node (Fin-of_nat 4 ⦃i1 = Nat-inst_ne_zero_succ 3⦄ 0)) (cycle_node\n    (Fin-of_nat 4 ⦃i1 = Nat-inst_ne_zero_succ 3⦄ 1))",
+      "lean": "Maths.Counterexample.first_connection",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 21,
+      "module": "Maths.Counterexample.Orbit",
+      "native_answers": 7315,
+      "original": "Maths.Counterexample.first_connection : Maths.Counterexample.BoundaryConnection (Maths.Counterexample.cycleNode 0)\n  (Maths.Counterexample.cycleNode 1)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Orbit"
+      ],
+      "projectReachableIncludingRoot": 20,
+      "reportTail": "-- it rests on 18476 other items; items that took an answer from native code: 7315; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "8fef461841926f3d6162e21b999dd8f9ca6577bba544c901fc9f2aa1324bbaa1"
+    },
+    "30": {
+      "antt": "ml.Maths.Counterexample.BranchUniqueness.outgoing_orbits_meet",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.BranchUniqueness.outgoing_orbits_meet\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → (x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → (y : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.Certificate.State\") → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Mathlib.Analysis.Calculus.Deriv.Basic.HasDerivAt\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\"ml.Mathlib.Analysis.Normed.Field.Basic.DenselyNormedField-to_nontrivially_normed_field\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-DenselyNormedField\") \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add_comm_group\" (\"ml.Mathlib.Algebra.Module.Defs.Semiring-to_module\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-NormedField\".to_field.to_comm_ring.to_ring.to_semiring) \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsModuleTopology-to_continuous_s_mul\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add\" (\"ml.Mathlib.Algebra.Group.Action.Defs.Monoid-to_mul_action\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-CommRing\".to_ring.to_semiring.to_monoid).to_semigroup_action.to_s_mul \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsTopologicalSemiring-to_is_module_topology\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-semiring\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Topology.Algebra.Ring.Real.inst_is_topological_ring_real\".to_is_topological_semiring)) (λ s. x s i) (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" (x t) i) t) → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Mathlib.Analysis.Calculus.Deriv.Basic.HasDerivAt\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\"ml.Mathlib.Analysis.Normed.Field.Basic.DenselyNormedField-to_nontrivially_normed_field\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-DenselyNormedField\") \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add_comm_group\" (\"ml.Mathlib.Algebra.Module.Defs.Semiring-to_module\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-NormedField\".to_field.to_comm_ring.to_ring.to_semiring) \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsModuleTopology-to_continuous_s_mul\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add\" (\"ml.Mathlib.Algebra.Group.Action.Defs.Monoid-to_mul_action\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-CommRing\".to_ring.to_semiring.to_monoid).to_semigroup_action.to_s_mul \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsTopologicalSemiring-to_is_module_topology\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-semiring\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Topology.Algebra.Ring.Real.inst_is_topological_ring_real\".to_is_topological_semiring)) (λ s. y s i) (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" (y t) i) t) → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" x (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_bot\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) → \"ml.Mathlib.Order.Filter.Defs.Filter-Tendsto\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" y (\"ml.Mathlib.Order.Filter.AtTopBot.Defs.Filter-at_bot\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\") (\"ml.Mathlib.Topology.Defs.Filter.nhds\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (x t (\"ml.Maths.Counterexample.Certificate.invader\" k))) → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (y t (\"ml.Maths.Counterexample.Certificate.invader\" k))) → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" → (\"std.Path.◌≡◌\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) i (\"ml.Maths.Counterexample.Certificate.invader\" k) → \"Prim.⊥\") → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (x t i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\") → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → (i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (\"ml.Maths.Counterexample.Certificate.cycle_node\" k i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" → (\"std.Path.◌≡◌\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) i (\"ml.Maths.Counterexample.Certificate.invader\" k) → \"Prim.⊥\") → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (y t i) \"ml.Mathlib.Basic.Real.Basic.Real-zero\") → (T : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"Prim.∥◌∥₁\" {0} ((x' : \"ml.Mathlib.Basic.Real.Basic.Real\") × \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (x T) (y x'))",
+      "dependencies": 29049,
+      "draft_sha256": "43b75b8f5a2d8539a654b6d3fa6112dae27ee455629591696759ece6393fb456",
+      "draft_signature": "pub outgoing_orbits_meet : (k : Fin 4) (x y : Real → State) (hx : (t : Real) → (i : Fin 6) → HasDerivAt {0, 0}\n    {𝕜 = Real} ⦃c𝕜 = Real-coded⦄ ⦃i1 = DenselyNormedField-to_nontrivially_normed_field {0} {α = Real}\n    ⦃cα = Real-coded⦄ ⦃i1 = Real-DenselyNormedField⦄⦄ {F = Real} ⦃cF = Real-coded⦄ ⦃i2 = Real-inst_add_comm_group⦄\n    ⦃i3 = Semiring-to_module {0} {R = Real} ⦃cR = Real-coded⦄ ⦃i1 = (Real-NormedField).to_field.to_comm_ring.to_ring.to_semiring⦄⦄\n    ⦃i4 = (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄ ⦃i5 = IsModuleTopology-to_continuous_s_mul {0, 0}\n    Real Real-coded (Real-pseudo_metric_space).to_uniform_space.to_topological_space Real Real-coded Real-inst_add\n    (Monoid-to_mul_action {0} Real ⦃cM = Real-coded⦄ ⦃i1 = (Real-CommRing).to_ring.to_semiring.to_monoid⦄).to_semigroup_action.to_s_mul\n    (Real-pseudo_metric_space).to_uniform_space.to_topological_space (IsTopologicalSemiring-to_is_module_topology {0}\n    Real Real-coded Real-semiring (Real-pseudo_metric_space).to_uniform_space.to_topological_space (inst_is_topological_ring_real).to_is_topological_semiring)⦄\n    (λ s. x s i) (Maths-Counterexample-field (x t) i) t) (hy : (t : Real) → (i : Fin 6) → HasDerivAt {0, 0}\n    {𝕜 = Real} ⦃c𝕜 = Real-coded⦄ ⦃i1 = DenselyNormedField-to_nontrivially_normed_field {0} {α = Real}\n    ⦃cα = Real-coded⦄ ⦃i1 = Real-DenselyNormedField⦄⦄ {F = Real} ⦃cF = Real-coded⦄ ⦃i2 = Real-inst_add_comm_group⦄\n    ⦃i3 = Semiring-to_module {0} {R = Real} ⦃cR = Real-coded⦄ ⦃i1 = (Real-NormedField).to_field.to_comm_ring.to_ring.to_semiring⦄⦄\n    ⦃i4 = (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄ ⦃i5 = IsModuleTopology-to_continuous_s_mul {0, 0}\n    Real Real-coded (Real-pseudo_metric_space).to_uniform_space.to_topological_space Real Real-coded Real-inst_add\n    (Monoid-to_mul_action {0} Real ⦃cM = Real-coded⦄ ⦃i1 = (Real-CommRing).to_ring.to_semiring.to_monoid⦄).to_semigroup_action.to_s_mul\n    (Real-pseudo_metric_space).to_uniform_space.to_topological_space (IsTopologicalSemiring-to_is_module_topology {0}\n    Real Real-coded Real-semiring (Real-pseudo_metric_space).to_uniform_space.to_topological_space (inst_is_topological_ring_real).to_is_topological_semiring)⦄\n    (λ s. y s i) (Maths-Counterexample-field (y t) i) t) (bx : Filter-Tendsto {0, 0} {α = Real} {β = State} ⦃cβ = State-coded⦄\n    x (Filter-at_bot {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄) (nhds {0} {X = State}\n    ⦃cX = State-coded⦄ ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {Y = λ _. Real}\n    ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    (cycle_node k))) (by' : Filter-Tendsto {0, 0} {α = Real} {β = State} ⦃cβ = State-coded⦄ y (Filter-at_bot {0}\n    {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-inst_preorder⦄) (nhds {0} {X = State} ⦃cX = State-coded⦄\n    ⦃i1 = Pi-TopologicalSpace {0, 0} {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄\n    ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄ (cycle_node k))) (px : (t : Real) →\n    ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero (x t (invader k))) (py : (t : Real) → ◌<◌ {0}\n    {α = Real} ⦃i = Real-inst_lt⦄ Real-zero (y t (invader k))) (ax : (t : Real) → (i : Fin 6) → ◌≡◌ {0}\n    {A = Real} (cycle_node k i) Real-zero → (◌≡◌ {0} {A = Fin 6} i (invader k) → ⊥) → ◌≡◌ {0}\n    {A = Real} (x t i) Real-zero) (ay : (t : Real) → (i : Fin 6) → ◌≡◌ {0} {A = Real} (cycle_node k i)\n    Real-zero → (◌≡◌ {0} {A = Fin 6} i (invader k) → ⊥) → ◌≡◌ {0} {A = Real} (y t i) Real-zero)\n    (T : Real) → ∥◌∥₁ {0} ((S : Real) × ◌≡◌ {0} {A = State} (x T) (y S))",
+      "lean": "Maths.Counterexample.outgoing_orbits_meet",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 264,
+      "module": "Maths.Counterexample.BranchUniqueness",
+      "native_answers": 12497,
+      "original": "Maths.Counterexample.outgoing_orbits_meet : ∀ (k : Fin 4) (x y : ℝ → Maths.Counterexample.State),\n  (∀ (t : ℝ) (i : Fin 6), HasDerivAt.{0, 0} (fun s => x s i) (Maths.Counterexample.field (x t) i) t) →\n    (∀ (t : ℝ) (i : Fin 6), HasDerivAt.{0, 0} (fun s => y s i) (Maths.Counterexample.field (y t) i) t) →\n      Filter.Tendsto.{0, 0} x Filter.atBot.{0} (nhds.{0} (Maths.Counterexample.cycleNode k)) →\n        Filter.Tendsto.{0, 0} y Filter.atBot.{0} (nhds.{0} (Maths.Counterexample.cycleNode k)) →\n          (∀ (t : ℝ), LT.lt.{0} 0 (x t (Maths.Counterexample.invader k))) →\n            (∀ (t : ℝ), LT.lt.{0} 0 (y t (Maths.Counterexample.invader k))) →\n              (∀ (t : ℝ) (i : Fin 6),\n                  Eq.{1} (Maths.Counterexample.cycleNode k i) 0 →\n                    Ne.{1} i (Maths.Counterexample.invader k) → Eq.{1} (x t i) 0) →\n                (∀ (t : ℝ) (i : Fin 6),\n                    Eq.{1} (Maths.Counterexample.cycleNode k i) 0 →\n                      Ne.{1} i (Maths.Counterexample.invader k) → Eq.{1} (y t i) 0) →\n                  ∀ (T : ℝ), ∃ S, Eq.{1} (x T) (y S)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.BranchUniqueness",
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 73,
+      "reportTail": "-- it rests on 29049 other items; items that took an answer from native code: 12497; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "0d02446af1b24adc33834f476d0ec498c01997aee07f7a19de06784a0c2e75a3"
+    },
+    "31": {
+      "antt": "ml.Maths.Counterexample.ExitCapture.first_exit_capture",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.ExitCapture.first_exit_capture\" : (k : \"ml.Init.Prelude.Fin\" (\\nat 4)) → (r : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" r → (W : \"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") → \"ml.Mathlib.Topology.Defs.Basic.IsOpen\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Mathlib.Topology.Defs.Induced.inst_topological_space_subtype\" {0} \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (λ z. \"ml.Base.Logic.Allᵖ\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ i. \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\".le \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (z i))) (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space))) W → ((x : \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.GlobalFlow.Orthant\") → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Mathlib.Analysis.Calculus.Deriv.Basic.HasDerivAt\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\"ml.Mathlib.Analysis.Normed.Field.Basic.DenselyNormedField-to_nontrivially_normed_field\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-DenselyNormedField\") \"ml.Maths.Counterexample.Certificate.State\" \"ml.Maths.Counterexample.Certificate.State-coded\" (\"ml.Mathlib.Algebra.Group.Pi.Basic.add_comm_group\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_add_comm_group\")) (\"ml.Mathlib.Algebra.Module.Pi.Pi-Function-module\" {0, 0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-NormedField\".to_field.to_comm_ring.to_ring.to_semiring \"ml.Mathlib.Basic.Real.Basic.Real-inst_ring\".to_semiring.to_add_comm_monoid (\"ml.Mathlib.Algebra.Module.Defs.Semiring-to_module\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Analysis.Normed.Field.Basic.Real-NormedField\".to_field.to_comm_ring.to_ring.to_semiring)) (\"ml.Mathlib.Topology.Constructions.Root.Pi-TopologicalSpace\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space)) (\"ml.Mathlib.Topology.Algebra.MulAction.inst_continuous_s_mul_forall\" {0, 0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space) (λ a. (\"ml.Mathlib.Algebra.Group.Action.Defs.Monoid-to_mul_action\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-CommRing\".to_ring.to_semiring.to_monoid).to_semigroup_action.to_s_mul) (λ i. \"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsModuleTopology-to_continuous_s_mul\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_add\" (\"ml.Init.Prelude.inst_s_mul_of_mul\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_mul\") \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space (\"ml.Mathlib.Topology.Algebra.Module.ModuleTopology.IsTopologicalSemiring-to_is_module_topology\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" \"ml.Mathlib.Basic.Real.Basic.Real-semiring\" \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\".to_uniform_space.to_topological_space \"ml.Mathlib.Topology.Algebra.Ring.Real.inst_is_topological_ring_real\".to_is_topological_semiring))) (λ t1. (x t1).val) (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" (x t).val) t) → ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" t \"ml.Mathlib.Basic.Real.Basic.Real-zero\" → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" ((\"ml.Mathlib.Topology.MetricSpace.Pseudo.Pi.pseudo_metric_space_pi\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\")).to_dist.dist (x t).val (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) r) → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" ((\"ml.Mathlib.Topology.MetricSpace.Pseudo.Pi.pseudo_metric_space_pi\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\")).to_dist.dist (x \"ml.Mathlib.Basic.Real.Basic.Real-zero\").val (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) r → \"ml.Base.Classes.Membership-mem\" {0, 0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") (\"ml.Mathlib.Data.Set.Defs.Set-inst_membership\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") W (x \"ml.Mathlib.Basic.Real.Basic.Real-zero\")) → \"Prim.∥◌∥₁\" {0} ((x : \"ml.Mathlib.Basic.Real.Basic.Real\") × (\"ml.Base.Notation.◌>◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" x \"ml.Mathlib.Basic.Real.Basic.Real-zero\" × ((z : \"ml.Maths.Counterexample.GlobalFlow.Orthant\") → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" ((\"ml.Mathlib.Topology.MetricSpace.Pseudo.Pi.pseudo_metric_space_pi\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\")).to_dist.dist z.val (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) x → (T : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌≥◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" T \"ml.Mathlib.Basic.Real.Basic.Real-zero\" → \"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" ((\"ml.Mathlib.Topology.MetricSpace.Pseudo.Pi.pseudo_metric_space_pi\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\")).to_dist.dist (\"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" T z).val (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) r → ((s : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Classes.Membership-mem\" {0, 0} \"ml.Mathlib.Basic.Real.Basic.Real\" (\"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\") (\"ml.Mathlib.Data.Set.Defs.Set-inst_membership\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\") (\"ml.Mathlib.Order.Interval.Set.Defs.Set-icc\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_preorder\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" T) s → \"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" ((\"ml.Mathlib.Topology.MetricSpace.Pseudo.Pi.pseudo_metric_space_pi\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (\"ml.Init.Prelude.Fin-coded\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-coded\") (\"ml.Mathlib.Data.Fintype.Basic.Fin-fintype\" (\\nat 6)) (λ a. \"ml.Mathlib.Topology.MetricSpace.Pseudo.Defs.Real-pseudo_metric_space\")).to_dist.dist (\"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" s z).val (\"ml.Maths.Counterexample.Certificate.cycle_node\" k)) r) → \"ml.Base.Classes.Membership-mem\" {0, 0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\" (\"ml.Mathlib.Data.Set.Defs.Set\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") (\"ml.Mathlib.Data.Set.Defs.Set-inst_membership\" {0} \"ml.Maths.Counterexample.GlobalFlow.Orthant\") W (\"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" T z))))",
+      "dependencies": 42375,
+      "draft_sha256": "15747dc79c238392ce3422f7510414360e80b69a3e6588ee03a7986bc8b03434",
+      "draft_signature": "pub first_exit_capture : (k : Fin 4) {r : Real} (hr : ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero r)\n    (W : Set {0} Orthant) (hW : IsOpen {0} {X = Orthant} ⦃i1 = inst_topological_space_subtype {0} {X = State}\n    ⦃cX = State-coded⦄ {p = λ z. Allᵖ {0} (Fin 6) (λ i. (Real-inst_le).le Real-zero (z i))} ⦃t = Pi-TopologicalSpace {0, 0}\n    {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄⦄\n    W) (capture : (x : Real → Orthant) → ((t : Real) → HasDerivAt {0, 0} {𝕜 = Real} ⦃c𝕜 = Real-coded⦄\n    ⦃i1 = DenselyNormedField-to_nontrivially_normed_field {0} {α = Real} ⦃cα = Real-coded⦄ ⦃i1 = Real-DenselyNormedField⦄⦄\n    {F = State} ⦃cF = State-coded⦄ ⦃i2 = add_comm_group {0, 0} {I = Fin 6} ⦃cI = Fin-coded {n = 6}⦄ {f = λ _. Real}\n    ⦃cf = λ _. Real-coded⦄ ⦃i1 = λ _. Real-inst_add_comm_group⦄⦄ ⦃i3 = Pi-Function-module {0, 0, 0}\n    (Fin 6) ⦃cI = Fin-coded {n = 6}⦄ Real Real ⦃cβ = Real-coded⦄ ⦃i1 = (Real-NormedField).to_field.to_comm_ring.to_ring.to_semiring⦄\n    ⦃i2 = (Real-inst_ring).to_semiring.to_add_comm_monoid⦄ ⦃i3 = Semiring-to_module {0} {R = Real} ⦃cR = Real-coded⦄\n    ⦃i1 = (Real-NormedField).to_field.to_comm_ring.to_ring.to_semiring⦄⦄⦄ ⦃i4 = Pi-TopologicalSpace {0, 0}\n    {ι = Fin 6} ⦃cι = Fin-coded {n = 6}⦄ {Y = λ _. Real} ⦃cY = λ _. Real-coded⦄ ⦃t₂ = λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space⦄⦄\n    ⦃i5 = inst_continuous_s_mul_forall {0, 0, 0} Real Real-coded (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    (Fin 6) (Fin-coded {n = 6}) (λ _. Real) (λ _. Real-coded) (λ _. (Real-pseudo_metric_space).to_uniform_space.to_topological_space)\n    (λ _. (Monoid-to_mul_action {0} Real ⦃cM = Real-coded⦄ ⦃i1 = (Real-CommRing).to_ring.to_semiring.to_monoid⦄).to_semigroup_action.to_s_mul)\n    (λ _. IsModuleTopology-to_continuous_s_mul {0, 0} Real Real-coded (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    Real Real-coded Real-inst_add (inst_s_mul_of_mul {0} {α = Real} ⦃i1 = Real-inst_mul⦄) (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    (IsTopologicalSemiring-to_is_module_topology {0} Real Real-coded Real-semiring (Real-pseudo_metric_space).to_uniform_space.to_topological_space\n    (inst_is_topological_ring_real).to_is_topological_semiring))⦄ (λ t1. (x t1).val) (Maths-Counterexample-field\n    (x t).val) t) → ((t : Real) → ◌≤◌ {0} {α = Real} ⦃i = Real-inst_le⦄ t Real-zero → ◌≤◌ {0}\n    {α = Real} ⦃i = Real-inst_le⦄ ((pseudo_metric_space_pi {0, 0} {β = Fin 6} ⦃cβ = Fin-coded {n = 6}⦄\n    {X = λ _. Real} ⦃cX = λ _. Real-coded⦄ ⦃i1 = Fin-fintype 6⦄ ⦃i2 = λ _. Real-pseudo_metric_space⦄).to_dist.dist\n    (x t).val (cycle_node k)) r) → ◌≡◌ {0} {A = Real} ((pseudo_metric_space_pi {0, 0} {β = Fin 6} ⦃cβ = Fin-coded\n    {n = 6}⦄ {X = λ _. Real} ⦃cX = λ _. Real-coded⦄ ⦃i1 = Fin-fintype 6⦄ ⦃i2 = λ _. Real-pseudo_metric_space⦄).to_dist.dist\n    (x Real-zero).val (cycle_node k)) r → Membership-mem {0, 0} {α = Orthant} {γ = Set {0} Orthant} ⦃i = Set-inst_membership {0}\n    {α = Orthant}⦄ W (x Real-zero)) → ∥◌∥₁ {0} ((δ : Real) × ((◌>◌ {0} {α = Real} ⦃i = Real-inst_lt⦄\n    δ Real-zero) × ((z : Orthant) → ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ ((pseudo_metric_space_pi {0, 0}\n    {β = Fin 6} ⦃cβ = Fin-coded {n = 6}⦄ {X = λ _. Real} ⦃cX = λ _. Real-coded⦄ ⦃i1 = Fin-fintype\n    6⦄ ⦃i2 = λ _. Real-pseudo_metric_space⦄).to_dist.dist z.val (cycle_node k)) δ → (T : Real) → ◌≥◌ {0}\n    {α = Real} ⦃i = Real-inst_le⦄ T Real-zero → ◌≡◌ {0} {A = Real} ((pseudo_metric_space_pi {0, 0}\n    {β = Fin 6} ⦃cβ = Fin-coded {n = 6}⦄ {X = λ _. Real} ⦃cX = λ _. Real-coded⦄ ⦃i1 = Fin-fintype\n    6⦄ ⦃i2 = λ _. Real-pseudo_metric_space⦄).to_dist.dist (orthant_flow T z).val (cycle_node k)) r → ((s : Real) →\n    Membership-mem {0, 0} {α = Real} {γ = Set {0} Real} ⦃i = Set-inst_membership {0} {α = Real}⦄ (Set-icc {0}\n    {α = Real} ⦃i1 = Real-inst_preorder⦄ Real-zero T) s → ◌≤◌ {0} {α = Real} ⦃i = Real-inst_le⦄\n    ((pseudo_metric_space_pi {0, 0} {β = Fin 6} ⦃cβ = Fin-coded {n = 6}⦄ {X = λ _. Real} ⦃cX = λ _. Real-coded⦄\n    ⦃i1 = Fin-fintype 6⦄ ⦃i2 = λ _. Real-pseudo_metric_space⦄).to_dist.dist (orthant_flow s z).val (cycle_node\n    k)) r) → Membership-mem {0, 0} {α = Orthant} {γ = Set {0} Orthant} ⦃i = Set-inst_membership {0} {α = Orthant}⦄\n    W (orthant_flow T z))))",
+      "lean": "Maths.Counterexample.first_exit_capture",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 19,
+      "module": "Maths.Counterexample.ExitCapture",
+      "native_answers": 17837,
+      "original": "Maths.Counterexample.first_exit_capture : ∀ (k : Fin 4) {r : ℝ},\n  LT.lt.{0} 0 r →\n    ∀ (W : Set.{0} Maths.Counterexample.Orthant),\n      IsOpen.{0} W →\n        (∀ (x : ℝ → Maths.Counterexample.Orthant),\n            (∀ (t : ℝ), HasDerivAt.{0, 0} (fun s => ↑(x s)) (Maths.Counterexample.field ↑(x t)) t) →\n              (∀ (t : ℝ), LE.le.{0} t 0 → LE.le.{0} (Dist.dist.{0} (↑(x t)) (Maths.Counterexample.cycleNode k)) r) →\n                Eq.{1} (Dist.dist.{0} (↑(x 0)) (Maths.Counterexample.cycleNode k)) r → Membership.mem.{0, 0} W (x 0)) →\n          ∃ δ,\n            GT.gt.{0} δ 0 ∧\n              ∀ (z : Maths.Counterexample.Orthant),\n                LT.lt.{0} (Dist.dist.{0} (↑z) (Maths.Counterexample.cycleNode k)) δ →\n                  ∀ (T : ℝ),\n                    GE.ge.{0} T 0 →\n                      Eq.{1}\n                          (Dist.dist.{0} (↑(Maths.Counterexample.orthantFlow T z)) (Maths.Counterexample.cycleNode k))\n                          r →\n                        (∀ (s : ℝ),\n                            Membership.mem.{0, 0} (Set.Icc.{0} 0 T) s →\n                              LE.le.{0}\n                                (Dist.dist.{0} (↑(Maths.Counterexample.orthantFlow s z))\n                                  (Maths.Counterexample.cycleNode k))\n                                r) →\n                          Membership.mem.{0, 0} W (Maths.Counterexample.orthantFlow T z)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.ExitCapture",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 58,
+      "reportTail": "-- it rests on 42375 other items; items that took an answer from native code: 17837; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "1c11df2a8cd40d5c81e8c8950be4e92f893ce42aa3096307f61f9091441afd0d"
+    },
+    "32": {
+      "antt": "ml.Maths.Counterexample.BoundaryCycle.witness_boundary_attracts",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.BoundaryCycle.witness_boundary_attracts\" : \"ml.Maths.Counterexample.CycleAttraction.RelativeBoundaryAttraction\" (λ z t. \"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t z) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\")",
+      "dependencies": 43150,
+      "draft_sha256": "3f20668fb60dc148fdb3b84f81c02fad243267d002ce02a90801b188de73199d",
+      "draft_signature": "pub witness_boundary_attracts : RelativeBoundaryAttraction (λ z t. orthant_flow t z) (cycle_set witness_edge)",
+      "lean": "Maths.Counterexample.witness_boundary_attracts",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 92,
+      "module": "Maths.Counterexample.BoundaryCycle",
+      "native_answers": 18380,
+      "original": "Maths.Counterexample.witness_boundary_attracts : Maths.Counterexample.RelativeBoundaryAttraction\n  (fun z t => Maths.Counterexample.orthantFlow t z) (Maths.Counterexample.cycleSet Maths.Counterexample.witnessEdge)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.BackwardLimit",
+        "Maths.Counterexample.BoundaryChain",
+        "Maths.Counterexample.BoundaryCycle",
+        "Maths.Counterexample.BoundaryFaces",
+        "Maths.Counterexample.BranchUniqueness",
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.ExitCapture",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 278,
+      "reportTail": "-- it rests on 43150 other items; items that took an answer from native code: 18380; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "d8b304a8e8a857fa61ee1d1471b3cc4dfa4a3455bb1af806a405d5913f246c2e"
+    },
+    "33": {
+      "antt": "ml.Maths.Counterexample.CycleAttraction.witness_is_boundary_cycle",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.CycleAttraction.witness_is_boundary_cycle\" : \"ml.Maths.Counterexample.CycleAttraction.IsBoundaryCycle\" \"ml.Maths.Counterexample.CycleAttraction.witness_edge\"",
+      "dependencies": 42833,
+      "draft_sha256": "48a3df99bd8e5bce44a595f65fbc2b8b135178f13c3e671fc872ffb65e65e54b",
+      "draft_signature": "pub witness_is_boundary_cycle : IsBoundaryCycle witness_edge",
+      "lean": "Maths.Counterexample.witness_is_boundary_cycle",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 158,
+      "module": "Maths.Counterexample.CycleAttraction",
+      "native_answers": 18177,
+      "original": "Maths.Counterexample.witness_is_boundary_cycle : Maths.Counterexample.IsBoundaryCycle Maths.Counterexample.witnessEdge",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit",
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 161,
+      "reportTail": "-- it rests on 42833 other items; items that took an answer from native code: 18177; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "71706fab34ab20cfa747c924baf77e37d4aaa7afafacffa99c828bacadedf612"
+    },
+    "34": {
+      "antt": "ml.Maths.Counterexample.CycleAttraction.witness_attracts_of_boundary",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.CycleAttraction.witness_attracts_of_boundary\" : (e : \"ml.Init.Prelude.Fin\" (\\nat 4) → \"ml.Mathlib.Basic.Real.Basic.Real\" → \"ml.Maths.Counterexample.CycleAttraction.LVPhase\") → \"ml.Maths.Counterexample.CycleAttraction.IsBoundaryCycle\" e → \"ml.Maths.Counterexample.CycleAttraction.RelativeBoundaryAttraction\" (λ x t. \"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t x) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" e) → \"ml.Maths.Counterexample.CycleAttraction.AsymptoticallyStable\" (λ x t. \"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" t x) (\"ml.Maths.Counterexample.CycleAttraction.cycle_set\" e) × \"Prim.∥◌∥₁\" {0} ((x : \"ml.Maths.Counterexample.CycleAttraction.LVPhase\") × (((i : \"ml.Init.Prelude.Fin\" (\\nat 6)) → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (x.val i)) × ((t : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" \"ml.Mathlib.Basic.Real.Basic.Real-zero\" t → (L : \"ml.Mathlib.Basic.Real.Basic.Real\") → \"Prim.∥◌∥₁\" {0} ((x' : \"ml.Mathlib.Basic.Real.Basic.Real\") × (\"ml.Base.Notation.◌≤◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\" L x' × \"Prim.∥◌∥₁\" {0} ((x'' : \"ml.Init.Prelude.Fin\" (\\nat 6)) × \"ml.Base.Notation.◌<◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_lt\" ((\"ml.Maths.Counterexample.GlobalFlow.orthant_flow\" x' x).val x'') t))))))",
+      "dependencies": 42572,
+      "draft_sha256": "48a3df99bd8e5bce44a595f65fbc2b8b135178f13c3e671fc872ffb65e65e54b",
+      "draft_signature": "pub witness_attracts_of_boundary : (e : Fin 4 → Real → LVPhase) (hedge : IsBoundaryCycle e) (hb : RelativeBoundaryAttraction\n    (λ x t. orthant_flow t x) (cycle_set e)) → (AsymptoticallyStable (λ x t. orthant_flow t x) (cycle_set e)) ×\n    ∥◌∥₁ {0} ((x : LVPhase) × (((i : Fin 6) → ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero\n    (x.val i)) × ((t : Real) → ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ Real-zero t → (L : Real) →\n    ∥◌∥₁ {0} ((t1 : Real) × ((◌≤◌ {0} {α = Real} ⦃i = Real-inst_le⦄ L t1) × ∥◌∥₁ {0}\n    ((i : Fin 6) × ◌<◌ {0} {α = Real} ⦃i = Real-inst_lt⦄ ((orthant_flow t1 x).val i) t))))))",
+      "lean": "Maths.Counterexample.witness_attracts_of_boundary",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 195,
+      "module": "Maths.Counterexample.CycleAttraction",
+      "native_answers": 17956,
+      "original": "Maths.Counterexample.witness_attracts_of_boundary : ∀ (e : Fin 4 → ℝ → Maths.Counterexample.LVPhase),\n  Maths.Counterexample.IsBoundaryCycle e →\n    Maths.Counterexample.RelativeBoundaryAttraction (fun x t => Maths.Counterexample.orthantFlow t x)\n        (Maths.Counterexample.cycleSet e) →\n      Maths.Counterexample.AsymptoticallyStable (fun x t => Maths.Counterexample.orthantFlow t x)\n          (Maths.Counterexample.cycleSet e) ∧\n        ∃ x,\n          (∀ (i : Fin 6), LT.lt.{0} 0 (↑x i)) ∧\n            ∀ (d : ℝ),\n              LT.lt.{0} 0 d →\n                ∀ (L : ℝ), ∃ t, LE.le.{0} L t ∧ ∃ i, LT.lt.{0} (↑(Maths.Counterexample.orthantFlow t x) i) d",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Attraction",
+        "Maths.Counterexample.BoundaryTransfer",
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.CycleAttraction",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "projectReachableIncludingRoot": 93,
+      "reportTail": "-- it rests on 42572 other items; items that took an answer from native code: 17956; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "2ef484537303d3397ccff2fea7284e309d14f4b62b4c267cb8648b7063eedf76"
+    },
+    "35": {
+      "antt": "ml.Maths.Counterexample.InvasionGraph.vertex_count",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.InvasionGraph.vertex_count\" : \"std.Path.◌≡◌\" {0} \"Prim.Native.Nat.ℕ\" (\"ml.Init.Prelude.List-length\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 32)) \"ml.Maths.Counterexample.InvasionGraph.vertices\") (\\nat 18)",
+      "dependencies": 3563,
+      "draft_sha256": "79a71722216bab44980af87d1f99e7feb5303cd4d43b5847cf48bbe98eed1f38",
+      "draft_signature": "pub vertex_count : ◌≡◌ {0} {A = ℕ} (List-length {0} {α = Fin 32} vertices) 18",
+      "lean": "Maths.Counterexample.InvasionGraph.vertex_count",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 78,
+      "module": "Maths.Counterexample.InvasionGraph",
+      "native_answers": 1347,
+      "original": "Maths.Counterexample.InvasionGraph.vertex_count : Eq.{1} (List.length.{0} Maths.Counterexample.InvasionGraph.vertices)\n  18",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.InvasionGraph"
+      ],
+      "projectReachableIncludingRoot": 20,
+      "reportTail": "-- it rests on 3563 other items; items that took an answer from native code: 1347; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "42593f50d5fbd2fdacc547832e7331dc3a491c254dd6e7f42f9acbb4bbbcf1a2"
+    },
+    "36": {
+      "antt": "ml.Maths.Counterexample.InvasionGraph.edge_count",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.InvasionGraph.edge_count\" : \"std.Path.◌≡◌\" {0} \"Prim.Native.Nat.ℕ\" (\"ml.Init.Prelude.List-length\" {0} (\"ml.Base.Data.Prod\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 32)) (\"ml.Init.Prelude.Fin\" (\\nat 32))) \"ml.Maths.Counterexample.InvasionGraph.edges\") (\\nat 72)",
+      "dependencies": 3788,
+      "draft_sha256": "79a71722216bab44980af87d1f99e7feb5303cd4d43b5847cf48bbe98eed1f38",
+      "draft_signature": "pub edge_count : ◌≡◌ {0} {A = ℕ} (List-length {0} {α = Prod {0, 0} (Fin 32) (Fin 32)} edges) 72",
+      "lean": "Maths.Counterexample.InvasionGraph.edge_count",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 79,
+      "module": "Maths.Counterexample.InvasionGraph",
+      "native_answers": 1488,
+      "original": "Maths.Counterexample.InvasionGraph.edge_count : Eq.{1} (List.length.{0} Maths.Counterexample.InvasionGraph.edges) 72",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.InvasionGraph"
+      ],
+      "projectReachableIncludingRoot": 28,
+      "reportTail": "-- it rests on 3788 other items; items that took an answer from native code: 1488; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "05ccedf86e208b751791636aea93a867973a170530b50f3ad05e6edefc258684"
+    },
+    "37": {
+      "antt": "ml.Maths.Counterexample.InvasionGraph.equilibria_iff",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.InvasionGraph.equilibria_iff\" : (x : \"ml.Maths.Counterexample.Certificate.State\") → \"std.Logic.◌↔◌\" {0, 0} (\"ml.Base.Notation.◌≤◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (\"ml.Mathlib.Order.Defs.Prop.has_le\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_le\")) (\"ml.Mathlib.Algebra.Notation.Pi.Defs.inst_zero\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_zero\")).zero x × (\"std.Path.◌≡◌\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" (x (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 6) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 5)) (\\nat 2))) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" × \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" (\"ml.Maths.Counterexample.Certificate.Maths-Counterexample-field\" x) (\"ml.Mathlib.Algebra.Notation.Pi.Defs.inst_zero\" {0, 0} (\"ml.Init.Prelude.Fin\" (\\nat 6)) (λ x'. \"ml.Mathlib.Basic.Real.Basic.Real\") (λ a. \"ml.Mathlib.Basic.Real.Basic.Real-inst_zero\")).zero)) (\"Prim.∥◌∥₁\" {0} ((x' : \"ml.Init.Prelude.Fin\" (\\nat 32)) × (\"ml.Maths.Counterexample.InvasionGraph.Feasible\" x' × \"std.Path.◌≡◌\" {0} \"ml.Maths.Counterexample.Certificate.State\" x (\"ml.Maths.Counterexample.InvasionGraph.lift_point\" x'))))",
+      "dependencies": 9108,
+      "draft_sha256": "79a71722216bab44980af87d1f99e7feb5303cd4d43b5847cf48bbe98eed1f38",
+      "draft_signature": "pub equilibria_iff : (x : State) → ◌↔◌ {0, 0} ((◌≤◌ {0} {α = State} ⦃i = has_le {0, 0} {ι = Fin\n    6} {π = λ _. Real} ⦃i1 = λ _. Real-inst_le⦄⦄ (inst_zero {0, 0} {ι = Fin 6} {M = λ _. Real} ⦃i1 = λ _. Real-inst_zero⦄).zero\n    x) × ((◌≡◌ {0} {A = Real} (x (Fin-of_nat 6 ⦃i1 = Nat-inst_ne_zero_succ 5⦄ 2)) Real-zero) × ◌≡◌ {0}\n    {A = State} (Maths-Counterexample-field x) (inst_zero {0, 0} {ι = Fin 6} {M = λ _. Real} ⦃i1 = λ _. Real-inst_zero⦄).zero))\n    (∥◌∥₁ {0} ((m : Fin 32) × ((Feasible m) × ◌≡◌ {0} {A = State} x (lift_point m))))",
+      "lean": "Maths.Counterexample.InvasionGraph.equilibria_iff",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 131,
+      "module": "Maths.Counterexample.InvasionGraph",
+      "native_answers": 4373,
+      "original": "Maths.Counterexample.InvasionGraph.equilibria_iff : ∀ (x : Maths.Counterexample.State),\n  LE.le.{0} 0 x ∧ Eq.{1} (x 2) 0 ∧ Eq.{1} (Maths.Counterexample.field x) 0 ↔\n    ∃ m, Maths.Counterexample.InvasionGraph.Feasible m ∧ Eq.{1} x (Maths.Counterexample.InvasionGraph.liftPoint m)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.InvasionGraph"
+      ],
+      "projectReachableIncludingRoot": 83,
+      "reportTail": "-- it rests on 9108 other items; items that took an answer from native code: 4373; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "053d6d4ae0ebde0ddf5f921bf82aec1a0cdc86be49eccf804aaf7b002cd477c0"
+    },
+    "38": {
+      "antt": "ml.Maths.Counterexample.InvasionGraph.real_edge_iff",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.InvasionGraph.real_edge_iff\" : (s : \"ml.Init.Prelude.Fin\" (\\nat 32)) → (t : \"ml.Init.Prelude.Fin\" (\\nat 32)) → \"ml.Maths.Counterexample.InvasionGraph.Feasible\" s → \"ml.Maths.Counterexample.InvasionGraph.Feasible\" t → \"std.Logic.◌↔◌\" {0, 0} (\"ml.Maths.Counterexample.InvasionGraph.RealEdge\" (\"ml.Maths.Counterexample.InvasionGraph.lift_point\" s) (\"ml.Maths.Counterexample.InvasionGraph.lift_point\" t)) (\"ml.Maths.Counterexample.InvasionGraph.Maths-Counterexample-InvasionGraph-Edge\" s t)",
+      "dependencies": 8598,
+      "draft_sha256": "79a71722216bab44980af87d1f99e7feb5303cd4d43b5847cf48bbe98eed1f38",
+      "draft_signature": "pub real_edge_iff : (s t : Fin 32) (hs : Feasible s) (ht : Feasible t) → ◌↔◌ {0, 0} (RealEdge (lift_point\n    s) (lift_point t)) (Maths-Counterexample-InvasionGraph-Edge s t)",
+      "lean": "Maths.Counterexample.InvasionGraph.real_edge_iff",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 197,
+      "module": "Maths.Counterexample.InvasionGraph",
+      "native_answers": 3962,
+      "original": "Maths.Counterexample.InvasionGraph.real_edge_iff : ∀ (s t : Maths.Counterexample.InvasionGraph.Mask),\n  Maths.Counterexample.InvasionGraph.Feasible s →\n    Maths.Counterexample.InvasionGraph.Feasible t →\n      (Maths.Counterexample.InvasionGraph.RealEdge (Maths.Counterexample.InvasionGraph.liftPoint s)\n          (Maths.Counterexample.InvasionGraph.liftPoint t) ↔\n        Maths.Counterexample.InvasionGraph.Edge s t)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.Certificate",
+        "Maths.Counterexample.InvasionGraph"
+      ],
+      "projectReachableIncludingRoot": 38,
+      "reportTail": "-- it rests on 8598 other items; items that took an answer from native code: 3962; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "3f342a6d38a5fa5d495949df471fa8381c58543a7b054700b88aa0405645afee"
+    },
+    "39": {
+      "antt": "ml.Maths.Counterexample.InvasionGraph.full_face_infeasible",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.InvasionGraph.full_face_infeasible\" : (\"ml.Maths.Counterexample.InvasionGraph.Feasible\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 32) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 31)) (\\nat 31)) → \"Prim.⊥\") × \"std.Path.◌≡◌\" {0} \"ml.Init.Data.Rat.Basic.Rat\" (\"ml.Maths.Counterexample.InvasionGraph.Maths-Counterexample-InvasionGraph-point\" (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 32) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 31)) (\\nat 31)) (\"ml.Init.Data.Fin.Basic.Fin-of_nat\" (\\nat 6) (\"ml.Init.Data.Nat.Basic.Nat-inst_ne_zero_succ\" (\\nat 5)) (\\nat 3))) (\"ml.Init.Data.Rat.Basic.Rat-div\" (\"ml.Init.Data.Rat.Basic.Rat-neg\" (\"ml.Init.Data.Rat.Basic.Rat-inst_of_nat\" (\\nat 23)).of_nat) (\"ml.Init.Data.Rat.Basic.Rat-inst_of_nat\" (\\nat 865)).of_nat)",
+      "dependencies": 3578,
+      "draft_sha256": "79a71722216bab44980af87d1f99e7feb5303cd4d43b5847cf48bbe98eed1f38",
+      "draft_signature": "pub full_face_infeasible : (Feasible (Fin-of_nat 32 ⦃i1 = Nat-inst_ne_zero_succ 31⦄ 31) → ⊥) × ◌≡◌ {0}\n    {A = Rat} (Maths-Counterexample-InvasionGraph-point (Fin-of_nat 32 ⦃i1 = Nat-inst_ne_zero_succ 31⦄ 31) (Fin-of_nat\n    6 ⦃i1 = Nat-inst_ne_zero_succ 5⦄ 3)) (Rat-div (Rat-neg (Rat-inst_of_nat {n = 23}).of_nat) (Rat-inst_of_nat\n    {n = 865}).of_nat)",
+      "lean": "Maths.Counterexample.InvasionGraph.full_face_infeasible",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 95,
+      "module": "Maths.Counterexample.InvasionGraph",
+      "native_answers": 1359,
+      "original": "Maths.Counterexample.InvasionGraph.full_face_infeasible : ¬Maths.Counterexample.InvasionGraph.Feasible 31 ∧\n  Eq.{1} (Maths.Counterexample.InvasionGraph.point 31 3) (-23 / 865)",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.InvasionGraph"
+      ],
+      "projectReachableIncludingRoot": 18,
+      "reportTail": "-- it rests on 3578 other items; items that took an answer from native code: 1359; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "f22f2a4fec625c47f28fb42b1f942c868f5866c17b2912cc3cde72ae190a0390"
+    },
+    "40": {
+      "antt": "ml.Maths.Counterexample.InvasionGraph.acyclic",
+      "antt_axioms": [
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps"
+      ],
+      "checked_statement": "\"ml.Maths.Counterexample.InvasionGraph.acyclic\" : (s : \"ml.Init.Prelude.Fin\" (\\nat 32)) → \"ml.Init.Core.TransGen\" {0} (\"ml.Init.Prelude.Fin\" (\\nat 32)) \"ml.Maths.Counterexample.InvasionGraph.Maths-Counterexample-InvasionGraph-Edgeᵖ\" s s → \"Prim.⊥\"",
+      "dependencies": 3824,
+      "draft_sha256": "79a71722216bab44980af87d1f99e7feb5303cd4d43b5847cf48bbe98eed1f38",
+      "draft_signature": "pub acyclic : (s : Fin 32) → TransGen {0} {α = Fin 32} Maths-Counterexample-InvasionGraph-Edgeᵖ s s → ⊥",
+      "lean": "Maths.Counterexample.InvasionGraph.acyclic",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 92,
+      "module": "Maths.Counterexample.InvasionGraph",
+      "native_answers": 1497,
+      "original": "Maths.Counterexample.InvasionGraph.acyclic : ∀ (s : Maths.Counterexample.InvasionGraph.Mask),\n  ¬Relation.TransGen.{1} Maths.Counterexample.InvasionGraph.Edge s s",
+      "projectModulesInReachable": [
+        "Maths.Counterexample.InvasionGraph"
+      ],
+      "projectReachableIncludingRoot": 29,
+      "reportTail": "-- it rests on 3824 other items; items that took an answer from native code: 1497; axioms: \"Prim.Axiom.lem\", \"ml.Base.Choice.eps\"",
+      "statement_sha256": "09f2cfbd6799ee6247ec769e9c32d8f0363a22127ec440ea3c7b31e5ecfa051d"
+    }
+  },
+  "hashes": {
+    "allVerdict": "703b1fb668047a0702766e23ece9045bb0577290a70fdecf0cac49cb10343b6f",
+    "changed": "1abb025e5a88aa496a276523851671c0d7bdcfef9ef0f4810e78b1917e7c0e85",
+    "comparison": "6fa9c91d66e566b571f9d4f17a738042a188ec55b7a05f5b676c61214f3a6421",
+    "default/audit.txt.gz": "5e12ea7814e8feee8ab10b84a87b15cf5cd0ce149b2bc1854dde435f2dd4a9e2",
+    "default/build.tsv": "7eddc506063d4f977558c83722f48cee923238042e79f5c9dab56c58d559ecf5",
+    "default/kernel.txt": "677342785016063d9271b27c6e5480878230ca78e6c1f910ddc404ee6e904a05",
+    "leanOutput": "ce8afe237a34542f62b7e415c57745a423c28448e738df9992f3d15d7492567e",
+    "leanQuery": "9c9ce1ca53160af74f122a961b8bc47fd500c6b4d1e5cd1082f38b38d54ea0e7",
+    "namedVerdict": "74323e8f841d8498d81dc9e870af3d2ca8454850258652198c20e585c8606583",
+    "paper-1/arithmetic.txt": "c89b860c04c82e9d8621db92344f0dcd6c27216ca2f4d1756bde55b7020bfb9f",
+    "paper-1/axioms.txt": "ca17873f473799c9ea54a86b46ba9ef595dc04bb0db5e301c1f5aba492385b56",
+    "paper-1/kernel.txt": "eac06c216eb70a7b1bf607551419586cda24e650a9469a8f0702cbad910e9f01",
+    "paper-1/sources.tsv": "2a8bdfe25a731aa873aefe614141d8e01f3b448ef86151d78ef48293d295bfb7",
+    "statementLinks": "4ac6c7c3612e793ab48518cb0153889bfa7b9cab074fdc7323e5724f611da949"
+  },
+  "kernels": {
+    "allDrafts": 39304,
+    "controls": 13,
+    "extras": 34,
+    "kernelItems": 48404,
+    "launcher": "f37f082d77a6036f454db7553139b1b31430143345d67c817d26a5c33dd719bc",
+    "manifest": "eee0648df51601d0c19d10c8d4fc7e5bd922c2b028e0ccbf74d3faab3a003e92",
+    "modules": 2016,
+    "nRoots": 40,
+    "named": "661cefe15e70609bb6bcaef4615c8cf143d68e6d6b11028ee65a4a17e2e74bd7",
+    "native": 20223,
+    "oldNative": 20202,
+    "review": "11f8616e3890778f8e78ef244e79295d7f1cf342dd33ce353a2456b10db5b452",
+    "unmodifiedFiles": 1597
+  },
+  "modules": {
+    "Maths.Counterexample.Attraction": {
+      "compatible": "92422f0b8a912f36170e3d123c7221f5dc38d3a699dc31736b52997a029036ae",
+      "draft": "3a2738d565c2e1a688efec6b4a7f84bd3bb790c541f227ae349804d9199a2974",
+      "imports": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "original": "3c341ebf0dc60dbfa461f9bb5a1b308947825d4c3cde8b06f81d9be0e125e4e9",
+      "source": "f0db5869862b173d5bd8f5373e37b9506f29ebf49d15c79e8486dde95562416b",
+      "targeted": true
+    },
+    "Maths.Counterexample.BackwardLimit": {
+      "compatible": "b89a9cc89243f4e9c696841341370131f61bfd139e20c604b346cecd9c29b466",
+      "draft": "1127c6c198f1023e267fdb145983afdceb503b1c7ae03270bb41079f83e578dc",
+      "imports": [
+        "Maths.Counterexample.BoundaryFaces"
+      ],
+      "original": "e3256d7f6565af6aa6ef66a900f2ab74e4783b37387363651a833062593fc3db",
+      "source": "132a71130186ff4e13e69eea3441f824d1b60407d025e5963530e26c01339134",
+      "targeted": true
+    },
+    "Maths.Counterexample.BoundaryChain": {
+      "compatible": "700fbf470a38d50f9a23f937e89878eedcffa862499a11ebc6e5dd1a3b6d23aa",
+      "draft": "01b1a89dfa685f7e180edbe8f683855a786e9f2f2f39b78945211675554dc9ad",
+      "imports": [
+        "Maths.Counterexample.BoundaryFaces",
+        "Maths.Counterexample.CycleAttraction"
+      ],
+      "original": "afd709bd363c1acc2a56a960cb827f0cbf74d8fbcaa29829f1c75d2ac15ef473",
+      "source": "c30f907424f840c0fae47587586ba1f4106e4b4c2045990f39f9b8814f827903",
+      "targeted": true
+    },
+    "Maths.Counterexample.BoundaryCycle": {
+      "compatible": "6d3a8c55ff8c6e349afef125c6ab9ee44b37bf26ce75e0caa9c63f4869e26c6c",
+      "draft": "3f20668fb60dc148fdb3b84f81c02fad243267d002ce02a90801b188de73199d",
+      "imports": [
+        "Maths.Counterexample.BoundaryChain",
+        "Maths.Counterexample.ExitCapture"
+      ],
+      "original": "c1115de8bb394767023f56016c75e3f4902ec7d5948adf4324933bce749ab93c",
+      "source": "e9d14d017dd8a6fca35b0350e0ea55ff7e152fa5662b175603d74007277be0fa",
+      "targeted": true
+    },
+    "Maths.Counterexample.BoundaryFaces": {
+      "compatible": "9b5db2f27298074fc68737bde4fdbd205f384c6b70b610823be1791eec7f6558",
+      "draft": "0731f5c262a3b39ea15ecfdd7c2073163fa779866c0fc71b1191372291405b0d",
+      "imports": [
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.GlobalFlow",
+        "Maths.Counterexample.Trajectories"
+      ],
+      "original": "0579ef90bf30260ca0d816700092032724b42fb777d50105d330aa6fcc1106c2",
+      "source": "811c6460a124db03134735004eb58e9bf8d9e1e89bc0cc113d5e4c33ad3a4aa2",
+      "targeted": true
+    },
+    "Maths.Counterexample.BoundaryTransfer": {
+      "compatible": "c98522794bda56cf49c5607ac80cd73452e70a0fdccc83ff6e147821620cb9fd",
+      "draft": "32b030ae9e6ba3966cb06516044a77851132e89cb81c6032b296ba4535fe654b",
+      "imports": [],
+      "original": "7b1c806ab3e603f8d937cecb3ba0e9259d1141dc637be5247893cc93fb921ff9",
+      "source": "ee2827f541146371c8d05c9889af809e714d0a431795043f17d1f309ebb46c4c",
+      "targeted": true
+    },
+    "Maths.Counterexample.BranchUniqueness": {
+      "compatible": "e8b79e5a2f2554df8854dfad5d27218c14cc830fa178b0f82d6f356000231bbb",
+      "draft": "43b75b8f5a2d8539a654b6d3fa6112dae27ee455629591696759ece6393fb456",
+      "imports": [
+        "Maths.Counterexample.Exit",
+        "Maths.Counterexample.GlobalFlow"
+      ],
+      "original": "a2b60a0f13e0c00b40271e81272e58761ddf3b429e3dc9cc0dc0f6e8310ec90c",
+      "source": "02432d5d484f3e16e6cba661874f06aaabbe20fb066ac6e2b5ae52160f81a962",
+      "targeted": true
+    },
+    "Maths.Counterexample.Certificate": {
+      "compatible": "128a91833909cf66fa71d479020913174d892375f8ff4f68c4f5fca5ea1e81b4",
+      "draft": "5439fee55d0c8b98671e48d76d9d30ee393988f95d1bd6fdaa5d7b1752bd8414",
+      "imports": [],
+      "original": "cce7e511884864a9ac56bd9891292c6f4c780ad8091ebb0408676beb8cfb8968",
+      "source": "b833a302c9f9eefde23910d47013d061a9b9a4b28f79eb3144c7267f6da0f181",
+      "targeted": true
+    },
+    "Maths.Counterexample.CompactEdges": {
+      "compatible": "fef76038f54dd536ed33bc45a641c60bef4e6d27d9e862a4c2dcb8132c923918",
+      "draft": "bbfb335d51af696b72d89d8889ed3edbde5da08086ef6ceadcb318bd183fe317",
+      "imports": [
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.EasyFaces",
+        "Maths.Counterexample.EntropyExit"
+      ],
+      "original": "22a045cc4982c17f80b7e1b69f075fbe052bb307e27f6e063fdb6fd594f45780",
+      "source": "e28a97f2d6e2ad4c910ee3813aae86dbe1d8b658aee98c871ef8015ee3c858e9",
+      "targeted": true
+    },
+    "Maths.Counterexample.Connections": {
+      "compatible": "5cc815e7740d69ac39721cb0bac319592c68b39548e8e312e0bd2fa0bae2b193",
+      "draft": "6f1d151e3a8412402226c043db6aa50c3bfcbef702797bc8efd6f7d4ef74d2a4",
+      "imports": [
+        "Maths.Counterexample.Trajectories"
+      ],
+      "original": "96d4757b1b5ffb922742407bb235dd893b1dbc443386d974fbadf45fd4008244",
+      "source": "d7c28d52682ae72485fabc455dd325586591515d3aef50fd516c1ebd60282455",
+      "targeted": true
+    },
+    "Maths.Counterexample.Counterexample": {
+      "compatible": "8d94fc358e272f0ec555f32a7b617d9633680dace651a2e7177c6de0f69c8005",
+      "draft": "7e41b2486359f2dc669811580ba5382cb6172c5a0671f02e103bf6d273dc2096",
+      "imports": [
+        "Maths.Counterexample.BoundaryCycle"
+      ],
+      "original": "96b32b385f557e27e070f2975c4f8d7fb83e136255777d3d016e107927b64223",
+      "source": "af4d7b528b5ffcc8d2f7eeb732551c049c6b6563d8f3ecbe7b684975b792b631",
+      "targeted": true
+    },
+    "Maths.Counterexample.CycleAttraction": {
+      "compatible": "022cd7f330c113a7cd3b17df0dd69b3c875b2c72f19edc2ae14fa924916faf93",
+      "draft": "48a3df99bd8e5bce44a595f65fbc2b8b135178f13c3e671fc872ffb65e65e54b",
+      "imports": [
+        "Maths.Counterexample.Attraction",
+        "Maths.Counterexample.BoundaryTransfer",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.GlobalFlow"
+      ],
+      "original": "61191b40203f3a9b71a9daa62e65000fb23c4f73164365f87eeabc9f7186ed11",
+      "source": "74e8d65f3ac02a834858fc327dfd8c3ef4c459d61aa8b2f43f983e921b956a84",
+      "targeted": true
+    },
+    "Maths.Counterexample.EasyFaces": {
+      "compatible": "3b6997c29e1939449ef8603fc615b4d137ae1b81354bb135dc7fb76ecc520894",
+      "draft": "e4c022b027d439ae31384f73165507cede5d8116503c368bf7be8b63cbd21ca1",
+      "imports": [
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.GlobalFlow"
+      ],
+      "original": "dd9f26ca248f669303f044c4c3f38d194a814e3c2e777ead8250bfab63a8e1d6",
+      "source": "ff63e15448615b8c105fe18f20d1e1fc6f3e4d0ef3776c88e212db06783d7bd9",
+      "targeted": true
+    },
+    "Maths.Counterexample.EntropyExit": {
+      "compatible": "43a2a00bed18bed38e9e0f90c8c3e8c04f92d2bd5f831b1358298f3482c8d12e",
+      "draft": "f33e455e6d2607b44a066cae99ddd32eccb6dd8303ecf0282ea8e76b451f7dd3",
+      "imports": [
+        "Maths.Counterexample.Connections",
+        "Maths.Counterexample.Exit"
+      ],
+      "original": "a2f8954b6af4a298897a902a6fbd96581fd11cce59018b24780b7c8fa23a2d7d",
+      "source": "38a3ac91befd4cc4108a20ff957659e9feba9b8034b3c6c192e08fb983210005",
+      "targeted": true
+    },
+    "Maths.Counterexample.Exit": {
+      "compatible": "39e96e4c112dfe95b914388239a5e0abdb82be98541e99171ecd079f9659238b",
+      "draft": "561f32b77abaa85085e5dcca1cb71adcc9f5f4a038ee9ff1351b11c144fb87fb",
+      "imports": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "original": "dfe6e05f1ce4960dc5c39c0bdc4fd70ec4cdcaa7aa17d9de9cc7ce126a78b65d",
+      "source": "c2169c950124c80f4de8d55fd70dd669713136658cb8ceb4cf28ce63b34f67e2",
+      "targeted": true
+    },
+    "Maths.Counterexample.ExitCapture": {
+      "compatible": "d77f8cf721a57a0fe36bd2379004ccb8654fa08c133ed3783a9dda3b87e02c9a",
+      "draft": "15747dc79c238392ce3422f7510414360e80b69a3e6588ee03a7986bc8b03434",
+      "imports": [
+        "Maths.Counterexample.BackwardLimit",
+        "Maths.Counterexample.BoundaryFaces",
+        "Maths.Counterexample.BranchUniqueness",
+        "Maths.Counterexample.CompactEdges",
+        "Maths.Counterexample.CycleAttraction"
+      ],
+      "original": "da4e33870b56bd307bd21e5ea97199403e22d8323f119474e8d825178b398a17",
+      "source": "a2e240cd8f188a62bb4d22eeb0c343b4a76dc9357e9bf2b7a536e9a35cda164c",
+      "targeted": true
+    },
+    "Maths.Counterexample.GlobalFlow": {
+      "compatible": "d4b44d0896a78b6d1df565b01fe79f8a4475b648ad8984cd28e82a0c84b8d73b",
+      "draft": "4df73a69955b4beb8dde842f05404a0d9e3d2764f7dce8fc320a9604bdc0aaa6",
+      "imports": [
+        "Maths.Counterexample.Trajectories"
+      ],
+      "original": "1d74f1eaa8cedf0de7c5d4efe11047ca5cc8e45567257313466bb45ac252cf4c",
+      "source": "dc8c2e0f4c6fe337dad474ed4a59d7bc72d1a52482f74d5349127beae5ec4cca",
+      "targeted": true
+    },
+    "Maths.Counterexample.InvasionGraph": {
+      "compatible": "2ef838d985ddd8a65543dd34c9b8946534e1ec3f54304baf33641c38cda1c513",
+      "draft": "79a71722216bab44980af87d1f99e7feb5303cd4d43b5847cf48bbe98eed1f38",
+      "imports": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "original": "3a3c0170809e7cf35f94f951f637b9b4b76ac3fe1553fddb6bfcb8e75e59428e",
+      "source": "e940e835c2ba593b7250a27964e160690c1118f7f92ef1aee2673d6b2ed290d9",
+      "targeted": false
+    },
+    "Maths.Counterexample.Orbit": {
+      "compatible": "664ce20c150e6cd1ca687946753a76cb05b8225219b57e35601790f259f19e9d",
+      "draft": "733bc96a09e118e51ff92ab6c025aab4fe2e473cc7aa7d9d02e0957f32092381",
+      "imports": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "original": "0e5cb6d15f5fa28258a53b0de22760a8f4eb62141c5e8b18547acb576d0c627d",
+      "source": "22d94e58733642198b3ed199cedddea5eaf910d9368ec28c4c3032497e4d2452",
+      "targeted": false
+    },
+    "Maths.Counterexample.Permanence": {
+      "compatible": "e9da1649339ce20d80b506cb3e8bad9e99a07cf56e5e61779137543b7a55f305",
+      "draft": "965a8c0c320aeea878bd345027695ca5df74bb5195fa19c7253fb48cdcd2c0fb",
+      "imports": [
+        "Maths.Counterexample.Counterexample",
+        "Maths.LotkaVolterra.Permanence"
+      ],
+      "original": "388b3eab9d8d2f3a3ef11919f8ae7dce7c344e84cf2acae15ae3ac1e519f4f1d",
+      "source": "11bd01bf48c77e82d7d32dc266b52dfe8792ff2206a52e3517cbd7e3af344c4c",
+      "targeted": true
+    },
+    "Maths.Counterexample.Trajectories": {
+      "compatible": "a34a692b4c2ae720d3d87d6ce737a10a7140fff9dfcf47bd7cee5cec95339171",
+      "draft": "3d4bc4f58d8644b62d160b90a0a6a87a0c1eba7b900d238fc9d21679dca93017",
+      "imports": [
+        "Maths.Counterexample.Certificate"
+      ],
+      "original": "4b7d26e541b0aff20dc67b9a7e41ab77cc1b898da89efde2fbe235b9b56a04b4",
+      "source": "4bc3a86b8b3d43fb69cd1766ac4357e790c1d729deeac0f505c2a3a3d52b8650",
+      "targeted": true
+    },
+    "Maths.LotkaVolterra.Permanence": {
+      "compatible": "6b99f4a33d74b8510d1e2483c2b4ac75c0ef01d89f8b8c2b6b022bb09acd84e2",
+      "draft": "a5fd3abbf05c41f26dab6e3fa01d568641fa3db927ecbecdc4d3fad0a25af807",
+      "imports": [],
+      "original": "d1f14532d88f2e482c3548fc87fd20f264b1f242628413d63d6c9e1425d0a76e",
+      "source": "1556879180344d1b5a3b0aa9b6a7bb5259275ad76eb0ca6b68dcc25641414bad",
+      "targeted": true
+    }
+  },
+  "releases": {
+    "44297d98a44374d6ab80a68d6a82be32d1ecd35e": {
+      "README.md": "4884de11fa668c4833d498c141f9b8fc33413eedc8c400ae796243e29574a79a",
+      "research/counterexample/LEAN.md": "c75da2359fda16227e30af9266d63c18938df943154cd690bad237dcf6e3ab01",
+      "research/counterexample/NOVELTY.md": "75d253b97a8fa6ac8c5ee98e702dbd60ab2bf2b072803f08f193c0fbbf8cadad",
+      "research/counterexample/PROOF.md": "b0dea8b91d2a3b45add3197c1f5236d18685164b861075cfa9dc255088bb400f",
+      "research/counterexample/README.md": "11f5a6344190c9ea397841f759c5db30f4a1ec0abd55fd97fdadcda7a48edc72",
+      "research/counterexample/paper.pdf": "1779aa43b80a5f7d42cf45fab3eca15e65381912ab724f121f42a662415798bf",
+      "research/counterexample/paper.typ": "cc0160f6ad41c14a718f2cdeb9244bec245b66a36d8c96ac325eb14a3a3790c3",
+      "research/counterexample/verify.py": "b5f7ff88f7ea5993ca812bba499b9470a1dfe090185fe31a152e77626d9ba622"
+    },
+    "a16c3d0f735caef6be627c5c45158d68fb929c21": {
+      "README.md": "4884de11fa668c4833d498c141f9b8fc33413eedc8c400ae796243e29574a79a",
+      "research/counterexample/LEAN.md": "c75da2359fda16227e30af9266d63c18938df943154cd690bad237dcf6e3ab01",
+      "research/counterexample/NOVELTY.md": "75d253b97a8fa6ac8c5ee98e702dbd60ab2bf2b072803f08f193c0fbbf8cadad",
+      "research/counterexample/PROOF.md": "b0dea8b91d2a3b45add3197c1f5236d18685164b861075cfa9dc255088bb400f",
+      "research/counterexample/README.md": "11f5a6344190c9ea397841f759c5db30f4a1ec0abd55fd97fdadcda7a48edc72",
+      "research/counterexample/paper.pdf": "7b5f5ceb484d696c4520b38f8243d5410b4b29c3bcc897d83e94f66464bae979",
+      "research/counterexample/paper.typ": "82d9138f36253df0a34c3d51be61378ea4795b06c1b0827a386771efecf11bfd",
+      "research/counterexample/verify.py": "b5f7ff88f7ea5993ca812bba499b9470a1dfe090185fe31a152e77626d9ba622"
+    }
+  },
+  "unmatchedPublicSourceNames": [
+    [
+      "Maths.Counterexample.Attraction",
+      36,
+      "def",
+      "Maths.Counterexample.transverseLog",
+      null
+    ],
+    [
+      "Maths.Counterexample.Attraction",
+      56,
+      "theorem",
+      "Maths.Counterexample.transverseRate_near_node",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.Attraction",
+      375,
+      "theorem",
+      "Maths.Counterexample.hasDerivAt_transverseLog",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.Attraction",
+      390,
+      "theorem",
+      "Maths.Counterexample.transverseLog_visit",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.Attraction",
+      413,
+      "theorem",
+      "Maths.Counterexample.transverse_integral",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.Attraction",
+      423,
+      "theorem",
+      "Maths.Counterexample.transverseLog_lower",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.Attraction",
+      433,
+      "theorem",
+      "Maths.Counterexample.arbitrarily_small_of_negative_average",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.BoundaryFaces",
+      121,
+      "theorem",
+      "Maths.Counterexample.sinkEnergy_nonneg",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.EasyFaces",
+      169,
+      "theorem",
+      "Maths.Counterexample.face1346_initial_solution",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.EasyFaces",
+      173,
+      "theorem",
+      "Maths.Counterexample.face12346_initial_solution",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.EasyFaces",
+      177,
+      "theorem",
+      "Maths.Counterexample.face12356_initial_solution",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.Exit",
+      82,
+      "theorem",
+      "Maths.Counterexample.exit_time_lower_bound",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.InvasionGraph",
+      10,
+      "abbrev",
+      "Maths.Counterexample.InvasionGraph.Mask",
+      null
+    ],
+    [
+      "Maths.Counterexample.InvasionGraph",
+      82,
+      "theorem",
+      "Maths.Counterexample.InvasionGraph.vertex_membership",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.InvasionGraph",
+      83,
+      "theorem",
+      "Maths.Counterexample.InvasionGraph.edge_membership",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.InvasionGraph",
+      84,
+      "theorem",
+      "Maths.Counterexample.InvasionGraph.no_duplicates",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.InvasionGraph",
+      97,
+      "theorem",
+      "Maths.Counterexample.InvasionGraph.absent_rates_nonzero",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ],
+    [
+      "Maths.Counterexample.Trajectories",
+      22,
+      "theorem",
+      "Maths.Counterexample.local_solution",
+      [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    ]
+  ]
+}

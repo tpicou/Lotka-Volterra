@@ -1,0 +1,255 @@
+RelayChain.Obstructions.no_bounded_strong_obstructions_common : ∀ (k : ℕ),
+  ¬∃ forbidden,
+      (∀ (P : RelayChain.Obstructions.Pattern),
+          Membership.mem.{1, 1} forbidden P → LE.le.{0} (Fintype.card.{0} P.V) k) ∧
+        ∀ (H : RelayChain.Obstructions.Pattern),
+          RelayChain.Obstructions.StronglyConnected H →
+            RelayChain.Obstructions.Admissible H →
+              (Maths.LotkaVolterra.QualitativelyPermanent.{0} H.matrix ↔
+                ∀ (P : RelayChain.Obstructions.Pattern),
+                  Membership.mem.{1, 1} forbidden P → ¬RelayChain.Obstructions.Embeds P H)
+'RelayChain.Obstructions.no_bounded_strong_obstructions_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RelayChain.Obstructions.qualitative_iff_common : ∀ (P : RelayChain.Obstructions.Pattern),
+  RelayChain.Obstructions.QualitativelyPermanent P ↔ Maths.LotkaVolterra.QualitativelyPermanent.{0} P.matrix
+'RelayChain.Obstructions.qualitative_iff_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Obstructions.host_strong : ∀ (m : ℕ),
+  RelayChain.Obstructions.StronglyConnected (RelayChain.Obstructions.host m)
+'RelayChain.Obstructions.host_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Obstructions.small_connected_completion : ∀ {P : RelayChain.Obstructions.Pattern} {m : ℕ},
+  RelayChain.Obstructions.Embeds P (RelayChain.Obstructions.host m) →
+    LT.lt.{0} (Fintype.card.{0} P.V) (HAdd.hAdd.{0, 0, 0} m 3) →
+      ∃ H,
+        RelayChain.Obstructions.Embeds P H ∧
+          RelayChain.Obstructions.StronglyConnected H ∧
+            RelayChain.Obstructions.Admissible H ∧ RelayChain.Obstructions.QualitativelyPermanent H
+'RelayChain.Obstructions.small_connected_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Obstructions.no_bounded_strong_obstructions : ∀ (k : ℕ),
+  ¬∃ forbidden,
+      (∀ (P : RelayChain.Obstructions.Pattern),
+          Membership.mem.{1, 1} forbidden P → LE.le.{0} (Fintype.card.{0} P.V) k) ∧
+        ∀ (H : RelayChain.Obstructions.Pattern),
+          RelayChain.Obstructions.StronglyConnected H →
+            RelayChain.Obstructions.Admissible H →
+              (RelayChain.Obstructions.QualitativelyPermanent H ↔
+                ∀ (P : RelayChain.Obstructions.Pattern),
+                  Membership.mem.{1, 1} forbidden P → ¬RelayChain.Obstructions.Embeds P H)
+'RelayChain.Obstructions.no_bounded_strong_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Obstructions.no_finite_strong_obstructions : ¬∃ forbidden,
+    Set.Finite.{1} forbidden ∧
+      ∀ (H : RelayChain.Obstructions.Pattern),
+        RelayChain.Obstructions.StronglyConnected H →
+          RelayChain.Obstructions.Admissible H →
+            (RelayChain.Obstructions.QualitativelyPermanent H ↔
+              ∀ (P : RelayChain.Obstructions.Pattern),
+                Membership.mem.{1, 1} forbidden P → ¬RelayChain.Obstructions.Embeds P H)
+'RelayChain.Obstructions.no_finite_strong_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.contracting_cycle : ∀ (m : ℕ), RelayChain.Transverse.ContractingCycle m
+'RelayChain.contracting_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.small_population_orbit : ∀ (m : ℕ), RelayChain.Obstructions.SmallPopulationOrbit m
+'RelayChain.small_population_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.open_basin : ∀ (m : ℕ),
+  ∃ U,
+    IsOpen.{0} U ∧
+      Membership.mem.{0, 0} U (RelayChain.Barriers.source m) ∧
+        (∃ z, Membership.mem.{0, 0} U z ∧ ∀ (i : RelayChain.Family.Species m), LT.lt.{0} 0 (↑z i)) ∧
+          ∀ (z : RelayChain.Family.Orthant m),
+            Membership.mem.{0, 0} U z →
+              Filter.Tendsto.{0, 0} (fun t => RelayChain.Trapping.leastPopulation ↑(RelayChain.Family.flow t z))
+                Filter.atTop.{0} (nhds.{0} 0)
+'RelayChain.open_basin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.host_not_qualitatively_permanent : ∀ (m : ℕ),
+  ¬RelayChain.Obstructions.QualitativelyPermanent (RelayChain.Obstructions.host m)
+'RelayChain.host_not_qualitatively_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.no_bounded_obstructions : ∀ (k : ℕ),
+  ¬∃ forbidden,
+      (∀ (P : RelayChain.Obstructions.Pattern),
+          Membership.mem.{1, 1} forbidden P → LE.le.{0} (Fintype.card.{0} P.V) k) ∧
+        ∀ (H : RelayChain.Obstructions.Pattern),
+          RelayChain.Obstructions.Admissible H →
+            (RelayChain.Obstructions.QualitativelyPermanent H ↔
+              ∀ (P : RelayChain.Obstructions.Pattern),
+                Membership.mem.{1, 1} forbidden P → ¬RelayChain.Obstructions.Embeds P H)
+'RelayChain.no_bounded_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.no_finite_obstructions : ¬∃ forbidden,
+    Set.Finite.{1} forbidden ∧
+      ∀ (H : RelayChain.Obstructions.Pattern),
+        RelayChain.Obstructions.Admissible H →
+          (RelayChain.Obstructions.QualitativelyPermanent H ↔
+            ∀ (P : RelayChain.Obstructions.Pattern),
+              Membership.mem.{1, 1} forbidden P → ¬RelayChain.Obstructions.Embeds P H)
+'RelayChain.no_finite_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Family.rate_matrix : ∀ {m : ℕ} (x : RelayChain.Family.State m) (i : RelayChain.Family.Species m),
+  Eq.{1} (RelayChain.Family.rate x i)
+    (HAdd.hAdd.{0, 0, 0} (↑(RelayChain.Family.intrinsic m i))
+      (∑ j, HMul.hMul.{0, 0, 0} (↑(RelayChain.Family.interaction i j)) (x j)))
+'RelayChain.Family.rate_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Family.negative_diagonal : ∀ {m : ℕ} (i : RelayChain.Family.Species m),
+  LT.lt.{0} (RelayChain.Family.interaction i i) 0
+'RelayChain.Family.negative_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Family.strongly_connected : ∀ {m : ℕ} (source target : RelayChain.Family.Species m),
+  Relation.ReflTransGen.{0} RelayChain.Family.Arc source target
+'RelayChain.Family.strongly_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Family.exactly_one_negative_on_cycle.{u_1} : ∀ {m : ℕ} {V : Type u_1} [Fintype.{u_1} V]
+  [Nonempty.{u_1 + 1} V] (v : Function.Embedding.{u_1 + 1, 1} V (RelayChain.Family.Species m))
+  (next : Equiv.Perm.{u_1 + 1} V),
+  (∀ (i j : V), ∃ n, Eq.{u_1 + 1} (Nat.iterate.{u_1 + 1} (⇑next) n i) j) →
+    (∀ (i : V), RelayChain.Family.Arc (v i) (v (next i))) →
+      ExistsUnique.{u_1 + 1} fun i => LT.lt.{0} (RelayChain.Family.interaction (v (next i)) (v i)) 0
+'RelayChain.Family.exactly_one_negative_on_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Family.interior_equilibrium : ∀ (m : ℕ), Eq.{1} (RelayChain.Family.field (RelayChain.Family.interior m)) 0
+'RelayChain.Family.interior_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Family.node_equilibrium : ∀ (m : ℕ) (s : Fin 4),
+  Eq.{1} (RelayChain.Family.field (RelayChain.Family.node m s)) 0
+'RelayChain.Family.node_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Family.attraction_margins : ∀ (m : ℕ) (s : Fin 4),
+  Eq.{1} (∑ j, HMul.hMul.{0, 0, 0} (RelayChain.Family.characteristic m s j) (RelayChain.Family.weights j))
+    (Matrix.vecCons.{0} (-13 / 3)
+      (Matrix.vecCons.{0} (-1 / 3) (Matrix.vecCons.{0} (-19) (Matrix.vecCons.{0} (-15) Matrix.vecEmpty.{0}))) s)
+'RelayChain.Family.attraction_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Family.full_attraction_margin : ∀ (m : ℕ) (s : Fin 4),
+  LT.lt.{0} 0
+    (∑ i,
+      HMul.hMul.{0, 0, 0} (RelayChain.Family.rate (RelayChain.Family.node m s) i)
+        (RelayChain.Family.attractionWeight i))
+'RelayChain.Family.full_attraction_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Family.global_solution : ∀ {m : ℕ} (z : RelayChain.Family.State m),
+  LE.le.{0} 0 z →
+    ∃ x,
+      Eq.{1} (x 0) z ∧
+        RelayChain.Family.Solution x ∧
+          (∀ (t : ℝ),
+              GE.ge.{0} t 0 →
+                Membership.mem.{0, 0} (Set.Icc.{0} 0 (RelayChain.Family.upper m (Max.max.{0} 3 (Norm.norm.{0} z))))
+                  (x t)) ∧
+            ∀ (y : ℝ → RelayChain.Family.State m),
+              Eq.{1} (y 0) z → RelayChain.Family.Solution y → ∀ (t : ℝ), GE.ge.{0} t 0 → Eq.{1} (y t) (x t)
+'RelayChain.Family.global_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Family.support : ∀ {m : ℕ} {x : ℝ → RelayChain.Family.State m},
+  RelayChain.Family.Solution x →
+    ∀ (i : RelayChain.Family.Species m) {t : ℝ},
+      LE.le.{0} 0 t → (Eq.{1} (x t i) 0 ↔ Eq.{1} (x 0 i) 0) ∧ (LT.lt.{0} 0 (x t i) ↔ LT.lt.{0} 0 (x 0 i))
+'RelayChain.Family.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Cycle.set_eq_edges_union_nodes : ∀ (m : ℕ),
+  Eq.{1} (RelayChain.Cycle.set m)
+    (Union.union.{0} (⋃ k, Set.range.{0, 1} (RelayChain.Cycle.edge m k)) (Set.range.{0, 1} (RelayChain.Cycle.point m)))
+'RelayChain.Cycle.set_eq_edges_union_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Cycle.asymptotically_stable : ∀ (m : ℕ), RelayChain.Cycle.AsymptoticallyStable m
+'RelayChain.Cycle.asymptotically_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Cycle.open_positive_trajectories_approach_cycle : ∀ (m : ℕ),
+  ∃ V,
+    IsOpen.{0} V ∧
+      Set.Nonempty.{0} V ∧
+        (∀ (z : RelayChain.Family.Orthant m),
+            Membership.mem.{0, 0} V z →
+              ∀ (t : ℝ),
+                LE.le.{0} 0 t → ∀ (i : RelayChain.Family.Species m), LT.lt.{0} 0 (↑(RelayChain.Family.flow t z) i)) ∧
+          ∀ (z : RelayChain.Family.Orthant m),
+            Membership.mem.{0, 0} V z →
+              Filter.Tendsto.{0, 0} (fun t => Metric.infDist.{0} (RelayChain.Family.flow t z) (RelayChain.Cycle.set m))
+                Filter.atTop.{0} (nhds.{0} 0)
+'RelayChain.Cycle.open_positive_trajectories_approach_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Cycle.compact_set : ∀ (m : ℕ), IsCompact.{0} (RelayChain.Cycle.set m)
+'RelayChain.Cycle.compact_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Cycle.invariant_set : ∀ (m : ℕ) (t : ℝ),
+  LE.le.{0} 0 t → Set.MapsTo.{0, 0} (RelayChain.Family.flow t) (RelayChain.Cycle.set m) (RelayChain.Cycle.set m)
+'RelayChain.Cycle.invariant_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Cycle.connection : ∀ (m : ℕ) (k : Fin 4),
+  RelayChain.Family.BoundaryConnection (RelayChain.Family.node m k) (RelayChain.Family.node m (HAdd.hAdd.{0, 0, 0} k 1))
+'RelayChain.Cycle.connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.BrokenOrder.saturated_attraction_of_missing.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] {m : ℕ}
+  {B : V → V → ℝ} (G : RelayChain.BrokenOrder.SignedSubgraph.{u_1} m B) (cut : Fin (HAdd.hAdd.{0, 0, 0} m 3)),
+  (∀ (v : V),
+      Ne.{1} (RelayChain.Family.toLoop ((RelayChain.BrokenOrder.SignedSubgraph.embedding.{u_1} G) v))
+        (Sum.inl.{0, 0} cut)) →
+    (∀ (i : V), LT.lt.{0} (B i i) 0) →
+      ∀ (r a : V → ℝ),
+        (∀ (i : V), LE.le.{0} 0 (a i)) →
+          (∀ (i : V), LE.le.{0} (RelayChain.Positive.growth.{u_1} B r a i) 0) →
+            (∀ (i : V), Eq.{1} (HMul.hMul.{0, 0, 0} (a i) (RelayChain.Positive.growth.{u_1} B r a i)) 0) →
+              ∀ (z : V → ℝ),
+                (∀ (i : V), LT.lt.{0} 0 (z i)) →
+                  ∃ x,
+                    Eq.{u_1 + 1} (x 0) z ∧
+                      RelayChain.Positive.Solution.{u_1} B r x ∧
+                        (∀ (t : ℝ), GE.ge.{0} t 0 → ∀ (i : V), LT.lt.{0} 0 (x t i)) ∧
+                          Filter.Tendsto.{0, u_1} x Filter.atTop.{0} (nhds.{u_1} a) ∧
+                            ∀ (y : ℝ → V → ℝ),
+                              Eq.{u_1 + 1} (y 0) z →
+                                RelayChain.Positive.Solution.{u_1} B r y → Set.EqOn.{0, u_1} y x (Set.Ici.{0} 0)
+'RelayChain.BrokenOrder.saturated_attraction_of_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.BrokenOrder.small_subgraph_permanence.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] {m : ℕ}
+  {B : V → V → ℝ} (G : RelayChain.BrokenOrder.SignedSubgraph.{u_1} m B),
+  LT.lt.{0} (Fintype.card.{u_1} V) (HAdd.hAdd.{0, 0, 0} m 3) →
+    (∀ (i : V), LT.lt.{0} (B i i) 0) →
+      ∀ (r a : V → ℝ),
+        (∀ (i : V), LT.lt.{0} 0 (a i)) →
+          (∀ (i : V), Eq.{1} (RelayChain.Positive.growth.{u_1} B r a i) 0) →
+            ∀ (z : V → ℝ),
+              (∀ (i : V), LT.lt.{0} 0 (z i)) →
+                ∃ x,
+                  Eq.{u_1 + 1} (x 0) z ∧
+                    RelayChain.Positive.Solution.{u_1} B r x ∧
+                      (∀ (t : ℝ), GE.ge.{0} t 0 → ∀ (i : V), LT.lt.{0} 0 (x t i)) ∧
+                        Filter.Tendsto.{0, u_1} x Filter.atTop.{0} (nhds.{u_1} a) ∧
+                          (∀ᶠ (t : ℝ) in Filter.atTop.{0},
+                              ∀ (i : V),
+                                LT.lt.{0} (HDiv.hDiv.{0, 0, 0} (a i) 2) (x t i) ∧
+                                  LT.lt.{0} (x t i) (HMul.hMul.{0, 0, 0} 2 (a i))) ∧
+                            ∀ (y : ℝ → V → ℝ),
+                              Eq.{u_1 + 1} (y 0) z →
+                                RelayChain.Positive.Solution.{u_1} B r y → Set.EqOn.{0, u_1} y x (Set.Ici.{0} 0)
+'RelayChain.BrokenOrder.small_subgraph_permanence' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Obstructions.host_admissible : ∀ (m : ℕ), RelayChain.Obstructions.Admissible (RelayChain.Obstructions.host m)
+'RelayChain.Obstructions.host_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelayChain.Obstructions.no_bounded_forbidden_family : (∀ (m : ℕ), RelayChain.Obstructions.SmallPopulationOrbit m) →
+  ∀ (k : ℕ),
+    ¬∃ forbidden,
+        (∀ (P : RelayChain.Obstructions.Pattern),
+            Membership.mem.{1, 1} forbidden P → LE.le.{0} (Fintype.card.{0} P.V) k) ∧
+          ∀ (H : RelayChain.Obstructions.Pattern),
+            RelayChain.Obstructions.Admissible H →
+              (RelayChain.Obstructions.QualitativelyPermanent H ↔
+                ∀ (P : RelayChain.Obstructions.Pattern),
+                  Membership.mem.{1, 1} forbidden P → ¬RelayChain.Obstructions.Embeds P H)
+'RelayChain.Obstructions.no_bounded_forbidden_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Positive.global_attraction.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] {B : ι → ι → ℝ}
+  {r d a : ι → ℝ},
+  (∀ (i : ι), LT.lt.{0} 0 (d i)) →
+    (∀ (v : ι → ℝ), Ne.{u_1 + 1} v 0 → LT.lt.{0} (RelayChain.Positive.quadratic.{u_1} B d v) 0) →
+      (∀ (i : ι), LE.le.{0} 0 (a i)) →
+        (∀ (i : ι), LE.le.{0} (RelayChain.Positive.growth.{u_1} B r a i) 0) →
+          (∀ (i : ι), Eq.{1} (HMul.hMul.{0, 0, 0} (a i) (RelayChain.Positive.growth.{u_1} B r a i)) 0) →
+            ∀ (z : ι → ℝ),
+              (∀ (i : ι), LT.lt.{0} 0 (z i)) →
+                ∃ x,
+                  Eq.{u_1 + 1} (x 0) z ∧
+                    RelayChain.Positive.Solution.{u_1} B r x ∧
+                      (∀ (t : ℝ), GE.ge.{0} t 0 → ∀ (i : ι), LT.lt.{0} 0 (x t i)) ∧
+                        Filter.Tendsto.{0, u_1} x Filter.atTop.{0} (nhds.{u_1} a) ∧
+                          ∀ (y : ℝ → ι → ℝ),
+                            Eq.{u_1 + 1} (y 0) z →
+                              RelayChain.Positive.Solution.{u_1} B r y → Set.EqOn.{0, u_1} y x (Set.Ici.{0} 0)
+'RelayChain.Positive.global_attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RelayChain.Positive.positive_equilibrium_permanence.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] {B : ι → ι → ℝ}
+  {r d a : ι → ℝ},
+  (∀ (i : ι), LT.lt.{0} 0 (d i)) →
+    (∀ (v : ι → ℝ), Ne.{u_1 + 1} v 0 → LT.lt.{0} (RelayChain.Positive.quadratic.{u_1} B d v) 0) →
+      (∀ (i : ι), LT.lt.{0} 0 (a i)) →
+        (∀ (i : ι), Eq.{1} (RelayChain.Positive.growth.{u_1} B r a i) 0) →
+          ∀ (z : ι → ℝ),
+            (∀ (i : ι), LT.lt.{0} 0 (z i)) →
+              ∃ x,
+                Eq.{u_1 + 1} (x 0) z ∧
+                  RelayChain.Positive.Solution.{u_1} B r x ∧
+                    (∀ (t : ℝ), GE.ge.{0} t 0 → ∀ (i : ι), LT.lt.{0} 0 (x t i)) ∧
+                      Filter.Tendsto.{0, u_1} x Filter.atTop.{0} (nhds.{u_1} a) ∧
+                        (∀ᶠ (t : ℝ) in Filter.atTop.{0},
+                            ∀ (i : ι),
+                              LT.lt.{0} (HDiv.hDiv.{0, 0, 0} (a i) 2) (x t i) ∧
+                                LT.lt.{0} (x t i) (HMul.hMul.{0, 0, 0} 2 (a i))) ∧
+                          ∀ (y : ℝ → ι → ℝ),
+                            Eq.{u_1 + 1} (y 0) z →
+                              RelayChain.Positive.Solution.{u_1} B r y → Set.EqOn.{0, u_1} y x (Set.Ici.{0} 0)
+'RelayChain.Positive.positive_equilibrium_permanence' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1428 @@
+{
+  "graph": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        19
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        21
+      ],
+      [
+        0,
+        22
+      ],
+      [
+        0,
+        23
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        1,
+        19
+      ],
+      [
+        1,
+        21
+      ],
+      [
+        1,
+        23
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        18
+      ],
+      [
+        2,
+        19
+      ],
+      [
+        2,
+        22
+      ],
+      [
+        2,
+        23
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        19
+      ],
+      [
+        3,
+        23
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        4,
+        21
+      ],
+      [
+        4,
+        22
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        21
+      ],
+      [
+        5,
+        23
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        6,
+        23
+      ],
+      [
+        7,
+        23
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        16,
+        19
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        16,
+        21
+      ],
+      [
+        16,
+        22
+      ],
+      [
+        16,
+        23
+      ],
+      [
+        17,
+        19
+      ],
+      [
+        17,
+        21
+      ],
+      [
+        17,
+        23
+      ],
+      [
+        18,
+        19
+      ],
+      [
+        18,
+        22
+      ],
+      [
+        18,
+        23
+      ],
+      [
+        18,
+        26
+      ],
+      [
+        18,
+        27
+      ],
+      [
+        19,
+        23
+      ],
+      [
+        19,
+        27
+      ],
+      [
+        20,
+        21
+      ],
+      [
+        20,
+        22
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        21,
+        23
+      ],
+      [
+        22,
+        23
+      ],
+      [
+        22,
+        26
+      ],
+      [
+        22,
+        27
+      ],
+      [
+        23,
+        27
+      ],
+      [
+        26,
+        27
+      ]
+    ],
+    "rank": [
+      0,
+      1,
+      2,
+      5,
+      3,
+      6,
+      7,
+      11,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      4,
+      8,
+      9,
+      12,
+      10,
+      13,
+      14,
+      16,
+      18,
+      18,
+      15,
+      17,
+      18,
+      18,
+      18,
+      18
+    ],
+    "rates": [
+      [
+        "1",
+        "3",
+        "3",
+        "1",
+        "-3",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "2",
+        "1",
+        "-3",
+        "1"
+      ],
+      [
+        "5/2",
+        "0",
+        "3",
+        "1",
+        "-3",
+        "19"
+      ],
+      [
+        "0",
+        "0",
+        "7/4",
+        "1",
+        "-3",
+        "4"
+      ],
+      [
+        "1",
+        "15",
+        "3",
+        "0",
+        "-3",
+        "1"
+      ],
+      [
+        "0",
+        "13",
+        "2",
+        "0",
+        "-3",
+        "1"
+      ],
+      [
+        "17/2",
+        "0",
+        "3",
+        "0",
+        "-3",
+        "91"
+      ],
+      [
+        "0",
+        "0",
+        "-5/4",
+        "0",
+        "-3",
+        "40"
+      ],
+      [
+        "1",
+        "3",
+        "3",
+        "73",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "2",
+        "73",
+        "0",
+        "1"
+      ],
+      [
+        "5/2",
+        "0",
+        "3",
+        "73",
+        "0",
+        "19"
+      ],
+      [
+        "0",
+        "0",
+        "7/4",
+        "73",
+        "0",
+        "4"
+      ],
+      [
+        "1",
+        "879",
+        "3",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "877",
+        "2",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "881/2",
+        "0",
+        "3",
+        "0",
+        "0",
+        "5275"
+      ],
+      [
+        "0",
+        "0",
+        "-869/4",
+        "0",
+        "0",
+        "2632"
+      ],
+      [
+        "1",
+        "3",
+        "3",
+        "1",
+        "-2",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "2",
+        "1",
+        "-2",
+        "0"
+      ],
+      [
+        "5/2",
+        "0",
+        "3",
+        "1",
+        "16",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "7/4",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "15",
+        "3",
+        "0",
+        "-2",
+        "0"
+      ],
+      [
+        "0",
+        "13",
+        "2",
+        "0",
+        "-2",
+        "0"
+      ],
+      [
+        "17/2",
+        "0",
+        "3",
+        "0",
+        "88",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-5/4",
+        "0",
+        "37",
+        "0"
+      ],
+      [
+        "1",
+        "3",
+        "3",
+        "49",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "2",
+        "49",
+        "0",
+        "0"
+      ],
+      [
+        "5/2",
+        "0",
+        "3",
+        "-383",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "7/4",
+        "-23",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "591",
+        "3",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "589",
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "4049/3458",
+        "0",
+        "3",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "6331/3460",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "supports": [
+      "{}",
+      "1",
+      "2",
+      "12",
+      "4",
+      "14",
+      "24",
+      "124",
+      "6",
+      "16",
+      "26",
+      "126",
+      "46",
+      "146",
+      "246",
+      "1246",
+      "256",
+      "1256"
+    ],
+    "vertices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      26,
+      27
+    ]
+  },
+  "libraryAliases": {
+    "closed-045bc1b56bac": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-045bc1b56bac\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 36)",
+      "claim": "01",
+      "line": 54841
+    },
+    "closed-1e70487f3c6d": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-1e70487f3c6d\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 2) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" \"ml.Mathlib.Basic.Real.Basic.closed-dac8c2bf82b7\"",
+      "claim": "01",
+      "line": 27500
+    },
+    "closed-32b09dc8a1dd": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-32b09dc8a1dd\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 4) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" \"ml.Mathlib.Basic.Real.Basic.closed-9e8688980557\"",
+      "claim": "01",
+      "line": 27509
+    },
+    "closed-43509bc08423": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-43509bc08423\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 3) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 2) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 1) \"ml.Mathlib.Basic.Real.Basic.Real-one\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 0) \"ml.Mathlib.Basic.Real.Basic.closed-7189be542640\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_empty\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\"))))",
+      "claim": "01",
+      "line": 27569
+    },
+    "closed-56a037b21906": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-56a037b21906\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 5) \"ml.Mathlib.Basic.Real.Basic.closed-61fa095bd6c0\" \"ml.Mathlib.Basic.Real.Basic.closed-cf84298095f4\"",
+      "claim": "01",
+      "line": 27530
+    },
+    "closed-57ebf89aa781": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-57ebf89aa781\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 5) \"ml.Mathlib.Basic.Real.Basic.closed-c0ede1cf64c3\" \"ml.Mathlib.Basic.Real.Basic.closed-de8fb23f2551\"",
+      "claim": "01",
+      "line": 27578
+    },
+    "closed-5f3ef58acae7": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-5f3ef58acae7\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.closed-e72f69979527\" \"ml.Mathlib.Basic.Real.Basic.closed-f69e7a90dfdb\"",
+      "claim": "01",
+      "line": 27503
+    },
+    "closed-61fa095bd6c0": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-61fa095bd6c0\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.closed-6527a190128a\" \"ml.Mathlib.Basic.Real.Basic.closed-f69e7a90dfdb\"",
+      "claim": "01",
+      "line": 27515
+    },
+    "closed-6527a190128a": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-6527a190128a\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 7)",
+      "claim": "01",
+      "line": 27512
+    },
+    "closed-66cef54ed8bd": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-66cef54ed8bd\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 5)",
+      "claim": "01",
+      "line": 27563
+    },
+    "closed-68b641475f4b": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-68b641475f4b\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.closed-9c914f08770a\" \"ml.Mathlib.Basic.Real.Basic.closed-7189be542640\"",
+      "claim": "01",
+      "line": 27539
+    },
+    "closed-6ecde9516168": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-6ecde9516168\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 40)",
+      "claim": "01",
+      "line": 27548
+    },
+    "closed-7189be542640": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-7189be542640\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 4)",
+      "claim": "01",
+      "line": 27533
+    },
+    "closed-79ee0f73a9f7": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-79ee0f73a9f7\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 13)",
+      "claim": "01",
+      "line": 27542
+    },
+    "closed-7c0b62511592": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-7c0b62511592\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.closed-79ee0f73a9f7\" \"ml.Mathlib.Basic.Real.Basic.closed-7189be542640\"",
+      "claim": "01",
+      "line": 27545
+    },
+    "closed-818e0958f0a2": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-818e0958f0a2\" = \"ml.Mathlib.Basic.Real.Basic.Real-neg\" \"ml.Mathlib.Basic.Real.Basic.closed-f69e7a90dfdb\"",
+      "claim": "01",
+      "line": 27437
+    },
+    "closed-8db2cf130a53": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-8db2cf130a53\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.Real-one\" \"ml.Mathlib.Basic.Real.Basic.closed-e46a32103c91\"",
+      "claim": "01",
+      "line": 54865
+    },
+    "closed-9c914f08770a": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-9c914f08770a\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 17)",
+      "claim": "01",
+      "line": 27536
+    },
+    "closed-9e8688980557": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-9e8688980557\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 3) \"ml.Mathlib.Basic.Real.Basic.closed-5f3ef58acae7\" \"ml.Mathlib.Basic.Real.Basic.closed-1e70487f3c6d\"",
+      "claim": "01",
+      "line": 27506
+    },
+    "closed-bcdb6dfcac6e": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-bcdb6dfcac6e\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 5) \"ml.Mathlib.Basic.Real.Basic.closed-68b641475f4b\" \"ml.Mathlib.Basic.Real.Basic.closed-cf3757b8fb54\"",
+      "claim": "01",
+      "line": 27557
+    },
+    "closed-c0ede1cf64c3": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-c0ede1cf64c3\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.closed-66cef54ed8bd\" \"ml.Mathlib.Basic.Real.Basic.closed-7189be542640\"",
+      "claim": "01",
+      "line": 27566
+    },
+    "closed-c3ac389edd4a": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-c3ac389edd4a\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 3) \"ml.Mathlib.Basic.Real.Basic.closed-5f3ef58acae7\" \"ml.Mathlib.Basic.Real.Basic.closed-ddfb068f9404\"",
+      "claim": "01",
+      "line": 27524
+    },
+    "closed-c7ee5bb82219": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-c7ee5bb82219\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 0) \"ml.Mathlib.Basic.Real.Basic.closed-8db2cf130a53\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_empty\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\")",
+      "claim": "01",
+      "line": 54874
+    },
+    "closed-cba048db7256": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-cba048db7256\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.Real-one\" \"ml.Mathlib.Basic.Real.Basic.closed-e72f69979527\"",
+      "claim": "01",
+      "line": 54877
+    },
+    "closed-cbcd95c21d2d": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-cbcd95c21d2d\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 5) \"ml.Mathlib.Basic.Real.Basic.closed-61fa095bd6c0\" \"ml.Mathlib.Basic.Real.Basic.closed-32b09dc8a1dd\"",
+      "claim": "01",
+      "line": 27518
+    },
+    "closed-cdff1f22d737": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-cdff1f22d737\" = \"ml.Mathlib.Basic.Real.Basic.Real-inst_div_inv_monoid\".to_div.div \"ml.Mathlib.Basic.Real.Basic.Real-one\" \"ml.Mathlib.Basic.Real.Basic.closed-7189be542640\"",
+      "claim": "01",
+      "line": 27572
+    },
+    "closed-cf3757b8fb54": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-cf3757b8fb54\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 4) \"ml.Mathlib.Basic.Real.Basic.closed-7c0b62511592\" \"ml.Mathlib.Basic.Real.Basic.closed-deb991d82eb0\"",
+      "claim": "01",
+      "line": 27554
+    },
+    "closed-cf84298095f4": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-cf84298095f4\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 4) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" \"ml.Mathlib.Basic.Real.Basic.closed-c3ac389edd4a\"",
+      "claim": "01",
+      "line": 27527
+    },
+    "closed-dac8c2bf82b7": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-dac8c2bf82b7\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 1) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 0) \"ml.Mathlib.Basic.Real.Basic.Real-one\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_empty\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\"))",
+      "claim": "01",
+      "line": 27497
+    },
+    "closed-ddfb068f9404": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-ddfb068f9404\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 2) \"ml.Mathlib.Basic.Real.Basic.Real-one\" \"ml.Mathlib.Basic.Real.Basic.closed-dac8c2bf82b7\"",
+      "claim": "01",
+      "line": 27521
+    },
+    "closed-de8fb23f2551": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-de8fb23f2551\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 4) \"ml.Mathlib.Basic.Real.Basic.closed-cdff1f22d737\" \"ml.Mathlib.Basic.Real.Basic.closed-43509bc08423\"",
+      "claim": "01",
+      "line": 27575
+    },
+    "closed-deb991d82eb0": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-deb991d82eb0\" = \"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 3) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 2) \"ml.Mathlib.Basic.Real.Basic.Real-one\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 1) \"ml.Mathlib.Basic.Real.Basic.Real-zero\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_cons\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-coded\" (\\nat 0) \"ml.Mathlib.Basic.Real.Basic.closed-6ecde9516168\" (\"ml.Mathlib.Data.Fin.VecNotation.vec_empty\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\"))))",
+      "claim": "01",
+      "line": 27551
+    },
+    "closed-e46a32103c91": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-e46a32103c91\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 144)",
+      "claim": "01",
+      "line": 54853
+    },
+    "closed-e72f69979527": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-e72f69979527\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 2)",
+      "claim": "01",
+      "line": 26678
+    },
+    "closed-f69e7a90dfdb": {
+      "body": "\"ml.Mathlib.Basic.Real.Basic.closed-f69e7a90dfdb\" = \"ml.Init.Data.Cast.Nat-cast\" {0} \"ml.Mathlib.Basic.Real.Basic.Real\" \"ml.Mathlib.Basic.Real.Basic.Real-inst_nat_cast\" (\\nat 3)",
+      "claim": "01",
+      "line": 27434
+    }
+  },
+  "motifTriangles": [
+    [
+      "254"
+    ],
+    [
+      "132",
+      "254"
+    ],
+    [
+      "152"
+    ],
+    [
+      "243"
+    ]
+  ],
+  "pivots": {
+    "12346": [
+      "2",
+      "4",
+      "72",
+      "1/72",
+      "1"
+    ],
+    "12356": [
+      "2",
+      "4",
+      "1/72",
+      "1/96",
+      "4/3"
+    ],
+    "1256": [
+      "2",
+      "1/72",
+      "1/96",
+      "4/3"
+    ],
+    "1346": [
+      "2",
+      "4",
+      "2",
+      "2"
+    ]
+  },
+  "vectors": {
+    "Maths-Counterexample-interior": [
+      "24797/10376",
+      "1759/10376",
+      "6331/10376",
+      "229/1297",
+      "89/2594",
+      "7871/2594"
+    ],
+    "attraction_weight": [
+      "-1",
+      "-17",
+      "-2620",
+      "-200",
+      "-88",
+      "-1"
+    ],
+    "cycle_node": [
+      [
+        "7/3",
+        "0",
+        "2/3",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "7/3",
+        "0",
+        "2/3",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "17/4",
+        "13/4",
+        "0",
+        "1",
+        "0",
+        "40"
+      ],
+      [
+        "5/4",
+        "1/4",
+        "0",
+        "0",
+        "1",
+        "4"
+      ]
+    ],
+    "cycle_rates": [
+      [
+        "0",
+        "-5/3",
+        "0",
+        "1",
+        "-2",
+        "0"
+      ],
+      [
+        "0",
+        "31/3",
+        "0",
+        "0",
+        "-2",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-5/4",
+        "0",
+        "37",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "7/4",
+        "-23",
+        "0",
+        "0"
+      ]
+    ],
+    "intrinsic": [
+      "1",
+      "3",
+      "3",
+      "1",
+      "-3",
+      "1"
+    ],
+    "invader": [
+      3,
+      1,
+      4,
+      2
+    ],
+    "motif": [
+      [
+        [
+          "-1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "-1",
+          "0",
+          "-1",
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0",
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "-1",
+          "0",
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ]
+      ]
+    ],
+    "point_table": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "3/2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "5/4",
+        "1/4",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "15/2",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "17/4",
+        "13/4",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-3",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "-3",
+        "0"
+      ],
+      [
+        "0",
+        "3/2",
+        "0",
+        "0",
+        "-3",
+        "0"
+      ],
+      [
+        "5/4",
+        "1/4",
+        "0",
+        "0",
+        "-3",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "73",
+        "-3",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "73",
+        "-3",
+        "0"
+      ],
+      [
+        "0",
+        "879/2",
+        "0",
+        "73",
+        "-3",
+        "0"
+      ],
+      [
+        "881/4",
+        "877/4",
+        "0",
+        "73",
+        "-3",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "3/2",
+        "0",
+        "0",
+        "0",
+        "19"
+      ],
+      [
+        "5/4",
+        "1/4",
+        "0",
+        "0",
+        "0",
+        "4"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "15/2",
+        "0",
+        "1",
+        "0",
+        "91"
+      ],
+      [
+        "17/4",
+        "13/4",
+        "0",
+        "1",
+        "0",
+        "40"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-2",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "-2",
+        "1"
+      ],
+      [
+        "0",
+        "3/2",
+        "0",
+        "0",
+        "16",
+        "19"
+      ],
+      [
+        "5/4",
+        "1/4",
+        "0",
+        "0",
+        "1",
+        "4"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "49",
+        "-2",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "49",
+        "-2",
+        "1"
+      ],
+      [
+        "0",
+        "591/3458",
+        "0",
+        "-383/1729",
+        "88/1729",
+        "5275/1729"
+      ],
+      [
+        "4049/3460",
+        "589/3460",
+        "0",
+        "-23/865",
+        "37/865",
+        "2632/865"
+      ]
+    ],
+    "weights12346": [
+      "1",
+      "1/2",
+      "2",
+      "36",
+      "0",
+      "1/144"
+    ],
+    "weights12356": [
+      "1",
+      "1/2",
+      "2",
+      "0",
+      "1/144",
+      "1/144"
+    ],
+    "weights1346": [
+      "1",
+      "0",
+      "2",
+      "1",
+      "0",
+      "1"
+    ],
+    "witness_a": [
+      [
+        "-1",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-2",
+        "-2",
+        "0",
+        "12",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "-1",
+        "-24",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-1",
+        "1"
+      ],
+      [
+        "0",
+        "12",
+        "0",
+        "0",
+        "0",
+        "-1"
+      ]
+    ]
+  }
+}

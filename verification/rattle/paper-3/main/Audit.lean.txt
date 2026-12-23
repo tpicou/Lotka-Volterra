@@ -1,0 +1,115 @@
+import Maths.LotkaVolterraObstructions.BrokenOrder
+import Maths.LotkaVolterraObstructions.Cycle
+import Maths.LotkaVolterraObstructions.CycleAttractor
+import Maths.LotkaVolterraObstructions.CyclePoints
+import Maths.LotkaVolterraObstructions.CycleSet
+import Maths.LotkaVolterraObstructions.Family
+import Maths.LotkaVolterraObstructions.FamilyFlow
+import Maths.LotkaVolterraObstructions.Obstructions
+import Maths.LotkaVolterraObstructions.PermanenceContract
+import Maths.LotkaVolterraObstructions.Positive
+import Maths.LotkaVolterraObstructions.StrongHosts
+import Maths.LotkaVolterraObstructions.Theorem
+set_option pp.fullNames true
+set_option pp.universes true in
+#check @RelayChain.Obstructions.no_bounded_strong_obstructions_common
+#print axioms RelayChain.Obstructions.no_bounded_strong_obstructions_common
+set_option pp.universes true in
+#check @RelayChain.Obstructions.qualitative_iff_common
+#print axioms RelayChain.Obstructions.qualitative_iff_common
+set_option pp.universes true in
+#check @RelayChain.Obstructions.host_strong
+#print axioms RelayChain.Obstructions.host_strong
+set_option pp.universes true in
+#check @RelayChain.Obstructions.small_connected_completion
+#print axioms RelayChain.Obstructions.small_connected_completion
+set_option pp.universes true in
+#check @RelayChain.Obstructions.no_bounded_strong_obstructions
+#print axioms RelayChain.Obstructions.no_bounded_strong_obstructions
+set_option pp.universes true in
+#check @RelayChain.Obstructions.no_finite_strong_obstructions
+#print axioms RelayChain.Obstructions.no_finite_strong_obstructions
+set_option pp.universes true in
+#check @RelayChain.contracting_cycle
+#print axioms RelayChain.contracting_cycle
+set_option pp.universes true in
+#check @RelayChain.small_population_orbit
+#print axioms RelayChain.small_population_orbit
+set_option pp.universes true in
+#check @RelayChain.open_basin
+#print axioms RelayChain.open_basin
+set_option pp.universes true in
+#check @RelayChain.host_not_qualitatively_permanent
+#print axioms RelayChain.host_not_qualitatively_permanent
+set_option pp.universes true in
+#check @RelayChain.no_bounded_obstructions
+#print axioms RelayChain.no_bounded_obstructions
+set_option pp.universes true in
+#check @RelayChain.no_finite_obstructions
+#print axioms RelayChain.no_finite_obstructions
+set_option pp.universes true in
+#check @RelayChain.Family.rate_matrix
+#print axioms RelayChain.Family.rate_matrix
+set_option pp.universes true in
+#check @RelayChain.Family.negative_diagonal
+#print axioms RelayChain.Family.negative_diagonal
+set_option pp.universes true in
+#check @RelayChain.Family.strongly_connected
+#print axioms RelayChain.Family.strongly_connected
+set_option pp.universes true in
+#check @RelayChain.Family.exactly_one_negative_on_cycle
+#print axioms RelayChain.Family.exactly_one_negative_on_cycle
+set_option pp.universes true in
+#check @RelayChain.Family.interior_equilibrium
+#print axioms RelayChain.Family.interior_equilibrium
+set_option pp.universes true in
+#check @RelayChain.Family.node_equilibrium
+#print axioms RelayChain.Family.node_equilibrium
+set_option pp.universes true in
+#check @RelayChain.Family.attraction_margins
+#print axioms RelayChain.Family.attraction_margins
+set_option pp.universes true in
+#check @RelayChain.Family.full_attraction_margin
+#print axioms RelayChain.Family.full_attraction_margin
+set_option pp.universes true in
+#check @RelayChain.Family.global_solution
+#print axioms RelayChain.Family.global_solution
+set_option pp.universes true in
+#check @RelayChain.Family.support
+#print axioms RelayChain.Family.support
+set_option pp.universes true in
+#check @RelayChain.Cycle.set_eq_edges_union_nodes
+#print axioms RelayChain.Cycle.set_eq_edges_union_nodes
+set_option pp.universes true in
+#check @RelayChain.Cycle.asymptotically_stable
+#print axioms RelayChain.Cycle.asymptotically_stable
+set_option pp.universes true in
+#check @RelayChain.Cycle.open_positive_trajectories_approach_cycle
+#print axioms RelayChain.Cycle.open_positive_trajectories_approach_cycle
+set_option pp.universes true in
+#check @RelayChain.Cycle.compact_set
+#print axioms RelayChain.Cycle.compact_set
+set_option pp.universes true in
+#check @RelayChain.Cycle.invariant_set
+#print axioms RelayChain.Cycle.invariant_set
+set_option pp.universes true in
+#check @RelayChain.Cycle.connection
+#print axioms RelayChain.Cycle.connection
+set_option pp.universes true in
+#check @RelayChain.BrokenOrder.saturated_attraction_of_missing
+#print axioms RelayChain.BrokenOrder.saturated_attraction_of_missing
+set_option pp.universes true in
+#check @RelayChain.BrokenOrder.small_subgraph_permanence
+#print axioms RelayChain.BrokenOrder.small_subgraph_permanence
+set_option pp.universes true in
+#check @RelayChain.Obstructions.host_admissible
+#print axioms RelayChain.Obstructions.host_admissible
+set_option pp.universes true in
+#check @RelayChain.Obstructions.no_bounded_forbidden_family
+#print axioms RelayChain.Obstructions.no_bounded_forbidden_family
+set_option pp.universes true in
+#check @RelayChain.Positive.global_attraction
+#print axioms RelayChain.Positive.global_attraction
+set_option pp.universes true in
+#check @RelayChain.Positive.positive_equilibrium_permanence
+#print axioms RelayChain.Positive.positive_equilibrium_permanence

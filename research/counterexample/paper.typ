@@ -1,7 +1,7 @@
 // Compile from this directory with: typst compile paper.typ
 #set document(
   title: "A six-species counterexample to four-motif containment for qualitative permanence",
-  author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 20),
+  author: ("Theodore J Picou",), date: datetime(year: 2026, month: 12, day: 23),
 )
 #set page(paper: "us-letter", margin: (x: 1.0in, top: 0.88in, bottom: 0.85in),
   numbering: "1", number-align: center)
@@ -162,6 +162,8 @@ The conclusion in the full community is different. The least density tends to ze
 The theorem #raw("six_species_counterexample") takes no hypotheses. It constructs the global forward flow and four connecting orbits, proves boundary attraction, and transfers attraction to the full orthant by contraction of a weighted product of species densities. A #link("https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/Maths/Counterexample/Counterexample.lean")[corollary] proves that the least density tends to zero throughout an open basin meeting the strictly positive orthant. The #link("https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/Maths/Counterexample/Permanence.lean")[ecological formulation] also requires a global positive solution from every positive initial state. The theorem #raw("witness_fails_common_permanence") proves failure for the given system and its sign pattern under this definition.
 
 *Reproduction.* All 20 modules passed kernel replay without warnings. See the #link("https://github.com/tpicou/Lotka-Volterra/blob/e96d54a685e62f3bbcd4cf03a542768bf6458aaa/research/counterexample/LEAN.md")[Lean 4.34.1 instructions]. Run #raw("python3 research/counterexample/verify.py") for the rational checks and all 2,880 motif injections.
+
+*Independent check.* Both AnTT kernels in #link("https://github.com/tpicou/Lotka-Volterra/tree/main/verification/rattle/paper-1/")[Rattle] checked translations of 40 results and four additional invasion-graph lemmas. The printed Lean statements agree across versions 4.34.1 and 4.35.0. We compared the checked statements and their definitions with the original claims. This comparison relies on mathematical review. The record lists the classical assumptions and native arithmetic used by AnTT.
 
 *Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
 

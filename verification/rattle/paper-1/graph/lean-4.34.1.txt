@@ -1,0 +1,21 @@
+Maths.Counterexample.InvasionGraph.vertex_membership : ∀ (m : Maths.Counterexample.InvasionGraph.Mask),
+  Membership.mem.{0, 0} Maths.Counterexample.InvasionGraph.vertices m ↔ Maths.Counterexample.InvasionGraph.Feasible m
+'Maths.Counterexample.InvasionGraph.vertex_membership' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Maths.Counterexample.InvasionGraph.edge_membership : ∀ (s t : Maths.Counterexample.InvasionGraph.Mask),
+  Membership.mem.{0, 0} Maths.Counterexample.InvasionGraph.edges (Prod.mk.{0, 0} s t) ↔
+    Maths.Counterexample.InvasionGraph.Edge s t
+'Maths.Counterexample.InvasionGraph.edge_membership' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Maths.Counterexample.InvasionGraph.no_duplicates : List.Nodup.{0} Maths.Counterexample.InvasionGraph.vertices ∧
+  List.Nodup.{0} Maths.Counterexample.InvasionGraph.edges
+'Maths.Counterexample.InvasionGraph.no_duplicates' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Maths.Counterexample.InvasionGraph.absent_rates_nonzero : ∀ (m : Maths.Counterexample.InvasionGraph.Mask),
+  Maths.Counterexample.InvasionGraph.Feasible m →
+    ∀ (i : Fin 6),
+      Ne.{1} i 2 →
+        Eq.{1} (Maths.Counterexample.InvasionGraph.member m i) Bool.false →
+          Ne.{1} (Maths.Counterexample.InvasionGraph.rate (Maths.Counterexample.InvasionGraph.point m) i) 0
+'Maths.Counterexample.InvasionGraph.absent_rates_nonzero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

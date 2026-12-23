@@ -18,6 +18,12 @@ The manuscript gives a shorter mathematical proof by applying published stabilit
 
 The supplementary invasion-graph argument in §7 of the written proof also has a Lean check. It characterizes every real nonnegative equilibrium on the face $x_3=0$ using a rational table indexed by all 32 supports. Exactly 18 supports are feasible, and the full support is infeasible. The graph has 72 directed edges. A strictly increasing integer rank on every edge excludes every directed cycle. [Invasion graph](../../Maths/Counterexample/InvasionGraph.lean)
 
+## Independent verification with Rattle
+
+The 20 modules of the original targeted replay and two other modules from the default audit, `Orbit` and `InvasionGraph`, form the 22-module project input. The [40 named statements](../../verification/rattle/paper-1/main/roots.txt) include the concrete counterexample, the open basin and the implication from the common ecological definition. A [second selection](../../verification/rattle/paper-1/graph/roots.txt) checks membership of both graph lists, absence of duplicates and nonzero invasion rates for absent species in the face. Neither graph calculation is needed for the dynamical proof.
+
+The original Lean 4.34.1 and compatibility Lean 4.35.0 queries agree byte for byte. Both AnTT kernels accepted the named translations and, separately, every declaration in the corresponding translation outputs. The [mathematical review](../../verification/rattle/paper-1/review.md) explains the correspondence. The [replay guide](../../verification/rattle/) distinguishes the two foundations and records the trust placed in native natural arithmetic.
+
 ## Reproducing the audit
 
 Run these commands from the repository root on Linux or in WSL, with Python 3, Bash and the pinned Lean toolchain available. The project uses Lean 4.34.1 and mathlib commit `d13f23b723b8a846827a245b89c10fc7d3f11612`.

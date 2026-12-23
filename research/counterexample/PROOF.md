@@ -232,7 +232,7 @@ $$
 6,\ 16,\ 26,\ 46,\ 126,\ 146,\ 246,\ 256,\ 1246,\ 1256.
 $$
 
-All invasion rates within $K$ at these 18 equilibria are nonzero. The full equilibrium on $K$ is infeasible: its species-4 coordinate is $-23/865$.
+At each of these 18 equilibria, every species in $K$ absent from the support has a nonzero invasion rate. The full equilibrium on $K$ is infeasible because its species-4 coordinate is $-23/865$.
 
 The graph has an elementary acyclicity proof. Species 6 can never be lost along an invasion edge, because its rate when absent is $1+12x_2>0$. Thus a directed cycle would stay in one of the two layers determined by presence of species 6.
 

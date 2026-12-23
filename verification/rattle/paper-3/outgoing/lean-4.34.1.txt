@@ -1,0 +1,7 @@
+RelayChain.BranchUniqueness.classify_outgoing : ∀ (m : ℕ) (k : Fin 4) (x : ℝ → RelayChain.Family.State m),
+  (∀ (t : ℝ), HasDerivAt.{0, 0} x (RelayChain.Family.field (x t)) t) →
+    (∀ (t : ℝ), LE.le.{0} 0 (x t)) →
+      Filter.Tendsto.{0, 0} x Filter.atBot.{0} (nhds.{0} (RelayChain.Family.node m k)) →
+        (∀ (t : ℝ), Eq.{1} (x t) (RelayChain.Family.node m k)) ∨
+          ∃ τ, ∀ (t : ℝ), Eq.{1} (x t) ↑(RelayChain.Cycle.edge m k (HAdd.hAdd.{0, 0, 0} τ t))
+'RelayChain.BranchUniqueness.classify_outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]

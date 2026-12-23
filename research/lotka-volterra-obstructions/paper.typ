@@ -3,7 +3,7 @@
 Lotka–Volterra permanence]
 #set document(title: "No bounded forbidden-subgraph test for Lotka–Volterra permanence",
   author: ("Theodore J Picou",),
-  date: datetime(year: 2026, month: 12, day: 20, hour: 12, minute: 0, second: 0))
+  date: datetime(year: 2026, month: 12, day: 23, hour: 12, minute: 0, second: 0))
 #set page(paper: "us-letter", margin: (x: 0.98in, top: 0.78in, bottom: 0.83in),
   numbering: "1", number-align: center)
 #set text(font: "Libertinus Serif", size: 12pt, lang: "en")
@@ -146,6 +146,8 @@ The #link(files + "Maths/LotkaVolterraObstructions.lean")[Lean development] prov
 *Reproduction.* The #link(edition + "lotka-volterra-obstructions/verify_lean.py")[replay script] builds the 61 proof modules, the #link(proofs + "Audit.lean")[axiom audit] and the entry module in a fresh directory. All 63 modules passed kernel replay without warnings. The #link(edition + "lotka-volterra-obstructions/verify.py")[arithmetic checks] include all seven deletions in §1. The general proof is independent of that finite check and of the six-species classification.
 
 The audit covers 1,002 declarations, including 772 theorems. It permits only `propext`, `Classical.choice` and `Quot.sound`. The #link(edition + "lotka-volterra-obstructions/README.md")[reproduction instructions] specify the Lean version, dependency setup and commands for the kernel replay.
+
+*Independent check.* Both AnTT kernels in #link("https://github.com/tpicou/Lotka-Volterra/tree/main/verification/rattle/paper-3/")[Rattle] checked translations of 34 results and the additional classification of outgoing orbits. The printed Lean statements agree in versions 4.34.1 and 4.35.0. The record gives the mathematical comparison, classical assumptions and use of native arithmetic. The example in §1 uses the sufficiency theorem of the separate six-species classification to infer permanence from the seven sign tests.
 
 *Use of computational tools.* Theodore J Picou directed the project. OpenAI’s Astra 6 and Astra 6.2, used through Codex, carried out much of the mathematical investigation, developed proofs and verification code, and drafted the manuscript. Claude Opus 5.5 provided limited input to the wider project.
 

@@ -1,0 +1,135 @@
+import Maths.Counterexample.BoundaryCycle
+import Maths.Counterexample.BranchUniqueness
+import Maths.Counterexample.Certificate
+import Maths.Counterexample.CompactEdges
+import Maths.Counterexample.Connections
+import Maths.Counterexample.Counterexample
+import Maths.Counterexample.CycleAttraction
+import Maths.Counterexample.EasyFaces
+import Maths.Counterexample.ExitCapture
+import Maths.Counterexample.GlobalFlow
+import Maths.Counterexample.InvasionGraph
+import Maths.Counterexample.Orbit
+import Maths.Counterexample.Permanence
+import Maths.Counterexample.Trajectories
+set_option pp.fullNames true
+set_option pp.universes true in
+#check @Maths.Counterexample.six_species_counterexample
+#print axioms Maths.Counterexample.six_species_counterexample
+set_option pp.universes true in
+#check @Maths.Counterexample.open_basin_with_species_approaching_zero
+#print axioms Maths.Counterexample.open_basin_with_species_approaching_zero
+set_option pp.universes true in
+#check @Maths.Counterexample.witness_cycle_attracts
+#print axioms Maths.Counterexample.witness_cycle_attracts
+set_option pp.universes true in
+#check @Maths.Counterexample.witness_cycle_invariant
+#print axioms Maths.Counterexample.witness_cycle_invariant
+set_option pp.universes true in
+#check @Maths.Counterexample.permanent_of_common
+#print axioms Maths.Counterexample.permanent_of_common
+set_option pp.universes true in
+#check @Maths.Counterexample.qualitative_of_common
+#print axioms Maths.Counterexample.qualitative_of_common
+set_option pp.universes true in
+#check @Maths.Counterexample.witness_fails_common_permanence
+#print axioms Maths.Counterexample.witness_fails_common_permanence
+set_option pp.universes true in
+#check @Maths.Counterexample.growth_matrix
+#print axioms Maths.Counterexample.growth_matrix
+set_option pp.universes true in
+#check @Maths.Counterexample.negative_diagonal
+#print axioms Maths.Counterexample.negative_diagonal
+set_option pp.universes true in
+#check @Maths.Counterexample.cycle_product_and_count
+#print axioms Maths.Counterexample.cycle_product_and_count
+set_option pp.universes true in
+#check @Maths.Counterexample.interior_equilibrium
+#print axioms Maths.Counterexample.interior_equilibrium
+set_option pp.universes true in
+#check @Maths.Counterexample.cycle_equilibria
+#print axioms Maths.Counterexample.cycle_equilibria
+set_option pp.universes true in
+#check @Maths.Counterexample.cycle_invasion_rates
+#print axioms Maths.Counterexample.cycle_invasion_rates
+set_option pp.universes true in
+#check @Maths.Counterexample.cycle_invasion_sign
+#print axioms Maths.Counterexample.cycle_invasion_sign
+set_option pp.universes true in
+#check @Maths.Counterexample.attractionWeight_neg
+#print axioms Maths.Counterexample.attractionWeight_neg
+set_option pp.universes true in
+#check @Maths.Counterexample.characteristic_product
+#print axioms Maths.Counterexample.characteristic_product
+set_option pp.universes true in
+#check @Maths.Counterexample.characteristicMargin
+#print axioms Maths.Counterexample.characteristicMargin
+set_option pp.universes true in
+#check @Maths.Counterexample.avoids_motifs
+#print axioms Maths.Counterexample.avoids_motifs
+set_option pp.universes true in
+#check @Maths.Counterexample.global_forward_solution
+#print axioms Maths.Counterexample.global_forward_solution
+set_option pp.universes true in
+#check @Maths.Counterexample.forward_unique
+#print axioms Maths.Counterexample.forward_unique
+set_option pp.universes true in
+#check @Maths.Counterexample.continuous_orthantFlow
+#print axioms Maths.Counterexample.continuous_orthantFlow
+set_option pp.universes true in
+#check @Maths.Counterexample.forward_support
+#print axioms Maths.Counterexample.forward_support
+set_option pp.universes true in
+#check @Maths.Counterexample.face1346_converges
+#print axioms Maths.Counterexample.face1346_converges
+set_option pp.universes true in
+#check @Maths.Counterexample.face12346_converges
+#print axioms Maths.Counterexample.face12346_converges
+set_option pp.universes true in
+#check @Maths.Counterexample.face12356_converges
+#print axioms Maths.Counterexample.face12356_converges
+set_option pp.universes true in
+#check @Maths.Counterexample.hard_face_species_four_tendsto_zero
+#print axioms Maths.Counterexample.hard_face_species_four_tendsto_zero
+set_option pp.universes true in
+#check @Maths.Counterexample.hard_face_converges
+#print axioms Maths.Counterexample.hard_face_converges
+set_option pp.universes true in
+#check @Maths.Counterexample.entire_cycle_edge
+#print axioms Maths.Counterexample.entire_cycle_edge
+set_option pp.universes true in
+#check @Maths.Counterexample.first_connection
+#print axioms Maths.Counterexample.first_connection
+set_option pp.universes true in
+#check @Maths.Counterexample.outgoing_orbits_meet
+#print axioms Maths.Counterexample.outgoing_orbits_meet
+set_option pp.universes true in
+#check @Maths.Counterexample.first_exit_capture
+#print axioms Maths.Counterexample.first_exit_capture
+set_option pp.universes true in
+#check @Maths.Counterexample.witness_boundary_attracts
+#print axioms Maths.Counterexample.witness_boundary_attracts
+set_option pp.universes true in
+#check @Maths.Counterexample.witness_is_boundary_cycle
+#print axioms Maths.Counterexample.witness_is_boundary_cycle
+set_option pp.universes true in
+#check @Maths.Counterexample.witness_attracts_of_boundary
+#print axioms Maths.Counterexample.witness_attracts_of_boundary
+set_option pp.universes true in
+#check @Maths.Counterexample.InvasionGraph.vertex_count
+#print axioms Maths.Counterexample.InvasionGraph.vertex_count
+set_option pp.universes true in
+#check @Maths.Counterexample.InvasionGraph.edge_count
+#print axioms Maths.Counterexample.InvasionGraph.edge_count
+set_option pp.universes true in
+#check @Maths.Counterexample.InvasionGraph.equilibria_iff
+#print axioms Maths.Counterexample.InvasionGraph.equilibria_iff
+set_option pp.universes true in
+#check @Maths.Counterexample.InvasionGraph.real_edge_iff
+#print axioms Maths.Counterexample.InvasionGraph.real_edge_iff
+set_option pp.universes true in
+#check @Maths.Counterexample.InvasionGraph.full_face_infeasible
+#print axioms Maths.Counterexample.InvasionGraph.full_face_infeasible
+set_option pp.universes true in
+#check @Maths.Counterexample.InvasionGraph.acyclic
+#print axioms Maths.Counterexample.InvasionGraph.acyclic

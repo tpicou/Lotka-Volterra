@@ -2,6 +2,8 @@
 
 Can six species satisfy the necessary cycle conditions for qualitative permanence, avoid all four proposed five-species motifs, and still approach extinction from strictly positive initial populations? **Yes.** The integer system in this folder has a strictly positive equilibrium and an asymptotically stable cycle on the boundary. Throughout an open basin containing positive initial states, the least of the six population densities tends to zero. [Paper (PDF)](paper.pdf) · [Written proof and matrix](PROOF.md) · [Lean theorem and verification](LEAN.md)
 
+The [Rattle review](../../verification/rattle/paper-1/) connects 40 named results and four additional invasion-graph lemmas to their original Lean statements. Both AnTT kernels checked each translation. The [claim map](../../verification/rattle/paper-1/claims.md) explains how the results establish the counterexample and which checks concern only the supplement.
+
 ## The example
 
 Start with the five-species example of Beldiman and Halanay. Replace the positive interaction from species 2 to species 5 by the path from 2 through 6 to 5. In $\dot x_i=x_i f_i(x)$ the two relevant growth rates are

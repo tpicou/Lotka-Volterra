@@ -1,0 +1,29 @@
+{
+  "Maths.Counterexample.Certificate": {
+    "compatibility_object": "128a91833909cf66fa71d479020913174d892375f8ff4f68c4f5fca5ea1e81b4",
+    "compatibility_source": "b833a302c9f9eefde23910d47013d061a9b9a4b28f79eb3144c7267f6da0f181",
+    "dependencies": [],
+    "mathlib": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring"
+    ],
+    "original_object": "cce7e511884864a9ac56bd9891292c6f4c780ad8091ebb0408676beb8cfb8968",
+    "source": "b833a302c9f9eefde23910d47013d061a9b9a4b28f79eb3144c7267f6da0f181"
+  },
+  "Maths.Counterexample.InvasionGraph": {
+    "compatibility_object": "2ef838d985ddd8a65543dd34c9b8946534e1ec3f54304baf33641c38cda1c513",
+    "compatibility_source": "e940e835c2ba593b7250a27964e160690c1118f7f92ef1aee2673d6b2ed290d9",
+    "dependencies": [
+      "Maths.Counterexample.Certificate"
+    ],
+    "mathlib": [
+      "Mathlib.Data.Rat.Cast.Order"
+    ],
+    "original_object": "3a3c0170809e7cf35f94f951f637b9b4b76ac3fe1553fddb6bfcb8e75e59428e",
+    "source": "e940e835c2ba593b7250a27964e160690c1118f7f92ef1aee2673d6b2ed290d9"
+  }
+}

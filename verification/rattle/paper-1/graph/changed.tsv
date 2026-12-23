@@ -1,0 +1,2 @@
+instDecidableEqRat.decEq	Init.Data.Rat.Basic	body: idle cast
+Fin.induction.go._f	Init.Data.Fin.Lemmas	body: idle cast

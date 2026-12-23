@@ -12,6 +12,12 @@
 
 The paper targets share modules. The default build checks 756 modules. The separate classification audit checks 537,348 project declarations including 480,186 theorems. Use `python -B verification/check_records.py` with Python 3.12 to check the saved results without compiling Lean. Only a fresh replay reruns the kernel.
 
+### Independent checks with Rattle
+
+Both AnTT kernels checked translations of **44 results from Paper 1** and **35 from Paper 3**. A mathematical review matched each checked statement and its definitions to the original Lean claim. The [Paper 1 evidence](verification/rattle/paper-1/) includes the supplementary invasion graph. The [Paper 3 evidence](verification/rattle/paper-3/) includes the outgoing-orbit classification. Its illustrative six-species calculation still cites Paper 2 for the implication to permanence. The arbitrary-cutoff theorem is independent of that citation.
+
+See the [assumptions, reproduction steps and checksums](verification/rattle/). These checks cover the listed results and their translated dependencies. They confer no AnTT verdict on Papers 2, 4 or 5 or on the classifier executable.
+
 ## Test a sign matrix
 
 Use the [Python classifier](research/six-species-classification/#classify-a-matrix) for a quick verdict with witnesses. The [Lean classifier](classifier/) runs against a completed proof build. Its [correctness theorems](classifier/Final.lean) connect both verdicts to the ecological definition. A negative verdict rules out a universal guarantee. It does not predict the fate of an individual realization.

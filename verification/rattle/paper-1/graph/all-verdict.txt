@@ -1,0 +1,11 @@
+[1 s] 1795 declarations in 50 modules
+[5 s] 50 modules, 2 MB, 5 s: 0 refused
+[5 s] 1795 of 1795 declarations are kept; 0 weren't translated or were refused, and 0 more use those (<RUN>/left-out.tsv)
+[6 s] antt report <RUN>/tree, over this run's cache: exit status 0
+[7 s] antt-core, the check with no elaborator, ended with exit status 0
+
+-- eps_exists
+"ml.Base.Choice.eps_exists" {ℓ} : "Prim.∥◌∥₁" {ℓ + 1} ("ml.Base.Choice.Eps" {ℓ})
+-- it rests on 256 other items; items that took an answer from native code: 0; axioms: "Prim.Axiom.lem", "Prim.Axiom.ac"
+
+PASSED: 1795 of 1795 declarations; each kernel checked 6385 items. The axioms and statements, with all that they mention, are in <RUN>/statements

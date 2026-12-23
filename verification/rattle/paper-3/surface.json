@@ -1,0 +1,5071 @@
+{
+  "different_forms": [
+    [
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution",
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solution"
+    ],
+    [
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ",
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solutionᵖ"
+    ],
+    [
+      "ml.Maths.LotkaVolterraObstructions.Family.core_rates",
+      "ml.Maths.LotkaVolterraObstructions.Family.core_rates"
+    ],
+    [
+      "ml.Maths.LotkaVolterraObstructions.Family.node_core",
+      "ml.Maths.LotkaVolterraObstructions.Family.node_core"
+    ],
+    [
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit",
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit"
+    ]
+  ],
+  "outgoing": {
+    "lines": {
+      "RelayChain.BranchUniqueness.classify_outgoing": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 59715,
+          "type": 59714
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 59892,
+          "type": 59891
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+          "body": 126844,
+          "type": 126843
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+          "body": 38600,
+          "type": 38599
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+          "body": 38681,
+          "type": 38680
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+          "body": 38603,
+          "type": 38602
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+          "sealed": 126841
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 37924,
+          "type": 37923
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 37981,
+          "type": 37980
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 59742,
+          "type": 59741
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 37936,
+          "type": 37935
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 37987,
+          "type": 37986
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 59739,
+          "type": 59738
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 37927,
+          "type": 37926
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 59745,
+          "type": 59744
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 59724,
+          "type": 59723
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 59727,
+          "type": 59726
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 59730,
+          "type": 59729
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 37933,
+          "type": 37932
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 59733,
+          "type": 59732
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 59736,
+          "type": 59735
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 37930,
+          "type": 37929
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 37984,
+          "type": 37983
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+          "sealed": 38594
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solution": {
+          "record": 59897
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solutionᵖ": {
+          "body": 59895,
+          "type": 59894
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 59886,
+          "type": 59885
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.global_solution": {
+          "body": 125077,
+          "type": 125076
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 59889,
+          "type": 59888
+        },
+        "ml.Maths.LotkaVolterraObstructions.OutgoingClassification.classify_outgoing": {
+          "type": 126846
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 38597,
+          "type": 38596
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+          "body": 125137,
+          "type": 125136
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 125089,
+          "type": 125088
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 125086,
+          "type": 125085
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 125080,
+          "type": 125079
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+          "record": 125160
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+          "body": 125158,
+          "type": 125157
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+          "body": 38672,
+          "type": 38671
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+          "body": 38669,
+          "type": 38668
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+          "body": 38675,
+          "type": 38674
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+          "body": 38678,
+          "type": 38677
+        }
+      }
+    },
+    "nodes": {
+      "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+        "forms": {
+          "body": "f583faf1b6c332154e41b82c79d46e7b61734f32c7a17c04f629479c1a13ede2",
+          "type": "fa85da86509a8ac6dafeab886097292ee310b8e49d00c96b5fcace490aae571a"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.BoxFlow.ForwardSolution._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+        "forms": {
+          "body": "eb0f8135fc57a88336e035f60dd4792b3edb0bb9b3d3634c9fb85d45a2883446",
+          "type": "93531fa463885c10df6c9b2e9b8f724341e7c1b7864ceb3e304d69754225ce8d"
+        },
+        "kind": "def",
+        "lean": "RelayChain.BoxFlow.ForwardSolution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+        "forms": {
+          "body": "0c697e72f36f480a07dc1d3aaca0bf2aff9589451a6e9987c374498ed31ff7aa",
+          "type": "78d11cdf9c81169d39f4299f6b06bcfe5487892b31f67b544f3bceac7d9b9359"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.edge",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point",
+          "ml.Maths.LotkaVolterraObstructions.Cycle.absent",
+          "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+        "forms": {
+          "body": "734feadd20df9d73db7e658748a0c1cb635b8b8d4bfb33775dfc7fbdf0a6ebd3",
+          "type": "8ea1ba9fa85fbce2bb1825d3f8a50084d3098a984b3247825e7b8cec504ff8e2"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.point",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+        "forms": {
+          "body": "f984dde44f0aa375d824c6d76ea0cb5ff091bbf35ed33b76122ccea2ee6b222f",
+          "type": "5edfdba9b008040e52303e26c013f6c437ec0141072d9322a74d4d13054fc3a5"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.absent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+        "forms": {
+          "body": "304a825bcfe41f2aecf9021b6bfe40f8503b138beb2d3b2bb895665b464b38ba",
+          "type": "73db12c26769083ae60d89f2870bac1de7e8acbf674eb0dcf6eab614e7f2eff0"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.absent._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+        "forms": {
+          "sealed": "e081a7a7fea86961a8e3f75cb5dd6641d6a4ebcc56a52a982599069f73c8dfd0"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.face_orbit",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point",
+          "ml.Maths.LotkaVolterraObstructions.Cycle.absent",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+        "forms": {
+          "body": "5277cc7c61ae74d0ad829cdcd5065587fdaa0a62c1a0eac368664dafc75bf9fa",
+          "type": "7d772f2596179cbc85a10c4a78d7f75cdb43bbf2401b5a5527644da6beeaf643"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Core",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+        "forms": {
+          "body": "d8339fa46fff29ea092519cf6292f843adaf383a600cd708ec2d787524ec1d3b",
+          "type": "a15ba894de0997cb0e95681d50f242caf85b3e0d5ec242ef2a89a4a0d40287d3"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Core",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+        "forms": {
+          "body": "7f7bbe730cfd4b5099ecf40c2ea292bf193ef083aca61bb82161221b75880478",
+          "type": "83eef34d5546df4c60bed70d08c0570ef264ea7d0acd4930b46067a6b429a1a7"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.field",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate",
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+        "forms": {
+          "body": "aa8051c232718dd21c031fdbcf290064fc9e3371dcad1d1383148c56453c2dc8",
+          "type": "c9bd5aa2ded3b1550ab807b07a3e10ba893a05be1165be11d7ed9a6f098be24d"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.lift",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+        "forms": {
+          "body": "f8d27727db859fd6bc4825b60e846e7bb79aa0c3407357058d39dd56672c485b",
+          "type": "fea6beef36271230733c2c72486a27506c7f41d3178755e21442e36a24fd1e5b"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.node",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.node_core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+        "forms": {
+          "body": "e4e574e128eb1c406a6e8ebf362e2e992a18c133b1d2f48372ebb69cb12680e4",
+          "type": "ea65196b60d724a5a09cd33f6bcc5467935b416744be19121912eebfd610a4de"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.rate",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.core_rates",
+          "ml.Maths.LotkaVolterraObstructions.Family.entry"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.State": {
+        "forms": {
+          "body": "227af9ba7759bfe84838ca970f649d481e6179c13443eec6f605974c89ea5281",
+          "type": "739c444523eb8737fd83f263a5dc1fcc6f3754ddc5b77722af18cc1d188d9937"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.State",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+        "forms": {
+          "body": "c0611c51a47cd0e6dd227d4e2bf2574cbe33467fed937aea6a5f18783fc9771c",
+          "type": "7a141609469745735c33dcdc6cc389d031f1e60d3109427bab4432829ee745f2"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.State",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+        "forms": {
+          "body": "d318e32ff706aa58d272d515707b698af5f5ae0c0ff0207867a4dc5a5a05725d",
+          "type": "f915b9de835439539ee46ea39e69c391bd4816a4243d5c9180662564bd2e4ff9"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+        "forms": {
+          "body": "80d3d8e4b8f9d71d035f07b8a8dc1bd0759cff2387ed5b00a58d8311deeab547",
+          "type": "6a32d9ec3b0e02fd0ab04deedd588ded5ae7203d5e0d22624a0c832b9e9c79f2"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+        "forms": {
+          "body": "a9703468e98e362eaf7aa0098cd91c43849b9606ba73c9bc315dbe6f1ee69653",
+          "type": "8d0b88431256fd2385e5f3e91cbd851cf57c58a3135b279cab6d30dd07d88855"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+        "forms": {
+          "body": "992e1623a13a84d001be04035a3b5cb64463494019b229402a73b980baa206ef",
+          "type": "2db36464c74260a8161bb5298d59b00efb1aa11dc24a4e2bf209aa4fb8bc5a6f"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+        "forms": {
+          "body": "621a7055994f455b3a6ec9c5853cea222caabf9d88e13538d31cd104c30a33bc",
+          "type": "3bcfc8bd5d244165414e5a38b4cae2ccbc8d7a4cb052cab7c43d8b2e1b3efeea"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.coreRates",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1",
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+        "forms": {
+          "body": "fbb93b5c096be00c5cd12a9642174b3e550f2f9c38896816e3c687bc02fd82ab",
+          "type": "1e51a58c050abb485d39a3f89c2f994122cd8e64edc11b834c26a8935543d6c0"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.entry",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+        "forms": {
+          "body": "7c45550069abea1948528b2ab21058430e39f5a933d5ebf6bf23ab1ac2d9eda7",
+          "type": "160ba5f3b4d9c1024b87b8e823b22439fb61e70ca7fb874f3cf3ff2ec3c7b570"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.fromLoop._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+        "forms": {
+          "body": "4d42d8f9662dd2cb6233769e52b476e1be361ddb631251ff46cf99222433435e",
+          "type": "f2ba63a6dead9d75109c9bc05a1e38adce3dbfa80a5b93acec97a2ff18067ebe"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.nodeCore",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+        "forms": {
+          "sealed": "c112343a4ffb89e6c3c8fcfe88daa4a5bb6efea89c6d60416437bb88a0ad52ff"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.node_nonnegative",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solution": {
+        "forms": {
+          "record": "426732e9cd68c46ea6b21905cfa519d0760c13992b642ac248986fb7f1770884"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Family.Solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solutionᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solutionᵖ": {
+        "forms": {
+          "body": "da1c44e46394f312979feb21d68fc2d7433fcfb56fce0017d190726481bc416e",
+          "type": "ff643dfc99d8f4645048950e3ebb9ad5b604b8627a53b1a5de6119f74385ca09"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field",
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+        "forms": {
+          "body": "436fb27a96b97fa2b95fa5f6501c49929273a67feacaa25d1c37e88f15ac76e5",
+          "type": "eddf28baf72b785895b7cd5619391d0d7e9a7e7f7b56d28b68bc955db993c4e6"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.boxCore",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.global_solution": {
+        "forms": {
+          "body": "81262f1964ad205fad7fcdb39541107850cd367c89519602e48283083f858fa3",
+          "type": "5ed7ceef8abb7c6dbf3eb55ff374c20054b09d4288cd9ca063775dd68f691415"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.global_solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solution",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+        "forms": {
+          "body": "e6c4caff3a1c0e2a00ec813805a67fdca6cad77d4f2cb750c699e652d8373ccb",
+          "type": "42857b145a322e853a82018c8120d77bc60aca4f57c17a3017c376b274e50842"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.upper",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.OutgoingClassification.classify_outgoing": {
+        "forms": {
+          "type": "b3f967d84bc23a8005f49c63c7654037281c95324f6059392ae4567393003df5"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.BranchUniqueness.classify_outgoing",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+        "forms": {
+          "body": "07b3dea1190bd0f81862cd79e0459dcb5503be18752a9bafadf04adc2e71e5ca",
+          "type": "1400a3fc3fa8500e3659329fbd3b830d3fe7ebd709052c1bf2488cb23efe7509"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Orthant",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+        "forms": {
+          "body": "2002a742c3bc579a1e1c904d4bcd226cdc18592fdf2a9889c1d762aac701465d",
+          "type": "fe03225e1a6824b0b4c2ec8198db065e86021432c61f1b3d0bb37b6e7ae2e350"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Orthant",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+        "forms": {
+          "body": "6f187d5a95c7049fe34a33887fc79baee5040d9c69ebaf011f9681d35d153a05",
+          "type": "b1eee5b42072d265968b3dc0fd5a1fb033fe5a225e890669534f9f44c3f55343"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.flow",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+        "forms": {
+          "body": "2445cdfcb5288c3dc5ceab32fe6b649f6ac13abd41b15c416f337293b683c566",
+          "type": "ef7d897a21c0f3f134a9e2916e40620459b6696d7d784fd638cc334e927875b4"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.flow._proof_1",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+        "forms": {
+          "body": "ebb3eee10a1d5d3a92c3103ec9f0355a48ce3089444761ddec74535819378ea1",
+          "type": "b916efd22a40a6c91387a79a7821538af563f0cbd2b53c63e4af35b429b6d5ed"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.orbit",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solution",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.Solutionᵖ",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.global_solution",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+        "forms": {
+          "record": "c0ac385bc8dc4f9d989fe2a1ff70033546b5ca2c43c70c740330c791e703caa2"
+        },
+        "kind": "data",
+        "lean": "RelayChain.ThreeCore.OnFace",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+        "forms": {
+          "body": "57e37531f32168cbaa405eacb957fa5f312b1df6eaca3c54065284cae4a70743",
+          "type": "0e3e657751771409d96004944f899207d7c775daad43339fd20d2f4ceca6b39e"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.OnFace",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+        "forms": {
+          "body": "336aa6fbf566463018ff9ec60a8dcb4e06f19d6ff71d802b53fc071201bcc056",
+          "type": "23509c5059dc20e01c180a110f80b1d50e7a89abe7c6702cae5ba334a8e0a6e3"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.abAbsent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+        "forms": {
+          "body": "dd945c647c34271b8da8e764050d6e433e80e015093291f3eacc78a9763cda23",
+          "type": "8b83dc776e3fb7af65cc0239e4fc6e71560ab204ac2d23a7ec74b404ca931f2f"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.ThreeCore.abAbsent._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+        "forms": {
+          "body": "c6404d2d1b6c5b8d4a6775f28edef6d679dcb4f9fde9d027bf65dd203eab4e02",
+          "type": "4028af42a1135f3ef8c6802c006f86f1ce5ae00ad5343d8e7539de3138d30470"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.bcAbsent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+        "forms": {
+          "body": "09603df2c800ece7239fde578fddceb15060855f362967b358e24058a9798469",
+          "type": "ff7b228a363a0f89644768de3842b5dd23aa8cbb66ae50af8a7f6dc05c1f281e"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.eaAbsent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1"
+        ]
+      }
+    }
+  },
+  "paper3": {
+    "lines": {
+      "RelayChain.BrokenOrder.saturated_attraction_of_missing": {
+        "ml.Maths.LotkaVolterraObstructions.BrokenOrder.SignedSubgraph": {
+          "record": 27481
+        },
+        "ml.Maths.LotkaVolterraObstructions.BrokenOrder.saturated_attraction_of_missing": {
+          "type": 38033
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 27407,
+          "type": 27406
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 27410,
+          "type": 27409
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 27413,
+          "type": 27412
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 27416,
+          "type": 27415
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 27419,
+          "type": 27418
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 27476,
+          "type": 27475
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 27404,
+          "type": 27403
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 27479,
+          "type": 27478
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 27473,
+          "type": 27472
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.to_loop": {
+          "body": 27516,
+          "type": 27515
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_1": {
+          "body": 27487,
+          "type": 27486
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_2": {
+          "body": 27490,
+          "type": 27489
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_5": {
+          "body": 27503,
+          "type": 27502
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_6": {
+          "body": 27513,
+          "type": 27512
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution": {
+          "record": 38030
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37995,
+          "type": 37994
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 38028,
+          "type": 38027
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 38025,
+          "type": 38024
+        }
+      },
+      "RelayChain.BrokenOrder.small_subgraph_permanence": {
+        "ml.Maths.LotkaVolterraObstructions.BrokenOrder.SignedSubgraph": {
+          "record": 27481
+        },
+        "ml.Maths.LotkaVolterraObstructions.BrokenOrder.small_subgraph_permanence": {
+          "type": 38001
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 27407,
+          "type": 27406
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 27410,
+          "type": 27409
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 27413,
+          "type": 27412
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 27416,
+          "type": 27415
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 27419,
+          "type": 27418
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 27476,
+          "type": 27475
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 27404,
+          "type": 27403
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 27479,
+          "type": 27478
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 27473,
+          "type": 27472
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution": {
+          "record": 37998
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37963,
+          "type": 37962
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37996,
+          "type": 37995
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37993,
+          "type": 37992
+        }
+      },
+      "RelayChain.Cycle.asymptotically_stable": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 59922,
+          "type": 59921
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 60108,
+          "type": 60107
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+          "body": 127115,
+          "type": 127114
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+          "body": 28433,
+          "type": 28432
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+          "body": 28514,
+          "type": 28513
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+          "body": 28436,
+          "type": 28435
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+          "sealed": 127112
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleAttractor.asymptotically_stable": {
+          "type": 127126
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set": {
+          "body": 127118,
+          "type": 127117
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleTransfer.AsymptoticallyStable": {
+          "record": 127123
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleTransfer.AsymptoticallyStableᵖ": {
+          "body": 127121,
+          "type": 127120
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 27405,
+          "type": 27404
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 27489,
+          "type": 27488
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 59952,
+          "type": 59951
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 27417,
+          "type": 27416
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 27495,
+          "type": 27494
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 59949,
+          "type": 59948
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 27408,
+          "type": 27407
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 59955,
+          "type": 59954
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 59931,
+          "type": 59930
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 59934,
+          "type": 59933
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 59937,
+          "type": 59936
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 59940,
+          "type": 59939
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 27414,
+          "type": 27413
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 59943,
+          "type": 59942
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 59946,
+          "type": 59945
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 27411,
+          "type": 27410
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 27492,
+          "type": 27491
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+          "sealed": 28427
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 60113
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 60111,
+          "type": 60110
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 125344
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 60102,
+          "type": 60101
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 60105,
+          "type": 60104
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 28430,
+          "type": 28429
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+          "body": 125404,
+          "type": 125403
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 125356,
+          "type": 125355
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 125353,
+          "type": 125352
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 125347,
+          "type": 125346
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+          "record": 125427
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+          "body": 125425,
+          "type": 125424
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+          "body": 28505,
+          "type": 28504
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+          "body": 28502,
+          "type": 28501
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+          "body": 28508,
+          "type": 28507
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+          "body": 28511,
+          "type": 28510
+        }
+      },
+      "RelayChain.Cycle.compact_set": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 59922,
+          "type": 59921
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 60108,
+          "type": 60107
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+          "body": 127115,
+          "type": 127114
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+          "body": 28452,
+          "type": 28451
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+          "body": 28533,
+          "type": 28532
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+          "body": 28455,
+          "type": 28454
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+          "sealed": 127112
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set": {
+          "body": 127118,
+          "type": 127117
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleSet.compact_set": {
+          "type": 127120
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 27424,
+          "type": 27423
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 27508,
+          "type": 27507
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 59952,
+          "type": 59951
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 27436,
+          "type": 27435
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 27514,
+          "type": 27513
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 59949,
+          "type": 59948
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 27427,
+          "type": 27426
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 59955,
+          "type": 59954
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 59931,
+          "type": 59930
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 59934,
+          "type": 59933
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 59937,
+          "type": 59936
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 59940,
+          "type": 59939
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 27433,
+          "type": 27432
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 59943,
+          "type": 59942
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 59946,
+          "type": 59945
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 27430,
+          "type": 27429
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 27511,
+          "type": 27510
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+          "sealed": 28446
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 60113
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 60111,
+          "type": 60110
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 125344
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 60102,
+          "type": 60101
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 60105,
+          "type": 60104
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 28449,
+          "type": 28448
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+          "body": 125404,
+          "type": 125403
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 125356,
+          "type": 125355
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 125353,
+          "type": 125352
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 125347,
+          "type": 125346
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+          "record": 125427
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+          "body": 125425,
+          "type": 125424
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+          "body": 28524,
+          "type": 28523
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+          "body": 28521,
+          "type": 28520
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+          "body": 28527,
+          "type": 28526
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+          "body": 28530,
+          "type": 28529
+        }
+      },
+      "RelayChain.Cycle.connection": {
+        "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnection": {
+          "record": 38037
+        },
+        "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnection-proof_1": {
+          "body": 37951,
+          "type": 37950
+        },
+        "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnectionᵖ": {
+          "body": 38035,
+          "type": 38034
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.connection": {
+          "type": 38085
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 37999,
+          "type": 37998
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 38077,
+          "type": 38076
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 38029,
+          "type": 38028
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 38041,
+          "type": 38040
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 38083,
+          "type": 38082
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 38026,
+          "type": 38025
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 37966,
+          "type": 37965
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 38032,
+          "type": 38031
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 38005,
+          "type": 38004
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 38008,
+          "type": 38007
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 38011,
+          "type": 38010
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 38014,
+          "type": 38013
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 38017,
+          "type": 38016
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 38020,
+          "type": 38019
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 38023,
+          "type": 38022
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 38002,
+          "type": 38001
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 38080,
+          "type": 38079
+        }
+      },
+      "RelayChain.Cycle.invariant_set": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 59922,
+          "type": 59921
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 60108,
+          "type": 60107
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+          "body": 127115,
+          "type": 127114
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+          "body": 28439,
+          "type": 28438
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+          "body": 28520,
+          "type": 28519
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+          "body": 28442,
+          "type": 28441
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+          "sealed": 127112
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set": {
+          "body": 127118,
+          "type": 127117
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleSet.invariant_set": {
+          "type": 127120
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 27411,
+          "type": 27410
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 27495,
+          "type": 27494
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 59952,
+          "type": 59951
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 27423,
+          "type": 27422
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 27501,
+          "type": 27500
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 59949,
+          "type": 59948
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 27414,
+          "type": 27413
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 59955,
+          "type": 59954
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 59931,
+          "type": 59930
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 59934,
+          "type": 59933
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 59937,
+          "type": 59936
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 59940,
+          "type": 59939
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 27420,
+          "type": 27419
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 59943,
+          "type": 59942
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 59946,
+          "type": 59945
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 27417,
+          "type": 27416
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 27498,
+          "type": 27497
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+          "sealed": 28433
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 60113
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 60111,
+          "type": 60110
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 125344
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 60102,
+          "type": 60101
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 60105,
+          "type": 60104
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 28436,
+          "type": 28435
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+          "body": 125404,
+          "type": 125403
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 125356,
+          "type": 125355
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 125353,
+          "type": 125352
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 125347,
+          "type": 125346
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+          "record": 125427
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+          "body": 125425,
+          "type": 125424
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+          "body": 28511,
+          "type": 28510
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+          "body": 28508,
+          "type": 28507
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+          "body": 28514,
+          "type": 28513
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+          "body": 28517,
+          "type": 28516
+        }
+      },
+      "RelayChain.Cycle.open_positive_trajectories_approach_cycle": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 59928,
+          "type": 59927
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 60114,
+          "type": 60113
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+          "body": 127115,
+          "type": 127114
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+          "body": 36216,
+          "type": 36215
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+          "body": 36264,
+          "type": 36263
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+          "body": 36219,
+          "type": 36218
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+          "sealed": 127112
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleAttractor.open_positive_trajectories_approach_cycle": {
+          "type": 127120
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set": {
+          "body": 127118,
+          "type": 127117
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 35421,
+          "type": 35420
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 35505,
+          "type": 35504
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 59958,
+          "type": 59957
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 35433,
+          "type": 35432
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 35511,
+          "type": 35510
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 59955,
+          "type": 59954
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 35424,
+          "type": 35423
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 59961,
+          "type": 59960
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 59937,
+          "type": 59936
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 59940,
+          "type": 59939
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 59943,
+          "type": 59942
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 59946,
+          "type": 59945
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 35430,
+          "type": 35429
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 59949,
+          "type": 59948
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 59952,
+          "type": 59951
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 35427,
+          "type": 35426
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 35508,
+          "type": 35507
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+          "sealed": 36210
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 60119
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 60117,
+          "type": 60116
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 125344
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 60108,
+          "type": 60107
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 60111,
+          "type": 60110
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 36213,
+          "type": 36212
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+          "body": 125404,
+          "type": 125403
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 125356,
+          "type": 125355
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 125353,
+          "type": 125352
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 125347,
+          "type": 125346
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+          "record": 125427
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+          "body": 125425,
+          "type": 125424
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+          "body": 36255,
+          "type": 36254
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+          "body": 36252,
+          "type": 36251
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+          "body": 36258,
+          "type": 36257
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+          "body": 36261,
+          "type": 36260
+        }
+      },
+      "RelayChain.Cycle.set_eq_edges_union_nodes": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 59922,
+          "type": 59921
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 60108,
+          "type": 60107
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+          "body": 127115,
+          "type": 127114
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+          "body": 28417,
+          "type": 28416
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+          "body": 28498,
+          "type": 28497
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+          "body": 28420,
+          "type": 28419
+        },
+        "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+          "sealed": 127112
+        },
+        "ml.Maths.LotkaVolterraObstructions.CyclePoints.set-eq_edges_union_nodes": {
+          "type": 127120
+        },
+        "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set": {
+          "body": 127118,
+          "type": 127117
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 27389,
+          "type": 27388
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 27473,
+          "type": 27472
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 59952,
+          "type": 59951
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 27401,
+          "type": 27400
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 27479,
+          "type": 27478
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 59949,
+          "type": 59948
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 27392,
+          "type": 27391
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 59955,
+          "type": 59954
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 59931,
+          "type": 59930
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 59934,
+          "type": 59933
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 59937,
+          "type": 59936
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 59940,
+          "type": 59939
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 27398,
+          "type": 27397
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 59943,
+          "type": 59942
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 59946,
+          "type": 59945
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 27395,
+          "type": 27394
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 27476,
+          "type": 27475
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+          "sealed": 28411
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 60113
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 60111,
+          "type": 60110
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 125344
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 60102,
+          "type": 60101
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 60105,
+          "type": 60104
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 28414,
+          "type": 28413
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+          "body": 125404,
+          "type": 125403
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 125356,
+          "type": 125355
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 125353,
+          "type": 125352
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 125347,
+          "type": 125346
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+          "record": 125427
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+          "body": 125425,
+          "type": 125424
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+          "body": 28489,
+          "type": 28488
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+          "body": 28486,
+          "type": 28485
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+          "body": 28492,
+          "type": 28491
+        },
+        "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+          "body": 28495,
+          "type": 28494
+        }
+      },
+      "RelayChain.Family.attraction_margins": {
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 18408,
+          "type": 18407
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 18462,
+          "type": 18461
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 18420,
+          "type": 18419
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 18468,
+          "type": 18467
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 18492,
+          "type": 18491
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 18411,
+          "type": 18410
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.attraction_margins": {
+          "type": 18503
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.characteristic": {
+          "body": 18498,
+          "type": 18497
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 18474,
+          "type": 18473
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 18477,
+          "type": 18476
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 18480,
+          "type": 18479
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 18483,
+          "type": 18482
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 18417,
+          "type": 18416
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 18486,
+          "type": 18485
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 18489,
+          "type": 18488
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 18414,
+          "type": 18413
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.invader": {
+          "body": 18495,
+          "type": 18494
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 18465,
+          "type": 18464
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.weights": {
+          "body": 18501,
+          "type": 18500
+        }
+      },
+      "RelayChain.Family.exactly_one_negative_on_cycle": {
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arc": {
+          "record": 9942
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arcᵖ": {
+          "body": 9940,
+          "type": 9939
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 9856,
+          "type": 9855
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 9859,
+          "type": 9858
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 9862,
+          "type": 9861
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 9865,
+          "type": 9864
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 9868,
+          "type": 9867
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 9934,
+          "type": 9933
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.exactly_one_negative_on_cycle": {
+          "type": 9945
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 9853,
+          "type": 9852
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 9937,
+          "type": 9936
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 9931,
+          "type": 9930
+        }
+      },
+      "RelayChain.Family.full_attraction_margin": {
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 21385,
+          "type": 21384
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 22069,
+          "type": 22068
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 21397,
+          "type": 21396
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 22075,
+          "type": 22074
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 22099,
+          "type": 22098
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 21388,
+          "type": 21387
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.attraction_weight": {
+          "body": 22105,
+          "type": 22104
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 22081,
+          "type": 22080
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 22084,
+          "type": 22083
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 22087,
+          "type": 22086
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 22090,
+          "type": 22089
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 21394,
+          "type": 21393
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 22093,
+          "type": 22092
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 22096,
+          "type": 22095
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 21391,
+          "type": 21390
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.full_attraction_margin": {
+          "type": 22107
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 22072,
+          "type": 22071
+        }
+      },
+      "RelayChain.Family.global_solution": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 39572,
+          "type": 39571
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 39575,
+          "type": 39574
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 39620,
+          "type": 39619
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 39650,
+          "type": 39649
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 39659,
+          "type": 39658
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 39647,
+          "type": 39646
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 38271,
+          "type": 38270
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 39626,
+          "type": 39625
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 39629,
+          "type": 39628
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 39632,
+          "type": 39631
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 39635,
+          "type": 39634
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 39638,
+          "type": 39637
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 39641,
+          "type": 39640
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 39644,
+          "type": 39643
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 39623,
+          "type": 39622
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 39655
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 39653,
+          "type": 39652
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "type": 39667
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 39662,
+          "type": 39661
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 39665,
+          "type": 39664
+        }
+      },
+      "RelayChain.Family.interior_equilibrium": {
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 16257,
+          "type": 16256
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 16287,
+          "type": 16286
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-interior": {
+          "body": 17568,
+          "type": 17567
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 16290,
+          "type": 16289
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 16284,
+          "type": 16283
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 16177,
+          "type": 16176
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 16263,
+          "type": 16262
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 16266,
+          "type": 16265
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 16269,
+          "type": 16268
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 16272,
+          "type": 16271
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 16275,
+          "type": 16274
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 16278,
+          "type": 16277
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 16281,
+          "type": 16280
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 16260,
+          "type": 16259
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interior_core": {
+          "body": 17565,
+          "type": 17564
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interior_equilibrium": {
+          "type": 17570
+        }
+      },
+      "RelayChain.Family.negative_diagonal": {
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 4684,
+          "type": 4683
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 4687,
+          "type": 4686
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 4690,
+          "type": 4689
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 4693,
+          "type": 4692
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 4696,
+          "type": 4695
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 4941,
+          "type": 4940
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 4681,
+          "type": 4680
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 4944,
+          "type": 4943
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.negative_diagonal": {
+          "type": 4946
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 4938,
+          "type": 4937
+        }
+      },
+      "RelayChain.Family.node_equilibrium": {
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 16257,
+          "type": 16256
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 17598,
+          "type": 17597
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 16287,
+          "type": 16286
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 16290,
+          "type": 16289
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 17604,
+          "type": 17603
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 16284,
+          "type": 16283
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 16177,
+          "type": 16176
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 16263,
+          "type": 16262
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 16266,
+          "type": 16265
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 16269,
+          "type": 16268
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 16272,
+          "type": 16271
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 16275,
+          "type": 16274
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 16278,
+          "type": 16277
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 16281,
+          "type": 16280
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 16260,
+          "type": 16259
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 17601,
+          "type": 17600
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_equilibrium": {
+          "type": 17606
+        }
+      },
+      "RelayChain.Family.rate_matrix": {
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 18357,
+          "type": 18356
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 18384,
+          "type": 18383
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 18324,
+          "type": 18323
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 18363,
+          "type": 18362
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 18366,
+          "type": 18365
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 18369,
+          "type": 18368
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 18372,
+          "type": 18371
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 18375,
+          "type": 18374
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 18378,
+          "type": 18377
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 18381,
+          "type": 18380
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 18426,
+          "type": 18425
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 18360,
+          "type": 18359
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 18429,
+          "type": 18428
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.intrinsic": {
+          "body": 18432,
+          "type": 18431
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.rate-matrix": {
+          "type": 18434
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 18423,
+          "type": 18422
+        }
+      },
+      "RelayChain.Family.strongly_connected": {
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arcᵖ": {
+          "body": 4935,
+          "type": 4934
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 4672,
+          "type": 4671
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 4675,
+          "type": 4674
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 4678,
+          "type": 4677
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 4681,
+          "type": 4680
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 4684,
+          "type": 4683
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 4929,
+          "type": 4928
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 4669,
+          "type": 4668
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 4932,
+          "type": 4931
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 4926,
+          "type": 4925
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.strongly_connected": {
+          "type": 4937
+        }
+      },
+      "RelayChain.Family.support": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 37930,
+          "type": 37929
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 37933,
+          "type": 37932
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 37978,
+          "type": 37977
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 38008,
+          "type": 38007
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 38005,
+          "type": 38004
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 19164,
+          "type": 19163
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 37984,
+          "type": 37983
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 37987,
+          "type": 37986
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 37990,
+          "type": 37989
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 37993,
+          "type": 37992
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 37996,
+          "type": 37995
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 37999,
+          "type": 37998
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 38002,
+          "type": 38001
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 37981,
+          "type": 37980
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 38013
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 38011,
+          "type": 38010
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-support": {
+          "type": 38016
+        }
+      },
+      "RelayChain.Obstructions.host_admissible": {
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 25308,
+          "type": 25307
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 25311,
+          "type": 25310
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 25314,
+          "type": 25313
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 25317,
+          "type": 25316
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 25320,
+          "type": 25319
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 25359,
+          "type": 25358
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 25305,
+          "type": 25304
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 25362,
+          "type": 25361
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.negative_diagonal": {
+          "sealed": 25564
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 25356,
+          "type": 25355
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 19857
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 19855,
+          "type": 19854
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19848
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host": {
+          "body": 25567,
+          "type": 25566
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.host_admissible": {
+          "type": 25569
+        }
+      },
+      "RelayChain.Obstructions.host_strong": {
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 25290,
+          "type": 25289
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 25293,
+          "type": 25292
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 25296,
+          "type": 25295
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 25299,
+          "type": 25298
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 25302,
+          "type": 25301
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 25341,
+          "type": 25340
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 25287,
+          "type": 25286
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 25344,
+          "type": 25343
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.negative_diagonal": {
+          "sealed": 25546
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 25338,
+          "type": 25337
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 25548
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host": {
+          "body": 25555,
+          "type": 25554
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected": {
+          "record": 25567
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnectedᵖ": {
+          "body": 25565,
+          "type": 25564
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.host_strong": {
+          "type": 25570
+        }
+      },
+      "RelayChain.Obstructions.no_bounded_forbidden_family": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 39689,
+          "type": 39688
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 39692,
+          "type": 39691
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 39552,
+          "type": 39551
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 39719,
+          "type": 39718
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 39561,
+          "type": 39560
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 39716,
+          "type": 39715
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 37895,
+          "type": 37894
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 39603,
+          "type": 39602
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 39698,
+          "type": 39697
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 39701,
+          "type": 39700
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 39704,
+          "type": 39703
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 39707,
+          "type": 39706
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 39558,
+          "type": 39557
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 39710,
+          "type": 39709
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 39713,
+          "type": 39712
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 39555,
+          "type": 39554
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 39724
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 39722,
+          "type": 39721
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 124932
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 39597,
+          "type": 39596
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 39600,
+          "type": 39599
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 19869
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 19867,
+          "type": 19866
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+          "record": 19875
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+          "body": 19873,
+          "type": 19872
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19860
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbit": {
+          "record": 124949
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbitᵖ": {
+          "body": 124947,
+          "type": 124946
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.no_bounded_forbidden_family": {
+          "type": 124952
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37849,
+          "type": 37848
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37882,
+          "type": 37881
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37879,
+          "type": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 37898,
+          "type": 37897
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 124944,
+          "type": 124943
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 124941,
+          "type": 124940
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 124935,
+          "type": 124934
+        }
+      },
+      "RelayChain.Obstructions.no_bounded_strong_obstructions": {
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 19869
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 19867,
+          "type": 19866
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+          "record": 19875
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+          "body": 19873,
+          "type": 19872
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19860
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37849,
+          "type": 37848
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37882,
+          "type": 37881
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37879,
+          "type": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected": {
+          "record": 37900
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnectedᵖ": {
+          "body": 37898,
+          "type": 37897
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.no_bounded_strong_obstructions": {
+          "type": 37903
+        }
+      },
+      "RelayChain.Obstructions.no_bounded_strong_obstructions_common": {
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanent": {
+          "record": 37869
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanentᵖ": {
+          "body": 37867,
+          "type": 37866
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solution-proof_1": {
+          "body": 37855,
+          "type": 37854
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solutionᵖ": {
+          "body": 37858,
+          "type": 37857
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-growth": {
+          "body": 20663,
+          "type": 20662
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Permanentᵖ": {
+          "body": 37861,
+          "type": 37860
+        },
+        "ml.Maths.LotkaVolterra.Permanence.SameSignsᵖ": {
+          "body": 37864,
+          "type": 37863
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+          "record": 37893
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+          "body": 37891,
+          "type": 37890
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.PermanenceContract.no_bounded_strong_obstructions_common": {
+          "type": 37909
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected": {
+          "record": 37906
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnectedᵖ": {
+          "body": 37904,
+          "type": 37903
+        }
+      },
+      "RelayChain.Obstructions.no_finite_strong_obstructions": {
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 19870
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 19868,
+          "type": 19867
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+          "record": 19876
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+          "body": 19874,
+          "type": 19873
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19861
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37849,
+          "type": 37848
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37882,
+          "type": 37881
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37879,
+          "type": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected": {
+          "record": 37900
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnectedᵖ": {
+          "body": 37898,
+          "type": 37897
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.no_finite_strong_obstructions": {
+          "type": 37903
+        }
+      },
+      "RelayChain.Obstructions.qualitative_iff_common": {
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanent": {
+          "record": 37869
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanentᵖ": {
+          "body": 37867,
+          "type": 37866
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solution-proof_1": {
+          "body": 37855,
+          "type": 37854
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solutionᵖ": {
+          "body": 37858,
+          "type": 37857
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-growth": {
+          "body": 20654,
+          "type": 20653
+        },
+        "ml.Maths.LotkaVolterra.Permanence.Permanentᵖ": {
+          "body": 37861,
+          "type": 37860
+        },
+        "ml.Maths.LotkaVolterra.Permanence.SameSignsᵖ": {
+          "body": 37864,
+          "type": 37863
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 37872
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37890
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37888,
+          "type": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.PermanenceContract.qualitative_iff_common": {
+          "type": 37893
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37879,
+          "type": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37882,
+          "type": 37881
+        }
+      },
+      "RelayChain.Obstructions.small_connected_completion": {
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 38303,
+          "type": 38302
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 38306,
+          "type": 38305
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 38309,
+          "type": 38308
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 38312,
+          "type": 38311
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 38315,
+          "type": 38314
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 38351,
+          "type": 38350
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 38300,
+          "type": 38299
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 38354,
+          "type": 38353
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.negative_diagonal": {
+          "sealed": 38512
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 38348,
+          "type": 38347
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 19869
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 19867,
+          "type": 19866
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+          "record": 19875
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+          "body": 19873,
+          "type": 19872
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19860
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host": {
+          "body": 38515,
+          "type": 38514
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37849,
+          "type": 37848
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37882,
+          "type": 37881
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37879,
+          "type": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected": {
+          "record": 38527
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnectedᵖ": {
+          "body": 38525,
+          "type": 38524
+        },
+        "ml.Maths.LotkaVolterraObstructions.StrongHosts.small_connected_completion": {
+          "type": 38530
+        }
+      },
+      "RelayChain.Positive.global_attraction": {
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution": {
+          "record": 37866
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37831,
+          "type": 37830
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37864,
+          "type": 37863
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37861,
+          "type": 37860
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.global_attraction": {
+          "type": 37872
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.quadratic": {
+          "body": 37870,
+          "type": 37869
+        }
+      },
+      "RelayChain.Positive.positive_equilibrium_permanence": {
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution": {
+          "record": 37866
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37831,
+          "type": 37830
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37864,
+          "type": 37863
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37861,
+          "type": 37860
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.positive_equilibrium_permanence": {
+          "type": 37872
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.quadratic": {
+          "body": 37870,
+          "type": 37869
+        }
+      },
+      "RelayChain.contracting_cycle": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 42676,
+          "type": 42675
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 42679,
+          "type": 42678
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 41064,
+          "type": 41063
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 41133,
+          "type": 41132
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 41094,
+          "type": 41093
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 41097,
+          "type": 41096
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 41139,
+          "type": 41138
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 41091,
+          "type": 41090
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 41031,
+          "type": 41030
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 41142,
+          "type": 41141
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 41070,
+          "type": 41069
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 41073,
+          "type": 41072
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 41076,
+          "type": 41075
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 41079,
+          "type": 41078
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 41082,
+          "type": 41081
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 41085,
+          "type": 41084
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 41088,
+          "type": 41087
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 41067,
+          "type": 41066
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 41136,
+          "type": 41135
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 42684
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 42682,
+          "type": 42681
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 124929
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 42532,
+          "type": 42531
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 42535,
+          "type": 42534
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 41145,
+          "type": 41144
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 124941,
+          "type": 124940
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 124938,
+          "type": 124937
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 124932,
+          "type": 124931
+        },
+        "ml.Maths.LotkaVolterraObstructions.Theorem.contracting_cycle": {
+          "type": 124961
+        },
+        "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle": {
+          "record": 124958
+        },
+        "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle-proof_1": {
+          "body": 124944,
+          "type": 124943
+        },
+        "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle-proof_2": {
+          "body": 124947,
+          "type": 124946
+        },
+        "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycleᵖ": {
+          "body": 124956,
+          "type": 124955
+        },
+        "ml.Maths.LotkaVolterraObstructions.Transverse.transverse_product": {
+          "body": 124953,
+          "type": 124952
+        },
+        "ml.Maths.LotkaVolterraObstructions.Transverse.transverse_rate-proof_2": {
+          "body": 124950,
+          "type": 124949
+        }
+      },
+      "RelayChain.host_not_qualitatively_permanent": {
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 38285,
+          "type": 38284
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 38288,
+          "type": 38287
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 38291,
+          "type": 38290
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 38294,
+          "type": 38293
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 38297,
+          "type": 38296
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+          "body": 38333,
+          "type": 38332
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 38282,
+          "type": 38281
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+          "body": 38336,
+          "type": 38335
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.negative_diagonal": {
+          "sealed": 38494
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+          "body": 38330,
+          "type": 38329
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19842
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37869
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37867,
+          "type": 37866
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host": {
+          "body": 38497,
+          "type": 38496
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37831,
+          "type": 37830
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37864,
+          "type": 37863
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37861,
+          "type": 37860
+        },
+        "ml.Maths.LotkaVolterraObstructions.Theorem.host_not_qualitatively_permanent": {
+          "type": 38499
+        }
+      },
+      "RelayChain.no_bounded_obstructions": {
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 19869
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 19867,
+          "type": 19866
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+          "record": 19875
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+          "body": 19873,
+          "type": 19872
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19860
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37849,
+          "type": 37848
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37882,
+          "type": 37881
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37879,
+          "type": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.Theorem.no_bounded_obstructions": {
+          "type": 37890
+        }
+      },
+      "RelayChain.no_finite_obstructions": {
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+          "record": 19870
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+          "body": 19868,
+          "type": 19867
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+          "record": 19876
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+          "body": 19874,
+          "type": 19873
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+          "record": 19861
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+          "record": 37887
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+          "body": 37885,
+          "type": 37884
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+          "body": 37849,
+          "type": 37848
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+          "body": 37882,
+          "type": 37881
+        },
+        "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+          "body": 37879,
+          "type": 37878
+        },
+        "ml.Maths.LotkaVolterraObstructions.Theorem.no_finite_obstructions": {
+          "type": 37890
+        }
+      },
+      "RelayChain.open_basin": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 40353,
+          "type": 40352
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 40356,
+          "type": 40355
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 27374,
+          "type": 27373
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+          "body": 27455,
+          "type": 27454
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 40383,
+          "type": 40382
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 27383,
+          "type": 27382
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+          "body": 27461,
+          "type": 27460
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 40380,
+          "type": 40379
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 27365,
+          "type": 27364
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 27368,
+          "type": 27367
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 40362,
+          "type": 40361
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 40365,
+          "type": 40364
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 40368,
+          "type": 40367
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 40371,
+          "type": 40370
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 27380,
+          "type": 27379
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 40374,
+          "type": 40373
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 40377,
+          "type": 40376
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 27377,
+          "type": 27376
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+          "body": 27458,
+          "type": 27457
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 40388
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 40386,
+          "type": 40385
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 124997
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 39081,
+          "type": 39080
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 39084,
+          "type": 39083
+        },
+        "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source": {
+          "body": 28405,
+          "type": 28404
+        },
+        "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source-proof_1": {
+          "body": 27464,
+          "type": 27463
+        },
+        "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source-proof_2": {
+          "body": 28399,
+          "type": 28398
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 28402,
+          "type": 28401
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 125009,
+          "type": 125008
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 125006,
+          "type": 125005
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 125000,
+          "type": 124999
+        },
+        "ml.Maths.LotkaVolterraObstructions.Theorem.open_basin": {
+          "type": 125020
+        },
+        "ml.Maths.LotkaVolterraObstructions.Trapping.least_population": {
+          "body": 125018,
+          "type": 125017
+        },
+        "ml.Maths.LotkaVolterraObstructions.Trapping.least_population-proof_1": {
+          "body": 125015,
+          "type": 125014
+        }
+      },
+      "RelayChain.small_population_orbit": {
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+          "body": 39635,
+          "type": 39634
+        },
+        "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+          "body": 39638,
+          "type": 39637
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+          "body": 38283,
+          "type": 38282
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+          "body": 39665,
+          "type": 39664
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+          "body": 38292,
+          "type": 38291
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+          "body": 39662,
+          "type": 39661
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State": {
+          "body": 19170,
+          "type": 19169
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+          "body": 38334,
+          "type": 38333
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+          "body": 39644,
+          "type": 39643
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+          "body": 39647,
+          "type": 39646
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+          "body": 39650,
+          "type": 39649
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+          "body": 39653,
+          "type": 39652
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+          "body": 38289,
+          "type": 38288
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+          "body": 39656,
+          "type": 39655
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+          "body": 39659,
+          "type": 39658
+        },
+        "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+          "body": 38286,
+          "type": 38285
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+          "record": 39670
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+          "body": 39668,
+          "type": 39667
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+          "sealed": 124899
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+          "body": 38328,
+          "type": 38327
+        },
+        "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+          "body": 38331,
+          "type": 38330
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbit": {
+          "record": 124916
+        },
+        "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbitᵖ": {
+          "body": 124914,
+          "type": 124913
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+          "body": 19173,
+          "type": 19172
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+          "body": 124911,
+          "type": 124910
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+          "body": 124908,
+          "type": 124907
+        },
+        "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+          "body": 124902,
+          "type": 124901
+        },
+        "ml.Maths.LotkaVolterraObstructions.Theorem.small_population_orbit": {
+          "type": 124919
+        }
+      }
+    },
+    "nodes": {
+      "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanent": {
+        "forms": {
+          "record": "f956d43df12604d35722491b2722c7b2eb28c0e1fba2c907cc632c9ed7cc7006"
+        },
+        "kind": "data",
+        "lean": "Maths.LotkaVolterra.QualitativelyPermanent",
+        "links": [
+          "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanentᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanentᵖ": {
+        "forms": {
+          "body": "378b764715f6a362dfba822bf6c399f6325fa63fd989a646abe7bbeff0d77e55",
+          "type": "face933396a17e16bf07ccd61f888b0514bc527389d15ae27b9a8a9dd5df2584"
+        },
+        "kind": "def",
+        "lean": "Maths.LotkaVolterra.QualitativelyPermanent",
+        "links": [
+          "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-growth",
+          "ml.Maths.LotkaVolterra.Permanence.Permanentᵖ",
+          "ml.Maths.LotkaVolterra.Permanence.SameSignsᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solution-proof_1": {
+        "forms": {
+          "body": "68a7250900cfa6adbb1264a52a2a9c01b50c2542582bc4ac147e02620eccaa52",
+          "type": "d31a112af2aa83f01e18977d603537ed5f049a6c8f204c91b7a88e19f1df2625"
+        },
+        "kind": "thm",
+        "lean": "Maths.LotkaVolterra.Solution._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solutionᵖ": {
+        "forms": {
+          "body": "faf0aab0441b71b2eef9320221264a4d49fa5642af4a062266ee3b2f5fc4cf78",
+          "type": "6a4b9ece1d9a453f6981bfce2b36e6fbbaf0e48c33dcac4b84d81c6e567af7ec"
+        },
+        "kind": "def",
+        "lean": "Maths.LotkaVolterra.Solution",
+        "links": [
+          "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solution-proof_1",
+          "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-growth"
+        ]
+      },
+      "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-growth": {
+        "forms": {
+          "body": "32a8b0a0329f24addefc60f8ceb6f31b4e49b99a730b6d6e343b4daa94c66094",
+          "type": "03bcb1bc1156d41630412e475694e882a2db5125036194571787ce0c18d991f3"
+        },
+        "kind": "def",
+        "lean": "Maths.LotkaVolterra.growth",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterra.Permanence.Permanentᵖ": {
+        "forms": {
+          "body": "b15e3492a27cc27646524d3b3d252a42ba82e5760974ac2ddcb9626eb71a9f99",
+          "type": "c5b6f50366bbf9d531e3abd1ae74052b7baed179d73e618303364f71d51d37a1"
+        },
+        "kind": "def",
+        "lean": "Maths.LotkaVolterra.Permanent",
+        "links": [
+          "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-Solutionᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterra.Permanence.SameSignsᵖ": {
+        "forms": {
+          "body": "d53f4f373f1362071c069b3306a7a05068ee33c46834453e5d8084e4f8f3d3c0",
+          "type": "7a97b3b39376eb5c2fc74b3374f2fe031d61fd1f4bdf655f39d739cdb6803d13"
+        },
+        "kind": "def",
+        "lean": "Maths.LotkaVolterra.SameSigns",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1": {
+        "forms": {
+          "body": "8d4c3ddda0a7dcd7133db8d67fab6227e415ae4495e7623eadb190764b5391d8",
+          "type": "fa85da86509a8ac6dafeab886097292ee310b8e49d00c96b5fcace490aae571a"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.BoxFlow.ForwardSolution._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ": {
+        "forms": {
+          "body": "eb0f8135fc57a88336e035f60dd4792b3edb0bb9b3d3634c9fb85d45a2883446",
+          "type": "93531fa463885c10df6c9b2e9b8f724341e7c1b7864ceb3e304d69754225ce8d"
+        },
+        "kind": "def",
+        "lean": "RelayChain.BoxFlow.ForwardSolution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolution-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.BrokenOrder.SignedSubgraph": {
+        "forms": {
+          "record": "20b5172914625fdaea782cbe71ccfc14672c301d0e4e4c40dba4bf887ed47340"
+        },
+        "kind": "data",
+        "lean": "RelayChain.BrokenOrder.SignedSubgraph",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.interaction"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.BrokenOrder.saturated_attraction_of_missing": {
+        "forms": {
+          "type": "8fcc12c9ab49b94f6ad304d77736f293bc3a8f9d6a880ba2cda061a90c05a049"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.BrokenOrder.saturated_attraction_of_missing",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.BrokenOrder.SignedSubgraph",
+          "ml.Maths.LotkaVolterraObstructions.Family.to_loop",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.BrokenOrder.small_subgraph_permanence": {
+        "forms": {
+          "type": "a7fe973a267a2417031ee5cde90cc6377199441d810ad2e8e6ff76f12aaef5cc"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.BrokenOrder.small_subgraph_permanence",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.BrokenOrder.SignedSubgraph",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnection": {
+        "forms": {
+          "record": "39f0ff0a47e596308f81944d460f810f8b6adc8a93e703fc7c56bdd712cbdc1d"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Family.BoundaryConnection",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnectionᵖ",
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnection-proof_1": {
+        "forms": {
+          "body": "9e4b89b723631976aa169c99a91588b6c4f4780ee2ac24b089035b10a7e87b7d",
+          "type": "c9bfc69d738951699bf572a6f9ef858e8e7122b4ffbf7f03529b1a00297e9c1b"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.BoundaryConnection._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnectionᵖ": {
+        "forms": {
+          "body": "38556f6feb08440fe12fae292128972419a06d00aef76bb2f013c823394e5d5f",
+          "type": "656fd7bbc70bcb6cfc82036ad46c369667c485c41274bfc01856e229fe1b63e6"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.BoundaryConnection",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnection-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge": {
+        "forms": {
+          "body": "0c697e72f36f480a07dc1d3aaca0bf2aff9589451a6e9987c374498ed31ff7aa",
+          "type": "78d11cdf9c81169d39f4299f6b06bcfe5487892b31f67b544f3bceac7d9b9359"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.edge",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point",
+          "ml.Maths.LotkaVolterraObstructions.Cycle.absent",
+          "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point": {
+        "forms": {
+          "body": "734feadd20df9d73db7e658748a0c1cb635b8b8d4bfb33775dfc7fbdf0a6ebd3",
+          "type": "8ea1ba9fa85fbce2bb1825d3f8a50084d3098a984b3247825e7b8cec504ff8e2"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.point",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.absent": {
+        "forms": {
+          "body": "f984dde44f0aa375d824c6d76ea0cb5ff091bbf35ed33b76122ccea2ee6b222f",
+          "type": "5edfdba9b008040e52303e26c013f6c437ec0141072d9322a74d4d13054fc3a5"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.absent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.absent-proof_1": {
+        "forms": {
+          "body": "304a825bcfe41f2aecf9021b6bfe40f8503b138beb2d3b2bb895665b464b38ba",
+          "type": "73db12c26769083ae60d89f2870bac1de7e8acbf674eb0dcf6eab614e7f2eff0"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.absent._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.connection": {
+        "forms": {
+          "type": "41cd89d76b7a3879467ec46d9b45fc6ced7ca3c1d4c5b9b02c3b9bc396223f3e"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.connection",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Connections.BoundaryConnection",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Cycle.face_orbit": {
+        "forms": {
+          "sealed": "e081a7a7fea86961a8e3f75cb5dd6641d6a4ebcc56a52a982599069f73c8dfd0"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.face_orbit",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point",
+          "ml.Maths.LotkaVolterraObstructions.Cycle.absent",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CycleAttractor.asymptotically_stable": {
+        "forms": {
+          "type": "bb8824998b281c7f57dd300f3e6b566408e3fdf409eb35b61324ad445cff6d37"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.asymptotically_stable",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.CycleTransfer.AsymptoticallyStable"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CycleAttractor.open_positive_trajectories_approach_cycle": {
+        "forms": {
+          "type": "428be5a592e82601c0bf8e0fa86289e6c2c050397f901c748dec7fac776c47cf"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.open_positive_trajectories_approach_cycle",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CyclePoints.set-eq_edges_union_nodes": {
+        "forms": {
+          "type": "694ad2ce98ef28c307b7d722fb2b7130db330b04dde9d2dca508760befcd66ff"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.set_eq_edges_union_nodes",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge",
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-point",
+          "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set": {
+        "forms": {
+          "body": "d08c2b2a277f85e8df544cfc420d8d4bf25d8eb5768b6c0d0d7dff9ca9e59e55",
+          "type": "df50fa92c97e566bdcd85adc5d44ce3708c51c8285668e030daf6f1432c99ab3"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.set",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Cycle.RelayChain-Cycle-edge",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CycleSet.compact_set": {
+        "forms": {
+          "type": "99074e23817d7d99050fbfe076b9aff5779388d55ae77f5a3449c8b63726125d"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.compact_set",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CycleSet.invariant_set": {
+        "forms": {
+          "type": "7dfeade02ca87ff7d9e7859241ced38e9af5dace01305204c6b1025c041d7b51"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Cycle.invariant_set",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CycleTransfer.AsymptoticallyStable": {
+        "forms": {
+          "record": "7ec33808da44d884de24810ef83f21abbedcc9dcb14b3c1177810e8f961f7a3f"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Cycle.AsymptoticallyStable",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.CycleTransfer.AsymptoticallyStableᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.CycleTransfer.AsymptoticallyStableᵖ": {
+        "forms": {
+          "body": "9726e6653714e1a83ecfab9ea18b79b339141cdd344af6ef4ce38a904e33fae1",
+          "type": "a437f2d136cc37ef052dc73c7927f4877aab07b9a3766fed11b994830486292d"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Cycle.AsymptoticallyStable",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.CycleSet.RelayChain-Cycle-set",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arc": {
+        "forms": {
+          "record": "360b9727145f667cee492aee2923fed0d965b32336381d4f338a9628f58e7aa9"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Family.Arc",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arcᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arcᵖ": {
+        "forms": {
+          "body": "6373c0e0ccb6ecf2373e0c68f80221b33403c38dc4cdc6b1d8778c6e4fa6beed",
+          "type": "be398635cb1f4eb33cc3a943ad90e3c2ee825a7571178599d84e5b8a4e6087b5"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Arc",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.interaction"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core": {
+        "forms": {
+          "body": "5277cc7c61ae74d0ad829cdcd5065587fdaa0a62c1a0eac368664dafc75bf9fa",
+          "type": "7d772f2596179cbc85a10c4a78d7f75cdb43bbf2401b5a5527644da6beeaf643"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Core",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded": {
+        "forms": {
+          "body": "d8339fa46fff29ea092519cf6292f843adaf383a600cd708ec2d787524ec1d3b",
+          "type": "a15ba894de0997cb0e95681d50f242caf85b3e0d5ec242ef2a89a4a0d40287d3"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Core",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field": {
+        "forms": {
+          "body": "7f7bbe730cfd4b5099ecf40c2ea292bf193ef083aca61bb82161221b75880478",
+          "type": "83eef34d5546df4c60bed70d08c0570ef264ea7d0acd4930b46067a6b429a1a7"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.field",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate",
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-interior": {
+        "forms": {
+          "body": "969dfccee6badab51dbc6a5d2d7b35993c55d3025aaf12a03a719f999e798a86",
+          "type": "c1e42918fc8acbe0e6416978bd93e926caa0352652c55d49b8c332eb92f25703"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.interior",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.interior_core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift": {
+        "forms": {
+          "body": "aa8051c232718dd21c031fdbcf290064fc9e3371dcad1d1383148c56453c2dc8",
+          "type": "c9bd5aa2ded3b1550ab807b07a3e10ba893a05be1165be11d7ed9a6f098be24d"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.lift",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node": {
+        "forms": {
+          "body": "f8d27727db859fd6bc4825b60e846e7bb79aa0c3407357058d39dd56672c485b",
+          "type": "fea6beef36271230733c2c72486a27506c7f41d3178755e21442e36a24fd1e5b"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.node",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.node_core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate": {
+        "forms": {
+          "body": "e4e574e128eb1c406a6e8ebf362e2e992a18c133b1d2f48372ebb69cb12680e4",
+          "type": "ea65196b60d724a5a09cd33f6bcc5467935b416744be19121912eebfd610a4de"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.rate",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.core_rates",
+          "ml.Maths.LotkaVolterraObstructions.Family.entry"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.State": {
+        "forms": {
+          "body": "227af9ba7759bfe84838ca970f649d481e6179c13443eec6f605974c89ea5281",
+          "type": "739c444523eb8737fd83f263a5dc1fcc6f3754ddc5b77722af18cc1d188d9937"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.State",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.State-coded": {
+        "forms": {
+          "body": "c0611c51a47cd0e6dd227d4e2bf2574cbe33467fed937aea6a5f18783fc9771c",
+          "type": "7a141609469745735c33dcdc6cc389d031f1e60d3109427bab4432829ee745f2"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.State",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.attraction_margins": {
+        "forms": {
+          "type": "2d37c0f319da12569719f7a2eb37d868e393c4ff8effbb7d9c5e9caf5ec7546c"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.attraction_margins",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.characteristic",
+          "ml.Maths.LotkaVolterraObstructions.Family.weights"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.attraction_weight": {
+        "forms": {
+          "body": "db412533459360903d57b8ded68fb9a122ba34ca9ef0b7c4b195c81b1545bdf5",
+          "type": "799cf57495f503ffe3d2d03afce7da864cd9e2a9c4bd18cbefd122d43778cbfd"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.attractionWeight",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.characteristic": {
+        "forms": {
+          "body": "8530487ee7bf0ce461be353e3966ae0c2c715055b743255abb7ced0c18baf61a",
+          "type": "a891ae718f5fcbb05f0069adf93b42dd4db2069db75e799d7b9913fd5ee82d1a"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.characteristic",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate",
+          "ml.Maths.LotkaVolterraObstructions.Family.invader"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477": {
+        "forms": {
+          "body": "d318e32ff706aa58d272d515707b698af5f5ae0c0ff0207867a4dc5a5a05725d",
+          "type": "f915b9de835439539ee46ea39e69c391bd4816a4243d5c9180662564bd2e4ff9"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413": {
+        "forms": {
+          "body": "80d3d8e4b8f9d71d035f07b8a8dc1bd0759cff2387ed5b00a58d8311deeab547",
+          "type": "6a32d9ec3b0e02fd0ab04deedd588ded5ae7203d5e0d22624a0c832b9e9c79f2"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745": {
+        "forms": {
+          "body": "8be1e19f29ab37beeed503a147724fbc2f39fc5526973d71a0ca1ab74c7b56b1",
+          "type": "866ef05579231fc1337b1fdd1a4fa86862a3dd4b58a4f13b179b5ed3d03de134"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b": {
+        "forms": {
+          "body": "a9703468e98e362eaf7aa0098cd91c43849b9606ba73c9bc315dbe6f1ee69653",
+          "type": "8d0b88431256fd2385e5f3e91cbd851cf57c58a3135b279cab6d30dd07d88855"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1": {
+        "forms": {
+          "body": "992e1623a13a84d001be04035a3b5cb64463494019b229402a73b980baa206ef",
+          "type": "2db36464c74260a8161bb5298d59b00efb1aa11dc24a4e2bf209aa4fb8bc5a6f"
+        },
+        "kind": "def",
+        "lean": "",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.core_rates": {
+        "forms": {
+          "body": "ea271387d9073816e31d1fc01e7cfbc16b44e2d255a51cf1c190131288a67783",
+          "type": "3bcfc8bd5d244165414e5a38b4cae2ccbc8d7a4cb052cab7c43d8b2e1b3efeea"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.coreRates",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.entry": {
+        "forms": {
+          "body": "fbb93b5c096be00c5cd12a9642174b3e550f2f9c38896816e3c687bc02fd82ab",
+          "type": "1e51a58c050abb485d39a3f89c2f994122cd8e64edc11b834c26a8935543d6c0"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.entry",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.entry_row": {
+        "forms": {
+          "body": "a3bb39edd36d2142786b965e9228f26ac62a348f5fbb9380f8842924a0aa40e2",
+          "type": "65510d6a6cfdbbcf19877edb104581c64a7425b8acd142a1795f282934fe63d5"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.entryRow",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1",
+          "ml.Maths.LotkaVolterraObstructions.Family.spike"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.exactly_one_negative_on_cycle": {
+        "forms": {
+          "type": "1ecda9fc38411ddb3bcad44b2f919094f4ae3108e7d414150267a4d934e52583"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.exactly_one_negative_on_cycle",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arc",
+          "ml.Maths.LotkaVolterraObstructions.Family.interaction"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.from_loop-proof_1": {
+        "forms": {
+          "body": "7c45550069abea1948528b2ab21058430e39f5a933d5ebf6bf23ab1ac2d9eda7",
+          "type": "160ba5f3b4d9c1024b87b8e823b22439fb61e70ca7fb874f3cf3ff2ec3c7b570"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.fromLoop._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.full_attraction_margin": {
+        "forms": {
+          "type": "d63a265274be44b45f86af94eee37d522d3fdd7e6b87d503d9206ddb1dd7919d"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.full_attraction_margin",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate",
+          "ml.Maths.LotkaVolterraObstructions.Family.attraction_weight"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.interaction": {
+        "forms": {
+          "body": "e9a4dd599fe62ba8ffcccbed7be0aa7418dddcf2805119b0d60415d7baa5d385",
+          "type": "decab5f33aad67ef2d0268d0a2a62bfd54c7e4dba2bfd7b89b9b1ba73156abc7"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.interaction",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-cced6f561745",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1",
+          "ml.Maths.LotkaVolterraObstructions.Family.entry_row",
+          "ml.Maths.LotkaVolterraObstructions.Family.spike"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.interior_core": {
+        "forms": {
+          "body": "d2f355f728444bf0db2b1dd355f507fda51706f5ad410ab4c2c6f8698b1151cb",
+          "type": "ed14f3cc793de71e6a7dd2fd7ad3a8379833921c525a8105ee5676ecfd3cb54f"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.interiorCore",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.interior_equilibrium": {
+        "forms": {
+          "type": "4f755aab97185660ab5de58fc3bccb6b299779384304a457e4ab1a54d3847589"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.interior_equilibrium",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-interior",
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.intrinsic": {
+        "forms": {
+          "body": "9a62fc545d82a2abcf3e071e05cb04c580cf534ea752901164cf416b3647dc92",
+          "type": "4bb9a19042e9940661aa386419459b2de2c0ffdb291055b8991e77970ec68cf3"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.intrinsic",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.invader": {
+        "forms": {
+          "body": "b13edfcb8cabaacb0c731e354fbb16103b40bb225e6a07727bb59c8197a081c0",
+          "type": "3efd72ebd1d60c6b1008a57b373cbf889dd608cafbfdcca058a811a64671bebc"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.invader",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-5455da50b477",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-81c98401d413",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-edbc27e5a06b",
+          "ml.Maths.LotkaVolterraObstructions.Family.closed-fa035d9b9eb1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.negative_diagonal": {
+        "forms": {
+          "sealed": "23f7050caab32c49545afdda01fab49f8ed4c4e292b910de5f5c99539f672165",
+          "type": "0c29a64404a341e81c7276ed3c6d467c92498ffb53489ac4fd744eaeb71fd2f4"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.negative_diagonal",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.interaction"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.node_core": {
+        "forms": {
+          "body": "2bd2e6bff162a6124072f20b5adbc0c7dfeb9496226058f0e00300fde88b7e64",
+          "type": "f2ba63a6dead9d75109c9bc05a1e38adce3dbfa80a5b93acec97a2ff18067ebe"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.nodeCore",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core-coded"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.node_equilibrium": {
+        "forms": {
+          "type": "854802ce28c61d049f5be0924198cda437923e3f4c7bd0ac01581754fd3d180c"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.node_equilibrium",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.node_nonnegative": {
+        "forms": {
+          "sealed": "c112343a4ffb89e6c3c8fcfe88daa4a5bb6efea89c6d60416437bb88a0ad52ff"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.node_nonnegative",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.rate-matrix": {
+        "forms": {
+          "type": "b77cd67fffd430d59938cc8fb155420651940f8559ce07ebbb30a89432ebcacb"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.rate_matrix",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-rate",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.interaction",
+          "ml.Maths.LotkaVolterraObstructions.Family.intrinsic"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.spike": {
+        "forms": {
+          "body": "1cc8cd490d66b2e4c5fa4adac3a97dcfc2340208c2d91a3d5eff92039f3a9e9c",
+          "type": "839180e30b19b173c13052f94d47e372f35e19cc2f608db82b707448ffe2637b"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.spike",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.strongly_connected": {
+        "forms": {
+          "type": "f68ea52c2676a421364b64da8b5be2cdd814b9a989b08c2d3be1e362f7eda94b"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.strongly_connected",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Arcᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.to_loop": {
+        "forms": {
+          "body": "970a6cb100f401626338bdeebb247b3a8451fa96c652e825c3d44b1381848840",
+          "type": "5e4702d12692259333ee2c45f02e328eafe0c143f9f74c74cf25b722e60e6c8a"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.toLoop",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_2",
+          "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_5",
+          "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_6"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_1": {
+        "forms": {
+          "body": "823e4613b511ad5fe0c5e08ff07bce91fd337d80f130d4233dee6261ce608787",
+          "type": "b46196f92145d68c4ac24e0148ed45ee386b403c5ecc22f5dbc75c0a9fd428dd"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.toLoop._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_2": {
+        "forms": {
+          "body": "16a80c36cbf2b222e35fc63346c8140725e068186292231e38d2ad2c0fdfd0c4",
+          "type": "b2abb9d6b9df727927f2982f26042975cdd070f5f0c4ace73e76054cfff5dc64"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.toLoop._proof_2",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_5": {
+        "forms": {
+          "body": "7a90ccdc2496b0492b3ac8cb9cb970b7751158e0e6f94e43bdce722adec8fa37",
+          "type": "02f42836dac76ddfd51c7e9a45b1d13a9bffda3551298ba5c4e410e6219fa288"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.toLoop._proof_5",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.to_loop-proof_6": {
+        "forms": {
+          "body": "692378d79c282e596d2d71687feec5f00401cb2b143750934f52fae6674f91b8",
+          "type": "c1681692a331977c8bbc1b5931f7b18d68a24903360b04c3ad6bcd34823c8a92"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.toLoop._proof_6",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Family.weights": {
+        "forms": {
+          "body": "9965b26fdc246bb80313f84ee9840ea8b0764903f5a2c8e0a64676055f8abbaf",
+          "type": "9d71b0d29fff5d68f26484878e11235f5faa403109794552bcf7dfcb537c2f49"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.weights",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution": {
+        "forms": {
+          "record": "96a083be430fe5311414629da37824c7af5f30ff0b9ed28211c44748d85da5b9"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Family.Solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ": {
+        "forms": {
+          "body": "e62dea63f714ac7c9fbc9a3855e35f8220f6bd2ef99d82329f65058a995da2e4",
+          "type": "f033a6067524d492fa2897faef15c718b1dfaec5947c44a772f1555b2b75e2fc"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.BoxFlow.ForwardSolutionᵖ",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field",
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution": {
+        "forms": {
+          "sealed": "620b09f4fe1b355c630dbac239239e596af11b898e9227116b816856d2ec9c28",
+          "type": "4573684ac49c0b34997d06b03537b798ee9a8ae4c24fc2290d322e45d5976962"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.global_solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-support": {
+        "forms": {
+          "type": "b19cf1a55d47f731432bab23bef6805a54dd3f0e434d2c17a3ba046bb4eabc77"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.support",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core": {
+        "forms": {
+          "body": "436fb27a96b97fa2b95fa5f6501c49929273a67feacaa25d1c37e88f15ac76e5",
+          "type": "eddf28baf72b785895b7cd5619391d0d7e9a7e7f7b56d28b68bc955db993c4e6"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.boxCore",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-Core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper": {
+        "forms": {
+          "body": "e6c4caff3a1c0e2a00ec813805a67fdca6cad77d4f2cb750c699e652d8373ccb",
+          "type": "42857b145a322e853a82018c8120d77bc60aca4f57c17a3017c376b274e50842"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.upper",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-lift",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.box_core"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible": {
+        "forms": {
+          "record": "d72afd9910322aa3702fa4be0677d5a47eb07d5abb7b49fa87461ac34783c618"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Obstructions.Admissible",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissibleᵖ": {
+        "forms": {
+          "body": "59972e43140239bc7f35ef32ed846620d1fc46d09a7c4c10ee686339dcac5142",
+          "type": "66cdd1037daa83ac3dc6e6b882fcc644ff6b2e390ffaf7749a52dbd56b2ed942"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Obstructions.Admissible",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds": {
+        "forms": {
+          "record": "ac634b721b6b15e0e2d7f8862b8de56719730574fff8459f93e195000258841b"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Obstructions.Embeds",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.Embedsᵖ": {
+        "forms": {
+          "body": "d43f1ab421624a1117b7a355c55ab5a5b519504beb42d3beea4de13de7852405",
+          "type": "e04369727794c08e11d967a7f50c2970c24d7b76a48a5047e302df287d9cda6f"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Obstructions.Embeds",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern": {
+        "forms": {
+          "record": "b7a0898822258518e1d4771b291d4e8a9a65543671a279b1d206cdb31249d08e"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Obstructions.Pattern",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent": {
+        "forms": {
+          "record": "eded1e5f9be8a2dc56697b4e3bcf8b19b3f14036d95ad6a355eb2194bd634feb"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Obstructions.QualitativelyPermanent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanentᵖ": {
+        "forms": {
+          "body": "8173a6ba609fe31aa82bd55189c164637b7d6a0e206be8f952cd08a9a7093709",
+          "type": "6e7942fe994d7b4fee5b667b1f5a625fc2d6d12c9335b652700b9f40e7b16616"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Obstructions.QualitativelyPermanent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host": {
+        "forms": {
+          "body": "bb41261080fdf98cbe9e19bd41b2a63057663d9563f80b29749933758640d4e2",
+          "type": "cd075e338ef74bc9f7fe0b7695970fbef919d08428ece89d9d66661b0962f5a9"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Obstructions.host",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.interaction",
+          "ml.Maths.LotkaVolterraObstructions.Family.negative_diagonal",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbit": {
+        "forms": {
+          "record": "1f79f97615da91802d328ff0107992511a8e7d49175adbb4f9d1452f55b61cd7"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Obstructions.SmallPopulationOrbit",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbitᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbitᵖ": {
+        "forms": {
+          "body": "932bc7e18fa9bbdbda7f516a316880ae6b88f0042ab559379e385e3f5a3109e5",
+          "type": "dc3329a9146eb3f62de30b84da042e08cf38e8c9e9d71ed7226414b34de66dec"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Obstructions.SmallPopulationOrbit",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.host_admissible": {
+        "forms": {
+          "type": "8e6960ed313373028a98267bef6748d5aa481acb3406f1b46b75a9679e24e737"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.host_admissible",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Obstructions.no_bounded_forbidden_family": {
+        "forms": {
+          "type": "86d706e7f524d53462bbec4c23c078dc1a824182cffcbe05e067691928e6ef0d"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.no_bounded_forbidden_family",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbit"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.PermanenceContract.no_bounded_strong_obstructions_common": {
+        "forms": {
+          "type": "9b23a90a3ce442776ff13fc91cc9d337e23eef4798c0f378aabee07b881b805b"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.no_bounded_strong_obstructions_common",
+        "links": [
+          "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanent",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.PermanenceContract.qualitative_iff_common": {
+        "forms": {
+          "type": "3d6c74e9cbaeeb661418c2c3a7c84059b67c1a54661a19707ab0f4bd41f14ba5"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.qualitative_iff_common",
+        "links": [
+          "ml.Maths.LotkaVolterra.Permanence.Maths-LotkaVolterra-QualitativelyPermanent",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution": {
+        "forms": {
+          "record": "a0f3b283c32efac43853ba25ad3890aab2b044448a5f35e440dcd46df79f08fd"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Positive.Solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1": {
+        "forms": {
+          "body": "464e9b6e057d2268aaabaf305180d612efd7cd12771b3491a9681168ff5f01c2",
+          "type": "3a08b499a443e79031a63bcaf756a477d62b834d64defefd7cf11815e24fad68"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Positive.Solution._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solutionᵖ": {
+        "forms": {
+          "body": "77942c00d42e5deddc322f4d99ac15a07add1d7a7e82baa31db242bbf733b1b9",
+          "type": "d8d4caedc773769d78ad6d4f23950f8bc5a89ce0628d35ce680f7faf9129f22d"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Positive.Solution",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth": {
+        "forms": {
+          "body": "02d417636e21674958d881f04ae0cc05a4b7aa2e338a517f19e6a87186514414",
+          "type": "efca9b89020aa36f0d885e41437ec8300db37024aa532bd1ac40c06667fa28fc"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Positive.growth",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Positive.global_attraction": {
+        "forms": {
+          "type": "7e9971db98faa21309e6ce633ff349e96cdcd04f5454444cdcb3437ac73fdd6f"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Positive.global_attraction",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth",
+          "ml.Maths.LotkaVolterraObstructions.Positive.quadratic"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Positive.positive_equilibrium_permanence": {
+        "forms": {
+          "type": "24a8e87c949e5bc8aefa1dcaa78d5a4e49df451fbb1adb8de065b2940b463d8d"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Positive.positive_equilibrium_permanence",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-Solution",
+          "ml.Maths.LotkaVolterraObstructions.Positive.RelayChain-Positive-growth",
+          "ml.Maths.LotkaVolterraObstructions.Positive.quadratic"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Positive.quadratic": {
+        "forms": {
+          "body": "eb62b839de81d8a632a5f523f5fb6e0946b18604bc04e561b37fbefd66ca9d71",
+          "type": "33cc19407748bed3b3669353470984a6192ce7422cc9b09317cf8ea0bdc1f4ef"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Positive.quadratic",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source": {
+        "forms": {
+          "body": "578c02b257398011fc16103069f2aed970fc7663f1376babdf1d9ead5e0fbec2",
+          "type": "f2b061a40b22141f40daf590759ffdad8da5dd4fda937617239e9dab79d17b3a"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Barriers.source",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source-proof_2",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source-proof_1": {
+        "forms": {
+          "body": "78fdf82f31bdf92c0281e90edc3b0a5f4e22a32a0a5bebcdfa8360b2927a4101",
+          "type": "f8ba4c2688469b7c54de8c1e2be078ce55e52b938f1ebf9832be48d979c55e49"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Barriers.source._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source-proof_2": {
+        "forms": {
+          "body": "507f1b63b23a191c4da9a47903e7214fad602d3f5dc1638d816cbc365416fe98",
+          "type": "82b51d921713158bcada1383d4614a15a39b048790d51bddc1b22504c5bc7f69"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Barriers.source._proof_2",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant": {
+        "forms": {
+          "body": "07b3dea1190bd0f81862cd79e0459dcb5503be18752a9bafadf04adc2e71e5ca",
+          "type": "1400a3fc3fa8500e3659329fbd3b830d3fe7ebd709052c1bf2488cb23efe7509"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Orthant",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant-coded": {
+        "forms": {
+          "body": "2002a742c3bc579a1e1c904d4bcd226cdc18592fdf2a9889c1d762aac701465d",
+          "type": "fe03225e1a6824b0b4c2ec8198db065e86021432c61f1b3d0bb37b6e7ae2e350"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.Orthant",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow": {
+        "forms": {
+          "body": "6f187d5a95c7049fe34a33887fc79baee5040d9c69ebaf011f9681d35d153a05",
+          "type": "b1eee5b42072d265968b3dc0fd5a1fb033fe5a225e890669534f9f44c3f55343"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.flow",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow-proof_1": {
+        "forms": {
+          "body": "2445cdfcb5288c3dc5ceab32fe6b649f6ac13abd41b15c416f337293b683c566",
+          "type": "ef7d897a21c0f3f134a9e2916e40620459b6696d7d784fd638cc334e927875b4"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Family.flow._proof_1",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Semiflow.orbit": {
+        "forms": {
+          "body": "87f9c7e92b116e56775b0f5270ede633c6472314b91e0f9311e5a8ea0a8e78ee",
+          "type": "b916efd22a40a6c91387a79a7821538af563f0cbd2b53c63e4af35b429b6d5ed"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Family.orbit",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solution",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-Solutionᵖ",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.RelayChain-Family-global_solution",
+          "ml.Maths.LotkaVolterraObstructions.FamilyFlow.upper",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected": {
+        "forms": {
+          "record": "971d8203526618808a067c0684a58e644542265cb33027928e37a1710a1fc92e"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Obstructions.StronglyConnected",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnectedᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnectedᵖ": {
+        "forms": {
+          "body": "81968064b739bc8fc5610d319095677506550712a51aeaa2747a9ea174f7456d",
+          "type": "e07f25ba0933041fa7779dc0cc23f73683b486a1a1d4f4b42a5644b25df2f451"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Obstructions.StronglyConnected",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.StrongHosts.host_strong": {
+        "forms": {
+          "type": "256c75fe0331d7a49a2d22245e4dc90e74b1f3f494fc5c10ffa99a172e39de13"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.host_strong",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host",
+          "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.StrongHosts.no_bounded_strong_obstructions": {
+        "forms": {
+          "type": "f8bdff6405870a61f8e999fa7fc2e81b493fb777d8193d2f1a07037ed0e6e1e2"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.no_bounded_strong_obstructions",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent",
+          "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.StrongHosts.no_finite_strong_obstructions": {
+        "forms": {
+          "type": "3d2d878e662b40e6b64c01b3b40ca9147cd74b940f8bf433c5f9e0a0b4fb7afa"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.no_finite_strong_obstructions",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent",
+          "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.StrongHosts.small_connected_completion": {
+        "forms": {
+          "type": "facbb90f9ef57f11b6c03ae2f2b814beb891e783eb8f51dc829b325f766ba0c5"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Obstructions.small_connected_completion",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host",
+          "ml.Maths.LotkaVolterraObstructions.StrongHosts.StronglyConnected"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Theorem.contracting_cycle": {
+        "forms": {
+          "type": "40c495674cc3c5d90ca15cf8ca600484f31d0fb9703ce768ca81bf6990af7da3"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.contracting_cycle",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Theorem.host_not_qualitatively_permanent": {
+        "forms": {
+          "type": "4def956cebff6b1a043389e8f55dddbd21ca919441add093e0c99b4414e4e014"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.host_not_qualitatively_permanent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-host"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Theorem.no_bounded_obstructions": {
+        "forms": {
+          "type": "a421154751d1bb59dac49ac11d5f2bab04c5acb90b04422dce5622a0b2ccb395"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.no_bounded_obstructions",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Theorem.no_finite_obstructions": {
+        "forms": {
+          "type": "6fcef419e36082a07418d95546a5211185ae5258ed1a7a0e78dafdcd087afdbf"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.no_finite_obstructions",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Admissible",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Embeds",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.Pattern",
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.RelayChain-Obstructions-QualitativelyPermanent"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Theorem.open_basin": {
+        "forms": {
+          "type": "2274bc3786411728dc6545bc375d524491ca86c63406bc3d0b53111a80d62606"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.open_basin",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.RegionBox.RelayChain-Barriers-source",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow",
+          "ml.Maths.LotkaVolterraObstructions.Trapping.least_population"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Theorem.small_population_orbit": {
+        "forms": {
+          "type": "71f2a1927dd20a8c84ee39585e274a7d7fec93df9b723296e3c664d7b90c0d70"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.small_population_orbit",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Obstructions.SmallPopulationOrbit"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFace": {
+        "forms": {
+          "record": "c0ac385bc8dc4f9d989fe2a1ff70033546b5ca2c43c70c740330c791e703caa2"
+        },
+        "kind": "data",
+        "lean": "RelayChain.ThreeCore.OnFace",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.OnFaceᵖ": {
+        "forms": {
+          "body": "57e37531f32168cbaa405eacb957fa5f312b1df6eaca3c54065284cae4a70743",
+          "type": "0e3e657751771409d96004944f899207d7c775daad43339fd20d2f4ceca6b39e"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.OnFace",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent": {
+        "forms": {
+          "body": "336aa6fbf566463018ff9ec60a8dcb4e06f19d6ff71d802b53fc071201bcc056",
+          "type": "23509c5059dc20e01c180a110f80b1d50e7a89abe7c6702cae5ba334a8e0a6e3"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.abAbsent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1": {
+        "forms": {
+          "body": "dd945c647c34271b8da8e764050d6e433e80e015093291f3eacc78a9763cda23",
+          "type": "8b83dc776e3fb7af65cc0239e4fc6e71560ab204ac2d23a7ec74b404ca931f2f"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.ThreeCore.abAbsent._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.bc_absent": {
+        "forms": {
+          "body": "c6404d2d1b6c5b8d4a6775f28edef6d679dcb4f9fde9d027bf65dd203eab4e02",
+          "type": "4028af42a1135f3ef8c6802c006f86f1ce5ae00ad5343d8e7539de3138d30470"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.bcAbsent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.ThreeCore.ea_absent": {
+        "forms": {
+          "body": "09603df2c800ece7239fde578fddceb15060855f362967b358e24058a9798469",
+          "type": "ff7b228a363a0f89644768de3842b5dd23aa8cbb66ae50af8a7f6dc05c1f281e"
+        },
+        "kind": "def",
+        "lean": "RelayChain.ThreeCore.eaAbsent",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.ThreeCore.ab_absent-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle": {
+        "forms": {
+          "record": "28aec48376d8e7c77e66fb7b9b85d37e64fd627cc6c733a63626081378309ecf"
+        },
+        "kind": "data",
+        "lean": "RelayChain.Transverse.ContractingCycle",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycleᵖ"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle-proof_1": {
+        "forms": {
+          "body": "a8aa025d97132ebf4c9846e0a1e9cf0d7a34fe13e52ff316dea92458e30abffa",
+          "type": "fbc67567fada6e8cc72f2a06ff94567d0d2b74989fdb23ca7965aada83921ab4"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Transverse.ContractingCycle._proof_1",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle-proof_2": {
+        "forms": {
+          "body": "703ca893f19ce4c2bf8f8626dc01dfd900539fd76cbba544d22494b4609d8bd6",
+          "type": "3d2985a3313c86e618470dd972bf4d172d5adbf6c15b4112de54838a368729bf"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Transverse.ContractingCycle._proof_2",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycleᵖ": {
+        "forms": {
+          "body": "ca99535ee5371f622652f2e9716315945c836cc2e35cdd65634ef8a176fadde5",
+          "type": "d07c19a85e0dbf618c7d6405f6395b784327f26037be31f0f5284fedc6867d16"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Transverse.ContractingCycle",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-field",
+          "ml.Maths.LotkaVolterraObstructions.Family.RelayChain-Family-node",
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Family.State-coded",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.Orthant",
+          "ml.Maths.LotkaVolterraObstructions.Semiflow.RelayChain-Family-flow",
+          "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle-proof_1",
+          "ml.Maths.LotkaVolterraObstructions.Transverse.ContractingCycle-proof_2",
+          "ml.Maths.LotkaVolterraObstructions.Transverse.transverse_product"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Transverse.transverse_product": {
+        "forms": {
+          "body": "2b791f12082d932768456a28ae7a7783bf4508116745cad302d6885e72c57c9b",
+          "type": "71efeb08bc65d9a5eba695ac23983d0ba71619b3817f1dfe3f9942f3219c9a66"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Transverse.transverseProduct",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Transverse.transverse_rate-proof_2"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Transverse.transverse_rate-proof_2": {
+        "forms": {
+          "body": "35204809e2e3e9bcdeb26b1f50429169af3f15382aa7bcc354d206a8ce1ac94f",
+          "type": "a7378fd1ded94b364554d37e7df86f87543d0f470bb73ef0162ad1d2f259f416"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Transverse.transverseRate._proof_2",
+        "links": []
+      },
+      "ml.Maths.LotkaVolterraObstructions.Trapping.least_population": {
+        "forms": {
+          "body": "eb52f0333f8e18376e6e60e8f2ad3e22aa3828096c02fb86ebba258ff15aae22",
+          "type": "263fd431bb30d8d9aec4ca2ec5b64c5d965a069d74322c45d96c6b98bae9d044"
+        },
+        "kind": "def",
+        "lean": "RelayChain.Trapping.leastPopulation",
+        "links": [
+          "ml.Maths.LotkaVolterraObstructions.Family.State",
+          "ml.Maths.LotkaVolterraObstructions.Trapping.least_population-proof_1"
+        ]
+      },
+      "ml.Maths.LotkaVolterraObstructions.Trapping.least_population-proof_1": {
+        "forms": {
+          "body": "965166c6c19713b4879c42494db47e7e5af151637f508d2fb39f9083807a244c",
+          "type": "7202927a4ce9a46eed1b2051225c2965d2d3f04adfb5fc232e31c6e2fd2eeab1"
+        },
+        "kind": "thm",
+        "lean": "RelayChain.Trapping.leastPopulation._proof_1",
+        "links": []
+      }
+    }
+  }
+}

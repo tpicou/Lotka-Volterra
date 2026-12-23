@@ -1,0 +1,11 @@
+import Maths.Counterexample.InvasionGraph
+set_option pp.fullNames true
+set_option pp.universes true
+#check @Maths.Counterexample.InvasionGraph.vertex_membership
+#print axioms Maths.Counterexample.InvasionGraph.vertex_membership
+#check @Maths.Counterexample.InvasionGraph.edge_membership
+#print axioms Maths.Counterexample.InvasionGraph.edge_membership
+#check @Maths.Counterexample.InvasionGraph.no_duplicates
+#print axioms Maths.Counterexample.InvasionGraph.no_duplicates
+#check @Maths.Counterexample.InvasionGraph.absent_rates_nonzero
+#print axioms Maths.Counterexample.InvasionGraph.absent_rates_nonzero
